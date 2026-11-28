@@ -868,7 +868,9 @@ mat:{name:'Mat',desc:'food and drink',key:'kjp-mat',groups:[
 ['en','kakao','hot chocolate',''],
 ['en','øl','beer','also: et øl; skal vi ta en øl? = shall we grab a beer?'],
 ['en','pils','lager, pilsner','Skal vi ta en pils? = Shall we have a beer?'],
-['en','vin','wine','']]],
+['en','vin','wine',''],
+['et','brennevin','spirits, liquor','uncountable · brenne = burn, distil + vin · akevitt, vodka, whisky · sold only at Vinmonopolet (over 4.7 %)'],
+['en','akevitt','aquavit','pl. akevitter · Scandinavian spirit flavoured with caraway · drunk at Christmas with ribbe and pinnekjøtt']]],
 ['Recipe measures · mål i oppskrifter',[
 ['ei','spiseskje','tablespoon','ss = 15 ml · also: en spiseskje, ei matskje (ms) · ei barneskje (bs) = 10 ml'],
 ['ei','teskje','teaspoon','ts = 5 ml · also: en teskje'],
@@ -4314,7 +4316,7 @@ function vForms(w){const n=String(w.note||'');if(w.g!=='verb')return null;const 
 const N_IRR={mann:['mannen','menn','mennene'],sjømann:['sjømannen','sjømenn','sjømennene'],forretningsmann:['forretningsmannen','forretningsmenn','forretningsmennene'],
 mus:['musa','mus','musene'],natt:['natta','netter','nettene'],tre:['treet','trær','trærne'],juletre:['juletreet','juletrær','juletrærne'],kne:['kneet','knær','knærne'],
 håndkle:['håndkleet','håndklær','håndklærne'],tørkle:['tørkleet','tørkler','tørklene'],program:['programmet','programmer','programmene'],depositum:['depositumet','depositumer','depositumene'],
-sentrum:['sentrumet','sentrum','sentrumene'],kilo:['kiloen','kilo','kiloene'],øl:['ølet','øl','ølene'],voksen:['den voksne','voksne','de voksne'],
+sentrum:['sentrumet','sentrum','sentrumene'],kilo:['kiloen','kilo','kiloene'],øl:['ølen','øl','ølene'],voksen:['den voksne','voksne','de voksne'],
 jordmor:['jordmora','jordmødre','jordmødrene'],bestemor:['bestemora','bestemødre','bestemødrene'],mormor:['mormora','mormødre','mormødrene'],farmor:['farmora','farmødre','farmødrene'],
 svigermor:['svigermora','svigermødre','svigermødrene'],stemor:['stemora','stemødre','stemødrene'],bestefar:['bestefaren','bestefedre','bestefedrene'],morfar:['morfaren','morfedre','morfedrene'],
 farfar:['farfaren','farfedre','farfedrene'],svigerfar:['svigerfaren','svigerfedre','svigerfedrene'],stefar:['stefaren','stefedre','stefedrene'],halvbror:['halvbroren','halvbrødre','halvbrødrene'],
@@ -4322,7 +4324,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
