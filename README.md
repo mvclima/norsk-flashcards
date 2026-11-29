@@ -17,6 +17,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 | **Flashcards** | Study one theme or one group at a time, in both directions (Norsk → English / English → Norsk). Filter by group, by kind of word or by the ones you missed. Verb cards show present, past, perfect and imperative; adjective cards show the en/ei, et and plural forms; noun cards show indefinite, definite, plural and definite plural. Remembers where you stopped. |
 | **All words / Due today** | Two special themes in Flashcards: every card from every theme, shuffled, and the words due for review today. Progress is shared with the themes. |
 | **Review** | Spaced repetition: every answer schedules the word for review after 1, 3, 7, 14, 30 or 60 days; the theme *Due today* shows what is due. |
+| **Sentences** | Flashcards with whole sentences at levels A1, A2 and B1, in both directions. The back shows the translation and the deck words used in the sentence. Sentences live in a small sentence bank: plain text plus the ids of the words they use. |
 | **Verbs** | Practise the present, past, perfect and imperative of 500+ verbs. Filter by strong verbs (vowel change). |
 | **Gender** | Choose *en*, *ei* or *et* for 1,600+ nouns. Follows the Bokmål rule that *ei* words also accept *en*. |
 | **Clock** | Tell the time in Norwegian: a random time on an analog or digital clock, flip to see e.g. *Klokka er halv fem*. |

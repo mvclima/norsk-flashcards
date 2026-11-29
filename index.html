@@ -60,6 +60,12 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .sw{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--line)}
 .sws{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:8px;vertical-align:-2px;border:1px solid var(--line)}
 .word{font:700 clamp(34px,9vw,52px)/1.08 Rubik,sans-serif;text-wrap:balance}
+.word.sent{font:700 clamp(22px,5.6vw,32px)/1.25 Rubik,sans-serif;max-width:30ch}
+.lv-A1{background:var(--et)}.lv-A2{background:var(--en)}.lv-B1{background:var(--adj)}
+.swords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;max-width:560px}
+.swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
+.selist td{vertical-align:top}.selist .lv{font:600 12px Inter;color:#fff;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.selist .st{width:24px;text-align:center;font-weight:700}.selist .ok{color:var(--et)}.selist .ms{color:var(--red)}
 .word .art{font-weight:500;color:var(--mut)}
 .pt{font:700 clamp(28px,7vw,40px)/1.1 Rubik,sans-serif;text-wrap:balance}
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
@@ -225,6 +231,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="brand">Norsk Flashcards</div>
 <div class="today" id="today"></div>
 <a href="#flashcards" id="navF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h11V7H4zm15-4a2 2 0 0 1 2 2v12h-2V5H7V3h12z"/></svg>Flashcards</a>
+<a href="#sentences" id="navE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h2v2l2.5-2H20V5H4zm2 2h12v2H6zm0 4h8v2H6z"/></svg>Sentences</a>
 <a href="#verbs" id="navV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm13-12l4 2-4 2z"/></svg>Verbs</a>
 <a href="#gender" id="navG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v14H3V5zm6.5 0h5v14h-5V5zM16 5h5v14h-5V5zM4.5 6.5v11h2v-11h-2zm6.5 0v11h2v-11h-2zm6.5 0v11h2v-11h-2z"/></svg>Gender</a>
 <a href="#clock" id="navC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 3h2v5.2l3.6 2.1-1 1.7L11 13.4V7z"/></svg>Clock</a>
@@ -268,6 +275,29 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2 class="sec">Full list</h2>
 <div class="legend" id="legend"></div>
 <table><tbody id="list"></tbody></table></section>
+</main>
+</div>
+<div id="vSent" hidden>
+<header><div class="band">
+<div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
+<h1>Sentences</h1>
+<p id="seDesc">Whole sentences at levels A1, A2 and B1</p>
+</div></header>
+<main class="band">
+<div class="bar">
+<button id="seNo" class="on" aria-pressed="true">Norsk → English</button>
+<button id="seEn" aria-pressed="false">English → Norsk</button>
+<span class="brk" aria-hidden="true"></span>
+<select id="seFilt" aria-label="Which sentences"></select>
+<button id="seShuf">Shuffle</button>
+<button id="seReset">Reset progress</button>
+</div>
+<div id="seStage"></div>
+<div class="prog"><span id="seTxt"></span><span id="seKnown"></span></div>
+<div class="track"><i id="seBar" style="width:0"></i></div>
+<section style="margin-top:36px">
+<h2 class="sec">Full list</h2>
+<table class="selist"><tbody id="seList"></tbody></table></section>
 </main>
 </div>
 <div id="vVerbs" hidden>
@@ -362,7 +392,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </section>
 <section class="setCard">
 <h2>Reset progress</h2>
-<p>Delete everything this app has saved in this browser: progress in every theme, Review, Verbs, Gender, Clock, Numbers, daily goal, streak and settings. The app starts again as for a new user.</p>
+<p>Delete everything this app has saved in this browser: progress in every theme, Review, Sentences, Verbs, Gender, Clock, Numbers, daily goal, streak and settings. The app starts again as for a new user.</p>
 <button type="button" class="no" id="setReset">Reset progress</button>
 <div id="setAsk" hidden>
 <p role="alert" style="color:var(--ink);margin:0 0 12px"><b>Delete all progress and settings?</b> This can’t be undone.</p>
@@ -379,7 +409,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-flash">Flashcards</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-flash">Flashcards</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
 
 <h2 id="h-flash">Flashcards</h2>
@@ -417,6 +447,14 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Didn’t know</b> sends it back to step 1. In <b>Due today</b> it also comes back once more at the end of the same session.</li>
 <li><b>Learning</b> are words still being fixed in memory (reviews up to 14 days apart). <b>Mastered</b> are words that reached 30 days or more, which takes several correct reviews spread over a few weeks.</li>
 <li>Open the theme <b>Til repetisjon / Due today</b> each day to clear the words that are due. <b>Progress</b> shows how many there are, with a <b>Review now</b> button.</li>
+</ul>
+
+<h2 id="h-sent">Sentences</h2>
+<p>Flashcards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>. Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>), then flip to check.</p>
+<ul>
+<li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
+<li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Flashcards.</li>
+<li>The full list under the card shows every sentence with ✓ (knew it) or ✗ (missed).</li>
 </ul>
 
 <h2 id="h-verbs">Verbs</h2>
@@ -513,6 +551,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Each page has its own <b>Reset progress</b> button that clears only that page; the one in Settings clears everything.</p>
 <table><thead><tr><th>Where</th><th>What it deletes</th></tr></thead><tbody>
 <tr><td><b>Flashcards</b></td><td>The words you knew and missed in the <b>open theme</b> only. The theme starts again from the first card.</td></tr>
+<tr><td><b>Sentences</b></td><td>The sentences you knew and missed. A new round starts.</td></tr>
 <tr><td><b>Verbs</b></td><td>The verbs you knew and missed. The verb deck starts again.</td></tr>
 <tr><td><b>Gender</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
 <tr><td><b>Clock</b>, <b>Numbers</b></td><td>The score (in Numbers, of the mode you are in).</td></tr>
@@ -4286,6 +4325,24 @@ abstrakt:{name:'Abstrakte ord',desc:'abstract nouns by ending',key:'kjp-abstrakt
 ['en','samling','collection; gathering','← å samle']]]
 ]}
 };
+/* ---- sentence bank (#28): plain text + word ids (pid = theme|id) ---- */
+const SENTS=[
+['A1','Jeg heter Anna og bor i Oslo.','My name is Anna and I live in Oslo.',['verb|å hete','konjunksjoner|og','verb|å bo']],
+['A1','Vi spiser frokost klokka sju.','We eat breakfast at seven o’clock.',['verb|å spise','mat|frokost','tid|klokke']],
+['A1','Hun har en katt og en hund.','She has a cat and a dog.',['verb|å ha','dyr|katt','dyr|hund']],
+['A1','Bussen kommer om fem minutter.','The bus comes in five minutes.',['transport|buss','verb|å komme','tid|minutt']],
+['A1','Kan du snakke litt saktere?','Can you speak a bit more slowly?',['verb|å kunne','verb|å snakke','adverb|litt','adjektiv|sakte']],
+['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg']],
+['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog']],
+['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
+['A2','Kan du hjelpe meg med å bære koffertene?','Can you help me carry the suitcases?',['verb|å hjelpe','verb|å bære','klaer|koffert']],
+['A2','Butikken stenger tidligere på lørdager.','The shop closes earlier on Saturdays.',['byen|butikk','verb|å stenge','adverb|tidlig','tid|lørdag']],
+['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','arbeid|arbeidsplass']],
+['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø']],
+['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
+['B1','Han burde ha klaget tidligere i stedet for å vente.','He should have complained earlier instead of waiting.',['verb|å burde','verb|å klage','adverb|tidlig','preposisjoner|i stedet for','verb|å vente']],
+['B1','Mange nordmenn tilbringer sommerferien på hytta.','Many Norwegians spend the summer holiday at the cabin.',['adverb|mange','land|Norge','verb|å tilbringe','tid|sommerferie','hjem|hytte']],
+];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
   for(const k in M){if(!THEMES[k])continue;const key=THEMES[k].key,ren=x=>M[k][x]||x;const s2=JSON.parse(localStorage.getItem(key)||'null');if(s2){s2.k=(s2.k||[]).map(ren);s2.m=(s2.m||[]).map(ren);localStorage.setItem(key,JSON.stringify(s2))}}
@@ -4637,17 +4694,18 @@ const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(l
   return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))};
 function show(v){
   const s=v==='search';
-  [['flash','vFlash','navF'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
-  document.title={search:'Search',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Flashcards: '+tn($('theme').value);
+  [['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
+  document.title={search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Flashcards: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
   if(v==='clock'&&!cReady){cReady=true;cStart()}
   if(v==='numbers'&&!nReady){nReady=true;nStart()}
   if(v==='verbs'&&!vbReady){vbReady=true;if(!vbRestore())vbBuild()}
+  if(v==='sentences'&&!seReady){seReady=true;if(!seRestore())seBuild()}
   if(v==='progress')oRender();
   document.body.classList.remove('nav');window.scrollTo(0,0);
   if(s&&matchMedia('(min-width:900px)').matches)setTimeout(()=>$('sQ').focus(),0);
 }
-const route=()=>{if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#flashcards')}const m={'#search':'search','#verbs':'verbs','#gender':'gender','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
+const route=()=>{if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#flashcards')}const m={'#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
 document.querySelectorAll('header .top').forEach(t=>t.insertAdjacentHTML('beforeend','<div class="lang" role="group" aria-label="Language of theme and group names"><button type="button" data-l="no" title="Norsk">NO</button><button type="button" data-l="en" title="English">EN</button></div>'));
@@ -4860,6 +4918,63 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'&&$('vbYes'))$('vbYes').click();
   if(e.key==='ArrowLeft'&&$('vbNo'))$('vbNo').click();
   if(e.key==='Backspace'&&$('vbBack')&&!$('vbBack').disabled)$('vbBack').click();
+});
+/* ---- sentences (#26) ---- */
+const PID=new Map(ALL.map(w=>[w.pid,w]));
+const SE=SENTS.map(([lv,nb,en,ws])=>({id:nb,lv,nb,en,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
+const LVS=['A1','A2','B1'];
+let seReady=false,seDeck=[],seI=0,seDir='no',seKnown=new Set(),seMissed=new Set(),seA=ansGet('kjp-sent-ans'),seB=0;
+try{const o=JSON.parse(localStorage.getItem('kjp-sent')||'{}');seKnown=new Set(o.k||[]);seMissed=new Set(o.m||[]);if(o.d==='en')seDir='en'}catch(e){}
+const seSave=()=>{try{localStorage.setItem('kjp-sent',JSON.stringify({k:[...seKnown],m:[...seMissed],d:seDir}))}catch(e){}};
+const seMark=id=>{seA[id]=Date.now();ansSet('kjp-sent-ans',seA)};
+const seSkip=()=>{while(seI<seDeck.length&&(seA[seDeck[seI].id]||0)>seB)seI++};
+const seSavePos=()=>posPut('kjp-sent-pos',$('seFilt').value,{d:seDeck.map(x=>x.id),i:seI,b:seB});
+const sePick=f=>SE.filter(x=>f==='all'||(f==='miss'?seMissed.has(x.id):x.lv===f));
+function seFiltUI(){const v=$('seFilt').value||'all';
+  $('seFilt').innerHTML=`<option value="all">All sentences (${SE.length})</option>`+LVS.map(l=>`<option value="${l}">Only ${l} (${SE.filter(x=>x.lv===l).length})</option>`).join('')+`<option value="miss">Only the ones I missed (${SE.filter(x=>seMissed.has(x.id)).length})</option>`;
+  $('seFilt').value=v}
+function seDirUI(){[['seNo','no'],['seEn','en']].forEach(([b,d])=>{$(b).classList.toggle('on',seDir===d);$(b).setAttribute('aria-pressed',seDir===d)})}
+function seBuild(shuffle){seFiltUI();seDeck=sePick($('seFilt').value);
+  if(shuffle!==false)for(let k=seDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[seDeck[k],seDeck[j]]=[seDeck[j],seDeck[k]]}
+  seI=0;seB=Date.now();seRender()}
+function seRestore(f){try{seFiltUI();const P=posGet('kjp-sent-pos');f=f||P.cur;const s=f&&P.by[f];if(!s||!Array.isArray(s.d))return false;
+  if(![...$('seFilt').options].some(o=>o.value===f))return false;const by=new Map(SE.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;
+  const i0=Math.max(0,Math.min(+s.i||0,d.length));if(f!=='miss')addNew(d,sePick(f),i0,x=>x.id);
+  $('seFilt').value=f;seDeck=d;seB=+s.b||0;seI=i0;seSkip();seRender();return true}catch(e){return false}}
+function seProg(){const n=seDeck.length;
+  $('seTxt').textContent=n?(seI<n?`Sentence ${Math.min(seDeck.filter(x=>(seA[x.id]||0)>seB).length+1,n)} of ${n}`:'Round complete'):'';
+  $('seKnown').textContent=`Known ${SE.filter(x=>seKnown.has(x.id)).length} of ${SE.length}`;
+  $('seBar').style.width=(n?Math.min(seI,n)/n*100:0)+'%'}
+function seList(){$('seList').innerHTML=SE.map(x=>`<tr><td class="st">${seKnown.has(x.id)?'<span class="ok">✓</span>':seMissed.has(x.id)?'<span class="ms">✗</span>':''}</td><td><span class="lv lv-${x.lv}">${x.lv}</span></td><td><b>${esc(x.nb)}</b></td><td>${esc(x.en)}</td></tr>`).join('')}
+function seRender(){seSavePos();seList();const st=$('seStage');
+  if(!seDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('seFilt').value==='miss'?'You haven’t missed any sentences yet.':'No sentences in this filter.'}</p></div>`;seProg();return}
+  if(seI>=seDeck.length){const ok=seDeck.filter(x=>seKnown.has(x.id)).length;
+    st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig! Round complete</h2><p>You knew ${ok} of ${seDeck.length}.</p><div class="ans"><button class="yes" id="seAgain">Again</button><button class="no" id="seRev">My misses (${SE.filter(x=>seMissed.has(x.id)).length})</button><button id="seBack2">← Back</button></div></div>`;
+    $('seAgain').onclick=()=>seBuild(true);$('seRev').onclick=()=>{$('seFilt').value='miss';seBuild(true)};$('seBack2').onclick=()=>{seI--;seRender()};seProg();return}
+  const x=seDeck[seI],no=seDir==='no';
+  const words=x.w.length?`<div class="swords">${x.w.map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(w.pt)}</span>`).join('')}</div>`:'';
+  const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
+  st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
+  <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${no?nbSide:enSide}<span class="hint">${no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
+  <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${words}</div>
+  </div></div>
+  <div class="ans"><button class="no" id="seNoK">Didn’t know</button><button class="yes" id="seYes">Knew it!</button><button id="seBack" ${seI===0?'disabled':''}>← Back</button></div>`;
+  const c=$('seCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
+  c.onclick=e=>{if(!e.target.closest('.spk'))flip()};c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+  if($('se1'))$('se1').onclick=e=>{e.stopPropagation();say(x.nb)};$('se2').onclick=e=>{e.stopPropagation();say(x.nb)};
+  $('seYes').onclick=()=>{seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
+  $('seNoK').onclick=()=>{seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
+  $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};seProg()}
+$('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||!seRestore(f))seBuild(true)};
+$('seShuf').onclick=()=>seBuild(true);
+$('seNo').onclick=()=>{seDir='no';seSave();seDirUI();seRender()};$('seEn').onclick=()=>{seDir='en';seSave();seDirUI();seRender()};
+$('seReset').onclick=()=>{seKnown.clear();seMissed.clear();seSave();posDel('kjp-sent-pos');posDel('kjp-sent-ans');seA={};seBuild(true)};
+seDirUI();
+document.addEventListener('keydown',e=>{
+  if($('vSent').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'&&$('seYes'))$('seYes').click();
+  if(e.key==='ArrowLeft'&&$('seNoK'))$('seNoK').click();
+  if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- daily goal & streak UI ---- */
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
