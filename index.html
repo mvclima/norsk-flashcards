@@ -108,6 +108,12 @@ nav.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:
 .menuBtn{display:none}
 .scrim{display:none}
 .sform{display:flex;gap:8px;margin-bottom:12px}
+#sCfg{width:52px;min-height:52px;padding:0;display:grid;place-items:center}#sCfg svg{width:22px;height:22px;fill:var(--ink)}#sCfg[aria-expanded=true]{border-color:var(--ink)}
+.sopts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;display:grid;gap:10px}
+.sopts label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}.sopts input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red)}
+.sopts small{display:block;font-weight:400;color:var(--mut);font-size:13px}.sopts label>span{display:block}
+.sfilt select{flex:1 1 160px;min-width:0}
+.via{display:block;font-size:12px;color:var(--mut);font-weight:400}
 .sform input{flex:1 1 auto;min-height:52px;font:16px Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
 .sform input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sform select{min-height:52px;font-weight:600}
@@ -444,7 +450,8 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2 id="h-search">Search</h2>
 <p>Find any word in all themes. Type a whole word or part of one, choose its language (<b>NO</b> or <b>EN</b>) and press the magnifier.</p>
 <ul>
-<li>In <b>NO</b>, the search also looks in the notes, so <i>stor bokstav</i> finds the card <i>bokstav</i>. Those results come after the cards whose word matches.</li>
+<li>The gear ⚙ opens the search settings: <b>Search in the notes</b> (<i>stor bokstav</i> finds <i>bokstav</i>) and <b>Search in all forms</b> (<i>bøker</i> finds <i>bok</i>, <i>skrev</i> finds <i>å skrive</i>). Both are off by default; these results come after the direct matches and show where the word was found.</li>
+<li>Use the two lists under the search box to show only one theme or one kind of word.</li>
 <li>You can type without special letters: <i>vaeske</i> finds <i>væske</i>, <i>o</i> finds <i>ø</i>, <i>a</i> finds <i>å</i>.</li>
 <li>Under each result is its theme and group. Tap it to open that card in Flashcards.</li>
 </ul>
@@ -543,8 +550,14 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <form class="sform" id="sForm" role="search">
 <input id="sQ" type="search" placeholder="Type a word or part of it" aria-label="Word to search" autocomplete="off" autocapitalize="off" spellcheck="false">
 <select id="sLang" aria-label="Language of the word"><option value="no">NO</option><option value="en">EN</option></select>
+<button type="button" id="sCfg" aria-label="Search settings" aria-expanded="false" aria-controls="sOpts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 2h2.8l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.4 2.4-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.4 2.4-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-2.8l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.4-2.4 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.4-2.4 2.5.9c.5-.4 1.1-.7 1.7-.9L10.6 2zM12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" transform="translate(0 1.5)"/></svg></button>
 <button type="submit" id="sGo" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></button>
 </form>
+<div id="sOpts" class="sopts" hidden>
+<label><input type="checkbox" id="sOptNotes"> Search in the notes <small>e.g. “stor bokstav” finds bokstav</small></label>
+<label><input type="checkbox" id="sOptForms"> Search in all forms <small>e.g. “bøker” finds bok, “skrev” finds å skrive</small></label>
+</div>
+<div class="bar sfilt"><select id="sTheme" aria-label="Only this theme"></select><select id="sKind" aria-label="Only this kind of word"></select></div>
 <p id="sInfo"></p>
 <table class="res" id="sTable" hidden><thead><tr><th>Norsk</th><th>English</th></tr></thead><tbody id="sRes"></tbody></table>
 </main>
@@ -4632,7 +4645,7 @@ function langUI(){document.querySelectorAll('.lang button').forEach(b=>{const on
 function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang',l)}catch(e){}langUI();fillThemes();
   $('tName').textContent=tn(curK);if(VIRT){W.forEach(w=>w.n=tn(w.k));[...$('filt').options].forEach(o=>{if(/^t:/.test(o.value))o.textContent='Only '+tn(o.value.slice(2))});render()}if(!$('vFlash').hidden)document.title='Flashcards: '+tn(curK);
   [...$('filt').options].forEach(o=>{if(/^c\d+$/.test(o.value))o.textContent='Only '+gn(catList[+o.value.slice(1)])});list();
-  if($('sQ').value.trim()&&!$('sTable').hidden)search();
+  sFiltUI();if($('sQ').value.trim()&&!$('sTable').hidden)search();
   if(!$('vStats').hidden)oRender();
   if(vbReady){const st=$('vbStage').querySelector('.face .num');if(st&&vbDeck[vbI])st.textContent=gn(vbDeck[vbI].w.cat);vbFiltUI()}
   document.querySelectorAll('#gStage .num').forEach(n=>{const k=n.dataset.k;if(k)n.textContent=tn(k)})}
@@ -4654,7 +4667,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classL
 ['navF','navV','navG','navC','navN','navS','navO','navT','navH'].forEach(id=>$(id).addEventListener('click',()=>document.body.classList.remove('nav')));
 /* ---- search ---- */
 function search(){
-  const raw=$('sQ').value.trim(),lang=$('sLang').value;
+  const raw=$('sQ').value.trim(),lang=$('sLang').value,sTh=$('sTheme').value,sKd=$('sKind').value;
   try{localStorage.setItem('kjp-slang',lang)}catch(e){}
   if(!raw){$('sTable').hidden=true;$('sInfo').textContent='Type a whole word or part of one, choose its language and press the magnifier.';return}
   const q=raw.toLowerCase(),fq=fold(raw);
@@ -4665,19 +4678,35 @@ function search(){
     for(const f of fields){const ff=fold(f.replace(/^(å|to|a|an|the) /i,''));const full=fold(f);
       const r=ff===fq||full===fq?0:ff.startsWith(fq)||full.startsWith(fq)?1:new RegExp('(^|[\\s\\-(/])'+fq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(full)?2:full.includes(fq)?3:9;
       if(r<best)best=r}
-    if(best===9&&lang==='no'&&w.note&&new RegExp('(^|[^a-zæøå])'+fq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(fold(String(w.note))))best=4;
-    if(best<9)res.push([best,w]);
+    let via='';
+    if(best===9&&lang==='no'&&sOpt.forms){const fm=wForms(w);for(const f of fm){const ff=fold(f);const r=ff===fq?1.5:ff.startsWith(fq)?3.5:9;if(r<best){best=r;via='form: '+f}}}
+    if(best===9&&lang==='no'&&sOpt.notes&&w.note&&new RegExp('(^|[^a-zæøå])'+fq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(fold(String(w.note)))){best=4;via='in the note'}
+    if(best<9&&(!sTh||w.k===sTh)&&(!sKd||w.g===sKd))res.push([best,w,via]);
   }
   res.sort((a,b)=>a[0]-b[0]||(lang==='no'?a[1].nb:a[1].pt).localeCompare(lang==='no'?b[1].nb:b[1].pt,'nb'));
   const MAX=300,shown=res.slice(0,MAX);
   $('sInfo').textContent=res.length?`${res.length} result${res.length>1?'s':''} for “${raw}”`+(res.length>MAX?` · showing the first ${MAX}`:''):`No words found for “${raw}”. Try fewer letters or the other language.`;
   $('sTable').hidden=!res.length;
-  $('sRes').innerHTML=shown.map(([,w])=>{
+  $('sRes').innerHTML=shown.map(([,w,via])=>{
     const art=ART.includes(w.g)?`<span class="art" style="color:var(--mut)">${w.g} </span>`:'';
     const src=tn(w.k)+(w.cat?' › '+gn(w.cat):'');
-    return `<tr><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${esc(w.note)}</span>`:''}</td></tr>`}).join('');
+    return `<tr><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${esc(w.note)}</span>`:''}</td></tr>`}).join('');
 }
 $('sForm').onsubmit=e=>{e.preventDefault();search()};
+let sOpt={notes:false,forms:false};try{const o=JSON.parse(localStorage.getItem('kjp-sopts')||'{}');sOpt={notes:!!o.notes,forms:!!o.forms}}catch(e){}
+$('sOptNotes').checked=sOpt.notes;$('sOptForms').checked=sOpt.forms;
+const sOptSave=()=>{sOpt={notes:$('sOptNotes').checked,forms:$('sOptForms').checked};try{localStorage.setItem('kjp-sopts',JSON.stringify(sOpt))}catch(e){}if($('sQ').value.trim())search()};
+$('sOptNotes').onchange=sOptSave;$('sOptForms').onchange=sOptSave;
+$('sCfg').onclick=()=>{const o=$('sOpts').hidden;$('sOpts').hidden=!o;$('sCfg').setAttribute('aria-expanded',o)};
+function sFiltUI(){const t=$('sTheme').value,k=$('sKind').value;
+  $('sTheme').innerHTML='<option value="">All themes</option>'+SECTIONS.flatMap(([,ids])=>ids).filter(x=>THEMES[x]).map(x=>`<option value="${x}">Only ${tn(x)}</option>`).join('');
+  $('sKind').innerHTML='<option value="">All kinds of words</option>'+Object.keys(gFilt).map(g=>`<option value="${g}">${gFilt[g]}</option>`).join('');
+  $('sTheme').value=t||'';$('sKind').value=k||''}
+sFiltUI();
+$('sTheme').onchange=$('sKind').onchange=()=>{if($('sQ').value.trim())search()};
+function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w),af=aForms(w),vf=vForms(w);
+  if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
+  return w._f=f.filter(x=>x&&x!=='—'&&x!==w.nb)}
 $('sLang').onchange=()=>{if($('sQ').value.trim())search();else{try{localStorage.setItem('kjp-slang',$('sLang').value)}catch(e){}}};
 $('sRes').onclick=e=>{const b=e.target.closest('.src');if(!b)return;
   const k=b.dataset.k,gi=+b.dataset.gi;$('theme').value=k;loadTheme(k);
