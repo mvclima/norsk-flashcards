@@ -344,7 +344,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Say the number in Norwegian, then flip to check.</p>
 </div></header>
 <main class="band">
-<div class="bar"><div id="nMode" role="group" aria-label="Kind of number"><button type="button" data-m="card">Cardinal</button><button type="button" data-m="ord">Ordinal</button></div><button id="nReset">Reset progress</button></div>
+<div class="bar"><div id="nMode" role="group" aria-label="Kind of number"><button type="button" data-m="card">Cardinal</button><button type="button" data-m="ord">Ordinal</button></div><div id="nWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="nReset">Reset progress</button></div>
 <div id="nStage"></div>
 <div class="prog"><span id="nTxt"></span><span id="nScore"></span></div>
 </main>
@@ -471,7 +471,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-write">Write</h2>
-<p>In <b>Flashcards</b>, <b>Sentences</b> and <b>Clock</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
+<p>In <b>Flashcards</b>, <b>Sentences</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
@@ -510,6 +510,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li><b>Cardinal</b>: 21 → <i>tjueen</i>. <b>Ordinal</b>: 21. → <i>tjueførste</i>. In Norwegian a dot after the number means it is ordinal.</li>
 <li>Numbers are written as one word: <i>tjuefem</i>, <i>førtiåtte</i>. Some have another accepted form, shown under the word (<i>sju / syv</i>).</li>
+<li>With <b>Write</b> you type the number in words (<i>tjuefire</i>, <i>tjuefjerde</i>); other accepted forms like <i>syv</i> also count. It is checked like in <a href="#h-write">Write</a>.</li>
 <li>Like Clock, there is no end: a new number comes after each answer. Each mode keeps its own score; <b>Reset progress</b> clears the score of the mode you are in.</li>
 </ul>
 
@@ -5137,22 +5138,23 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('cBack')&&!$('cBack').disabled)$('cBack').click();
 });
 /* ---- numbers trainer ---- */
-let nReady=false,nHist=[],nI=0,nMode='card',nSc={card:{ok:0,n:0},ord:{ok:0,n:0}};
-try{const s=JSON.parse(localStorage.getItem('kjp-numbers')||'{}');if(s.mode==='ord')nMode='ord';if(s.sc)['card','ord'].forEach(k=>{if(s.sc[k])nSc[k]={ok:+s.sc[k].ok||0,n:+s.sc[k].n||0}})}catch(e){}
-const nSave=()=>{try{localStorage.setItem('kjp-numbers',JSON.stringify({mode:nMode,sc:nSc}))}catch(e){}};
+let nW='tap',nReady=false,nHist=[],nI=0,nMode='card',nSc={card:{ok:0,n:0},ord:{ok:0,n:0}};
+try{const s=JSON.parse(localStorage.getItem('kjp-numbers')||'{}');if(s.mode==='ord')nMode='ord';if(s.w==='write')nW='write';if(s.sc)['card','ord'].forEach(k=>{if(s.sc[k])nSc[k]={ok:+s.sc[k].ok||0,n:+s.sc[k].n||0}})}catch(e){}
+const nSave=()=>{try{localStorage.setItem('kjp-numbers',JSON.stringify({mode:nMode,sc:nSc,w:nW}))}catch(e){}};
 const N_C=['null','en','to','tre','fire','fem','seks','sju','åtte','ni','ti','elleve','tolv','tretten','fjorten','femten','seksten','sytten','atten','nitten'];
 const N_T=['','','tjue','tretti','førti','femti','seksti','sytti','åtti','nitti'];
 const N_O=['','første','andre','tredje','fjerde','femte','sjette','sjuende','åttende','niende','tiende','ellevte','tolvte','trettende','fjortende','femtende','sekstende','syttende','attende','nittende'];
 function nCard(n){if(n===100)return'hundre';if(n<20)return N_C[n];const t=N_T[Math.floor(n/10)],u=n%10;return u?t+N_C[u]:t}
 function nOrd(n){if(n===100)return'hundrede';if(n<20)return N_O[n];const t=N_T[Math.floor(n/10)],u=n%10;return u?t+N_O[u]:(n===20?'tjuende':t+'ende')}
 function nAlt(n){if(nMode==='card'){if(n===1)return'ett with et-words: ett hus';if(n===7)return'also: syv';if(n===100)return'also: ett hundre';if(n>20&&n%10===1)return'also: '+N_T[Math.floor(n/10)]+'ett with et-words'}else{if(n===7)return'also: syvende';if(n===2)return'also: annen (older)';}return''}
+function nAns(n,o){const a=[o?nOrd(n):nCard(n)];if(o){if(n===7)a.push('syvende');if(n===2)a.push('annen')}else{if(n===1)a.push('ett');if(n===7)a.push('syv');if(n===100)a.push('ett hundre','en hundre');if(n>20&&n%10===1)a.push(N_T[Math.floor(n/10)]+'ett');if(n>20&&n%10===7)a.push(N_T[Math.floor(n/10)]+'syv')}return a}
 function nNew(){const lo=nMode==='ord'?1:0;let n,p=nHist[nHist.length-1];do{n=lo+Math.floor(Math.random()*(101-lo))}while(p&&p.n===n);return{n,a:null,m:nMode}}
 function nStart(){nHist=[nNew()];nI=0;nRender()}
 function nModeUI(){document.querySelectorAll('#nMode button').forEach(b=>{const on=b.dataset.m===nMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function nProg(){const sc=nSc[nMode];$('nTxt').textContent='';$('nScore').textContent=sc.n?`Right ${sc.ok} of ${sc.n}`:''}
 function nRender(){const x=nHist[nI],st=$('nStage'),o=x.m==='ord',w=o?nOrd(x.n):nCard(x.n),alt=nAlt(x.n),f=o?x.n+'.':String(x.n);
   st.innerHTML=`<div class="scene"><div class="card" id="nCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${o?'ordinal':'cardinal'}</span><div class="digi">${f}</div><span class="hint">How do you say it? Tap to flip</span></div>
+  <div class="face"><span class="num">${o?'ordinal':'cardinal'}</span><div class="digi">${f}</div><span class="hint">${nW==='write'?'Type it in Norwegian below':'How do you say it? Tap to flip'}</span></div>
   <div class="face back"><span class="num">${f}</span><button class="spk" id="nSpk" aria-label="Hear pronunciation">${spkSVG}</button><div class="say">${w}</div>${alt?`<div class="note">${alt}</div>`:''}</div>
   </div></div>
   <div class="ans"><button class="no" id="nNo">Didn’t know</button><button class="yes" id="nYes">Knew it!</button><button id="nBack" ${nI===0?'disabled':''}>← Back</button></div>`;
@@ -5161,9 +5163,12 @@ function nRender(){const x=nHist[nI],st=$('nStage'),o=x.m==='ord',w=o?nOrd(x.n):
   $('nSpk').onclick=e=>{e.stopPropagation();say(w)};
   const ans=ok=>{const sc=nSc[x.m];if(x.a===null){sc.n++;if(ok)sc.ok++;tick()}else if(x.a!==ok){sc.ok+=ok?1:-1}x.a=ok;nSave();nI++;if(nI>=nHist.length)nHist.push(nNew());if(nHist.length>50){nHist.shift();nI--}nRender()};
   $('nYes').onclick=()=>ans(true);$('nNo').onclick=()=>ans(false);
-  $('nBack').onclick=()=>{if(nI>0){nI--;nRender()}};nProg()}
+  $('nBack').onclick=()=>{if(nI>0){nI--;nRender()}};
+  if(nW==='write')wMount({stage:st,lang:'no',answers:[{t:w,opt:nAns(x.n,o)}],flip:()=>{if(!fl)flip()}});
+  nProg()}
 $('nMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===nMode)return;nMode=b.dataset.m;nSave();nModeUI();if(nReady)nStart()};
 $('nReset').onclick=()=>{nSc[nMode]={ok:0,n:0};nSave();nStart()};
+wModeUI('nWmode',nW);$('nWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;nW=b.dataset.m;nSave();wModeUI('nWmode',nW);if(nReady)nRender()};
 nModeUI();
 document.addEventListener('keydown',e=>{
   if($('vNumbers').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
