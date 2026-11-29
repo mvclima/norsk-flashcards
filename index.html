@@ -557,7 +557,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>Topics so far: <b>time</b> and <b>place</b>; fixed expressions and verb + preposition will follow.</li>
+<li>Topics so far: <b>time</b>, <b>place</b> and <b>fixed expressions</b> (glad i, redd for …); verb + preposition will follow.</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5230,8 +5230,33 @@ const PREPS=[
 ['place','Han er __ ferie __ Spania.',['på / i'],['i / på','til / i','på / på'],'He is on holiday in Spain.','Fixed: på ferie · countries → i'],
 ['place','Jeg er __ jobb nå.',['på'],['i','til','hos'],'I’m at work now.','Fixed: på jobb = at work'],
 ['place','Hun studerer __ Universitetet i Oslo.',['ved','på'],['i','til'],'She studies at the University of Oslo.','ved is formal, på is everyday: both are right'],
+['fixed','Jeg er glad __ deg.',['i'],['på','for','med'],'I love you. / I’m fond of you.','glad i = to love, be fond of (≠ glad for)'],
+['fixed','Jeg er glad __ hjelpen.',['for'],['i','på','med'],'I’m grateful for the help.','glad for = grateful for, happy about'],
+['fixed','Hun er redd __ hunder.',['for'],['av','på','i'],'She is afraid of dogs.','redd for = afraid of'],
+['fixed','Han er interessert __ historie.',['i'],['på','for','av'],'He is interested in history.','interessert i = interested in'],
+['fixed','Du er flink __ å lage mat.',['til'],['i','på','for'],'You are good at cooking.','flink til å + verb = good at doing'],
+['fixed','Hun er flink __ matte.',['i'],['til','på','for'],'She is good at maths.','flink i + subject = good at (a subject)'],
+['fixed','Jeg er lei __ regn.',['av'],['for','på','med'],'I’m tired of rain.','lei av = tired of, fed up with'],
+['fixed','Vi er ferdige __ middagen.',['med'],['av','på','til'],'We have finished dinner.','ferdig med = finished with'],
+['fixed','Hun er gift __ en nordmann.',['med'],['til','av','på'],'She is married to a Norwegian.','gift med = married to'],
+['fixed','Jeg er sint __ ham.',['på'],['for','av','med'],'I’m angry with him.','sint på someone = angry with'],
+['fixed','Han er stolt __ datteren sin.',['av','over'],['på','for'],'He is proud of his daughter.','stolt av is most common, stolt over is also right'],
+['fixed','Jeg er enig __ deg.',['med'],['i','på','til'],'I agree with you.','enig med + a person'],
+['fixed','Jeg er enig __ det.',['i'],['med','på','til'],'I agree with that.','enig i + a thing, an opinion'],
+['fixed','Han er avhengig __ kaffe.',['av'],['på','til','med'],'He is addicted to coffee.','avhengig av = dependent on, addicted to'],
+['fixed','Det er typisk __ ham.',['for'],['på','av','med'],'That’s typical of him.','typisk for = typical of'],
+['fixed','Jeg er sikker __ det.',['på'],['i','om','for'],'I’m sure of it.','sikker på = sure of'],
+['fixed','Jeg har lyst __ kake.',['på'],['til','i','for'],'I feel like some cake.','lyst på + a thing = want, feel like'],
+['fixed','Jeg har lyst __ å reise.',['til'],['på','i','for'],'I want to travel.','lyst til å + verb = want to'],
+['fixed','Takk __ maten!',['for'],['til','på','av'],'Thanks for the food!','takk for = thanks for'],
+['fixed','Han er forelsket __ henne.',['i'],['på','med','til'],'He is in love with her.','forelsket i = in love with'],
+['fixed','Jeg er vant __ kulda.',['til'],['med','på','av'],'I’m used to the cold.','vant til = used to'],
+['fixed','Hun er opptatt __ miljøet.',['av'],['med','på','i'],'She cares a lot about the environment.','opptatt av = concerned with, interested in'],
+['fixed','Jeg er opptatt __ jobben nå.',['med'],['av','på','i'],'I’m busy with work now.','opptatt med = busy with'],
+['fixed','Er du fornøyd __ resultatet?',['med'],['av','på','over'],'Are you happy with the result?','fornøyd med = satisfied with'],
+['fixed','Det er bra __ helsa.',['for'],['til','på','med'],'It’s good for your health.','bra for = good for'],
 ];
-const PCATS={time:'Time',place:'Place'};
+const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions'};
 /* ---- prepositions page ---- */
 const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
