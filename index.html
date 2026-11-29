@@ -268,6 +268,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="bar">
 <button id="dNo" class="on" aria-pressed="true">Norsk → English</button>
 <button id="dPt" aria-pressed="false">English → Norsk</button>
+<button id="dLs" aria-pressed="false">🔊 → Norsk</button>
 <div id="fMode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div>
 <span class="brk" aria-hidden="true"></span>
 <select id="filt" aria-label="Filter">
@@ -426,7 +427,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2 id="h-flash">Flashcards</h2>
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
 <ul>
-<li><b>Norsk → English / English → Norsk</b> chooses which side you see first.</li>
+<li><b>Norsk → English / English → Norsk</b> chooses which side you see first. <b>🔊 → Norsk</b> is the listening mode: you only hear the word (with its article), tap the big speaker to hear it again or <b>🐢 Slower</b>, then say or type it.</li>
 <li>Countable nouns show the English article too (<i>a cheese → en ost</i>, <i>an apple → et eple</i>), to remind you that the Norwegian word needs its article. Words you can’t count stay without it (<i>milk → ei melk</i>).</li>
 <li><b>Knew it!</b> marks the word as known; <b>Didn’t know</b> marks it as missed. Both move to the next card. <b>← Back</b> goes to the previous one.</li>
 <li>The list next to the buttons filters the cards: all, only the ones you missed, one group of the theme, or one kind of word (en, ei, et, verbs…). <b>Shuffle</b> mixes the order.</li>
@@ -4715,21 +4716,24 @@ function render(){
   const no=`${tag}<div class="word">${nbHTML(w)}</div>`;
   const pt=(w.sw?`<div class="sw" style="background:${w.sw}"></div>`:'')+`<div class="pt">${enPt(w)}</div>`;
   const note=noteHTML(w);
-  const front=dir==='no'?no:pt, back=dir==='no'?pt+note:no+note;
+  const ls=dir==='ls',noTTS=ls&&!('speechSynthesis' in window),noVoice=ls&&!noTTS&&VOICES.length&&!VOICES.some(isNo);
+  const lsFront=noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="fL" aria-label="Play the word">${spkSVG}</button><button class="lsslow" id="fSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}`;
+  const front=ls?lsFront:dir==='no'?no:pt, back=dir==='no'?pt+note:ls?no+pt+note:no+note;
   st.innerHTML=`<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${w.n}</span>${dir==='no'?`<button class="spk" id="s1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${FMODE==='write'?'Type the answer below':'Tap to flip'}</span></div>
+  <div class="face"><span class="num">${w.n}</span>${dir==='no'?`<button class="spk" id="s1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${ls?(FMODE==='write'?'Listen and type what you hear':'Listen, say it, then tap to flip'):FMODE==='write'?'Type the answer below':'Tap to flip'}</span></div>
   <div class="face back"><span class="num">${w.n}</span><button class="spk" id="s2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div>
   </div></div>
   <div class="ans"><button class="no" id="bNo">Didn’t know</button><button class="yes" id="bYes">Knew it!</button><button id="bBack" ${i===0?'disabled':''}>← Back</button></div>`;
   const c=$('card');
   const flip=()=>{flipped=!flipped;c.classList.toggle('flip',flipped)};
-  c.onclick=e=>{if(!e.target.closest('.spk'))flip()};
-  c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.spk,.lsb,a'))flip()};
+  c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};if(!$('vFlash').hidden)setTimeout(()=>say(full(w)),250)}
   ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
   $('bYes').onclick=()=>{known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
   $('bNo').onclick=()=>{missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
-  if(FMODE==='write')wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
+  if(FMODE==='write'&&!noTTS)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
   prog();
 }
 
@@ -4747,9 +4751,9 @@ function list(){
   $('list').innerHTML=W.map(w=>(w.cat&&w.cat!==last?(last=w.cat,`<tr class="cat"><td colspan="3">${gn(w.cat)}</td></tr>`):'')+`<tr><td class="n">${w.n}</td><td class="nb"><span class="dot g-${w.g}"></span>${full(w)}</td><td>${enPt(w)}${w.sw?`<span class="sws" style="background:${w.sw}"></span>`:''}${known.has(w.id)?' <span class="k">✓</span>':''}</td></tr>`).join('');
 }
 
-function setDir(d){dir=d;$('dNo').classList.toggle('on',d==='no');$('dPt').classList.toggle('on',d==='pt');$('dNo').setAttribute('aria-pressed',d==='no');$('dPt').setAttribute('aria-pressed',d==='pt');render()}
+function setDir(d){dir=d;[['dNo','no'],['dPt','pt'],['dLs','ls']].forEach(([b,x])=>{$(b).classList.toggle('on',d===x);$(b).setAttribute('aria-pressed',d===x)});render()}
 $('dNo').onclick=()=>setDir('no');
-$('dPt').onclick=()=>setDir('pt');
+$('dPt').onclick=()=>setDir('pt');$('dLs').onclick=()=>setDir('ls');
 wModeUI('fMode',FMODE);$('fMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;FMODE=b.dataset.m;try{localStorage.setItem('kjp-fmode',FMODE)}catch(e){}wModeUI('fMode',FMODE);render()};
 $('shuf').onclick=()=>build(true);
 $('filt').onchange=()=>{const f=$('filt').value;if(f==='miss'||!restorePos(f))build(true)};
