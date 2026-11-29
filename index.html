@@ -213,6 +213,8 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 .forms div{background:var(--bg);border-radius:12px;padding:10px 6px}
 .forms small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
 .forms b{font:700 clamp(17px,4.4vw,22px)/1.15 Rubik,sans-serif;overflow-wrap:anywhere}
+.rsl{display:grid;gap:8px}.rsr{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:8px;align-items:center}.rsr select{min-width:0}.rsr button{min-height:44px}.rsr button.cf{background:var(--red);border-color:var(--red);color:#fff}.rsr button.dn{color:var(--et);border-color:var(--et)}
+@media(max-width:480px){.rsr{grid-template-columns:1fr 100px}.rsr b{grid-column:1/-1}.rsr span{display:none}.rsr span+button{grid-column:1/-1}}
 .setCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
 .setCard h2{font:700 20px/1.2 Rubik,sans-serif;margin:0 0 4px}
 .setCard p{margin:0 0 12px;color:var(--mut)}
@@ -294,7 +296,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <option value="miss">Only the ones I missed</option>
 </select>
 <button id="shuf">Shuffle</button>
-<button id="reset">Reset progress</button>
+
 </div>
 
 <div id="stage"></div>
@@ -321,7 +323,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <span class="brk" aria-hidden="true"></span>
 <select id="seFilt" aria-label="Which sentences"></select>
 <button id="seShuf">Shuffle</button>
-<button id="seReset">Reset progress</button>
+
 </div>
 <div id="seStage"></div>
 <div class="prog"><span id="seTxt"></span><span id="seKnown"></span></div>
@@ -335,7 +337,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p id="vbDesc">Remember the forms: present · past · perfect · imperative</p>
 </div></header>
 <main class="band">
-<div class="bar"><select id="vbFilt" aria-label="Which verbs"></select><button type="button" id="vbLsB" aria-pressed="false">🔊 Listen</button><div id="vbWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="vbReset">Reset progress</button></div>
+<div class="bar"><select id="vbFilt" aria-label="Which verbs"></select><button type="button" id="vbLsB" aria-pressed="false">🔊 Listen</button><div id="vbWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div></div>
 <div id="vbStage"></div>
 <div class="prog"><span id="vbTxt"></span><span id="vbKnown"></span></div>
 <div class="track"><i id="vbBar" style="width:0"></i></div>
@@ -348,7 +350,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>What time is it? Say it in Norwegian, then flip to check.</p>
 </div></header>
 <main class="band">
-<div class="bar"><div id="cMode" role="group" aria-label="Clock type"><button type="button" data-m="analog">Analog</button><button type="button" data-m="digital">Digital</button><button type="button" data-m="listen">🔊 Listen</button></div><div id="cWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="cReset">Reset progress</button></div>
+<div class="bar"><div id="cMode" role="group" aria-label="Clock type"><button type="button" data-m="analog">Analog</button><button type="button" data-m="digital">Digital</button><button type="button" data-m="listen">🔊 Listen</button></div><div id="cWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div></div>
 <div id="cStage"></div>
 <div class="prog"><span id="cTxt"></span><span id="cScore"></span></div>
 </main>
@@ -360,7 +362,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Say the number in Norwegian, then flip to check.</p>
 </div></header>
 <main class="band">
-<div class="bar"><div id="nMode" role="group" aria-label="Kind of number"><button type="button" data-m="card">Cardinal</button><button type="button" data-m="ord">Ordinal</button></div><button type="button" id="nLsB" aria-pressed="false">🔊 Listen</button><div id="nWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="nReset">Reset progress</button></div>
+<div class="bar"><div id="nMode" role="group" aria-label="Kind of number"><button type="button" data-m="card">Cardinal</button><button type="button" data-m="ord">Ordinal</button></div><button type="button" id="nLsB" aria-pressed="false">🔊 Listen</button><div id="nWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div></div>
 <div id="nStage"></div>
 <div class="prog"><span id="nTxt"></span><span id="nScore"></span></div>
 </main>
@@ -372,7 +374,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p id="gDesc">en, ei or et? Pick the article for each noun.</p>
 </div></header>
 <main class="band">
-<div class="bar"><select id="gFilt" aria-label="Which nouns"></select><button type="button" id="gLsB" aria-pressed="false">🔊 Listen</button><button id="gReset">Reset progress</button></div>
+<div class="bar"><select id="gFilt" aria-label="Which nouns"></select><button type="button" id="gLsB" aria-pressed="false">🔊 Listen</button></div>
 <div id="gStage"></div>
 <div class="prog"><span id="gTxt"></span><span id="gScore"></span></div>
 <div class="track"><i id="gBar" style="width:0"></i></div>
@@ -407,7 +409,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </section>
 <section class="setCard">
 <h2>Daily goal</h2>
-<p>How many cards you want to answer each day. Every answer in Vocabulary, Verbs, Gender, Clock and Numbers counts.</p>
+<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers counts.</p>
 <div class="seg" role="group" aria-label="Daily goal" id="setGoal">
 <button type="button" data-g="10">10</button><button type="button" data-g="20">20</button><button type="button" data-g="30">30</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button>
 </div>
@@ -419,7 +421,19 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="vnote" id="vNote" hidden></div>
 </section>
 <section class="setCard">
-<h2>Reset progress</h2>
+<h2>Reset one page</h2>
+<p>Clear the progress of one page only. The other pages, Review, skills, daily goal and settings stay as they are. Tap <b>Reset</b> and then <b>Confirm</b>.</p>
+<div class="rsl">
+<div class="rsr"><b>Vocabulary</b><select id="rsVoc" aria-label="Which theme"></select><button type="button" data-r="voc">Reset</button></div>
+<div class="rsr"><b>Sentences</b><select id="rsSe" aria-label="Which level"><option value="all">All levels</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select><button type="button" data-r="se">Reset</button></div>
+<div class="rsr"><b>Verbs</b><span></span><button type="button" data-r="vb">Reset</button></div>
+<div class="rsr"><b>Gender</b><span></span><button type="button" data-r="g">Reset</button></div>
+<div class="rsr"><b>Clock</b><span></span><button type="button" data-r="c">Reset</button></div>
+<div class="rsr"><b>Numbers</b><select id="rsN" aria-label="Which numbers"><option value="both">Cardinal and ordinal</option><option value="card">Cardinal</option><option value="ord">Ordinal</option></select><button type="button" data-r="n">Reset</button></div>
+</div>
+</section>
+<section class="setCard">
+<h2>Reset everything</h2>
 <p>Delete everything this app has saved in this browser: progress in every theme, Review, Sentences, Verbs, Gender, Clock, Numbers, skills, daily goal, streak and settings. The app starts again as for a new user.</p>
 <button type="button" class="no" id="setReset">Reset progress</button>
 <div id="setAsk" hidden>
@@ -458,7 +472,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Alle ord / All words</b>: every card from every theme, always shuffled. Words you already marked <b>Knew it!</b> in any theme count as done and are skipped, so the counter starts after them. Filter by <b>Not known yet</b>, your mistakes, a kind of word or one theme.</li>
 <li><b>Til repetisjon / Due today</b>: only the words that are due for review today, see <a href="#h-review">Review</a>. A word you miss comes back once more at the end.</li>
 <li>Progress is shared: <b>Knew it!</b> and <b>Didn’t know</b> here count in the word’s own theme too, and the other way round.</li>
-<li>These two themes have no Full list and no Reset button. To start a theme again, open it and use its own <b>Reset progress</b>.</li>
+<li>These two themes have no Full list. To start a theme again, reset it in <a href="#h-reset">Settings</a>.</li>
 </ul>
 
 <h2 id="h-review">Review (spaced repetition)</h2>
@@ -515,7 +529,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li><b>🔊 Listen</b> hides the word and its theme: you only hear the noun (without its article), choose en, ei or et, and then see the word, its meaning and its theme. <b>🐢 Slower</b> plays it slowly.</li>
 <li>In Bokmål every <b>ei</b> word can also be used with <b>en</b>, so <i>en bok</i> is accepted for <i>ei bok</i>. Other accepted forms mentioned in the card’s note also count as right.</li>
-<li>Wrong answers are saved; choose <b>Only my mistakes</b> to practise them. <b>Reset progress</b> clears the score, the mistakes and starts a new round.</li>
+<li>Wrong answers are saved; choose <b>Only my mistakes</b> to practise them. To start again, see <a href="#h-reset">Reset</a>.</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -525,7 +539,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>With <b>Write</b> you type the time instead of saying it: <i>ti på elleve</i> or the whole sentence <i>Klokka er ti på elleve</i> are both right. It is checked like in <a href="#h-write">Write</a>.</li>
 <li>Times go in steps of five minutes. Norwegians use the 12-hour clock when speaking, so 16:30 is also <i>halv fem</i>.</li>
 <li>Remember: <i>halv fem</i> is half <b>to</b> five (4:30), and from :20 to :40 you count from the half hour: <i>ti på halv fem</i> = 4:20, <i>fem over halv fem</i> = 4:35.</li>
-<li>There is no end: a new time comes after each answer. The score shows how many you got right. <b>Reset progress</b> clears it.</li>
+<li>There is no end: a new time comes after each answer. The score shows how many you got right; you can clear it in <a href="#h-reset">Settings</a>.</li>
 </ul>
 
 <h2 id="h-numbers">Numbers</h2>
@@ -535,7 +549,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Numbers are written as one word: <i>tjuefem</i>, <i>førtiåtte</i>. Some have another accepted form, shown under the word (<i>sju / syv</i>).</li>
 <li><b>🔊 Listen</b> hides the number and plays it instead (tap the big speaker to hear it again, or <b>🐢 Slower</b>). With <b>Write</b> you can type what you hear in words or in digits.</li>
 <li>With <b>Write</b> you type the number in words (<i>tjuefire</i>, <i>tjuefjerde</i>); other accepted forms like <i>syv</i> also count. It is checked like in <a href="#h-write">Write</a>.</li>
-<li>Like Clock, there is no end: a new number comes after each answer. Each mode keeps its own score; <b>Reset progress</b> clears the score of the mode you are in.</li>
+<li>Like Clock, there is no end: a new number comes after each answer. Each mode keeps its own score; you can clear them in <a href="#h-reset">Settings</a>.</li>
 </ul>
 
 <h2 id="h-search">Search</h2>
@@ -562,7 +576,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 
 <h2 id="h-goal">Daily goal and streak</h2>
 <ul>
-<li>Every answer in Vocabulary, Verbs, Gender, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
+<li>Every answer in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
 <li>Choose the goal in <b>Settings</b>: 10, 20, 30, 50 or 100 cards a day. It starts at 20.</li>
 <li>Your <b>streak</b> counts the days in a row on which you reached the goal. If you haven’t reached it yet today, yesterday’s streak still counts until the day is over.</li>
 </ul>
@@ -597,22 +611,23 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Appearance</b>: <b>Automatic</b> follows your device’s light or dark mode; <b>Light</b> or <b>Dark</b> keeps it fixed.</li>
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
-<li><b>Reset progress</b>: deletes everything saved (progress, reviews, skills, goal, streak and settings), after you confirm. The app starts again as for a new user. The <b>Reset progress</b> buttons in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers only clear that page.</li>
+<li><b>Reset one page</b> and <b>Reset everything</b>, see <a href="#h-reset">Reset progress</a>.</li>
 </ul>
 
 <h2 id="h-reset">Reset progress</h2>
-<p>Each page has its own <b>Reset progress</b> button that clears only that page; the one in Settings clears everything.</p>
-<table><thead><tr><th>Where</th><th>What it deletes</th></tr></thead><tbody>
-<tr><td><b>Vocabulary</b></td><td>The words you knew and missed in the <b>open theme</b> only. The theme starts again from the first card.</td></tr>
-<tr><td><b>Sentences</b></td><td>The sentences you knew and missed. A new round starts.</td></tr>
+<p>All resets are in <b>Settings</b>. <b>Reset one page</b> clears one page; <b>Reset everything</b> clears all.</p>
+<table><thead><tr><th>Reset</th><th>What it deletes</th></tr></thead><tbody>
+<tr><td><b>Vocabulary</b></td><td>The words you knew and missed in <b>one theme</b> (choose it in the list) or in <b>all themes</b>. The theme starts again from the first card.</td></tr>
+<tr><td><b>Sentences</b></td><td>The sentences you knew and missed at <b>one level</b> (A1, A2, B1) or all levels. A new round starts.</td></tr>
 <tr><td><b>Verbs</b></td><td>The verbs you knew and missed. The verb deck starts again.</td></tr>
 <tr><td><b>Gender</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
-<tr><td><b>Clock</b>, <b>Numbers</b></td><td>The score (in Numbers, of the mode you are in).</td></tr>
-<tr><td><b>Settings</b></td><td><b>Everything</b>: all of the above, Review, daily goal, streak and settings. Asks you to confirm first.</td></tr>
+<tr><td><b>Clock</b></td><td>The score.</td></tr>
+<tr><td><b>Numbers</b></td><td>The score of cardinal, ordinal or both.</td></tr>
+<tr><td><b>Everything</b></td><td>All of the above, Review, skills, daily goal, streak and settings.</td></tr>
 </tbody></table>
 <ul>
-<li>The page buttons don’t touch <a href="#h-review">Review</a>, your <a href="#h-goal">daily goal and streak</a>, or the other pages and themes.</li>
-<li>They delete at once, with no confirmation. Only the button in Settings asks first.</li>
+<li>Tap <b>Reset</b>, then <b>Confirm</b> within a few seconds. <b>Reset everything</b> asks in a separate box.</li>
+<li>Resetting one page doesn’t touch <a href="#h-review">Review</a>, skills, your <a href="#h-goal">daily goal and streak</a>, or the other pages and themes.</li>
 <li>Nothing can be undone. Progress on your other devices is not affected.</li>
 </ul>
 
@@ -4747,12 +4762,12 @@ function loadVirtual(id){
   $('allOpt').textContent=`All ${W.length.toLocaleString('en')}`;
   document.title='Vocabulary: '+tn(id);
   try{localStorage.setItem('kjp-theme',id)}catch(e){}
-  $('fullList').hidden=true;$('reset').hidden=true;$('shuf').hidden=false;
+  $('fullList').hidden=true;$('shuf').hidden=false;
   list();if(id==='due'||!restorePos()){$('filt').value='all';build(true)}
 }
 function loadTheme(id){
   if(VT[id])return loadVirtual(id);
-  VIRT=null;$('fullList').hidden=false;$('reset').hidden=false;
+  VIRT=null;$('fullList').hidden=false;
   const t=THEMES[id];tKey=t.key;curK=id;
   if(t.groups){let n=0;W=[];t.groups.forEach(([cat,ws])=>ws.forEach(([g,nb,pt,note])=>W.push({n:++n,g,nb,pt,note,cat})))}
   else W=t.words.map(([n,g,nb,pt,note,sw])=>({n,g,nb,pt,note,sw}));
@@ -4936,7 +4951,10 @@ $('dSel').onchange=()=>setDir($('dSel').value);
 wModeUI('fMode',FMODE);$('fMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;FMODE=b.dataset.m;try{localStorage.setItem('kjp-fmode',FMODE)}catch(e){}wModeUI('fMode',FMODE);render()};
 $('shuf').onclick=()=>build(true);
 $('filt').onchange=()=>{const f=$('filt').value;if(f==='miss'||!restorePos(f))build(true)};
-$('reset').onclick=()=>{known.clear();missed.clear();save();posDel(tKey+'-pos');posDel(tKey+'-ans');fA={};list();build(false)};
+function resetVocab(k){const ks=k==='all'?Object.keys(THEMES):[k];
+  ks.forEach(t=>{const key=THEMES[t].key;[key,key+'-pos',key+'-ans'].forEach(posDel)});
+  ['kjp-mix','kjp-due'].forEach(v=>{posDel(v+'-pos');if(k==='all')posDel(v+'-ans');else{const o=ansGet(v+'-ans');Object.keys(o).forEach(x=>{if(x.startsWith(k+'|'))delete o[x]});ansSet(v+'-ans',o)}});
+  if(curK&&(k==='all'||curK===k||VIRT))loadTheme(curK)}
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||!$('vFlash')||$('vFlash').hidden)return;
   if(e.key==='ArrowRight'&&$('bYes'))$('bYes').click();
@@ -4988,6 +5006,7 @@ function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang
   $('tName').textContent=tn(curK);if(VIRT){W.forEach(w=>w.n=tn(w.k));[...$('filt').options].forEach(o=>{if(/^t:/.test(o.value))o.textContent='Only '+tn(o.value.slice(2))});render()}if(!$('vFlash').hidden)document.title='Vocabulary: '+tn(curK);
   [...$('filt').options].forEach(o=>{if(/^c\d+$/.test(o.value))o.textContent='Only '+gn(catList[+o.value.slice(1)])});list();
   sFiltUI();if($('sQ').value.trim()&&!$('sTable').hidden)search();
+  if(typeof rsUI==='function')rsUI();
   if(!$('vStats').hidden)oRender();
   if(vbReady){const st=$('vbStage').querySelector('.face .num');if(st&&vbDeck[vbI]&&!vbLs)st.textContent=gn(vbDeck[vbI].w.cat);vbFiltUI()}
   document.querySelectorAll('#gStage .num').forEach(n=>{const k=n.dataset.k;if(k&&(!gLs||gDone))n.textContent=tn(k)})}
@@ -5117,7 +5136,7 @@ let gLs=false;try{gLs=localStorage.getItem('kjp-gls')==='1'}catch(e){}
 const gLsUI=()=>{$('gLsB').classList.toggle('on',gLs);$('gLsB').setAttribute('aria-pressed',gLs)};gLsUI();
 $('gLsB').onclick=()=>{gLs=!gLs;try{localStorage.setItem('kjp-gls',gLs?'1':'0')}catch(e){}gLsUI();if(gReady&&!gDone)gRender()};
 $('gFilt').onchange=()=>{const f=$('gFilt').value;if(f==='miss'||!gRestore(f))gBuild()};
-$('gReset').onclick=()=>{gWrong.clear();gTot={r:0,t:0};gOk=0;gN=0;gStreak=0;gSave();posDel('kjp-gender-pos');posDel('kjp-gender-ans');gA={};gBuild()};
+function resetGender(){gWrong.clear();gTot={r:0,t:0};gOk=0;gN=0;gStreak=0;gSave();posDel('kjp-gender-pos');posDel('kjp-gender-ans');gA={};if(gReady)gBuild()}
 document.addEventListener('keydown',e=>{
   if($('vGender').hidden||e.target.tagName==='SELECT')return;
   const k={'1':'en','2':'ei','3':'et'}[e.key];
@@ -5222,7 +5241,7 @@ $('vbFilt').onchange=()=>{const f=$('vbFilt').value;if(f==='miss'||!vbRestore(f)
 wModeUI('vbWmode',vbW);const vbLsUI=()=>{$('vbLsB').classList.toggle('on',vbLs);$('vbLsB').setAttribute('aria-pressed',vbLs)};vbLsUI();
 $('vbLsB').onclick=()=>{vbLs=!vbLs;vbUISave();vbLsUI();if(vbReady)vbRender()};
 $('vbWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;vbW=b.dataset.m;vbUISave();wModeUI('vbWmode',vbW);if(vbReady)vbRender()};
-$('vbReset').onclick=()=>{vbKnown.clear();vbMissed.clear();vbSave();posDel('kjp-verbs-pos');posDel('kjp-verbs-ans');vbA={};vbBuild(true)};
+function resetVerbs(){vbKnown.clear();vbMissed.clear();vbSave();posDel('kjp-verbs-pos');posDel('kjp-verbs-ans');vbA={};if(vbReady)vbBuild(true)}
 document.addEventListener('keydown',e=>{
   if($('vVerbs').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
   if(e.key==='ArrowRight'&&$('vbYes'))$('vbYes').click();
@@ -5298,7 +5317,7 @@ function seRender(){seSavePos();const st=$('seStage');
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||f==='due'||!seRestore(f))seBuild(true)};
 $('seShuf').onclick=()=>seBuild(true);
 $('seDirSel').onchange=()=>{seDir=$('seDirSel').value;seSave();seRender()};
-$('seReset').onclick=()=>{seKnown.clear();seMissed.clear();seSave();posDel('kjp-sent-pos');posDel('kjp-sent-ans');seA={};seBuild(true)};
+function resetSent(lv){SE.forEach(x=>{if(lv==='all'||x.lv===lv){seKnown.delete(x.id);seMissed.delete(x.id);delete seA[x.id]}});seSave();ansSet('kjp-sent-ans',seA);posDel('kjp-sent-pos');if(seReady)seBuild(true)}
 function seModeUI(){$('seModeSel').value=seMode;const o=$('seDirSel').querySelector('option[value=no]');const nb=seMode==='gap'||seMode==='order';o.disabled=nb;if(nb&&seDir==='no'){seDir='en';seSave()}seDirUI()}
 seModeUI();$('seModeSel').onchange=()=>{seMode=$('seModeSel').value;seModeUI();seSave();seRender()};
 document.addEventListener('keydown',e=>{
@@ -5367,7 +5386,7 @@ function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x
   if(cW==='write'){const core=ph.replace(/^Klokka er /,'').replace(/\.$/,'');wMount({stage:st,lang:'no',sentence:true,answers:[{t:ph.replace(/\.$/,''),opt:[ph,core,'klokken er '+core,'klokka er '+core]}],flip:()=>{if(!fl)flip()}})}
   cProg()}
 $('cMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===cMode)return;cMode=b.dataset.m;cSave();cModeUI();if(cReady)cRender()};
-$('cReset').onclick=()=>{cOk=0;cN=0;cSave();cStart()};
+function resetClock(){cOk=0;cN=0;cSave();if(cReady)cStart()}
 wModeUI('cWmode',cW);$('cWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;cW=b.dataset.m;cSave();wModeUI('cWmode',cW);if(cReady)cRender()};
 cModeUI();
 document.addEventListener('keydown',e=>{
@@ -5407,7 +5426,7 @@ function nRender(){const x=nHist[nI],st=$('nStage'),o=x.m==='ord',w=o?nOrd(x.n):
   if(nW==='write')wMount({stage:st,lang:'no',answers:[{t:w,opt:nAns(x.n,o).concat(nLs?[f,String(x.n)]:[])}],flip:()=>{if(!fl)flip()}});
   nProg()}
 $('nMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===nMode)return;nMode=b.dataset.m;nSave();nModeUI();if(nReady)nStart()};
-$('nReset').onclick=()=>{nSc[nMode]={ok:0,n:0};nSave();nStart()};
+function resetNumbers(m){(m==='both'?['card','ord']:[m]).forEach(k=>nSc[k]={ok:0,n:0});nSave();if(nReady)nStart()}
 wModeUI('nWmode',nW);const nLsUI=()=>{$('nLsB').classList.toggle('on',nLs);$('nLsB').setAttribute('aria-pressed',nLs)};nLsUI();$('nLsB').onclick=()=>{nLs=!nLs;nSave();nLsUI();if(nReady)nRender()};$('nWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;nW=b.dataset.m;nSave();wModeUI('nWmode',nW);if(nReady)nRender()};
 nModeUI();
 document.addEventListener('keydown',e=>{
@@ -5416,6 +5435,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'&&$('nNo'))$('nNo').click();
   if(e.key==='Backspace'&&$('nBack')&&!$('nBack').disabled)$('nBack').click();
 });
+/* ---- settings: reset one page ---- */
+function rsUI(){const v=$('rsVoc').value||'all';$('rsVoc').innerHTML='<option value="all">All themes</option>'+SECTIONS.flatMap(([,ids])=>ids).filter(x=>THEMES[x]).map(x=>`<option value="${x}">${tn(x)}</option>`).join('');$('rsVoc').value=v}
+rsUI();
+document.querySelectorAll('.rsr button').forEach(b=>{let tm;b.onclick=()=>{
+  if(!b.classList.contains('cf')){document.querySelectorAll('.rsr button').forEach(x=>{x.classList.remove('cf','dn');x.textContent='Reset'});b.classList.add('cf');b.textContent='Confirm';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('cf');b.textContent='Reset'},5000);return}
+  clearTimeout(tm);const r=b.dataset.r;
+  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='c')resetClock();else resetNumbers($('rsN').value);
+  b.classList.remove('cf');b.classList.add('dn');b.textContent='Done ✓';tm=setTimeout(()=>{b.classList.remove('dn');b.textContent='Reset'},3000)}});
 search();
 route();
 }
