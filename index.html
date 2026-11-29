@@ -180,6 +180,7 @@ body.nav .scrim{display:block}
 .gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .gbtns button{min-height:64px;font:700 24px Rubik,sans-serif;border-width:2px}
 .gbtns .b-en{border-color:var(--en);color:var(--en)}.gbtns .b-ei{border-color:var(--ei);color:var(--ei)}.gbtns .b-et{border-color:var(--et);color:var(--et)}
+.pbtns{grid-template-columns:repeat(2,minmax(0,1fr))}.pbtns button{font-size:20px;min-height:56px}
 .gbtns button.right{background:var(--et);border-color:var(--et);color:#fff}
 .gbtns button.wrong{background:var(--red);border-color:var(--red);color:#fff}
 .gbtns button:disabled{opacity:1;cursor:default}
@@ -270,6 +271,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <a href="#sentences" id="navE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h2v2l2.5-2H20V5H4zm2 2h12v2H6zm0 4h8v2H6z"/></svg>Sentences</a>
 <a href="#verbs" id="navV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm13-12l4 2-4 2z"/></svg>Verbs</a>
 <a href="#gender" id="navG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v14H3V5zm6.5 0h5v14h-5V5zM16 5h5v14h-5V5zM4.5 6.5v11h2v-11h-2zm6.5 0v11h2v-11h-2zm6.5 0v11h2v-11h-2z"/></svg>Gender</a>
+<a href="#prepositions" id="navP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h11.2l-3.6-3.6L12 6l6 6-6 6-1.4-1.4 3.6-3.6H3v-2zm17-6h2v14h-2V5z"/></svg>Prepositions</a>
 <a href="#clock" id="navC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 3h2v5.2l3.6 2.1-1 1.7L11 13.4V7z"/></svg>Clock</a>
 <a href="#numbers" id="navN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h2v10H5V9.5L3.6 10.3 3 8.6 5 7zm4.5 0h4.2c1.3 0 2.3 1 2.3 2.3 0 .8-.4 1.4-1 2L11.7 15H16v2H9.5v-1.8l4-4.6c.2-.2.3-.4.3-.6 0-.3-.2-.5-.5-.5H9.5V7zM17 7h4v2h-2.4l-.1 1.6c1.6-.1 2.8 1.1 2.8 2.7 0 2-1.6 3.7-4.3 3.5v-2c1.3.1 2.1-.5 2.1-1.4 0-.8-.7-1.3-1.9-1L17 12V7z"/></svg>Numbers</a>
 <a href="#search" id="navS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Search</a>
@@ -383,6 +385,19 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="track"><i id="gBar" style="width:0"></i></div>
 </main>
 </div>
+<div id="vPrep" hidden>
+<header><div class="band">
+<div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
+<h1>Prepositions</h1>
+<p id="pDesc">i, på, om …? Pick the right one.</p>
+</div></header>
+<main class="band">
+<div class="bar"><select id="pFilt" aria-label="Which sentences"></select><button type="button" id="pLsB" aria-pressed="false">🔊 Listen</button><div id="pWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div></div>
+<div id="pStage"></div>
+<div class="prog"><span id="prTxt"></span><span id="prScore"></span></div>
+<div class="track"><i id="prBar" style="width:0"></i></div>
+</main>
+</div>
 <div id="vStats" hidden>
 <header><div class="band">
 <div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
@@ -412,7 +427,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </section>
 <section class="setCard">
 <h2>Daily goal</h2>
-<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers counts.</p>
+<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers counts.</p>
 <div class="seg" role="group" aria-label="Daily goal" id="setGoal">
 <button type="button" data-g="10">10</button><button type="button" data-g="20">20</button><button type="button" data-g="30">30</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button>
 </div>
@@ -431,13 +446,14 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="rsr"><b>Sentences</b><select id="rsSe" aria-label="Which level"><option value="all">All levels</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select><button type="button" data-r="se">Reset</button></div>
 <div class="rsr"><b>Verbs</b><span></span><button type="button" data-r="vb">Reset</button></div>
 <div class="rsr"><b>Gender</b><span></span><button type="button" data-r="g">Reset</button></div>
+<div class="rsr"><b>Prepositions</b><span></span><button type="button" data-r="p">Reset</button></div>
 <div class="rsr"><b>Clock</b><span></span><button type="button" data-r="c">Reset</button></div>
 <div class="rsr"><b>Numbers</b><select id="rsN" aria-label="Which numbers"><option value="both">Cardinal and ordinal</option><option value="card">Cardinal</option><option value="ord">Ordinal</option></select><button type="button" data-r="n">Reset</button></div>
 </div>
 </section>
 <section class="setCard">
 <h2>Reset everything</h2>
-<p>Delete everything this app has saved in this browser: progress in every theme, Review, Sentences, Verbs, Gender, Clock, Numbers, skills, daily goal, streak and settings. The app starts again as for a new user.</p>
+<p>Delete everything this app has saved in this browser: progress in every theme, Review, Sentences, Verbs, Gender, Prepositions, Clock, Numbers, skills, daily goal, streak and settings. The app starts again as for a new user.</p>
 <button type="button" class="no" id="setReset">Reset progress</button>
 <div id="setAsk" hidden>
 <p role="alert" style="color:var(--ink);margin:0 0 12px"><b>Delete all progress and settings?</b> This can’t be undone.</p>
@@ -454,7 +470,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -508,7 +524,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-write">Write</h2>
-<p>In <b>Vocabulary</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
+<p>In <b>Vocabulary</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Prepositions</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
@@ -533,6 +549,14 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>🔊 Listen</b> hides the word and its theme: you only hear the noun (without its article), choose en, ei or et, and then see the word, its meaning and its theme. <b>🐢 Slower</b> plays it slowly.</li>
 <li>In Bokmål every <b>ei</b> word can also be used with <b>en</b>, so <i>en bok</i> is accepted for <i>ei bok</i>. Other accepted forms mentioned in the card’s note also count as right.</li>
 <li>Wrong answers are saved; choose <b>Only my mistakes</b> to practise them. To start again, see <a href="#h-reset">Reset</a>.</li>
+</ul>
+
+<h2 id="h-prep">Prepositions</h2>
+<p>A sentence with a gap: pick the preposition that fits (<i>i, på, om, for … siden</i> …). After you answer you see the whole sentence, the right answer and the <b>rule</b>, and you hear the sentence.</p>
+<ul>
+<li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
+<li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
+<li>The first topic is <b>time</b>; more (place, fixed expressions, verb + preposition) will follow.</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -572,14 +596,14 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Due for review today</b>, with a <b>Review now</b> button. When nothing is due, it shows when the next review is and how many words it has.</li>
 <li><b>Learning / mastered</b>: see <a href="#h-review">Review</a> above.</li>
 <li><b>Sentences known</b>, with how many you know at each level (A1 · A2 · B1), and a <b>Review</b> button when sentences are due (otherwise when the next review is).</li>
-<li><b>Verb forms known</b> and <b>right in Gender</b>.</li>
+<li><b>Verb forms known</b>, <b>right in Gender</b> and <b>right in Prepositions</b>.</li>
 <li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between <b>All time</b> and the last <b>7 days</b>, and tap a skill to see it per page. Counting started with this version, so older answers are not included.</li>
 <li><b>By theme</b>: progress in each theme. Tap a theme to open it.</li>
 </ul>
 
 <h2 id="h-goal">Daily goal and streak</h2>
 <ul>
-<li>Every answer in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
+<li>Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
 <li>Choose the goal in <b>Settings</b>: 10, 20, 30, 50 or 100 cards a day. It starts at 20.</li>
 <li>Your <b>streak</b> counts the days in a row on which you reached the goal. If you haven’t reached it yet today, yesterday’s streak still counts until the day is over.</li>
 </ul>
@@ -596,7 +620,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 
 <h2 id="h-voice">Pronunciation</h2>
 <p>Tap the speaker on a card to hear the word. In <b>Settings</b> you can choose the voice and test it.</p>
-<p>The same voice is used by the <b>🔊 Listen</b> modes in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers: the card plays by itself, the big speaker plays it again and <b>🐢 Slower</b> plays it slowly. Some browsers only allow sound after your first tap on the page; if the first card stays silent, tap the big speaker.</p>
+<p>The same voice is used by the <b>🔊 Listen</b> modes in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers: the card plays by itself, the big speaker plays it again and <b>🐢 Slower</b> plays it slowly. Some browsers only allow sound after your first tap on the page; if the first card stays silent, tap the big speaker.</p>
 <div class="tip">If no Norwegian voice is listed, install one on your device. <b>Android:</b> Settings → Text-to-speech → Google → Install voice data → Norwegian. <b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices → Norwegian. <b>Windows:</b> Settings → Time &amp; language → Speech → Add voices → Norsk.</div>
 
 <h2 id="h-keys">Keyboard shortcuts</h2>
@@ -604,6 +628,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><kbd>Space</kbd> or <kbd>Enter</kbd>: flip the card</li>
 <li><kbd>→</kbd> Knew it! · <kbd>←</kbd> Didn’t know · <kbd>Backspace</kbd> Back</li>
 <li>Gender: <kbd>1</kbd> en · <kbd>2</kbd> ei · <kbd>3</kbd> et · <kbd>Enter</kbd> next</li>
+<li>Prepositions: <kbd>1</kbd>–<kbd>4</kbd> pick an answer · <kbd>Enter</kbd> next</li>
 <li>Write: <kbd>Enter</kbd> checks the answer, then <kbd>Enter</kbd> again goes on (or picks <b>Count as known</b> when it is almost right). In Verbs, <kbd>Enter</kbd> jumps to the next form and checks on the last one.</li>
 <li><kbd>Esc</kbd> closes the menu on small screens</li>
 <li>On a phone, swipe right anywhere on the page to open the menu, and swipe left to close it</li>
@@ -625,6 +650,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <tr><td><b>Sentences</b></td><td>The sentences you knew and missed at <b>one level</b> (A1, A2, B1) or all levels. A new round starts.</td></tr>
 <tr><td><b>Verbs</b></td><td>The verbs you knew and missed. The verb deck starts again.</td></tr>
 <tr><td><b>Gender</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
+<tr><td><b>Prepositions</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
 <tr><td><b>Clock</b></td><td>The score.</td></tr>
 <tr><td><b>Numbers</b></td><td>The score of cardinal, ordinal or both.</td></tr>
 <tr><td><b>Everything</b></td><td>All of the above, Review, skills, daily goal, streak and settings.</td></tr>
@@ -4990,9 +5016,10 @@ const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(l
   return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))};
 function show(v){
   const s=v==='search';
-  [['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
-  document.title={search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
+  [['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
+  document.title={search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
+  if(v==='prepositions'&&!pReady){pReady=true;if(!pRestore())pBuild()}
   if(v==='clock'&&!cReady){cReady=true;cStart()}
   if(v==='numbers'&&!nReady){nReady=true;nStart()}
   if(v==='verbs'&&!vbReady){vbReady=true;if(!vbRestore())vbBuild()}
@@ -5001,7 +5028,7 @@ function show(v){
   document.body.classList.remove('nav');window.scrollTo(0,0);
   if(s&&matchMedia('(min-width:900px)').matches)setTimeout(()=>$('sQ').focus(),0);
 }
-const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
+const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
 document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
@@ -5154,6 +5181,82 @@ document.addEventListener('keydown',e=>{
   if(k&&!gDone&&gDeck[gI]){e.preventDefault();gAnswer(k)}
   else if((e.key==='Enter'||e.key==='ArrowRight')&&gDone&&e.target.id!=='gNext'){e.preventDefault();$('gNext').click()}
 });
+/* ---- preposition bank: [category, sentence with __, right answer(s), wrong answers, English, rule] ---- */
+const PREPS=[
+['time','Jeg har bodd her __ tre år.',['i'],['på','om','for'],'I have lived here for three years.','Duration in a positive sentence → i'],
+['time','Han har ikke spist __ to dager.',['på'],['i','om','for'],'He hasn’t eaten for two days.','Duration in a negative sentence → på'],
+['time','Toget går __ ti minutter.',['om'],['i','på','for'],'The train leaves in ten minutes.','In (time from now) → om'],
+['time','Hun kom til Norge __ fem år siden.',['for'],['i','på','om'],'She came to Norway five years ago.','… ago → for … siden'],
+['time','__ morgenen drikker jeg alltid kaffe.',['Om'],['I','På','Til'],'In the morning I always drink coffee.','Every morning (habit) → om + definite form'],
+['time','Hva gjorde du __ helgen?',['i'],['om','på','til'],'What did you do at the weekend?','This / last weekend → i helgen'],
+['time','Butikken er stengt __ søndager.',['på'],['i','om','til'],'The shop is closed on Sundays.','Days of the week → på'],
+['time','Vi møtes __ mandag klokka ti.',['på'],['i','om','til'],'We meet on Monday at ten.','A specific weekday → på'],
+['time','Jeg er født __ 1990.',['i'],['på','om','til'],'I was born in 1990.','Years → i'],
+['time','Jeg begynte på kurset __ januar.',['i'],['på','om','til'],'I started the course in January.','Months → i'],
+['time','Hun ble ferdig __ tide.',['i'],['på','om','til'],'She finished in time.','Fixed expression: i tide = in time'],
+['time','Klokka er kvart __ tre.',['på'],['over','i','om'],'It’s a quarter to three.','Quarter to → kvart på'],
+['time','__ natt sov jeg dårlig.',['I'],['Om','På','Til'],'Last night I slept badly.','Last night / tonight (one specific night) → i natt'],
+['time','Hun har jobbet her __ 2015.',['siden'],['i','for','på'],'She has worked here since 2015.','Since a point in time → siden'],
+['time','Kurset varer __ mai __ juni.',['fra / til'],['i / til','på / om','siden / til'],'The course lasts from May to June.','From … to … → fra … til'],
+['time','Vi ses __ morgen!',['i'],['på','om','til'],'See you tomorrow!','Tomorrow → i morgen'],
+['time','Jeg har ikke vært syk __ lenge.',['på'],['i','om','for'],'I haven’t been ill for a long time.','Negative + duration → på lenge'],
+['time','Han bodde i Bergen __ tre år, men nå bor han i Oslo.',['i'],['på','om','for'],'He lived in Bergen for three years, but now he lives in Oslo.','Duration in a positive sentence → i'],
+['time','__ våren blir dagene lengre.',['Om'],['I','På','Til'],'In spring the days get longer.','Every spring (habit) → om + definite form'],
+['time','__ høst skal jeg begynne på norskkurs.',['I'],['Om','På','Til'],'This autumn I’m going to start a Norwegian course.','This autumn (no article) → i'],
+['time','Jeg trener tre ganger __ uka.',['i','om'],['på','til'],'I exercise three times a week.','Times per week: i uka and om uka are both right'],
+];
+const PCATS={time:'Time'};
+/* ---- prepositions page ---- */
+const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
+let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
+try{const o=JSON.parse(localStorage.getItem('kjp-prep')||'{}');pWrong=new Set(o.wr||[]);pTot=o.tot||{r:0,t:0};pW=o.w==='write'?'write':'tap';pLs=!!o.ls}catch(e){}
+const pSave=()=>{try{localStorage.setItem('kjp-prep',JSON.stringify({wr:[...pWrong],tot:pTot,w:pW,ls:pLs}))}catch(e){}};
+const pPick=f=>PR.filter(x=>f==='all'||(f==='miss'?pWrong.has(x.id):x.c===f));
+function pFiltUI(){const v=$('pFilt').value||'all';$('pFilt').innerHTML=`<option value="all">All sentences (${PR.length})</option>`+Object.keys(PCATS).filter(c=>PR.some(x=>x.c===c)).map(c=>`<option value="${c}">Only ${PCATS[c].toLowerCase()} (${PR.filter(x=>x.c===c).length})</option>`).join('')+`<option value="miss">Only my mistakes (${pWrong.size})</option>`;$('pFilt').value=v}
+function pBuild(){pFiltUI();pDeck=pPick($('pFilt').value);for(let k=pDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pDeck[k],pDeck[j]]=[pDeck[j],pDeck[k]]}pI=0;pOk=0;pN=0;pRender()}
+function pRestore(f){try{pFiltUI();const P=posGet('kjp-prep-pos');f=f||P.cur;const s=f&&P.by[f];if(!s||!Array.isArray(s.d))return false;if(![...$('pFilt').options].some(o=>o.value===f))return false;
+  const by=new Map(PR.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;const i0=Math.max(0,Math.min(+s.i||0,d.length));if(f!=='miss')addNew(d,pPick(f),i0,x=>x.id);
+  $('pFilt').value=f;pDeck=d;pI=i0;pOk=+s.ok||0;pN=+s.n||0;pRender();return true}catch(e){return false}}
+const pSavePos=()=>posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI,ok:pOk,n:pN});
+function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${pI+1} of ${n}`:'Round complete'):'';$('prScore').textContent=pTot.t?`Right ${Math.round(pTot.r/pTot.t*100)}% · ${pTot.t} answered`:'';$('prBar').style.width=(n?Math.min(pI,n)/n*100:0)+'%'}
+const pParts=x=>x.t.split('__');
+const pFull=(x,a)=>{const ps=pParts(x),as=a.split(' / ');return ps.map((p,k)=>k<ps.length-1?p+(as[k]||as[0]):p).join('')};
+function pSay(x,rate){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const ps=pParts(x).map(p=>p.trim()).filter(Boolean);ps.forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='nb-NO';const v=VOICES.find(isNo);if(v)u.voice=v;u.rate=rate||.85;speechSynthesis.speak(u)})}catch(e){}}
+function pRender(){pDone=false;pSavePos();const st=$('pStage');
+  if(!pDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('pFilt').value==='miss'?'No mistakes saved. Great!':'No sentences in this filter.'}</p></div>`;pProg();return}
+  if(pI>=pDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig!</h2><p>You got ${pOk} of ${pN} right.</p><div class="ans"><button class="yes" id="pAgain">Again</button>${pWrong.size?`<button class="no" id="pMiss">My mistakes (${pWrong.size})</button>`:''}</div></div>`;
+    $('pAgain').onclick=pBuild;if($('pMiss'))$('pMiss').onclick=()=>{$('pFilt').value='miss';pBuild()};pProg();return}
+  const x=pDeck[pI],opts=[...x.ok,...x.bad].sort(()=>Math.random()-.5);x._o=opts;
+  const gap='<span class="gap" style="min-width:3ch"></span>',txt=esc(x.t).split('__').join(gap);
+  st.innerHTML=`<div class="gcard"><span class="num">${esc(PCATS[x.c]||'')}</span>${pLs?`<div class="lsb"><button class="lsplay" id="pL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="pSlow" aria-label="Play slowly">🐢 Slower</button></div><div class="gpt" id="pHid">Listen: which word goes in the gap?</div>`:`<div class="word sent">${txt}</div><div class="gpt">${esc(x.en)}</div>`}</div>
+  ${pW==='write'?`<form class="wform" id="pForm" autocomplete="off"><input type="text" aria-label="Your answer" placeholder="Type the missing word" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div><button type="submit" class="wgo">Check</button></form>`:`<div class="gbtns pbtns">${opts.map((a,k)=>`<button data-a="${esc(a)}" aria-keyshortcuts="${k+1}">${esc(a)}</button>`).join('')}</div>`}
+  <div class="gfb" id="pFb" aria-live="polite"></div><button id="pNext" hidden>Next →</button>`;
+  if(pLs){$('pL').onclick=()=>pSay(x);$('pSlow').onclick=()=>pSay(x,.55);if(!$('vPrep').hidden)setTimeout(()=>pSay(x),250)}
+  st.querySelectorAll('.pbtns button').forEach(b=>b.onclick=()=>pAnswer(b.dataset.a));
+  if($('pForm')){const f=$('pForm'),inp=f.querySelector('input');f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{inp.value+=b.textContent;inp.focus()});
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return}pAnswer(v)};setTimeout(()=>inp.focus({preventScroll:true}),0)}
+  $('pNext').onclick=()=>{pI++;pRender()};pProg()}
+function pAnswer(a){if(pDone)return;pDone=true;const x=pDeck[pI];const norm=v=>wNorm(v).replace(/\s*\/\s*/g,' ');const ok=x.ok.some(r=>norm(r)===norm(a));
+  skRec('Prepositions',pW==='write',pLs,ok);pN++;pTot.t++;tick();if(ok){pOk++;pTot.r++;pWrong.delete(x.id)}else pWrong.add(x.id);pSave();pFiltUI();
+  $('pStage').querySelectorAll('.pbtns button').forEach(b=>{b.disabled=true;if(x.ok.includes(b.dataset.a))b.classList.add('right');else if(b.dataset.a===a)b.classList.add('wrong')});
+  if($('pForm'))$('pForm').remove();
+  const both=x.ok.length>1?` · both <b>${x.ok.map(esc).join('</b> and <b>')}</b> are right`:'';
+  const card=$('pStage').querySelector('.gcard');if(pLs){const h=$('pHid');if(h)h.outerHTML=''}
+const fa=ok?x.ok.find(r=>wNorm(r)===wNorm(a))||x.ok[0]:x.ok[0];card.querySelector('.word')?card.querySelector('.word').innerHTML=esc(pFull(x,fa)):card.insertAdjacentHTML('beforeend',`<div class="word sent">${esc(pFull(x,fa))}</div><div class="gpt">${esc(x.en)}</div>`);
+  $('pFb').innerHTML=(ok?'<span class="ok">Riktig!</span> ':`<span class="bad">Feil.</span> ${pW==='write'?`You wrote <i>${esc(a)}</i>. `:''}`)+`<b>${x.ok.map(esc).join(' / ')}</b>${both}<br><span style="color:var(--mut);font-size:14px">${esc(x.rule)}</span>`;
+  pSay({t:pFull(x,fa)});
+  $('pNext').hidden=false;$('pNext').focus();pProg();posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI+1,ok:pOk,n:pN})}
+const pLsUI=()=>{$('pLsB').classList.toggle('on',pLs);$('pLsB').setAttribute('aria-pressed',pLs)};pLsUI();wModeUI('pWmode',pW);
+$('pLsB').onclick=()=>{pLs=!pLs;pSave();pLsUI();if(pReady&&!pDone)pRender()};
+$('pWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;pW=b.dataset.m;pSave();wModeUI('pWmode',pW);if(pReady&&!pDone)pRender()};
+$('pFilt').onchange=()=>{const f=$('pFilt').value;if(f==='miss'||!pRestore(f))pBuild()};
+function resetPrep(){pWrong.clear();pTot={r:0,t:0};pOk=0;pN=0;pSave();posDel('kjp-prep-pos');if(pReady)pBuild()}
+document.addEventListener('keydown',e=>{
+  if($('vPrep').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  const n=+e.key;const x=pDeck[pI];
+  if(n>=1&&n<=4&&!pDone&&x&&x._o&&x._o[n-1]&&pW==='tap'){e.preventDefault();pAnswer(x._o[n-1])}
+  else if((e.key==='Enter'||e.key==='ArrowRight')&&pDone&&e.target.id!=='pNext'){e.preventDefault();$('pNext').click()}
+});
 /* ---- progress overview ---- */
 function themeKnown(k){const t=THEMES[k];let s;try{s=JSON.parse(localStorage.getItem(t.key)||'{}')}catch(e){s={}}return new Set((s.k||[]).map(x=>k+'|'+x))}
 function nextRev(){const t=today(),fut=Object.values(SRS).map(c=>c[1]).filter(d=>d>t);if(!fut.length)return'<div class="lab" style="margin-top:8px">Answer some cards in Vocabulary to start your reviews.</div>';
@@ -5171,13 +5274,13 @@ function oRender(){
   $('oTiles').innerHTML=`<div class="tile" id="oDaily"></div><div class="tile" id="oSkills"></div><div class="tile"><div class="big">${tot.toLocaleString('en')}</div><div class="lab">words known of ${ALL.length.toLocaleString('en')} (${Math.round(pct)}%)</div><div class="track"><i style="width:${pct}%"></i></div></div>
   <div class="tile"><div class="big">${due.toLocaleString('en')}</div><div class="lab">due for review today</div>${due?'<button id="oRev" class="yes" style="margin-top:10px;width:100%">Review now</button>':nextRev()}</div>
   <div class="tile"><div class="big">${learn.toLocaleString('en')} <span style="font-size:20px;color:var(--mut)">/ ${mast.toLocaleString('en')}</span></div><div class="lab">learning / mastered</div><a class="q" href="#h-review">What’s the difference?</a></div>
-  <div class="tile" id="oGen"><div class="big">${gTot.t?Math.round(gTot.r/gTot.t*100)+'%':'–'}</div><div class="lab">right in Gender${gTot.t?` (${gTot.t.toLocaleString('en')} answers)`:''}</div></div>`;
+  <div class="tile" id="oGen"><div class="big">${gTot.t?Math.round(gTot.r/gTot.t*100)+'%':'–'}</div><div class="lab">right in Gender${gTot.t?` (${gTot.t.toLocaleString('en')} answers)`:''}</div></div><div class="tile" id="oPrep"><div class="big">${pTot.t?Math.round(pTot.r/pTot.t*100)+'%':'–'}</div><div class="lab">right in Prepositions${pTot.t?` (${pTot.t.toLocaleString('en')} answers)`:''}</div></div>`;
   oDaily();
   {const k=VB.filter(x=>vbKnown.has(x.id)).length;$('oTiles').insertAdjacentHTML('beforeend',`<div class="tile" id="oVb"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${VB.length}</span></div><div class="lab">verb forms known</div><div class="track"><i style="width:${k/VB.length*100}%"></i></div></div>`)}
   {const k=SE.filter(x=>seKnown.has(x.id)).length,lv=LVS.map(l=>{const a=SE.filter(x=>x.lv===l);return `${l} ${a.filter(x=>seKnown.has(x.id)).length}/${a.length}`}).join(' · ');
    $('oTiles').insertAdjacentHTML('beforeend',`<div class="tile" id="oSe"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${SE.length}</span></div><div class="lab">sentences known</div><div class="track"><i style="width:${SE.length?k/SE.length*100:0}%"></i></div><div class="lab" style="margin-top:8px">${lv}</div>${(()=>{const n=seDue().length;return n?`<button id="oSeRev" class="yes" style="margin-top:10px;width:100%">Review ${n} sentence${n===1?'':'s'}</button>`:`<div class="lab" style="margin-top:6px">${seNextRev()||'No sentences due for review.'}</div>`})()}<a class="q" href="#sentences">Practise sentences</a></div>`);
    if($('oSeRev'))$('oSeRev').onclick=()=>{seReady=true;location.hash='sentences';seFiltUI();$('seFilt').value='due';seBuild(true)}}
-  oSkills();$('oTiles').append($('oSe'),$('oVb'),$('oGen'));
+  oSkills();$('oTiles').append($('oSe'),$('oVb'),$('oGen'),$('oPrep'));
   if($('oRev'))$('oRev').onclick=()=>{$('theme').value='due';loadTheme('due');location.hash='vocabulary'};
 }
 $('oList').onclick=e=>{const r=e.target.closest('tr.row');if(!r)return;$('theme').value=r.dataset.k;loadTheme(r.dataset.k);location.hash='vocabulary'};
@@ -5452,7 +5555,7 @@ rsUI();
 document.querySelectorAll('.rsr button').forEach(b=>{let tm;b.onclick=()=>{
   if(!b.classList.contains('cf')){document.querySelectorAll('.rsr button').forEach(x=>{x.classList.remove('cf','dn');x.textContent='Reset'});b.classList.add('cf');b.textContent='Confirm';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('cf');b.textContent='Reset'},5000);return}
   clearTimeout(tm);const r=b.dataset.r;
-  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='c')resetClock();else resetNumbers($('rsN').value);
+  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='c')resetClock();else resetNumbers($('rsN').value);
   b.classList.remove('cf');b.classList.add('dn');b.textContent='Done ✓';tm=setTimeout(()=>{b.classList.remove('dn');b.textContent='Reset'},3000)}});
 search();
 route();
