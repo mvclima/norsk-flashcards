@@ -24,7 +24,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 | **Clock** | Tell the time in Norwegian: a random time on an analog or digital clock, or spoken (🔊 Listen); say it or type it (Write), then flip to see e.g. *Klokka er halv fem*. |
 | **Numbers** | Numbers 0–100, cardinal (*tjueen*) or ordinal (*tjueførste*): see the number or hear it (🔊 Listen), say it or type it (Write), then flip to see it written out. |
 | **Search** | Find any word in Norwegian or English, also by part of a word and without special letters (*vaeske* finds *væske*), with the matching text highlighted. Filters for one theme or one kind of word, and a ⚙ menu to also search the notes and every form of a word (*bøker* finds *bok*, *skrev* finds *å skrive*), highlighting the match in the note. Tap a result to see all its forms in boxes, the note and a 🔊 button. |
-| **Progress** | Words known, reviews due, learning vs. mastered, daily goal, streak, Gender, Verbs, sentences known per level (A1 · A2 · B1) and progress per theme. |
+| **Progress** | Words known, reviews due, learning vs. mastered, daily goal, streak, Gender, Verbs, sentences known per level (A1 · A2 · B1), skills (reading, writing, listening: % right, all time or last 7 days, per page) and progress per theme. |
 | **NO / EN** | A switch in the header shows the names of themes, sections and word groups in Norwegian or English. |
 | **Settings** | Appearance (light, dark or automatic), daily goal, pronunciation voice, and a full reset with confirmation. |
 | **Help** | How everything works, inside the app. |

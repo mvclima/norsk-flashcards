@@ -186,7 +186,13 @@ body.nav .scrim{display:block}
 .gfb .ok{color:var(--et);font-weight:700}.gfb .bad{color:var(--red);font-weight:700}
 #gNext{width:100%;min-height:52px;font-weight:700;margin-top:6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:24px}
-@media(min-width:601px){#oDaily{grid-column:1/-1}}
+@media(min-width:601px){#oDaily,#oSkills{grid-column:1/-1}}
+#oSkills .skh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}#oSkills .skh b{font:700 18px Rubik,sans-serif}
+.sksw{gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:nowrap}.sksw button{border:0;border-radius:0;min-height:34px;padding:0 12px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+.skrow{display:grid;grid-template-columns:120px 1fr 46px 96px;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.skrow .track{margin:0}.skn{font-weight:600}.skp{font:700 16px Rubik,sans-serif;text-align:right}.skc{color:var(--mut);font-size:13px;text-align:right}
+.skdet{padding:0 2px 10px;font-size:14px;color:var(--mut)}.skdet b{color:var(--ink)}
+@media(max-width:600px){.skrow{grid-template-columns:110px 1fr 44px}.skc{display:none}}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .tile .big{font:700 34px/1.1 Rubik,sans-serif}
 .tile .lab{color:var(--mut);font-size:14px;margin-top:4px}
@@ -548,6 +554,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Learning / mastered</b>: see <a href="#h-review">Review</a> above.</li>
 <li><b>Right in Gender</b> and <b>verb forms known</b>.</li>
 <li><b>Sentences known</b>, with how many you know at each level (A1 · A2 · B1).</li>
+<li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between <b>All time</b> and the last <b>7 days</b>, and tap a skill to see it per page. Counting started with this version, so older answers are not included.</li>
 <li><b>By theme</b>: progress in each theme. Tap a theme to open it.</li>
 </ul>
 
@@ -4541,6 +4548,12 @@ const ansSet=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
 let fA={},fB=0;
 /* ---- daily goal & streak ---- */
 let DAILY={goal:20,days:{}};try{const d=JSON.parse(localStorage.getItem('kjp-daily')||'null');if(d)DAILY={goal:+d.goal||20,days:d.days||{}}}catch(e){}
+/* ---- skills log: reading / writing / listening ---- */
+let SK={};try{SK=JSON.parse(localStorage.getItem('kjp-skills')||'{}')||{}}catch(e){SK={}}
+function skRec(page,write,listen,ok){const d=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const day=SK[d]||(SK[d]={});const ks=[];if(write)ks.push('w');if(listen)ks.push('l');if(!ks.length)ks.push('r');
+  ks.forEach(k=>{const s=day[k]||(day[k]={});const c=s[page]||(s[page]=[0,0]);c[1]++;if(ok)c[0]++});
+  try{localStorage.setItem('kjp-skills',JSON.stringify(SK))}catch(e){}}
 function tick(){const t=String(new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10));
   DAILY.days[t]=(DAILY.days[t]||0)+1;try{localStorage.setItem('kjp-daily',JSON.stringify(DAILY))}catch(e){}if(typeof dailyUI==='function')dailyUI()}
 /* ---- spaced repetition: each card gets a box (1–6) and a due day ---- */
@@ -4753,8 +4766,8 @@ function render(){
   c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};if(!$('vFlash').hidden)setTimeout(()=>say(full(w)),250)}
   ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
-  $('bYes').onclick=()=>{known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
-  $('bNo').onclick=()=>{missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
+  $('bYes').onclick=()=>{skRec('Flashcards',FMODE==='write',dir==='ls',true);known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
+  $('bNo').onclick=()=>{skRec('Flashcards',FMODE==='write',dir==='ls',false);missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
   if(FMODE==='write'&&!noTTS)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
   prog();
@@ -4948,7 +4961,7 @@ function gRender(){gDone=false;gSavePos();const st=$('gStage');
   if(gLs){$('gL').onclick=()=>say(w.nb);$('gSlow').onclick=()=>say(w.nb,.55);if(!$('vGender').hidden)setTimeout(()=>say(w.nb),250)}else $('gs').onclick=()=>say(w.nb);
   st.querySelectorAll('.gbtns button').forEach(b=>b.onclick=()=>gAnswer(b.dataset.a));
   $('gNext').onclick=()=>{gI++;gSkip();gRender()};gProg()}
-function gAnswer(a){if(gDone)return;gDone=true;const x=gDeck[gI],w=x.w,ok=x.alt.has(a);
+function gAnswer(a){if(gDone)return;gDone=true;const x=gDeck[gI],w=x.w,ok=x.alt.has(a);skRec('Gender',false,gLs,ok);
   gN++;gTot.t++;tick();if(ok){gOk++;gTot.r++;gStreak++;gWrong.delete(x.id)}else{gStreak=0;gWrong.add(x.id)}gA[x.id]=Date.now();ansSet('kjp-gender-ans',gA);gSave();gFiltUI();
   $('gStage').querySelectorAll('.gbtns button').forEach(b=>{b.disabled=true;if(b.dataset.a===w.g)b.classList.add('right');else if(b.dataset.a===a&&!ok)b.classList.add('wrong');else if(b.dataset.a===a&&ok)b.classList.add('right')});
   const extra=a!==w.g&&ok?` · <i>${a} ${esc(w.nb)}</i> is also correct`:(w.g==='ei'&&a===w.g?' · <i>en</i> is also accepted in Bokmål':'');
@@ -4981,7 +4994,7 @@ function oRender(){
       rows.push(`<tr class="row" data-k="${k}" tabindex="0"><td class="nb">${esc(tn(k))}</td><td class="pc"><div class="track"><i style="width:${p}%"></i></div></td><td class="num2">${n} / ${ws.length}</td></tr>`)})});
   $('oList').innerHTML=rows.join('');
   const pct=ALL.length?tot/ALL.length*100:0;
-  $('oTiles').innerHTML=`<div class="tile" id="oDaily"></div><div class="tile"><div class="big">${tot.toLocaleString('en')}</div><div class="lab">words known of ${ALL.length.toLocaleString('en')} (${Math.round(pct)}%)</div><div class="track"><i style="width:${pct}%"></i></div></div>
+  $('oTiles').innerHTML=`<div class="tile" id="oDaily"></div><div class="tile" id="oSkills"></div><div class="tile"><div class="big">${tot.toLocaleString('en')}</div><div class="lab">words known of ${ALL.length.toLocaleString('en')} (${Math.round(pct)}%)</div><div class="track"><i style="width:${pct}%"></i></div></div>
   <div class="tile"><div class="big">${due.toLocaleString('en')}</div><div class="lab">due for review today</div>${due?'<button id="oRev" class="yes" style="margin-top:10px;width:100%">Review now</button>':nextRev()}</div>
   <div class="tile"><div class="big">${learn.toLocaleString('en')} <span style="font-size:20px;color:var(--mut)">/ ${mast.toLocaleString('en')}</span></div><div class="lab">learning / mastered</div><a class="q" href="#h-review">What’s the difference?</a></div>
   <div class="tile"><div class="big">${gTot.t?Math.round(gTot.r/gTot.t*100)+'%':'–'}</div><div class="lab">right in Gender${gTot.t?` (${gTot.t.toLocaleString('en')} answers)`:''}</div></div>`;
@@ -4989,6 +5002,7 @@ function oRender(){
   {const k=VB.filter(x=>vbKnown.has(x.id)).length;$('oTiles').insertAdjacentHTML('beforeend',`<div class="tile"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${VB.length}</span></div><div class="lab">verb forms known</div><div class="track"><i style="width:${k/VB.length*100}%"></i></div></div>`)}
   {const k=SE.filter(x=>seKnown.has(x.id)).length,lv=LVS.map(l=>{const a=SE.filter(x=>x.lv===l);return `${l} ${a.filter(x=>seKnown.has(x.id)).length}/${a.length}`}).join(' · ');
    $('oTiles').insertAdjacentHTML('beforeend',`<div class="tile"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${SE.length}</span></div><div class="lab">sentences known</div><div class="track"><i style="width:${SE.length?k/SE.length*100:0}%"></i></div><div class="lab" style="margin-top:8px">${lv}</div><a class="q" href="#sentences">Practise sentences</a></div>`)}
+  oSkills();
   if($('oRev'))$('oRev').onclick=()=>{$('theme').value='due';loadTheme('due');location.hash='flashcards'};
 }
 $('oList').onclick=e=>{const r=e.target.closest('tr.row');if(!r)return;$('theme').value=r.dataset.k;loadTheme(r.dataset.k);location.hash='flashcards'};
@@ -5054,8 +5068,8 @@ function vbRender(){vbSavePos();const st=$('vbStage');
   c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if(vbLs){$('vbL').onclick=e=>{e.stopPropagation();say(w.nb)};$('vbSlow').onclick=e=>{e.stopPropagation();say(w.nb,.55)};if(!$('vVerbs').hidden)setTimeout(()=>say(w.nb),250)}
   $('vb1').onclick=e=>{e.stopPropagation();say(w.nb)};$('vb2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
-  $('vbYes').onclick=()=>{vbKnown.add(x.id);vbMissed.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbRender()};
-  $('vbNo').onclick=()=>{vbMissed.add(x.id);vbKnown.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbFiltUI();vbRender()};
+  $('vbYes').onclick=()=>{skRec('Verbs',vbW==='write',vbLs,true);vbKnown.add(x.id);vbMissed.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbRender()};
+  $('vbNo').onclick=()=>{skRec('Verbs',vbW==='write',vbLs,false);vbMissed.add(x.id);vbKnown.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbFiltUI();vbRender()};
   $('vbBack').onclick=()=>{if(vbI>0){vbI--;vbRender()}};
   if(vbW==='write')vbWrite(st,x,L,()=>{if(!fl)flip()});
   vbProg()}
@@ -5121,8 +5135,8 @@ function seRender(){seSavePos();const st=$('seStage');
   c.onclick=e=>{if(!e.target.closest('.spk,.lsb,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if($('se1'))$('se1').onclick=e=>{e.stopPropagation();say(x.nb)};
   if($('seL')){$('seL').onclick=e=>{e.stopPropagation();say(x.nb)};$('seSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vSent').hidden)setTimeout(()=>say(x.nb),250)}$('se2').onclick=e=>{e.stopPropagation();say(x.nb)};
-  $('seYes').onclick=()=>{seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
-  $('seNoK').onclick=()=>{seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
+  $('seYes').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',true);seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
+  $('seNoK').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',false);seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
   if(od&&!noTTS){const t=x.nb.match(/[\p{L}\d’'-]+/gu)||[];let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
@@ -5147,6 +5161,16 @@ function streak(){let s=0,off=(DAILY.days[dayKey(0)]||0)>=DAILY.goal?0:1;while((
 function dailyUI(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
   $('today').innerHTML=`Today <b>${n} / ${g}</b>${st?` · ${st}-day streak`:''}<div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>`;
   if(!$('vStats').hidden&&$('oDaily'))oDaily()}
+let skSpan='all',skOpen='';
+function oSkills(){const el=$('oSkills');if(!el)return;const cut=skSpan==='7'?dayKey(6):'';
+  const tot={r:{},w:{},l:{}};Object.keys(SK).forEach(d=>{if(cut&&d<cut)return;['r','w','l'].forEach(k=>{const s=SK[d][k];if(!s)return;Object.keys(s).forEach(pg=>{const c=tot[k][pg]||(tot[k][pg]=[0,0]);c[0]+=s[pg][0];c[1]+=s[pg][1]})})});
+  const L={r:['👁','Reading'],w:['✍️','Writing'],l:['🔊','Listening']};
+  const rows=['r','w','l'].map(k=>{const ps=Object.entries(tot[k]),ok=ps.reduce((a,[,c])=>a+c[0],0),n=ps.reduce((a,[,c])=>a+c[1],0),pc=n?Math.round(ok/n*100):0;
+    return `<button type="button" class="skrow" data-k="${k}" aria-expanded="${skOpen===k}"><span class="skn">${L[k][0]} ${L[k][1]}</span><span class="track"><i style="width:${pc}%"></i></span><span class="skp">${n?pc+'%':'–'}</span><span class="skc">${n.toLocaleString('en')} answer${n===1?'':'s'}</span></button>`+
+      (skOpen===k?`<div class="skdet">${ps.length?ps.sort((a,b)=>b[1][1]-a[1][1]).map(([pg,c])=>`${pg} <b>${Math.round(c[0]/c[1]*100)}%</b> <span>(${c[1]})</span>`).join(' · '):'No answers yet.'}</div>`:'')}).join('');
+  el.innerHTML=`<div class="skh"><b>Skills</b><div class="seg sksw"><button type="button" data-s="all" class="${skSpan==='all'?'on':''}">All time</button><button type="button" data-s="7" class="${skSpan==='7'?'on':''}">7 days</button></div></div>${rows}<div class="lab" style="margin-top:6px">Tap a skill to see it per page. <a class="q" href="#h-skills">What counts where?</a></div>`;
+  el.querySelectorAll('.sksw button').forEach(b=>b.onclick=()=>{skSpan=b.dataset.s;oSkills()});
+  el.querySelectorAll('.skrow').forEach(b=>b.onclick=()=>{skOpen=skOpen===b.dataset.k?'':b.dataset.k;oSkills()})}
 function oDaily(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak(),wk=[...Array(7)].map((_,k)=>DAILY.days[dayKey(6-k)]||0);
   const best=(()=>{const ks=Object.keys(DAILY.days).sort();let b=0,c=0,prev=null;ks.forEach(k=>{const ok=DAILY.days[k]>=g;const d=new Date(k);if(ok){c=prev&&(d-prev)/864e5===1?c+1:1;b=Math.max(b,c);prev=d}else{c=0;prev=null}});return b})();
   $('oDaily').innerHTML=`<div class="big">${n} <span style="font-size:20px;color:var(--mut)">/ ${g}</span></div><div class="lab">cards today${n>=g?' · goal reached!':''} · streak ${st} day${st===1?'':'s'} (best ${best})</div><div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>
@@ -5185,7 +5209,7 @@ function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x
   c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   $('cSpk').onclick=e=>{e.stopPropagation();say(ph)};
   if(ls){$('cL').onclick=e=>{e.stopPropagation();say(ph)};$('cSlow').onclick=e=>{e.stopPropagation();say(ph,.55)};if(!$('vClock').hidden)setTimeout(()=>say(ph),250)}
-  const ans=ok=>{if(x.a===null){cN++;if(ok)cOk++;tick()}else if(x.a!==ok){cOk+=ok?1:-1}x.a=ok;cSave();cI++;if(cI>=cHist.length)cHist.push(cNew());if(cHist.length>50){cHist.shift();cI--}cRender()};
+  const ans=ok=>{skRec('Clock',cW==='write',cMode==='listen',ok);if(x.a===null){cN++;if(ok)cOk++;tick()}else if(x.a!==ok){cOk+=ok?1:-1}x.a=ok;cSave();cI++;if(cI>=cHist.length)cHist.push(cNew());if(cHist.length>50){cHist.shift();cI--}cRender()};
   $('cYes').onclick=()=>ans(true);$('cNo').onclick=()=>ans(false);
   $('cBack').onclick=()=>{if(cI>0){cI--;cRender()}};
   if(cW==='write'){const core=ph.replace(/^Klokka er /,'').replace(/\.$/,'');wMount({stage:st,lang:'no',sentence:true,answers:[{t:ph.replace(/\.$/,''),opt:[ph,core,'klokken er '+core,'klokka er '+core]}],flip:()=>{if(!fl)flip()}})}
@@ -5225,7 +5249,7 @@ function nRender(){const x=nHist[nI],st=$('nStage'),o=x.m==='ord',w=o?nOrd(x.n):
   c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   $('nSpk').onclick=e=>{e.stopPropagation();say(w)};
   if(nLs){$('nL').onclick=e=>{e.stopPropagation();say(w)};$('nSlow').onclick=e=>{e.stopPropagation();say(w,.55)};if(!$('vNumbers').hidden)setTimeout(()=>say(w),250)}
-  const ans=ok=>{const sc=nSc[x.m];if(x.a===null){sc.n++;if(ok)sc.ok++;tick()}else if(x.a!==ok){sc.ok+=ok?1:-1}x.a=ok;nSave();nI++;if(nI>=nHist.length)nHist.push(nNew());if(nHist.length>50){nHist.shift();nI--}nRender()};
+  const ans=ok=>{skRec('Numbers',nW==='write',nLs,ok);const sc=nSc[x.m];if(x.a===null){sc.n++;if(ok)sc.ok++;tick()}else if(x.a!==ok){sc.ok+=ok?1:-1}x.a=ok;nSave();nI++;if(nI>=nHist.length)nHist.push(nNew());if(nHist.length>50){nHist.shift();nI--}nRender()};
   $('nYes').onclick=()=>ans(true);$('nNo').onclick=()=>ans(false);
   $('nBack').onclick=()=>{if(nI>0){nI--;nRender()}};
   if(nW==='write')wMount({stage:st,lang:'no',answers:[{t:w,opt:nAns(x.n,o).concat(nLs?[f,String(x.n)]:[])}],flip:()=>{if(!fl)flip()}});
