@@ -552,7 +552,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-prep">Prepositions</h2>
-<p>A sentence with a gap: pick the preposition that fits (<i>i, på, om, for … siden</i> …). After you answer you see the whole sentence, the right answer and the <b>rule</b>, and you hear the sentence.</p>
+<p>A sentence with a gap: pick the preposition that fits (<i>i, på, om, for … siden</i> …). After you answer you see the whole sentence, the right answer and the <b>rule</b>; tap the speaker to hear the sentence.</p>
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
@@ -5244,7 +5244,7 @@ function pAnswer(a){if(pDone)return;pDone=true;const x=pDeck[pI];const norm=v=>w
   const card=$('pStage').querySelector('.gcard');if(pLs){const h=$('pHid');if(h)h.outerHTML=''}
 const fa=ok?x.ok.find(r=>wNorm(r)===wNorm(a))||x.ok[0]:x.ok[0];card.querySelector('.word')?card.querySelector('.word').innerHTML=esc(pFull(x,fa)):card.insertAdjacentHTML('beforeend',`<div class="word sent">${esc(pFull(x,fa))}</div><div class="gpt">${esc(x.en)}</div>`);
   $('pFb').innerHTML=(ok?'<span class="ok">Riktig!</span> ':`<span class="bad">Feil.</span> ${pW==='write'?`You wrote <i>${esc(a)}</i>. `:''}`)+`<b>${x.ok.map(esc).join(' / ')}</b>${both}<br><span style="color:var(--mut);font-size:14px">${esc(x.rule)}</span>`;
-  pSay({t:pFull(x,fa)});
+  card.insertAdjacentHTML('afterbegin',`<button class="spk" id="pSpk" aria-label="Hear the sentence">${spkSVG}</button>`);$('pSpk').onclick=()=>pSay({t:pFull(x,fa)});
   $('pNext').hidden=false;$('pNext').focus();pProg();posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI+1,ok:pOk,n:pN})}
 const pLsUI=()=>{$('pLsB').classList.toggle('on',pLs);$('pLsB').setAttribute('aria-pressed',pLs)};pLsUI();wModeUI('pWmode',pW);
 $('pLsB').onclick=()=>{pLs=!pLs;pSave();pLsUI();if(pReady&&!pDone)pRender()};
