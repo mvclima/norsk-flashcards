@@ -557,7 +557,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>Topics so far: <b>time</b>, <b>place</b> and <b>fixed expressions</b> (glad i, redd for …); verb + preposition will follow.</li>
+<li>Topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …) and <b>verb + preposition</b> (vente på, snakke om …).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5255,8 +5255,33 @@ const PREPS=[
 ['fixed','Jeg er opptatt __ jobben nå.',['med'],['av','på','i'],'I’m busy with work now.','opptatt med = busy with'],
 ['fixed','Er du fornøyd __ resultatet?',['med'],['av','på','over'],'Are you happy with the result?','fornøyd med = satisfied with'],
 ['fixed','Det er bra __ helsa.',['for'],['til','på','med'],'It’s good for your health.','bra for = good for'],
+['verb','Vi venter __ bussen.',['på'],['til','for','etter'],'We are waiting for the bus.','vente på = wait for'],
+['verb','Jeg tenker ofte __ deg.',['på'],['om','til','av'],'I often think about you.','tenke på = think of / about'],
+['verb','Hva synes du __ filmen?',['om'],['på','av','for'],'What do you think of the film?','synes om = think of (opinion)'],
+['verb','Hun hører __ musikk.',['på'],['til','i','med'],'She is listening to music.','høre på = listen to'],
+['verb','Vi snakket __ været.',['om'],['på','med','av'],'We talked about the weather.','snakke om = talk about'],
+['verb','Jeg snakket __ sjefen i dag.',['med'],['til','på','om'],'I talked to the boss today.','snakke med = talk to / with someone'],
+['verb','Han passer __ barna i kveld.',['på'],['til','etter','med'],'He is looking after the children tonight.','passe på = look after'],
+['verb','Jeg ser __ TV.',['på'],['til','i','om'],'I’m watching TV.','se på = look at, watch'],
+['verb','Hun ser frem __ ferien.',['til'],['på','mot','for'],'She is looking forward to the holiday.','se frem til = look forward to'],
+['verb','Kan du hjelpe meg __ leksene?',['med'],['til','på','i'],'Can you help me with my homework?','hjelpe med = help with'],
+['verb','Jeg drømte __ deg i natt.',['om'],['på','av','til'],'I dreamt about you last night.','drømme om = dream about'],
+['verb','Han ler __ vitsen.',['av'],['på','om','til'],'He is laughing at the joke.','le av = laugh at'],
+['verb','Jeg tror __ deg.',['på'],['i','om','til'],'I believe in you.','tro på = believe in'],
+['verb','Vi må ta vare __ miljøet.',['på'],['om','til','for'],'We must take care of the environment.','ta vare på = take care of'],
+['verb','Hun leter __ nøklene sine.',['etter'],['på','for','om'],'She is looking for her keys.','lete etter = look for'],
+['verb','Kan jeg spørre deg __ noe?',['om'],['etter','på','til'],'Can I ask you something?','spørre om = ask about'],
+['verb','Vi gleder oss __ sommeren.',['til'],['på','for','om'],'We are looking forward to the summer.','glede seg til = look forward to'],
+['verb','Han bryr seg ikke __ penger.',['om'],['på','for','av'],'He doesn’t care about money.','bry seg om = care about'],
+['verb','Det kommer an __ været.',['på'],['om','av','til'],'It depends on the weather.','det kommer an på = it depends on'],
+['verb','Jeg trenger hjelp __ dette.',['med','til'],['på','i'],'I need help with this.','hjelp med and hjelp til: both are right'],
+['verb','Han ringte __ meg i går.',['til'],['på','med','for'],'He called me yesterday.','ringe til = call (someone)'],
+['verb','Vi stemte __ forslaget.',['for'],['på','til','om'],'We voted for the proposal.','stemme for a proposal = vote for it'],
+['verb','Hvem stemte du __?',['på'],['for','til','om'],'Who did you vote for?','stemme på a party or person'],
+['verb','Jeg har glemt å svare __ e-posten.',['på'],['til','om','for'],'I have forgotten to answer the email.','svare på = answer, reply to'],
+['verb','Hun klager alltid __ været.',['på','over'],['om','av'],'She always complains about the weather.','klage på and klage over: both are right'],
 ];
-const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions'};
+const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition'};
 /* ---- prepositions page ---- */
 const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
