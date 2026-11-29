@@ -557,7 +557,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>The first topic is <b>time</b>; more (place, fixed expressions, verb + preposition) will follow.</li>
+<li>Topics so far: <b>time</b> and <b>place</b>; fixed expressions and verb + preposition will follow.</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5205,8 +5205,33 @@ const PREPS=[
 ['time','__ våren blir dagene lengre.',['Om'],['I','På','Til'],'In spring the days get longer.','Every spring (habit) → om + definite form'],
 ['time','__ høst skal jeg begynne på norskkurs.',['I'],['Om','På','Til'],'This autumn I’m going to start a Norwegian course.','This autumn (no article) → i'],
 ['time','Jeg trener tre ganger __ uka.',['i','om'],['på','til'],'I exercise three times a week.','Times per week: i uka and om uka are both right'],
+['place','Jeg bor __ Norge.',['i'],['på','til','ved'],'I live in Norway.','Countries → i'],
+['place','Hun bor __ Oslo.',['i'],['på','til','ved'],'She lives in Oslo.','Cities → i'],
+['place','Vi bor __ Majorstuen.',['på'],['i','til','ved'],'We live at Majorstuen.','Many neighbourhoods and places take på (på Majorstuen, på Grünerløkka): learn them by heart'],
+['place','Maten står __ kjøkkenet.',['på','i'],['til','hos'],'The food is in the kitchen.','på kjøkkenet is most common, i kjøkkenet is also right'],
+['place','Barna er __ skolen.',['på'],['i','til','hos'],'The children are at school.','Institutions → på (på skolen, på universitetet)'],
+['place','Jeg jobber __ et sykehus.',['på'],['i','til','hos'],'I work at a hospital.','Workplaces → på (på sykehus, på kontoret)'],
+['place','Han er __ butikken.',['i'],['på','til','hos'],'He is in the shop.','Shops → i'],
+['place','Vi var __ kino i går.',['på'],['i','til','hos'],'We were at the cinema yesterday.','Events and entertainment → på (på kino, på konsert)'],
+['place','Jeg skal __ legen i morgen.',['til'],['på','i','hos'],'I’m going to the doctor tomorrow.','Going to someone → til'],
+['place','Hun er __ legen nå.',['hos'],['på','til','i'],'She is at the doctor’s now.','At someone’s place → hos'],
+['place','Vi spiste middag __ besteforeldrene mine.',['hos'],['på','til','i'],'We had dinner at my grandparents’.','At someone’s home → hos'],
+['place','Bilen står __ garasjen.',['i'],['på','til','hos'],'The car is in the garage.','Inside a building or room → i'],
+['place','Hytta ligger __ fjellet.',['på'],['i','til','ved'],'The cabin is in the mountains.','In the mountains → på fjellet'],
+['place','Vi bodde __ landet om sommeren.',['på'],['i','til','ved'],'We lived in the countryside in the summer.','In the countryside → på landet'],
+['place','Huset ligger __ sjøen.',['ved'],['på','i','til'],'The house is by the sea.','By, next to → ved'],
+['place','Jeg bor __ andre etasje.',['i'],['på','til','ved'],'I live on the second floor.','Floors → i (i andre etasje)'],
+['place','Hun går __ universitetet.',['på'],['i','til','ved'],'She goes to university.','Attending a school or university → gå på'],
+['place','Kaffen står __ bordet.',['på'],['i','ved','hos'],'The coffee is on the table.','On a surface → på'],
+['place','Nøklene ligger __ vesken min.',['i'],['på','til','ved'],'The keys are in my bag.','Inside something → i'],
+['place','Vi møtes __ stasjonen.',['på'],['i','til','ved'],'We meet at the station.','Stations, airports → på (på stasjonen, på flyplassen)'],
+['place','Jeg kommer __ Brasil.',['fra'],['i','på','til'],'I come from Brazil.','Where you come from → fra'],
+['place','Vi reiser __ Bergen i morgen.',['til'],['i','på','fra'],'We are travelling to Bergen tomorrow.','Where you are going → til'],
+['place','Han er __ ferie __ Spania.',['på / i'],['i / på','til / i','på / på'],'He is on holiday in Spain.','Fixed: på ferie · countries → i'],
+['place','Jeg er __ jobb nå.',['på'],['i','til','hos'],'I’m at work now.','Fixed: på jobb = at work'],
+['place','Hun studerer __ Universitetet i Oslo.',['ved','på'],['i','til'],'She studies at the University of Oslo.','ved is formal, på is everyday: both are right'],
 ];
-const PCATS={time:'Time'};
+const PCATS={time:'Time',place:'Place'};
 /* ---- prepositions page ---- */
 const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
