@@ -125,7 +125,7 @@ table.res th{text-align:left;font:700 14px Inter,sans-serif;color:var(--mut);pad
 table.res td{width:50%}
 .res mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .res .src{display:block;margin-top:4px;font:500 13px Inter,sans-serif;color:var(--mut);background:none;border:0;padding:0;min-height:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.res tr.srow{cursor:pointer}.res tr.srow td.nb{position:relative;padding-right:26px}.res tr.srow td.nb::after{content:'⌄';position:absolute;right:6px;top:10px;color:var(--mut);font-size:18px;line-height:1;transition:transform .15s}.res tr.srow[aria-expanded=true] td.nb::after{transform:rotate(180deg)}.res tr.srow[aria-expanded=true] td{border-bottom-color:transparent}
+.res tr.srow{cursor:pointer}.res tr.srow td.nb{position:relative;padding-right:26px}.res tr.srow td.nb::after{content:'';position:absolute;right:10px;top:16px;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s}.res tr.srow[aria-expanded=true] td.nb::after{transform:translateY(4px) rotate(-135deg)}.res tr.srow[aria-expanded=true] td{border-bottom-color:transparent}
 .res tr.sdet td{background:var(--bg);padding:12px}.sdh{display:flex;align-items:center;gap:4px;margin-bottom:2px}.sdw{font:700 20px Rubik,sans-serif}
 .res .spk.sspk{position:static;flex:none;width:40px;height:40px}.sdet .forms div{background:var(--card)}.sdet .note{max-width:none}
 .res .rn{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
@@ -4629,7 +4629,9 @@ loadTheme(start);
 $('sDesc').textContent=`Find any of the ${ALL.length.toLocaleString('en')} words in all ${Object.keys(THEMES).length} themes`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fold=s=>s.toLowerCase().replace(/æ/g,'ae').replace(/[øö]/g,'o').replace(/[åä]/g,'a').replace(/[éèê]/g,'e').replace(/[’']/g,"'");
-const hi=(s,q)=>{const i=s.toLowerCase().indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(let j=0;j<x.length;j++)m.push(k)});
+  const fq=fold(q),i=f.indexOf(fq);if(i<0||!fq)return esc(s);const a=m[i],b=m[i+fq.length-1]+1;
+  return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))};
 function show(v){
   const s=v==='search';
   [['flash','vFlash','navF'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
