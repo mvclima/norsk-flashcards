@@ -69,6 +69,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
 .spk{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent}
 .spk svg{width:24px;height:24px;fill:var(--mut)}
+.cmini .clk{width:min(150px,40vw);height:auto;margin-bottom:8px}
 .lsb{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0}
 .lsb .lsplay{width:88px;height:88px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);border-color:var(--red)}.lsb .lsplay svg{width:42px;height:42px;fill:#fff}
 .lsb .lsslow{min-height:40px;padding:0 14px;font-weight:600}.lsnote{color:var(--mut);font-size:14px;max-width:34ch;text-align:center}
@@ -331,7 +332,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>What time is it? Say it in Norwegian, then flip to check.</p>
 </div></header>
 <main class="band">
-<div class="bar"><div id="cMode" role="group" aria-label="Clock type"><button type="button" data-m="analog">Analog</button><button type="button" data-m="digital">Digital</button></div><button id="cReset">Reset progress</button></div>
+<div class="bar"><div id="cMode" role="group" aria-label="Clock type"><button type="button" data-m="analog">Analog</button><button type="button" data-m="digital">Digital</button><button type="button" data-m="listen">🔊 Listen</button></div><button id="cReset">Reset progress</button></div>
 <div id="cStage"></div>
 <div class="prog"><span id="cTxt"></span><span id="cScore"></span></div>
 </main>
@@ -497,7 +498,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2 id="h-clock">Clock</h2>
 <p>Practise telling the time in Norwegian. The card shows a random time; say it out loud, then flip to see how Norwegians say it, for example <i>04:30</i> → <i>Klokka er halv fem.</i></p>
 <ul>
-<li>Choose <b>Analog</b> (a clock face with hands) or <b>Digital</b> (like 16:30). The app remembers your choice.</li>
+<li>Choose <b>Analog</b> (a clock face with hands), <b>Digital</b> (like 16:30) or <b>🔊 Listen</b>: you hear the time (tap the big speaker to hear it again, or <b>🐢 Slower</b>), say what time it is, and flip to see the clock and the sentence. The app remembers your choice.</li>
 <li>Times go in steps of five minutes. Norwegians use the 12-hour clock when speaking, so 16:30 is also <i>halv fem</i>.</li>
 <li>Remember: <i>halv fem</i> is half <b>to</b> five (4:30), and from :20 to :40 you count from the half hour: <i>ti på halv fem</i> = 4:20, <i>fem over halv fem</i> = 4:35.</li>
 <li>There is no end: a new time comes after each answer. The score shows how many you got right. <b>Reset progress</b> clears it.</li>
@@ -5092,7 +5093,7 @@ goalUI();
 dailyUI();
 /* ---- clock trainer ---- */
 let cReady=false,cHist=[],cI=0,cOk=0,cN=0,cMode='analog';
-try{const s=JSON.parse(localStorage.getItem('kjp-clock')||'{}');cOk=+s.ok||0;cN=+s.n||0;if(s.mode==='digital')cMode='digital'}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('kjp-clock')||'{}');cOk=+s.ok||0;cN=+s.n||0;if(s.mode==='digital'||s.mode==='listen')cMode=s.mode}catch(e){}
 const cSave=()=>{try{localStorage.setItem('kjp-clock',JSON.stringify({ok:cOk,n:cN,mode:cMode}))}catch(e){}};
 const C_H=['tolv','ett','to','tre','fire','fem','seks','sju','åtte','ni','ti','elleve','tolv'];
 function cSay(h,m){const a=C_H[h%12||12],b=C_H[(h+1)%12||12];
@@ -5108,15 +5109,17 @@ function cStart(){cHist=[cNew()];cI=0;cRender()}
 function cProg(){$('cTxt').textContent='';$('cScore').textContent=cN?`Right ${cOk} of ${cN}`:''}
 function cModeUI(){document.querySelectorAll('#cMode button').forEach(b=>{const on=b.dataset.m===cMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x.h)}:${c2(x.m)}`;
-  const front=cMode==='analog'?cSVG(x.h,x.m):`<div class="digi" aria-label="${dig}">${dig}</div>`;
+  const ls=cMode==='listen';
+  const front=ls?`<div class="lsb"><button class="lsplay" id="cL" aria-label="Play the time">${spkSVG}</button><button class="lsslow" id="cSlow" aria-label="Play slowly">🐢 Slower</button></div>`:cMode==='analog'?cSVG(x.h,x.m):`<div class="digi" aria-label="${dig}">${dig}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="cCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${cMode==='analog'?'analog':'digital'}</span>${front}<span class="hint">What time is it? Tap to flip</span></div>
-  <div class="face back"><span class="num">${dig}</span><button class="spk" id="cSpk" aria-label="Hear pronunciation">${spkSVG}</button><div class="say">${ph}</div></div>
+  <div class="face"><span class="num">${cMode}</span>${front}<span class="hint">${ls?'Listen: what time is it? Tap to flip':'What time is it? Tap to flip'}</span></div>
+  <div class="face back"><span class="num">${dig}</span><button class="spk" id="cSpk" aria-label="Hear pronunciation">${spkSVG}</button>${ls?`<div class="cmini">${cSVG(x.h,x.m)}</div>`:''}<div class="say">${ph}</div></div>
   </div></div>
   <div class="ans"><button class="no" id="cNo">Didn’t know</button><button class="yes" id="cYes">Knew it!</button><button id="cBack" ${cI===0?'disabled':''}>← Back</button></div>`;
   const c=$('cCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk'))flip()};c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   $('cSpk').onclick=e=>{e.stopPropagation();say(ph)};
+  if(ls){$('cL').onclick=e=>{e.stopPropagation();say(ph)};$('cSlow').onclick=e=>{e.stopPropagation();say(ph,.55)};if(!$('vClock').hidden)setTimeout(()=>say(ph),250)}
   const ans=ok=>{if(x.a===null){cN++;if(ok)cOk++;tick()}else if(x.a!==ok){cOk+=ok?1:-1}x.a=ok;cSave();cI++;if(cI>=cHist.length)cHist.push(cNew());if(cHist.length>50){cHist.shift();cI--}cRender()};
   $('cYes').onclick=()=>ans(true);$('cNo').onclick=()=>ans(false);
   $('cBack').onclick=()=>{if(cI>0){cI--;cRender()}};cProg()}

@@ -21,7 +21,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 | **Write** | In Flashcards and Sentences, switch from *Tap* to *Write* and type the answer. It is checked as right, almost (one or two letters, a missing special letter or article, one word in a sentence, with the difference marked) or wrong. Nouns need their article, and a wrong gender counts as wrong; *æ ø å* buttons included. |
 | **Verbs** | Practise the present, past, perfect and imperative of 500+ verbs. Filter by strong verbs (vowel change). |
 | **Gender** | Choose *en*, *ei* or *et* for 1,600+ nouns. Follows the Bokmål rule that *ei* words also accept *en*. |
-| **Clock** | Tell the time in Norwegian: a random time on an analog or digital clock, flip to see e.g. *Klokka er halv fem*. |
+| **Clock** | Tell the time in Norwegian: a random time on an analog or digital clock, or spoken (🔊 Listen), flip to see e.g. *Klokka er halv fem*. |
 | **Numbers** | Numbers 0–100, cardinal (*tjueen*) or ordinal (*tjueførste*): see the number, flip to see it written out. |
 | **Search** | Find any word in Norwegian or English, also by part of a word and without special letters (*vaeske* finds *væske*), with the matching text highlighted. Filters for one theme or one kind of word, and a ⚙ menu to also search the notes and every form of a word (*bøker* finds *bok*, *skrev* finds *å skrive*), highlighting the match in the note. Tap a result to see all its forms in boxes, the note and a 🔊 button. |
 | **Progress** | Words known, reviews due, learning vs. mastered, daily goal, streak, Gender, Verbs, sentences known per level (A1 · A2 · B1) and progress per theme. |
