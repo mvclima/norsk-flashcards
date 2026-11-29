@@ -552,8 +552,8 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Words known</b>: words you marked <b>Knew it!</b> in Flashcards.</li>
 <li><b>Due for review today</b>, with a <b>Review now</b> button. When nothing is due, it shows when the next review is and how many words it has.</li>
 <li><b>Learning / mastered</b>: see <a href="#h-review">Review</a> above.</li>
-<li><b>Right in Gender</b> and <b>verb forms known</b>.</li>
 <li><b>Sentences known</b>, with how many you know at each level (A1 · A2 · B1).</li>
+<li><b>Verb forms known</b> and <b>right in Gender</b>.</li>
 <li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between <b>All time</b> and the last <b>7 days</b>, and tap a skill to see it per page. Counting started with this version, so older answers are not included.</li>
 <li><b>By theme</b>: progress in each theme. Tap a theme to open it.</li>
 </ul>
@@ -4999,12 +4999,12 @@ function oRender(){
   $('oTiles').innerHTML=`<div class="tile" id="oDaily"></div><div class="tile" id="oSkills"></div><div class="tile"><div class="big">${tot.toLocaleString('en')}</div><div class="lab">words known of ${ALL.length.toLocaleString('en')} (${Math.round(pct)}%)</div><div class="track"><i style="width:${pct}%"></i></div></div>
   <div class="tile"><div class="big">${due.toLocaleString('en')}</div><div class="lab">due for review today</div>${due?'<button id="oRev" class="yes" style="margin-top:10px;width:100%">Review now</button>':nextRev()}</div>
   <div class="tile"><div class="big">${learn.toLocaleString('en')} <span style="font-size:20px;color:var(--mut)">/ ${mast.toLocaleString('en')}</span></div><div class="lab">learning / mastered</div><a class="q" href="#h-review">What’s the difference?</a></div>
-  <div class="tile"><div class="big">${gTot.t?Math.round(gTot.r/gTot.t*100)+'%':'–'}</div><div class="lab">right in Gender${gTot.t?` (${gTot.t.toLocaleString('en')} answers)`:''}</div></div>`;
+  <div class="tile" id="oGen"><div class="big">${gTot.t?Math.round(gTot.r/gTot.t*100)+'%':'–'}</div><div class="lab">right in Gender${gTot.t?` (${gTot.t.toLocaleString('en')} answers)`:''}</div></div>`;
   oDaily();
-  {const k=VB.filter(x=>vbKnown.has(x.id)).length;$('oTiles').insertAdjacentHTML('beforeend',`<div class="tile"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${VB.length}</span></div><div class="lab">verb forms known</div><div class="track"><i style="width:${k/VB.length*100}%"></i></div></div>`)}
+  {const k=VB.filter(x=>vbKnown.has(x.id)).length;$('oTiles').insertAdjacentHTML('beforeend',`<div class="tile" id="oVb"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${VB.length}</span></div><div class="lab">verb forms known</div><div class="track"><i style="width:${k/VB.length*100}%"></i></div></div>`)}
   {const k=SE.filter(x=>seKnown.has(x.id)).length,lv=LVS.map(l=>{const a=SE.filter(x=>x.lv===l);return `${l} ${a.filter(x=>seKnown.has(x.id)).length}/${a.length}`}).join(' · ');
-   $('oTiles').insertAdjacentHTML('beforeend',`<div class="tile"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${SE.length}</span></div><div class="lab">sentences known</div><div class="track"><i style="width:${SE.length?k/SE.length*100:0}%"></i></div><div class="lab" style="margin-top:8px">${lv}</div><a class="q" href="#sentences">Practise sentences</a></div>`)}
-  oSkills();
+   $('oTiles').insertAdjacentHTML('beforeend',`<div class="tile" id="oSe"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${SE.length}</span></div><div class="lab">sentences known</div><div class="track"><i style="width:${SE.length?k/SE.length*100:0}%"></i></div><div class="lab" style="margin-top:8px">${lv}</div><a class="q" href="#sentences">Practise sentences</a></div>`)}
+  oSkills();$('oTiles').append($('oSe'),$('oVb'),$('oGen'));
   if($('oRev'))$('oRev').onclick=()=>{$('theme').value='due';loadTheme('due');location.hash='flashcards'};
 }
 $('oList').onclick=e=>{const r=e.target.closest('tr.row');if(!r)return;$('theme').value=r.dataset.k;loadTheme(r.dataset.k);location.hash='flashcards'};
