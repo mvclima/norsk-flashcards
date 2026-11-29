@@ -261,7 +261,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <nav class="side" id="side" aria-label="Main menu">
 <div class="brand">Norsk Flashcards</div>
 <div class="today" id="today"></div>
-<a href="#flashcards" id="navF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h11V7H4zm15-4a2 2 0 0 1 2 2v12h-2V5H7V3h12z"/></svg>Flashcards</a>
+<a href="#flashcards" id="navF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h11V7H4zm15-4a2 2 0 0 1 2 2v12h-2V5H7V3h12z"/></svg>Vocabulary</a>
 <a href="#sentences" id="navE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h2v2l2.5-2H20V5H4zm2 2h12v2H6zm0 4h8v2H6z"/></svg>Sentences</a>
 <a href="#verbs" id="navV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm13-12l4 2-4 2z"/></svg>Verbs</a>
 <a href="#gender" id="navG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v14H3V5zm6.5 0h5v14h-5V5zM16 5h5v14h-5V5zM4.5 6.5v11h2v-11h-2zm6.5 0v11h2v-11h-2zm6.5 0v11h2v-11h-2z"/></svg>Gender</a>
@@ -387,7 +387,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <main class="band">
 <div class="tiles" id="oTiles"></div>
 <h2 class="sec">By theme</h2>
-<p style="color:var(--mut);font-size:14px;margin:-4px 0 12px">A word counts as known when you marked it “Knew it!” in Flashcards. Tap a theme to open it.</p>
+<p style="color:var(--mut);font-size:14px;margin:-4px 0 12px">A word counts as known when you marked it “Knew it!” in Vocabulary. Tap a theme to open it.</p>
 <table class="ov"><tbody id="oList"></tbody></table>
 </main>
 </div>
@@ -407,7 +407,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </section>
 <section class="setCard">
 <h2>Daily goal</h2>
-<p>How many cards you want to answer each day. Every answer in Flashcards, Verbs, Gender, Clock and Numbers counts.</p>
+<p>How many cards you want to answer each day. Every answer in Vocabulary, Verbs, Gender, Clock and Numbers counts.</p>
 <div class="seg" role="group" aria-label="Daily goal" id="setGoal">
 <button type="button" data-g="10">10</button><button type="button" data-g="20">20</button><button type="button" data-g="30">30</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button>
 </div>
@@ -437,10 +437,10 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-flash">Flashcards</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
 
-<h2 id="h-flash">Flashcards</h2>
+<h2 id="h-flash">Vocabulary</h2>
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
 <ul>
 <li>The first list chooses the direction: <b>Norsk → English</b> or <b>English → Norsk</b> decides which side you see first. <b>🔊 Listen → Norsk</b> is the listening mode: you only hear the word (with its article), tap the big speaker to hear it again or <b>🐢 Slower</b>, then say or type it.</li>
@@ -462,7 +462,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-review">Review (spaced repetition)</h2>
-<p>Every time you answer a card in Flashcards, the app schedules it for review. Words you know come back less and less often; words you miss come back soon. This is the best way to keep words in long-term memory.</p>
+<p>Every time you answer a card in Vocabulary, the app schedules it for review. Words you know come back less and less often; words you miss come back soon. This is the best way to keep words in long-term memory.</p>
 <table><thead><tr><th>Step</th><th>Next review</th><th>Counts as</th></tr></thead><tbody>
 <tr><td>1</td><td>tomorrow</td><td><b>learning</b></td></tr>
 <tr><td>2</td><td>in 3 days</td><td><b>learning</b></td></tr>
@@ -479,17 +479,17 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Flashcards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>. Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>. Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
 <li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back), then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
-<li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Flashcards.</li>
+<li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Vocabulary.</li>
 </ul>
 
 <h2 id="h-write">Write</h2>
-<p>In <b>Flashcards</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
+<p>In <b>Vocabulary</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
@@ -543,13 +543,13 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Use the two lists under the search box to show only one theme or one kind of word.</li>
 <li>Tap a result to open it: you see every form of the word in boxes (like on the card), the note and a 🔊 button to hear it. Tap again to close.</li>
 <li>You can type without special letters: <i>vaeske</i> finds <i>væske</i>, <i>o</i> finds <i>ø</i>, <i>a</i> finds <i>å</i>, and those letters are highlighted too (<i>lop</i> marks <i>løp</i>).</li>
-<li>Under each result is its theme and group. Tap it to open that card in Flashcards.</li>
+<li>Under each result is its theme and group. Tap it to open that card in Vocabulary.</li>
 </ul>
 
 <h2 id="h-progress">Progress</h2>
 <ul>
 <li><b>Cards today</b>: answers today, your daily goal and your streak.</li>
-<li><b>Words known</b>: words you marked <b>Knew it!</b> in Flashcards.</li>
+<li><b>Words known</b>: words you marked <b>Knew it!</b> in Vocabulary.</li>
 <li><b>Due for review today</b>, with a <b>Review now</b> button. When nothing is due, it shows when the next review is and how many words it has.</li>
 <li><b>Learning / mastered</b>: see <a href="#h-review">Review</a> above.</li>
 <li><b>Sentences known</b>, with how many you know at each level (A1 · A2 · B1).</li>
@@ -560,7 +560,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 
 <h2 id="h-goal">Daily goal and streak</h2>
 <ul>
-<li>Every answer in Flashcards, Verbs, Gender, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
+<li>Every answer in Vocabulary, Verbs, Gender, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
 <li>Choose the goal in <b>Settings</b>: 10, 20, 30, 50 or 100 cards a day. It starts at 20.</li>
 <li>Your <b>streak</b> counts the days in a row on which you reached the goal. If you haven’t reached it yet today, yesterday’s streak still counts until the day is over.</li>
 </ul>
@@ -577,7 +577,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 
 <h2 id="h-voice">Pronunciation</h2>
 <p>Tap the speaker on a card to hear the word. In <b>Settings</b> you can choose the voice and test it.</p>
-<p>The same voice is used by the <b>🔊 Listen</b> modes in Flashcards, Sentences, Verbs, Gender, Clock and Numbers: the card plays by itself, the big speaker plays it again and <b>🐢 Slower</b> plays it slowly. Some browsers only allow sound after your first tap on the page; if the first card stays silent, tap the big speaker.</p>
+<p>The same voice is used by the <b>🔊 Listen</b> modes in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers: the card plays by itself, the big speaker plays it again and <b>🐢 Slower</b> plays it slowly. Some browsers only allow sound after your first tap on the page; if the first card stays silent, tap the big speaker.</p>
 <div class="tip">If no Norwegian voice is listed, install one on your device. <b>Android:</b> Settings → Text-to-speech → Google → Install voice data → Norwegian. <b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices → Norwegian. <b>Windows:</b> Settings → Time &amp; language → Speech → Add voices → Norsk.</div>
 
 <h2 id="h-keys">Keyboard shortcuts</h2>
@@ -595,13 +595,13 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Appearance</b>: <b>Automatic</b> follows your device’s light or dark mode; <b>Light</b> or <b>Dark</b> keeps it fixed.</li>
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
-<li><b>Reset progress</b>: deletes everything saved (progress, reviews, skills, goal, streak and settings), after you confirm. The app starts again as for a new user. The <b>Reset progress</b> buttons in Flashcards, Sentences, Verbs, Gender, Clock and Numbers only clear that page.</li>
+<li><b>Reset progress</b>: deletes everything saved (progress, reviews, skills, goal, streak and settings), after you confirm. The app starts again as for a new user. The <b>Reset progress</b> buttons in Vocabulary, Sentences, Verbs, Gender, Clock and Numbers only clear that page.</li>
 </ul>
 
 <h2 id="h-reset">Reset progress</h2>
 <p>Each page has its own <b>Reset progress</b> button that clears only that page; the one in Settings clears everything.</p>
 <table><thead><tr><th>Where</th><th>What it deletes</th></tr></thead><tbody>
-<tr><td><b>Flashcards</b></td><td>The words you knew and missed in the <b>open theme</b> only. The theme starts again from the first card.</td></tr>
+<tr><td><b>Vocabulary</b></td><td>The words you knew and missed in the <b>open theme</b> only. The theme starts again from the first card.</td></tr>
 <tr><td><b>Sentences</b></td><td>The sentences you knew and missed. A new round starts.</td></tr>
 <tr><td><b>Verbs</b></td><td>The verbs you knew and missed. The verb deck starts again.</td></tr>
 <tr><td><b>Gender</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
@@ -4603,7 +4603,7 @@ function loadVirtual(id){
   $('tName').textContent=tn(id);
   $('tDesc').textContent=id==='mix'?`${W.length.toLocaleString('en')} words · every theme, shuffled`:(W.length?`${W.length} words due today · spaced repetition`:'No words are due today');
   $('allOpt').textContent=`All ${W.length.toLocaleString('en')}`;
-  document.title='Flashcards: '+tn(id);
+  document.title='Vocabulary: '+tn(id);
   try{localStorage.setItem('kjp-theme',id)}catch(e){}
   $('fullList').hidden=true;$('reset').hidden=true;$('shuf').hidden=false;
   list();if(id==='due'||!restorePos()){$('filt').value='all';build(true)}
@@ -4627,7 +4627,7 @@ function loadTheme(id){
   $('tName').textContent=tn(id);
   $('tDesc').textContent=`${W.length} words · ${t.desc}`;
   $('allOpt').textContent=`All ${W.length}`;
-  document.title='Flashcards: '+tn(id);
+  document.title='Vocabulary: '+tn(id);
   try{localStorage.setItem('kjp-theme',id)}catch(e){}
   list();if(!restorePos()){$('filt').value='all';build(false)}
 }
@@ -4768,8 +4768,8 @@ function render(){
   c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};if(!$('vFlash').hidden)setTimeout(()=>say(full(w)),250)}
   ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
-  $('bYes').onclick=()=>{skRec('Flashcards',FMODE==='write',dir==='ls',true);known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
-  $('bNo').onclick=()=>{skRec('Flashcards',FMODE==='write',dir==='ls',false);missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
+  $('bYes').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',true);known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
+  $('bNo').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',false);missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
   if(FMODE==='write'&&!noTTS)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
   prog();
@@ -4827,7 +4827,7 @@ const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(l
 function show(v){
   const s=v==='search';
   [['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
-  document.title={search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Flashcards: '+tn($('theme').value);
+  document.title={search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
   if(v==='clock'&&!cReady){cReady=true;cStart()}
   if(v==='numbers'&&!nReady){nReady=true;nStart()}
@@ -4843,7 +4843,7 @@ document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.cla
 document.querySelectorAll('header .top').forEach(t=>t.insertAdjacentHTML('beforeend','<div class="lang" role="group" aria-label="Language of theme and group names"><button type="button" data-l="no" title="Norsk">NO</button><button type="button" data-l="en" title="English">EN</button></div>'));
 function langUI(){document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('tLab').textContent=LANG==='en'?'Theme':'Tema';$('theme').setAttribute('aria-label',LANG==='en'?'Theme':'Tema')}
 function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang',l)}catch(e){}langUI();fillThemes();
-  $('tName').textContent=tn(curK);if(VIRT){W.forEach(w=>w.n=tn(w.k));[...$('filt').options].forEach(o=>{if(/^t:/.test(o.value))o.textContent='Only '+tn(o.value.slice(2))});render()}if(!$('vFlash').hidden)document.title='Flashcards: '+tn(curK);
+  $('tName').textContent=tn(curK);if(VIRT){W.forEach(w=>w.n=tn(w.k));[...$('filt').options].forEach(o=>{if(/^t:/.test(o.value))o.textContent='Only '+tn(o.value.slice(2))});render()}if(!$('vFlash').hidden)document.title='Vocabulary: '+tn(curK);
   [...$('filt').options].forEach(o=>{if(/^c\d+$/.test(o.value))o.textContent='Only '+gn(catList[+o.value.slice(1)])});list();
   sFiltUI();if($('sQ').value.trim()&&!$('sTable').hidden)search();
   if(!$('vStats').hidden)oRender();
@@ -4984,7 +4984,7 @@ document.addEventListener('keydown',e=>{
 });
 /* ---- progress overview ---- */
 function themeKnown(k){const t=THEMES[k];let s;try{s=JSON.parse(localStorage.getItem(t.key)||'{}')}catch(e){s={}}return new Set((s.k||[]).map(x=>k+'|'+x))}
-function nextRev(){const t=today(),fut=Object.values(SRS).map(c=>c[1]).filter(d=>d>t);if(!fut.length)return'<div class="lab" style="margin-top:8px">Answer some cards in Flashcards to start your reviews.</div>';
+function nextRev(){const t=today(),fut=Object.values(SRS).map(c=>c[1]).filter(d=>d>t);if(!fut.length)return'<div class="lab" style="margin-top:8px">Answer some cards in Vocabulary to start your reviews.</div>';
   const d=Math.min(...fut),n=fut.filter(x=>x===d).length,dd=d-t;return `<div class="lab" style="margin-top:8px">Next review: <b>${dd===1?'tomorrow':`in ${dd} days`}</b> (${n.toLocaleString('en')} word${n===1?'':'s'})</div>`}
 function oRender(){
   const t=today(),v=Object.values(SRS),due=v.filter(c=>c[1]<=t).length,mast=v.filter(c=>c[0]>=5).length,learn=v.length-mast;
@@ -5165,7 +5165,7 @@ function dailyUI(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
   if(!$('vStats').hidden&&$('oDaily'))oDaily()}
 let skSpan='all',skOpen='';
 function oSkills(){const el=$('oSkills');if(!el)return;const cut=skSpan==='7'?dayKey(6):'';
-  const tot={r:{},w:{},l:{}};Object.keys(SK).forEach(d=>{if(cut&&d<cut)return;['r','w','l'].forEach(k=>{const s=SK[d][k];if(!s)return;Object.keys(s).forEach(pg=>{const c=tot[k][pg]||(tot[k][pg]=[0,0]);c[0]+=s[pg][0];c[1]+=s[pg][1]})})});
+  const tot={r:{},w:{},l:{}};Object.keys(SK).forEach(d=>{if(cut&&d<cut)return;['r','w','l'].forEach(k=>{const s=SK[d][k];if(!s)return;Object.keys(s).forEach(pg0=>{const pg=pg0==='Flashcards'?'Vocabulary':pg0,c=tot[k][pg]||(tot[k][pg]=[0,0]);c[0]+=s[pg0][0];c[1]+=s[pg0][1]})})});
   const L={r:['👁','Reading'],w:['✍️','Writing'],l:['🔊','Listening']};
   const rows=['r','w','l'].map(k=>{const ps=Object.entries(tot[k]),ok=ps.reduce((a,[,c])=>a+c[0],0),n=ps.reduce((a,[,c])=>a+c[1],0),pc=n?Math.round(ok/n*100):0;
     return `<button type="button" class="skrow" data-k="${k}" aria-expanded="${skOpen===k}"><span class="skn">${L[k][0]} ${L[k][1]}</span><span class="track"><i style="width:${pc}%"></i></span><span class="skp">${n?pc+'%':'–'}</span><span class="skc">${n.toLocaleString('en')} answer${n===1?'':'s'}</span></button>`+
