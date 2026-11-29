@@ -4875,7 +4875,7 @@ function aForms(w){if(w.g!=='adj')return null;const p=String(w.note||'').split('
     return{f,rest:[...p.slice(0,i),...extra,...p.slice(i+3)].join(' · ')}}
   const j=p.indexOf('never changes');if(j>=0)return nc(j);return null}
 const POSS={min:['min','mi','mitt','mine'],din:['din','di','ditt','dine'],sin:['sin','si','sitt','sine'],'vår':['vår','vår','vårt','våre'],hans:['hans','hans','hans','hans'],hennes:['hennes','hennes','hennes','hennes'],deres:['deres','deres','deres','deres']};
-function posForms(w){if(!w.pid||!w.pid.startsWith('pronomen|')||!POSS[w.nb])return null;return{f:POSS[w.nb],rest:String(w.note||'').replace(/^never changes · /,'')}}
+function posForms(w){if(!POSS[w.nb]||(w.k||String(w.pid||'').split('|')[0])!=='pronomen')return null;return{f:POSS[w.nb],rest:String(w.note||'').replace(/^never changes · /,'')}}
 function plForms(w){if(w.g!=='pl'||/ /.test(w.nb))return null;const nb=w.nb;const dp=/ende$/.test(nb)?'de '+nb:/er$/.test(nb)?nb.slice(0,-1)+'ne':/r$/.test(nb)?nb+'ne':nb+'ene';return[nb,dp]}
 function noteHTML(w){const po=posForms(w);if(po)return `<div class="forms sm">${po.f.map((f,k)=>`<div><small>${['en','ei','et','plural'][k]}</small><b>${f}</b></div>`).join('')}</div>`+(po.rest?`<div class="note">${po.rest}</div>`:'');const pf=plForms(w);if(pf)return `<div class="forms sm two">${pf.map((f,k)=>`<div><small>${['plural','def. plural'][k]}</small><b>${f}</b></div>`).join('')}</div>`+(w.note?`<div class="note">${w.note}</div>`:'');
   const nf=nForms(w);if(nf){const L=['indefinite','definite','plural','def. plural'];const long=nf.f.some(x=>x.length>13);
@@ -4954,7 +4954,7 @@ function loadTheme(id){
   if(VT[id])return loadVirtual(id);
   VIRT=null;$('fullList').hidden=false;
   const t=THEMES[id];tKey=t.key;curK=id;
-  if(t.groups){let n=0;W=[];t.groups.forEach(([cat,ws])=>ws.forEach(([g,nb,pt,note])=>W.push({n:++n,g,nb,pt,note,cat})))}
+  if(t.groups){let n=0;W=[];t.groups.forEach(([cat,ws])=>ws.forEach(([g,nb,pt,note])=>W.push({n:++n,k:id,g,nb,pt,note,cat})))}
   else W=t.words.map(([n,g,nb,pt,note,sw])=>({n,g,nb,pt,note,sw}));
   const cats=t.groups?t.groups.map(c=>c[0]):[];
   const gs=Object.keys(gName).filter(g=>W.some(w=>w.g===g));
