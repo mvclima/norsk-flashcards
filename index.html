@@ -332,7 +332,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>What time is it? Say it in Norwegian, then flip to check.</p>
 </div></header>
 <main class="band">
-<div class="bar"><div id="cMode" role="group" aria-label="Clock type"><button type="button" data-m="analog">Analog</button><button type="button" data-m="digital">Digital</button><button type="button" data-m="listen">🔊 Listen</button></div><button id="cReset">Reset progress</button></div>
+<div class="bar"><div id="cMode" role="group" aria-label="Clock type"><button type="button" data-m="analog">Analog</button><button type="button" data-m="digital">Digital</button><button type="button" data-m="listen">🔊 Listen</button></div><div id="cWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="cReset">Reset progress</button></div>
 <div id="cStage"></div>
 <div class="prog"><span id="cTxt"></span><span id="cScore"></span></div>
 </main>
@@ -471,7 +471,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-write">Write</h2>
-<p>In <b>Flashcards</b> and <b>Sentences</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
+<p>In <b>Flashcards</b>, <b>Sentences</b> and <b>Clock</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
@@ -499,6 +499,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Practise telling the time in Norwegian. The card shows a random time; say it out loud, then flip to see how Norwegians say it, for example <i>04:30</i> → <i>Klokka er halv fem.</i></p>
 <ul>
 <li>Choose <b>Analog</b> (a clock face with hands), <b>Digital</b> (like 16:30) or <b>🔊 Listen</b>: you hear the time (tap the big speaker to hear it again, or <b>🐢 Slower</b>), say what time it is, and flip to see the clock and the sentence. The app remembers your choice.</li>
+<li>With <b>Write</b> you type the time instead of saying it: <i>ti på elleve</i> or the whole sentence <i>Klokka er ti på elleve</i> are both right. It is checked like in <a href="#h-write">Write</a>.</li>
 <li>Times go in steps of five minutes. Norwegians use the 12-hour clock when speaking, so 16:30 is also <i>halv fem</i>.</li>
 <li>Remember: <i>halv fem</i> is half <b>to</b> five (4:30), and from :20 to :40 you count from the half hour: <i>ti på halv fem</i> = 4:20, <i>fem over halv fem</i> = 4:35.</li>
 <li>There is no end: a new time comes after each answer. The score shows how many you got right. <b>Reset progress</b> clears it.</li>
@@ -5092,9 +5093,9 @@ $('setGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;DAILY.g
 goalUI();
 dailyUI();
 /* ---- clock trainer ---- */
-let cReady=false,cHist=[],cI=0,cOk=0,cN=0,cMode='analog';
-try{const s=JSON.parse(localStorage.getItem('kjp-clock')||'{}');cOk=+s.ok||0;cN=+s.n||0;if(s.mode==='digital'||s.mode==='listen')cMode=s.mode}catch(e){}
-const cSave=()=>{try{localStorage.setItem('kjp-clock',JSON.stringify({ok:cOk,n:cN,mode:cMode}))}catch(e){}};
+let cReady=false,cHist=[],cI=0,cOk=0,cN=0,cMode='analog',cW='tap';
+try{const s=JSON.parse(localStorage.getItem('kjp-clock')||'{}');cOk=+s.ok||0;cN=+s.n||0;if(s.mode==='digital'||s.mode==='listen')cMode=s.mode;if(s.w==='write')cW='write'}catch(e){}
+const cSave=()=>{try{localStorage.setItem('kjp-clock',JSON.stringify({ok:cOk,n:cN,mode:cMode,w:cW}))}catch(e){}};
 const C_H=['tolv','ett','to','tre','fire','fem','seks','sju','åtte','ni','ti','elleve','tolv'];
 function cSay(h,m){const a=C_H[h%12||12],b=C_H[(h+1)%12||12];
   const t={0:a,5:'fem over '+a,10:'ti over '+a,15:'kvart over '+a,20:'ti på halv '+b,25:'fem på halv '+b,30:'halv '+b,35:'fem over halv '+b,40:'ti over halv '+b,45:'kvart på '+b,50:'ti på '+b,55:'fem på '+b}[m];
@@ -5112,7 +5113,7 @@ function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x
   const ls=cMode==='listen';
   const front=ls?`<div class="lsb"><button class="lsplay" id="cL" aria-label="Play the time">${spkSVG}</button><button class="lsslow" id="cSlow" aria-label="Play slowly">🐢 Slower</button></div>`:cMode==='analog'?cSVG(x.h,x.m):`<div class="digi" aria-label="${dig}">${dig}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="cCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${cMode}</span>${front}<span class="hint">${ls?'Listen: what time is it? Tap to flip':'What time is it? Tap to flip'}</span></div>
+  <div class="face"><span class="num">${cMode}</span>${front}<span class="hint">${cW==='write'?(ls?'Listen and type the time in Norwegian':'Type the time in Norwegian below'):ls?'Listen: what time is it? Tap to flip':'What time is it? Tap to flip'}</span></div>
   <div class="face back"><span class="num">${dig}</span><button class="spk" id="cSpk" aria-label="Hear pronunciation">${spkSVG}</button>${ls?`<div class="cmini">${cSVG(x.h,x.m)}</div>`:''}<div class="say">${ph}</div></div>
   </div></div>
   <div class="ans"><button class="no" id="cNo">Didn’t know</button><button class="yes" id="cYes">Knew it!</button><button id="cBack" ${cI===0?'disabled':''}>← Back</button></div>`;
@@ -5122,9 +5123,12 @@ function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x
   if(ls){$('cL').onclick=e=>{e.stopPropagation();say(ph)};$('cSlow').onclick=e=>{e.stopPropagation();say(ph,.55)};if(!$('vClock').hidden)setTimeout(()=>say(ph),250)}
   const ans=ok=>{if(x.a===null){cN++;if(ok)cOk++;tick()}else if(x.a!==ok){cOk+=ok?1:-1}x.a=ok;cSave();cI++;if(cI>=cHist.length)cHist.push(cNew());if(cHist.length>50){cHist.shift();cI--}cRender()};
   $('cYes').onclick=()=>ans(true);$('cNo').onclick=()=>ans(false);
-  $('cBack').onclick=()=>{if(cI>0){cI--;cRender()}};cProg()}
+  $('cBack').onclick=()=>{if(cI>0){cI--;cRender()}};
+  if(cW==='write'){const core=ph.replace(/^Klokka er /,'').replace(/\.$/,'');wMount({stage:st,lang:'no',sentence:true,answers:[{t:ph.replace(/\.$/,''),opt:[ph,core,'klokken er '+core,'klokka er '+core]}],flip:()=>{if(!fl)flip()}})}
+  cProg()}
 $('cMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===cMode)return;cMode=b.dataset.m;cSave();cModeUI();if(cReady)cRender()};
 $('cReset').onclick=()=>{cOk=0;cN=0;cSave();cStart()};
+wModeUI('cWmode',cW);$('cWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;cW=b.dataset.m;cSave();wModeUI('cWmode',cW);if(cReady)cRender()};
 cModeUI();
 document.addEventListener('keydown',e=>{
   if($('vClock').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
