@@ -64,8 +64,6 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .lv-A1{background:var(--et)}.lv-A2{background:var(--en)}.lv-B1{background:var(--adj)}
 .swords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;max-width:560px}
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
-.selist td{vertical-align:top}.selist .lv{font:600 12px Inter;color:#fff;border-radius:99px;padding:2px 8px;white-space:nowrap}
-.selist .st{width:24px;text-align:center;font-weight:700}.selist .ok{color:var(--et)}.selist .ms{color:var(--red)}
 .word .art{font-weight:500;color:var(--mut)}
 .pt{font:700 clamp(28px,7vw,40px)/1.1 Rubik,sans-serif;text-wrap:balance}
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
@@ -295,9 +293,6 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div id="seStage"></div>
 <div class="prog"><span id="seTxt"></span><span id="seKnown"></span></div>
 <div class="track"><i id="seBar" style="width:0"></i></div>
-<section style="margin-top:36px">
-<h2 class="sec">Full list</h2>
-<table class="selist"><tbody id="seList"></tbody></table></section>
 </main>
 </div>
 <div id="vVerbs" hidden>
@@ -454,7 +449,6 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Flashcards.</li>
-<li>The full list under the card shows every sentence with ✓ (knew it) or ✗ (missed).</li>
 </ul>
 
 <h2 id="h-verbs">Verbs</h2>
@@ -1422,6 +1416,7 @@ folk:{name:'Folk',desc:'people and roles',key:'kjp-folk',groups:[
 ['en','fange','prisoner','pl. fanger · ← å fange = to catch']]],
 ['Myth & legend · myter og sagn',[
 ['en','gud','god','Gud (capital G) = God'],
+['et','helvete','hell','≠ himmel = heaven · also a strong swear word: Helvete!'],
 ['ei','gudinne','goddess',''],
 ['en','trollmann','wizard','troll + mann'],
 ['en','kriger','warrior','krig = war'],
@@ -1811,6 +1806,7 @@ skole:{name:'Skole',desc:'school and studying',key:'kjp-skole',groups:[
 land:{name:'Land og språk',desc:'countries and languages',key:'kjp-land',groups:[
 ['Countries · land',[
 ['x','Norge','Norway','norsk · en nordmann'],
+['en','nordmann','Norwegian (person)','pl. nordmenn · ← Norge · norsk = Norwegian (language, adjective)'],
 ['x','Sverige','Sweden','svensk · en svenske'],
 ['x','Danmark','Denmark','dansk · en danske'],
 ['x','Finland','Finland','finsk · en finne'],
@@ -4341,7 +4337,7 @@ const SENTS=[
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
 ['B1','Han burde ha klaget tidligere i stedet for å vente.','He should have complained earlier instead of waiting.',['verb|å burde','verb|å klage','adverb|tidlig','preposisjoner|i stedet for','verb|å vente']],
-['B1','Mange nordmenn tilbringer sommerferien på hytta.','Many Norwegians spend the summer holiday at the cabin.',['adverb|mange','land|Norge','verb|å tilbringe','tid|sommerferie','hjem|hytte']],
+['B1','Mange nordmenn tilbringer sommerferien på hytta.','Many Norwegians spend the summer holiday at the cabin.',['adverb|mange','land|nordmann','verb|å tilbringe','tid|sommerferie','hjem|hytte']],
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
@@ -4391,7 +4387,7 @@ function vbImp(nb){if(IMP_NONE.has(nb))return'';if(IMP_FIX[nb])return IMP_FIX[nb
   return [iv,...rest].join(' ')}
 function vForms(w){const n=String(w.note||'');if(w.g!=='verb')return null;const p=n.split(' · ');if(p.length<3||!/^har /.test(p[2]))return null;return{f:[...p.slice(0,3),vbImp(w.nb)||'—'],rest:p.slice(3).join(' · ')}}
 /* ---- noun forms: generated from rules, plural from the note when given ---- */
-const N_IRR={mann:['mannen','menn','mennene'],sjømann:['sjømannen','sjømenn','sjømennene'],forretningsmann:['forretningsmannen','forretningsmenn','forretningsmennene'],
+const N_IRR={mann:['mannen','menn','mennene'],nordmann:['nordmannen','nordmenn','nordmennene'],sjømann:['sjømannen','sjømenn','sjømennene'],forretningsmann:['forretningsmannen','forretningsmenn','forretningsmennene'],
 mus:['musa','mus','musene'],natt:['natta','netter','nettene'],tre:['treet','trær','trærne'],juletre:['juletreet','juletrær','juletrærne'],kne:['kneet','knær','knærne'],
 håndkle:['håndkleet','håndklær','håndklærne'],tørkle:['tørkleet','tørkler','tørklene'],program:['programmet','programmer','programmene'],depositum:['depositumet','depositumer','depositumene'],
 sentrum:['sentrumet','sentrum','sentrumene'],kilo:['kiloen','kilo','kiloene'],øl:['ølen','øl','ølene'],voksen:['den voksne','voksne','de voksne'],
@@ -4945,8 +4941,7 @@ function seProg(){const n=seDeck.length;
   $('seTxt').textContent=n?(seI<n?`Sentence ${Math.min(seDeck.filter(x=>(seA[x.id]||0)>seB).length+1,n)} of ${n}`:'Round complete'):'';
   $('seKnown').textContent=`Known ${SE.filter(x=>seKnown.has(x.id)).length} of ${SE.length}`;
   $('seBar').style.width=(n?Math.min(seI,n)/n*100:0)+'%'}
-function seList(){$('seList').innerHTML=SE.map(x=>`<tr><td class="st">${seKnown.has(x.id)?'<span class="ok">✓</span>':seMissed.has(x.id)?'<span class="ms">✗</span>':''}</td><td><span class="lv lv-${x.lv}">${x.lv}</span></td><td><b>${esc(x.nb)}</b></td><td>${esc(x.en)}</td></tr>`).join('')}
-function seRender(){seSavePos();seList();const st=$('seStage');
+function seRender(){seSavePos();const st=$('seStage');
   if(!seDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('seFilt').value==='miss'?'You haven’t missed any sentences yet.':'No sentences in this filter.'}</p></div>`;seProg();return}
   if(seI>=seDeck.length){const ok=seDeck.filter(x=>seKnown.has(x.id)).length;
     st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig! Round complete</h2><p>You knew ${ok} of ${seDeck.length}.</p><div class="ans"><button class="yes" id="seAgain">Again</button><button class="no" id="seRev">My misses (${SE.filter(x=>seMissed.has(x.id)).length})</button><button id="seBack2">← Back</button></div></div>`;
