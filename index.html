@@ -364,7 +364,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p id="gDesc">en, ei or et? Pick the article for each noun.</p>
 </div></header>
 <main class="band">
-<div class="bar"><select id="gFilt" aria-label="Which nouns"></select><button id="gReset">Reset progress</button></div>
+<div class="bar"><select id="gFilt" aria-label="Which nouns"></select><button type="button" id="gLsB" aria-pressed="false">🔊 Listen</button><button id="gReset">Reset progress</button></div>
 <div id="gStage"></div>
 <div class="prog"><span id="gTxt"></span><span id="gScore"></span></div>
 <div class="track"><i id="gBar" style="width:0"></i></div>
@@ -501,6 +501,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2 id="h-gender">Gender</h2>
 <p>Choose the article for each noun: <b>en</b>, <b>ei</b> or <b>et</b>. You see the noun and its meaning; tap the article (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>).</p>
 <ul>
+<li><b>🔊 Listen</b> hides the word: you only hear the noun (without its article), choose en, ei or et, and then see the word and its meaning. <b>🐢 Slower</b> plays it slowly.</li>
 <li>In Bokmål every <b>ei</b> word can also be used with <b>en</b>, so <i>en bok</i> is accepted for <i>ei bok</i>. Other accepted forms mentioned in the card’s note also count as right.</li>
 <li>Wrong answers are saved; choose <b>Only my mistakes</b> to practise them. <b>Reset progress</b> clears the score, the mistakes and starts a new round.</li>
 </ul>
@@ -4937,10 +4938,10 @@ function gRender(){gDone=false;gSavePos();const st=$('gStage');
   if(gI>=gDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig!</h2><p>You got ${gOk} of ${gN} right.</p><div class="ans"><button class="yes" id="gAgain">Again</button>${gWrong.size?`<button class="no" id="gMiss">My mistakes (${gWrong.size})</button>`:''}</div></div>`;
     $('gAgain').onclick=gBuild;if($('gMiss'))$('gMiss').onclick=()=>{$('gFilt').value='miss';gBuild()};gProg();return}
   const x=gDeck[gI],w=x.w;
-  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${esc(tn(w.k))}</span><button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div></div>
+  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${esc(tn(w.k))}</span>${gLs?`<div class="lsb"><button class="lsplay" id="gL" aria-label="Play the noun">${spkSVG}</button><button class="lsslow" id="gSlow" aria-label="Play slowly">🐢 Slower</button></div><div class="gpt" id="gHid">Listen: en, ei or et?</div>`:`<button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`}</div>
   <div class="gbtns">${ART.map((a,k)=>`<button class="b-${a}" data-a="${a}" aria-keyshortcuts="${k+1}">${a}</button>`).join('')}</div>
   <div class="gfb" id="gFb" aria-live="polite"></div><button id="gNext" hidden>Next →</button>`;
-  $('gs').onclick=()=>say(w.nb);
+  if(gLs){$('gL').onclick=()=>say(w.nb);$('gSlow').onclick=()=>say(w.nb,.55);if(!$('vGender').hidden)setTimeout(()=>say(w.nb),250)}else $('gs').onclick=()=>say(w.nb);
   st.querySelectorAll('.gbtns button').forEach(b=>b.onclick=()=>gAnswer(b.dataset.a));
   $('gNext').onclick=()=>{gI++;gSkip();gRender()};gProg()}
 function gAnswer(a){if(gDone)return;gDone=true;const x=gDeck[gI],w=x.w,ok=x.alt.has(a);
@@ -4948,7 +4949,11 @@ function gAnswer(a){if(gDone)return;gDone=true;const x=gDeck[gI],w=x.w,ok=x.alt.
   $('gStage').querySelectorAll('.gbtns button').forEach(b=>{b.disabled=true;if(b.dataset.a===w.g)b.classList.add('right');else if(b.dataset.a===a&&!ok)b.classList.add('wrong');else if(b.dataset.a===a&&ok)b.classList.add('right')});
   const extra=a!==w.g&&ok?` · <i>${a} ${esc(w.nb)}</i> is also correct`:(w.g==='ei'&&a===w.g?' · <i>en</i> is also accepted in Bokmål':'');
   $('gFb').innerHTML=(ok?'<span class="ok">Riktig!</span> ':'<span class="bad">Feil.</span> ')+`It’s <b>${w.g} ${esc(w.nb)}</b>${extra}${w.note?`<br><span style="color:var(--mut);font-size:14px">${esc(w.note)}</span>`:''}`;
+  if(gLs&&$('gHid'))$('gHid').outerHTML=`<div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`;
   $('gNext').hidden=false;$('gNext').focus();gProg();posPut('kjp-gender-pos',$('gFilt').value,{d:gDeck.map(x=>x.id),i:gI+1,ok:gOk,n:gN,st:gStreak,b:gB})}
+let gLs=false;try{gLs=localStorage.getItem('kjp-gls')==='1'}catch(e){}
+const gLsUI=()=>{$('gLsB').classList.toggle('on',gLs);$('gLsB').setAttribute('aria-pressed',gLs)};gLsUI();
+$('gLsB').onclick=()=>{gLs=!gLs;try{localStorage.setItem('kjp-gls',gLs?'1':'0')}catch(e){}gLsUI();if(gReady&&!gDone)gRender()};
 $('gFilt').onchange=()=>{const f=$('gFilt').value;if(f==='miss'||!gRestore(f))gBuild()};
 $('gReset').onclick=()=>{gWrong.clear();gTot={r:0,t:0};gOk=0;gN=0;gStreak=0;gSave();posDel('kjp-gender-pos');posDel('kjp-gender-ans');gA={};gBuild()};
 document.addEventListener('keydown',e=>{
