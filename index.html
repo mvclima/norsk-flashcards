@@ -125,6 +125,9 @@ table.res th{text-align:left;font:700 14px Inter,sans-serif;color:var(--mut);pad
 table.res td{width:50%}
 .res mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .res .src{display:block;margin-top:4px;font:500 13px Inter,sans-serif;color:var(--mut);background:none;border:0;padding:0;min-height:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.res tr.srow{cursor:pointer}.res tr.srow td.nb{position:relative;padding-right:26px}.res tr.srow td.nb::after{content:'⌄';position:absolute;right:6px;top:10px;color:var(--mut);font-size:18px;line-height:1;transition:transform .15s}.res tr.srow[aria-expanded=true] td.nb::after{transform:rotate(180deg)}.res tr.srow[aria-expanded=true] td{border-bottom-color:transparent}
+.res tr.sdet td{background:var(--bg);padding:12px}.sdin{display:flex;gap:12px;align-items:flex-start}.sdb{flex:1;min-width:0}.sdw{font:700 20px Rubik,sans-serif}
+.res .spk.sspk{position:static;flex:none;width:44px;height:44px}.sdet .forms div{background:var(--card)}.sdet .note{max-width:none}
 .res .rn{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
 @media(max-width:899px){
 .app{display:block}
@@ -453,6 +456,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li>The gear ⚙ opens the search settings: <b>Search in the notes</b> (<i>stor bokstav</i> finds <i>bokstav</i>) and <b>Search in all forms</b> (<i>bøker</i> finds <i>bok</i>, <i>skrev</i> finds <i>å skrive</i>). Both are off by default; these results come after the direct matches and show where the word was found.</li>
 <li>Use the two lists under the search box to show only one theme or one kind of word.</li>
+<li>Tap a result to open it: you see every form of the word in boxes (like on the card), the note and a 🔊 button to hear it. Tap again to close.</li>
 <li>You can type without special letters: <i>vaeske</i> finds <i>væske</i>, <i>o</i> finds <i>ø</i>, <i>a</i> finds <i>å</i>.</li>
 <li>Under each result is its theme and group. Tap it to open that card in Flashcards.</li>
 </ul>
@@ -4688,10 +4692,11 @@ function search(){
   const MAX=300,shown=res.slice(0,MAX);
   $('sInfo').textContent=res.length?`${res.length} result${res.length>1?'s':''} for “${raw}”`+(res.length>MAX?` · showing the first ${MAX}`:''):`No words found for “${raw}”. Try fewer letters or the other language.`;
   $('sTable').hidden=!res.length;
-  $('sRes').innerHTML=shown.map(([,w,via])=>{
+  sShown=shown.map(x=>x[1]);
+  $('sRes').innerHTML=shown.map(([,w,via],ix)=>{
     const art=ART.includes(w.g)?`<span class="art" style="color:var(--mut)">${w.g} </span>`:'';
     const src=tn(w.k)+(w.cat?' › '+gn(w.cat):'');
-    return `<tr><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${esc(w.note)}</span>`:''}</td></tr>`}).join('');
+    return `<tr class="srow" data-ix="${ix}" aria-expanded="false" tabindex="0"><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${esc(w.note)}</span>`:''}</td></tr>`}).join('');
 }
 $('sForm').onsubmit=e=>{e.preventDefault();search()};
 let sOpt={notes:false,forms:false};try{const o=JSON.parse(localStorage.getItem('kjp-sopts')||'{}');sOpt={notes:!!o.notes,forms:!!o.forms}}catch(e){}
@@ -4709,7 +4714,17 @@ function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w)
   if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
   return w._f=f.filter(x=>x&&x!=='—'&&x!==w.nb)}
 $('sLang').onchange=()=>{if($('sQ').value.trim())search();else{try{localStorage.setItem('kjp-slang',$('sLang').value)}catch(e){}}};
-$('sRes').onclick=e=>{const b=e.target.closest('.src');if(!b)return;
+let sShown=[];
+function sToggle(tr){const nx=tr.nextElementSibling;
+  if(nx&&nx.classList.contains('sdet')){nx.remove();tr.setAttribute('aria-expanded','false');return}
+  const w=sShown[+tr.dataset.ix];if(!w)return;
+  const d=document.createElement('tr');d.className='sdet';
+  const body=noteHTML(w)||'';
+  d.innerHTML=`<td colspan="2"><div class="sdin"><button type="button" class="spk sspk" aria-label="Hear pronunciation">${spkSVG}</button><div class="sdb"><b class="sdw">${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b>${body||'<div class="note">No other forms</div>'}</div></div></td>`;
+  d.querySelector('.sspk').onclick=ev=>{ev.stopPropagation();say(w.nb)};
+  tr.after(d);tr.setAttribute('aria-expanded','true')}
+$('sRes').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('srow')){e.preventDefault();sToggle(e.target)}};
+$('sRes').onclick=e=>{const b=e.target.closest('.src');if(!b){const tr=e.target.closest('tr.srow');if(tr)sToggle(tr);return}
   const k=b.dataset.k,gi=+b.dataset.gi;$('theme').value=k;loadTheme(k);
   if(gi>=0){$('filt').value='c'+gi;build(false)}
   {const x=deck.findIndex(w=>w.nb===b.dataset.nb);if(x>0){i=x;render()}}
