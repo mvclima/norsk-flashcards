@@ -89,6 +89,8 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .opool{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 0}
 .otile{min-height:44px;padding:0 14px;font:600 17px Inter,sans-serif;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
 .oline .otile{background:var(--bg)}
+.vbw label{flex:1 1 calc(50% - 4px);min-width:0;display:flex;flex-direction:column;gap:2px}.vbw label small{color:var(--mut);font-size:12px;padding-left:4px}.vbw input{flex:none;width:100%}
+.vbres{width:100%;border-collapse:collapse;margin:4px 0}.vbres td{padding:4px 6px;vertical-align:top;border:0}.vbres td:first-child{width:26px}.vbres small{display:block;color:var(--mut);font-size:12px}.vbres b{font:600 17px Rubik,sans-serif}
 .wform .wback{min-height:52px;padding:0 14px}.wres .ans{display:flex;flex-wrap:wrap;gap:10px}.wres .ans button{flex:1 1 auto}.wres .ans .wback{flex:0 0 auto}
 .wres .wa{font:600 19px Rubik,sans-serif}.wres .ans{margin-top:12px}
 .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:10px;margin-top:16px}
@@ -327,7 +329,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p id="vbDesc">Remember the forms: present · past · perfect · imperative</p>
 </div></header>
 <main class="band">
-<div class="bar"><select id="vbFilt" aria-label="Which verbs"></select><button id="vbReset">Reset progress</button></div>
+<div class="bar"><select id="vbFilt" aria-label="Which verbs"></select><button type="button" id="vbLsB" aria-pressed="false">🔊 Listen</button><div id="vbWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="vbReset">Reset progress</button></div>
 <div id="vbStage"></div>
 <div class="prog"><span id="vbTxt"></span><span id="vbKnown"></span></div>
 <div class="track"><i id="vbBar" style="width:0"></i></div>
@@ -481,7 +483,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-write">Write</h2>
-<p>In <b>Flashcards</b>, <b>Sentences</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
+<p>In <b>Flashcards</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Clock</b> and <b>Numbers</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
@@ -495,7 +497,9 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul><li>The <b>imperative</b> is the infinitive without the final <i>-e</i>: <i>spise → spis!</i>, <i>komme → kom!</i>. Verbs without <i>-e</i> stay the same (<i>gå!</i>, <i>se!</i>), and after hard clusters the <i>-e</i> stays (<i>sykle!</i>, <i>åpne!</i>). <i>seg</i> becomes <i>deg</i>: <i>sett deg!</i> Verbs that have no imperative, like <i>kunne</i> or <i>synes</i>, show —.</li></ul>
 <ul>
 <li>Filter by all verbs, the ones you missed, <b>strong verbs</b> (they change the vowel in the past, like <i>skrive → skrev</i>), or one group.</li>
-<li>The speaker on the back reads all three forms.</li>
+<li>The speaker on the back reads all the forms.</li>
+<li><b>Write</b> gives you one field per form: type them (<kbd>Enter</kbd> jumps to the next field) and press <b>Check</b>. Each form gets ✅, 🟡 or ❌; <i>har</i> in the perfect is optional. All right counts as known, any wrong as missed, and if some are almost right you choose.</li>
+<li><b>🔊 Listen</b> hides the infinitive and its meaning: you hear the verb (also <b>🐢 Slower</b>) and give its forms.</li>
 </ul>
 
 <h2 id="h-gender">Gender</h2>
@@ -5013,6 +5017,27 @@ function vbRestore(f){try{vbFiltUI();const P=posGet('kjp-verbs-pos');f=f||P.cur;
 function vbProg(){const n=vbDeck.length;
   $('vbTxt').textContent=n?(vbI<n?`Verb ${Math.min(vbDeck.filter(x=>(vbA[x.id]||0)>vbB).length+1,n)} of ${n}`:'Round complete'):'';
   const k=VB.filter(x=>vbKnown.has(x.id)).length;$('vbKnown').textContent=`Known ${k} of ${VB.length}`;$('vbBar').style.width=(k/VB.length*100)+'%'}
+/* Verbs · Write: one field per form */
+let vbW='tap',vbLs=false;try{const o=JSON.parse(localStorage.getItem('kjp-verbs-ui')||'{}');if(o.w==='write')vbW='write';vbLs=!!o.ls}catch(e){}
+const vbUISave=()=>{try{localStorage.setItem('kjp-verbs-ui',JSON.stringify({w:vbW,ls:vbLs}))}catch(e){}};
+function vbWrite(st,x,L,flip){const ans=st.querySelector('.ans'),yes=$('vbYes'),no=$('vbNoK')||$('vbNo'),back=$('vbBack');ans.style.display='none';back.classList.add('wback');
+  const idx=x.f.map((f,k)=>f!=='—'?k:-1).filter(k=>k>=0);
+  const f=document.createElement('form');f.className='wform vbw';f.autocomplete='off';
+  f.innerHTML=idx.map(k=>`<label><small>${L[k]}</small><input type="text" data-k="${k}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>`).join('')+`<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div><button type="submit" class="wgo">Check</button>`;
+  ans.before(f);f.append(back);const ins=[...f.querySelectorAll('input')];let last=ins[0];
+  ins.forEach((inp,j)=>{inp.onfocus=()=>last=inp;inp.onkeydown=e=>{if(e.key==='Enter'&&j<ins.length-1){e.preventDefault();ins[j+1].focus()}}});
+  f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{const inp=last,s0=inp.selectionStart??inp.value.length,e0=inp.selectionEnd??s0;inp.value=inp.value.slice(0,s0)+b.textContent+inp.value.slice(e0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
+  f.onsubmit=e=>{e.preventDefault();if(ins.every(i=>!i.value.trim())){ins[0].focus();return}
+    const rows=ins.map(inp=>{const k=+inp.dataset.k,exp=x.f[k],alts=exp.split(/\s*\/\s*/);const opt=[...alts];if(k===2)alts.forEach(a=>opt.push(a.replace(/^har /,'')));if(k===3)alts.forEach(a=>opt.push(a+'!'));
+      const r=wCheck(inp.value,[{t:exp,opt}])||{r:'no'};return{k,exp,v:inp.value.trim(),r:r.r}});
+    const all=rows.every(r=>r.r==='ok')?'ok':rows.some(r=>r.r==='no')?'no':'near';
+    flip();f.remove();const box=document.createElement('div');box.className='wres w-'+all;
+    const ic={ok:'✅',near:'🟡',no:'❌'};
+    box.innerHTML=`<h3>${{ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[all]}</h3><table class="vbres">${rows.map(r=>`<tr><td>${ic[r.r]}</td><td><small>${L[r.k]}</small><b>${r.r==='near'?wDiff(r.v,r.exp,false):esc(r.exp)}</b>${r.r!=='ok'?`<small>you wrote: ${esc(r.v)||'—'}</small>`:''}</td></tr>`).join('')}</table>
+      <div class="ans">${all==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${all==='ok'?'yes':'no'}" data-k="${all==='ok'?1:0}">Next →</button>`}</div>`;
+    ans.before(box);box.querySelector('.ans').append(back);
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());box.querySelector('[data-k]').focus({preventScroll:true})};
+  setTimeout(()=>ins[0].focus({preventScroll:true}),0)}
 function vbRender(){vbSavePos();const st=$('vbStage');
   if(!vbDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('vbFilt').value==='miss'?'You haven’t missed any verbs yet.':'No verbs in this filter.'}</p></div>`;vbProg();return}
   if(vbI>=vbDeck.length){const ok=vbDeck.filter(x=>vbKnown.has(x.id)).length;
@@ -5020,17 +5045,23 @@ function vbRender(){vbSavePos();const st=$('vbStage');
     $('vbAgain').onclick=()=>vbBuild(true);$('vbRev').onclick=()=>{$('vbFilt').value='miss';vbBuild(true)};$('vbBack2').onclick=()=>{vbI--;vbRender()};vbProg();return}
   const x=vbDeck[vbI],w=x.w;const L=['present','past','perfect','imperative'];
   st.innerHTML=`<div class="scene"><div class="card" id="vbCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.strong?' · strong':''}</span><div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div><span class="hint">Say the four forms, then tap to flip</span></div>
-  <div class="face back"><span class="num">${esc(w.nb)}</span><button class="spk" id="vb2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
+  <div class="face"><span class="num">${esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.strong?' · strong':''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
+  <div class="face back"><span class="num">${esc(w.nb)}${vbLs?' · '+esc(w.pt):''}</span><button class="spk" id="vb2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
   </div></div>
   <div class="ans"><button class="no" id="vbNo">Didn’t know</button><button class="yes" id="vbYes">Knew it!</button><button id="vbBack" ${vbI===0?'disabled':''}>← Back</button></div>`;
   const c=$('vbCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk'))flip()};c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  if(vbLs){$('vbL').onclick=e=>{e.stopPropagation();say(w.nb)};$('vbSlow').onclick=e=>{e.stopPropagation();say(w.nb,.55)};if(!$('vVerbs').hidden)setTimeout(()=>say(w.nb),250)}
   $('vb1').onclick=e=>{e.stopPropagation();say(w.nb)};$('vb2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
   $('vbYes').onclick=()=>{vbKnown.add(x.id);vbMissed.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbRender()};
   $('vbNo').onclick=()=>{vbMissed.add(x.id);vbKnown.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbFiltUI();vbRender()};
-  $('vbBack').onclick=()=>{if(vbI>0){vbI--;vbRender()}};vbProg()}
+  $('vbBack').onclick=()=>{if(vbI>0){vbI--;vbRender()}};
+  if(vbW==='write')vbWrite(st,x,L,()=>{if(!fl)flip()});
+  vbProg()}
 $('vbFilt').onchange=()=>{const f=$('vbFilt').value;if(f==='miss'||!vbRestore(f))vbBuild(true)};
+wModeUI('vbWmode',vbW);const vbLsUI=()=>{$('vbLsB').classList.toggle('on',vbLs);$('vbLsB').setAttribute('aria-pressed',vbLs)};vbLsUI();
+$('vbLsB').onclick=()=>{vbLs=!vbLs;vbUISave();vbLsUI();if(vbReady)vbRender()};
+$('vbWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;vbW=b.dataset.m;vbUISave();wModeUI('vbWmode',vbW);if(vbReady)vbRender()};
 $('vbReset').onclick=()=>{vbKnown.clear();vbMissed.clear();vbSave();posDel('kjp-verbs-pos');posDel('kjp-verbs-ans');vbA={};vbBuild(true)};
 document.addEventListener('keydown',e=>{
   if($('vVerbs').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
