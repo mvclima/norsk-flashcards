@@ -467,8 +467,8 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>In <b>Flashcards</b> and <b>Sentences</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
-<li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing or wrong article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
-<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>.</li>
+<li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
+<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 </ul>
@@ -4601,6 +4601,7 @@ function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let bes
     let r=null;if(fold(t)===fold(vn))r='near';
     else if(o.art&&a.bare&&t===wNorm(a.bare))r='near';
     else{const L=lev([...t],[...vn]),dd=L[t.length][vn.length];if(dd<=tol(vn.length))r='near'}
+    if(r&&o.art&&a.bare){const ta=t.match(/^(en|ei|et) /);if(ta&&!a.opt.some(v=>wNorm(v).startsWith(ta[1]+' ')))r=null}
     if(r&&!best)best={r,a}}
   return best||{r:'no',a:answers[0]}}
 const stripP=x=>x.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
@@ -4624,7 +4625,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
     const shown=res.r==='near'?wDiff(inp.value,exp,o.sentence):esc(exp);
-    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>You wrote</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}
+    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>You wrote</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
       <div class="ans">${res.r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${res.r==='ok'?'yes':'no'}" data-k="${res.r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
