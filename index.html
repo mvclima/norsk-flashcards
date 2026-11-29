@@ -2795,13 +2795,13 @@ pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',
 ['x','seg','himself, herself, itself, themselves','Han vasker seg = He washes (himself)'],
 ['x','selv','-self','jeg selv = I myself']]],
 ['Possessive · eiendomsord',[
-['x','min','my, mine','min (en) · mi (ei) · mitt (et) · mine (pl)'],
-['x','din','your (one person)','din · di · ditt · dine'],
-['x','hans','his','never changes'],
-['x','hennes','her, hers','never changes'],
-['x','sin','his/her/their own','sin · si · sitt · sine; points back to the subject'],
-['x','vår','our','vår · vår · vårt · våre'],
-['x','deres','your (plural); their','never changes']]],
+['x','min','my, mine','bilen min, boka mi, huset mitt, vennene mine'],
+['x','din','your (one person)','Er dette jakka di? = Is this your jacket?'],
+['x','hans','his','never changes · bilen hans = his car'],
+['x','hennes','her, hers','never changes · huset hennes = her house'],
+['x','sin','his/her/their own','points back to the subject · Han ringte mora si. = He called his (own) mother.'],
+['x','vår','our','landet vårt = our country · våre barn = our children'],
+['x','deres','your (plural); their','never changes · barna deres = their children / your children']]],
 ['Demonstrative · påpekende',[
 ['x','denne','this (en/ei words)','denne boka'],
 ['x','dette','this (et words)','dette huset'],
@@ -4828,8 +4828,10 @@ function aForms(w){if(w.g!=='adj')return null;const p=String(w.note||'').split('
   if(i>=0&&p.length>=i+3){const extra=[];const f=p.slice(i,i+3).map(x=>{const h=x.split(/;| \(| ≠/)[0].trim();let t=x.slice(h.length).replace(/^;\s*/,'').trim();if(t==='(never changes)')t='';if(t)extra.push(t);return h});
     return{f,rest:[...p.slice(0,i),...extra,...p.slice(i+3)].join(' · ')}}
   const j=p.indexOf('never changes');if(j>=0)return nc(j);return null}
+const POSS={min:['min','mi','mitt','mine'],din:['din','di','ditt','dine'],sin:['sin','si','sitt','sine'],'vår':['vår','vår','vårt','våre'],hans:['hans','hans','hans','hans'],hennes:['hennes','hennes','hennes','hennes'],deres:['deres','deres','deres','deres']};
+function posForms(w){if(!w.pid||!w.pid.startsWith('pronomen|')||!POSS[w.nb])return null;return{f:POSS[w.nb],rest:String(w.note||'').replace(/^never changes · /,'')}}
 function plForms(w){if(w.g!=='pl'||/ /.test(w.nb))return null;const nb=w.nb;const dp=/ende$/.test(nb)?'de '+nb:/er$/.test(nb)?nb.slice(0,-1)+'ne':/r$/.test(nb)?nb+'ne':nb+'ene';return[nb,dp]}
-function noteHTML(w){const pf=plForms(w);if(pf)return `<div class="forms sm two">${pf.map((f,k)=>`<div><small>${['plural','def. plural'][k]}</small><b>${f}</b></div>`).join('')}</div>`+(w.note?`<div class="note">${w.note}</div>`:'');
+function noteHTML(w){const po=posForms(w);if(po)return `<div class="forms sm">${po.f.map((f,k)=>`<div><small>${['en','ei','et','plural'][k]}</small><b>${f}</b></div>`).join('')}</div>`+(po.rest?`<div class="note">${po.rest}</div>`:'');const pf=plForms(w);if(pf)return `<div class="forms sm two">${pf.map((f,k)=>`<div><small>${['plural','def. plural'][k]}</small><b>${f}</b></div>`).join('')}</div>`+(w.note?`<div class="note">${w.note}</div>`:'');
   const nf=nForms(w);if(nf){const L=['indefinite','definite','plural','def. plural'];const long=nf.f.some(x=>x.length>13);
   return (long?`<div class="nrows">${nf.f.map((f,k)=>`<small>${L[k]}</small><b>${f}</b>`).join('')}</div>`:`<div class="forms sm">${nf.f.map((f,k)=>`<div><small>${L[k]}</small><b>${f}</b></div>`).join('')}</div>`)+(nf.rest?`<div class="note">${nf.rest}</div>`:'')}
   if(!w.note)return'';const a=aForms(w);if(a){const L=['en / ei','et','plural · definite'];
@@ -5211,8 +5213,8 @@ function sFiltUI(){const t=$('sTheme').value,k=$('sKind').value;
   $('sTheme').value=t||'';$('sKind').value=k||''}
 sFiltUI();
 $('sTheme').onchange=$('sKind').onchange=()=>{if($('sQ').value.trim())search()};
-function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w),af=aForms(w),vf=vForms(w);
-  if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
+function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w),af=aForms(w),vf=vForms(w),po=posForms(w);
+  if(po)f=po.f;else if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
   return w._f=f.filter(x=>x&&x!=='—'&&x!==w.nb)}
 $('sLang').onchange=()=>{if($('sQ').value.trim())search();else{try{localStorage.setItem('kjp-slang',$('sLang').value)}catch(e){}}};
 let sShown=[];
