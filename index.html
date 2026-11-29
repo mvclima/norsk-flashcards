@@ -5176,7 +5176,7 @@ let vbReady=false,vbDeck=[],vbI=0,vbKnown=new Set(),vbMissed=new Set();
 const VB=ALL.filter(w=>w.g==='verb').map(w=>{const p=String(w.note||'').split(' · ');return p.length>=3&&/^har /.test(p[2])?{w,id:w.pid,f:[...p.slice(0,3),vbImp(w.nb)||'—'],rest:p.slice(3).join(' · '),strong:!/(et|te|de|dde)$/.test(p[1].split(' ')[0])}:null}).filter(Boolean);
 try{const s=JSON.parse(localStorage.getItem('kjp-verbs')||'{}');vbKnown=new Set(s.k||[]);vbMissed=new Set(s.m||[])}catch(e){}
 const vbSave=()=>{try{localStorage.setItem('kjp-verbs',JSON.stringify({k:[...vbKnown],m:[...vbMissed]}))}catch(e){}};
-$('vbDesc').textContent=`${VB.length} verbs. See the infinitive, say the present, past, perfect and imperative, then flip to check.`;
+$('vbDesc').textContent=`${VB.length} verbs · present · past · perfect · imperative`;
 function vbFiltUI(){const v=$('vbFilt').value||'all';const cats=[...new Set(VB.map(x=>x.w.cat))];
   $('vbFilt').innerHTML=`<option value="all">All verbs (${VB.length})</option><option value="miss">Only the ones I missed (${VB.filter(x=>vbMissed.has(x.id)).length})</option><option value="strong">Strong verbs, vowel change (${VB.filter(x=>x.strong).length})</option>`+cats.map((c,k)=>`<option value="c${k}">Only ${esc(gn(c))}</option>`).join('');
   $('vbFilt').value=[...$('vbFilt').options].some(o=>o.value===v)?v:'all';return cats}
