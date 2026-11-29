@@ -126,8 +126,8 @@ table.res td{width:50%}
 .res mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .res .src{display:block;margin-top:4px;font:500 13px Inter,sans-serif;color:var(--mut);background:none;border:0;padding:0;min-height:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .res tr.srow{cursor:pointer}.res tr.srow td.nb{position:relative;padding-right:26px}.res tr.srow td.nb::after{content:'⌄';position:absolute;right:6px;top:10px;color:var(--mut);font-size:18px;line-height:1;transition:transform .15s}.res tr.srow[aria-expanded=true] td.nb::after{transform:rotate(180deg)}.res tr.srow[aria-expanded=true] td{border-bottom-color:transparent}
-.res tr.sdet td{background:var(--bg);padding:12px}.sdin{display:flex;gap:12px;align-items:flex-start}.sdb{flex:1;min-width:0}.sdw{font:700 20px Rubik,sans-serif}
-.res .spk.sspk{position:static;flex:none;width:44px;height:44px}.sdet .forms div{background:var(--card)}.sdet .note{max-width:none}
+.res tr.sdet td{background:var(--bg);padding:12px}.sdh{display:flex;align-items:center;gap:4px;margin-bottom:2px}.sdw{font:700 20px Rubik,sans-serif}
+.res .spk.sspk{position:static;flex:none;width:40px;height:40px}.sdet .forms div{background:var(--card)}.sdet .note{max-width:none}
 .res .rn{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
 @media(max-width:899px){
 .app{display:block}
@@ -4720,7 +4720,7 @@ function sToggle(tr){const nx=tr.nextElementSibling;
   const w=sShown[+tr.dataset.ix];if(!w)return;
   const d=document.createElement('tr');d.className='sdet';
   const body=noteHTML(w)||'';
-  d.innerHTML=`<td colspan="2"><div class="sdin"><button type="button" class="spk sspk" aria-label="Hear pronunciation">${spkSVG}</button><div class="sdb"><b class="sdw">${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b>${body||'<div class="note">No other forms</div>'}</div></div></td>`;
+  d.innerHTML=`<td colspan="2"><div class="sdh"><b class="sdw">${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b><button type="button" class="spk sspk" aria-label="Hear pronunciation">${spkSVG}</button></div>${body||'<div class="note">No other forms</div>'}</td>`;
   d.querySelector('.sspk').onclick=ev=>{ev.stopPropagation();say(w.nb)};
   tr.after(d);tr.setAttribute('aria-expanded','true')}
 $('sRes').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('srow')){e.preventDefault();sToggle(e.target)}};
