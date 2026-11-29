@@ -1495,6 +1495,7 @@ konjunksjoner:{name:'Konjunksjoner',desc:'conjunctions and linking words',key:'k
 ['x','for','because, for','formal; same word order as og'],
 ['x','så','so','Det regnet, så vi ble hjemme'],
 ['x','både … og','both … and','Hun snakker både norsk og engelsk. = She speaks both Norwegian and English.'],
+['x','jo … desto','the … the …','Jo mer jeg øver, desto bedre blir jeg. = The more I practise, the better I get. · also: jo … jo'],
 ['x','enten … eller','either … or','Vi drar enten i dag eller i morgen. = We’re leaving either today or tomorrow.'],
 ['x','verken … eller','neither … nor','Jeg drikker verken kaffe eller te. = I drink neither coffee nor tea.']]],
 ['Subordinating · underordnende',[
@@ -1840,6 +1841,7 @@ skole:{name:'Skole',desc:'school and studying',key:'kjp-skole',groups:[
 ['en','binders','paper clip','pl. binders']]],
 ['Grammar words · grammatikkord',[
 ['en','grammatikk','grammar',''],
+['en','uttale','pronunciation','← å uttale · Uttalen din er god. = Your pronunciation is good.'],
 ['et','uttrykk','expression','pl. uttrykk · et fast uttrykk = a fixed expression · Hva betyr dette uttrykket? = What does this expression mean? · ansiktsuttrykk = facial expression · å uttrykke = to express'],
 ['et','synonym','synonym','pl. synonymer · et synonym for = a synonym for · ulik = forskjellig'],
 ['et','antonym','antonym','pl. antonymer · more common: det motsatte, en motsetning · bred ≠ smal'],
@@ -2086,6 +2088,7 @@ arbeid:{name:'Arbeid',desc:'work and job hunting',key:'kjp-arbeid',groups:[
 ['en','jobb','job',''],
 ['en','arbeidsplass','workplace','arbeid = work + plass = place'],
 ['en','sjef','boss',''],
+['et','møte','meeting','pl. møter · ha et møte = have a meeting · ← å møte'],
 ['en','kollega','colleague','pl. kolleger'],
 ['en','ansatt','employee','also: en arbeidstaker'],
 ['en','arbeidsgiver','employer','arbeid = work + giver = giver'],
@@ -3619,6 +3622,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å gå glipp av','to miss out on','går glipp av · gikk glipp av · har gått glipp av'],
 ['verb','å ha lyst til å','to want to, feel like','har lyst til · hadde lyst til · har hatt lyst til'],
 ['verb','å ha lyst på','to want, feel like (a thing)','har lyst på · hadde lyst på · har hatt lyst på · Jeg har lyst på kaffe'],
+['verb','å ha råd til','to afford','har råd til · hadde råd til · har hatt råd til · Vi har ikke råd til ny bil. = We can’t afford a new car. · ≠ et råd (advice)'],
 ['verb','å få tak i','to get hold of','får tak i · fikk tak i · har fått tak i'],
 ['verb','å ta det med ro','to take it easy','tar det med ro · tok det med ro · har tatt det med ro'],
 ['verb','å gå på tur','to go for a hike, walk','går på tur · gikk på tur · har gått på tur · very Norwegian!'],
@@ -4471,6 +4475,36 @@ const SENTS=[
 ['A2','Jeg begynte å lære norsk for ett år siden.','I started learning Norwegian a year ago.',['verb|å begynne','verb|å lære','land|norsk','tid|år','tid|for … siden']],
 ['A2','Legen sa at jeg må hvile i noen dager.','The doctor said I have to rest for a few days.',['yrker|lege','verb|å si','verb|å måtte','verb|å hvile','tid|dag']],
 ['A2','Hvilken årstid liker du best?','Which season do you like best?',['pronomen|hvilken','tid|årstid','verb|å like','adjektiv|best']],
+['B1','Jeg synes det er viktig å lære språket i landet man bor i.','I think it’s important to learn the language of the country you live in.',['verb|å synes','adjektiv|viktig','verb|å lære','hverdag|språk','hverdag|land','pronomen|man','verb|å bo']],
+['B1','Hvis jeg hadde hatt mer tid, ville jeg ha reist mer.','If I had had more time, I would have travelled more.',['konjunksjoner|hvis','tid|tid','verb|å reise']],
+['B1','Møtet ble utsatt fordi sjefen var syk.','The meeting was postponed because the boss was ill.',['arbeid|møte','verb|å utsette','konjunksjoner|fordi','arbeid|sjef','adjektiv|syk']],
+['B1','Selv om det regnet, gikk vi en lang tur i fjellet.','Even though it rained, we went for a long walk in the mountains.',['konjunksjoner|selv om','verb|å regne','adjektiv|lang','fritid|tur','natur|fjell']],
+['B1','Hun har bestemt seg for å søke på en ny stilling.','She has decided to apply for a new position.',['verb|å bestemme','verb|å søke','adjektiv|ny','arbeid|stilling']],
+['B1','Mange har ikke råd til å kjøpe bolig i Oslo.','Many people can’t afford to buy a home in Oslo.',['adverb|mange','verb|å ha råd til','verb|å kjøpe','hjem|bolig']],
+['B1','Mannen som bor ved siden av oss, er lege.','The man who lives next door to us is a doctor.',['folk|mann','konjunksjoner|som','verb|å bo','preposisjoner|ved siden av','yrker|lege']],
+['B1','Jeg pleide å spille fotball da jeg var yngre.','I used to play football when I was younger.',['verb|å pleie','verb|å spille','fritid|fotball','konjunksjoner|da','adjektiv|yngre','adjektiv|ung']],
+['B1','Kildesortering av plast og matavfall er viktig for miljøet.','Sorting plastic and food waste is important for the environment.',['hjem|kildesortering','hverdag|plast','hjem|matavfall','adjektiv|viktig','natur|miljø']],
+['B1','Det tok lang tid før jeg trivdes i Norge.','It took a long time before I felt at home in Norway.',['verb|å ta','adjektiv|lang','tid|tid','konjunksjoner|før','verb|å trives','land|Norge']],
+['B1','Etter å ha jobbet hele dagen var jeg helt utslitt.','After working all day, I was completely exhausted.',['preposisjoner|etter','verb|å jobbe','adjektiv|hel','tid|dag','adverb|helt','adjektiv|utslitt']],
+['B1','Han spurte om jeg kunne hjelpe ham å flytte.','He asked if I could help him move.',['verb|å spørre','konjunksjoner|om','verb|å hjelpe','verb|å flytte']],
+['B1','Jo mer jeg øver, desto bedre blir uttalen min.','The more I practise, the better my pronunciation gets.',['konjunksjoner|jo … desto','verb|å øve','adjektiv|bedre','skole|uttale']],
+['B1','Prisene på mat har økt mye det siste året.','Food prices have risen a lot over the last year.',['samfunn|pris','mat|mat','verb|å øke','tall|siste','tid|år']],
+['B1','Jeg er enig med deg, men jeg forstår også dem som mener noe annet.','I agree with you, but I also understand those who think differently.',['adjektiv|enig','konjunksjoner|men','verb|å forstå','verb|å mene']],
+['B1','Mange innvandrere tar norskkurs for å få jobb.','Many immigrants take Norwegian courses to get a job.',['adverb|mange','folk|innvandrer','verb|å ta','skole|kurs','verb|å få','arbeid|jobb']],
+['B1','Det var så mye kø at jeg kom for sent til jobbintervjuet.','There was so much traffic that I was late for the job interview.',['klaer|kø','adverb|sent','arbeid|jobbintervju']],
+['B1','Kommunen har bestemt at skolen skal pusses opp.','The municipality has decided that the school will be renovated.',['samfunn|kommune','verb|å bestemme','byen|skole','verb|å pusse opp']],
+['B1','Hun studerte mens hun jobbet i en butikk.','She studied while she worked in a shop.',['verb|å studere','konjunksjoner|mens','verb|å jobbe','byen|butikk']],
+['B1','Jeg angrer på at jeg ikke begynte å trene tidligere.','I regret not starting to exercise earlier.',['verb|å angre','verb|å begynne','verb|å trene','adjektiv|tidligere','adverb|tidlig']],
+['B1','Det er lov å fiske her, men man må ha fiskekort.','Fishing is allowed here, but you need a fishing licence.',['verb|å fiske','adverb|her','konjunksjoner|men','pronomen|man','verb|å måtte']],
+['B1','Vi har bestilt time hos fastlegen neste uke.','We have booked an appointment with our GP next week.',['verb|å bestille','kroppen|time','kroppen|fastlege','adjektiv|neste','tid|uke']],
+['B1','Flere arbeidsledige har fått jobb i år.','More unemployed people have found work this year.',['adverb|flere','arbeid|arbeidsledig','verb|å få','arbeid|jobb','tid|år']],
+['B1','Hvis du ikke forstår oppgaven, kan du spørre læreren.','If you don’t understand the task, you can ask the teacher.',['konjunksjoner|hvis','verb|å forstå','skole|oppgave','verb|å spørre','yrker|lærer']],
+['B1','Jeg er usikker på om jeg skal ta imot tilbudet.','I’m unsure whether I should accept the offer.',['adjektiv|usikker','konjunksjoner|om','verb|å ta imot','samfunn|tilbud']],
+['B1','Bilen min må på verksted fordi bremsene ikke virker.','My car has to go to the garage because the brakes don’t work.',['transport|bil','verb|å måtte','byen|verksted','konjunksjoner|fordi','transport|brems','verb|å virke']],
+['B1','Det er vanskelig å finne en leilighet som ikke er for dyr.','It’s hard to find a flat that isn’t too expensive.',['adjektiv|vanskelig','verb|å finne','hjem|leilighet','konjunksjoner|som','adjektiv|dyr']],
+['B1','Ifølge værmeldingen blir det sol i morgen.','According to the forecast, it will be sunny tomorrow.',['preposisjoner|ifølge','natur|værmelding','verb|å bli','natur|sol','tid|i morgen']],
+['B1','Han lovte å ringe, men han glemte det helt.','He promised to call, but he completely forgot.',['verb|å love','verb|å ringe','konjunksjoner|men','verb|å glemme','adverb|helt']],
+['B1','Vi diskuterte problemet i flere timer uten å bli enige.','We discussed the problem for several hours without agreeing.',['verb|å diskutere','tanker|problem','adverb|flere','tid|time','preposisjoner|uten','verb|å bli','adjektiv|enig']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
@@ -4513,7 +4547,7 @@ const addNew=(d,full,from,id)=>{const have=new Set(d.map(id));for(const x of ful
 const posPut=(k,f,o)=>{try{const s=posGet(k);s.cur=f;s.by[f]=o;localStorage.setItem(k,JSON.stringify(s))}catch(e){}};
 const posDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 /* imperative from the infinitive: drop the unstressed -e (spise → spis), keep it after hard clusters (sykle, åpne) */
-const IMP_NONE=new Set(['å kunne','å skulle','å ville','å måtte','å burde','å skje','å hende','å komme til å','å komme an på','å stå på spill','å gå i stykker','å ha lov til','å være nødt til','å gå tom for','å se ut','å avhenge av','å tilsvare','å inneholde','å gjelde']);
+const IMP_NONE=new Set(['å ha råd til','å kunne','å skulle','å ville','å måtte','å burde','å skje','å hende','å komme til å','å komme an på','å stå på spill','å gå i stykker','å ha lov til','å være nødt til','å gå tom for','å se ut','å avhenge av','å tilsvare','å inneholde','å gjelde']);
 const IMP_FIX={'å spørre':'spør','å eie':'ei'};
 function vbImp(nb){if(IMP_NONE.has(nb))return'';if(IMP_FIX[nb])return IMP_FIX[nb];
   const ws=nb.replace(/^å /,'').split(' '),v=ws[0],rest=ws.slice(1).map(x=>x==='seg'?'deg':x);
