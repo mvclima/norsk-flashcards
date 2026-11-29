@@ -4415,6 +4415,36 @@ const SENTS=[
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
 ['A2','Kan du hjelpe meg med å bære koffertene?','Can you help me carry the suitcases?',['verb|å hjelpe','verb|å bære','klaer|koffert']],
 ['A2','Butikken stenger tidligere på lørdager.','The shop closes earlier on Saturdays.',['byen|butikk','verb|å stenge','adverb|tidlig','tid|lørdag']],
+['A2','I fjor reiste vi til Bergen med tog.','Last year we travelled to Bergen by train.',['tid|i fjor','verb|å reise','transport|tog']],
+['A2','Jeg skal besøke besteforeldrene mine i helgen.','I’m going to visit my grandparents at the weekend.',['verb|å besøke','familie|besteforelder','tid|helg']],
+['A2','Kan du anbefale en god restaurant?','Can you recommend a good restaurant?',['verb|å anbefale','adjektiv|god','byen|restaurant']],
+['A2','Jeg må gå til legen fordi jeg er syk.','I have to go to the doctor because I’m ill.',['verb|å måtte','yrker|lege','konjunksjoner|fordi','adjektiv|syk']],
+['A2','Vi pleier å handle mat på lørdager.','We usually buy food on Saturdays.',['verb|å pleie','verb|å handle','mat|mat','tid|lørdag']],
+['A2','Hun har lært norsk i seks måneder.','She has been learning Norwegian for six months.',['verb|å lære','land|norsk','tid|måned']],
+['A2','Det regnet hele dagen i går.','It rained all day yesterday.',['verb|å regne','adjektiv|hel','tid|dag','tid|i går']],
+['A2','Jeg vil gjerne bestille et bord for to.','I’d like to book a table for two.',['verb|å ville','adverb|gjerne','verb|å bestille','hjem|bord']],
+['A2','Bussen var sen i morges.','The bus was late this morning.',['transport|buss','adjektiv|sen','adverb|i morges']],
+['A2','Han er eldre enn broren sin.','He is older than his brother.',['adjektiv|gammel','konjunksjoner|enn','familie|bror']],
+['A2','Vi har ikke tid til å se på TV.','We don’t have time to watch TV.',['tid|tid','verb|å se','hjem|TV']],
+['A2','Jeg glemte nøklene mine hjemme.','I forgot my keys at home.',['verb|å glemme','hjem|nøkkel','adverb|hjem / hjemme']],
+['A2','Kan du hjelpe meg å finne veien til stasjonen?','Can you help me find the way to the station?',['verb|å hjelpe','verb|å finne','byen|vei','transport|stasjon']],
+['A2','Hun går tur med hunden hver kveld.','She walks the dog every evening.',['fritid|tur','dyr|hund','pronomen|hver','tid|kveld']],
+['A2','Vi flyttet til en større leilighet i sommer.','We moved to a bigger flat this summer.',['verb|å flytte','adjektiv|stor','hjem|leilighet','tid|sommer']],
+['A2','Jeg tar alltid bussen til jobben.','I always take the bus to work.',['verb|å ta','adverb|alltid','transport|buss','arbeid|jobb']],
+['A2','Hvor mye koster denne genseren?','How much does this jumper cost?',['pronomen|hvor mye','verb|å koste','klaer|genser']],
+['A2','Han har vært i Norge i tre år.','He has been in Norway for three years.',['verb|å være','land|Norge','tid|år']],
+['A2','Jeg liker te bedre enn kaffe.','I like tea better than coffee.',['verb|å like','mat|te','adjektiv|bedre','konjunksjoner|enn','mat|kaffe']],
+['A2','Etter jobben trener jeg på treningssenteret.','After work I exercise at the gym.',['preposisjoner|etter','arbeid|jobb','verb|å trene','byen|treningssenter']],
+['A2','Det er smart å ta med paraply i dag.','It’s smart to bring an umbrella today.',['adjektiv|smart','klaer|paraply','tid|i dag']],
+['A2','Vi måtte vente lenge på legen.','We had to wait a long time for the doctor.',['verb|å måtte','verb|å vente','adverb|lenge','yrker|lege']],
+['A2','Barna leker i hagen.','The children are playing in the garden.',['familie|barn','verb|å leke','hjem|hage']],
+['A2','Jeg har aldri vært i Tromsø.','I have never been to Tromsø.',['adverb|aldri','verb|å være']],
+['A2','Kan du snakke høyere? Jeg hører deg ikke.','Can you speak louder? I can’t hear you.',['verb|å snakke','adjektiv|høy','verb|å høre']],
+['A2','Om vinteren går vi ofte på ski.','In winter we often go skiing.',['tid|vinter','adverb|ofte','verb|å gå på ski']],
+['A2','Jeg har allerede spist frokost.','I have already eaten breakfast.',['adverb|allerede','verb|å spise','mat|frokost']],
+['A2','Hun ringte meg da hun kom hjem.','She called me when she came home.',['verb|å ringe','konjunksjoner|da','verb|å komme','adverb|hjem / hjemme']],
+['A2','Rommet mitt er lite, men koselig.','My room is small but cosy.',['hjem|rom','adjektiv|liten','konjunksjoner|men','adjektiv|koselig']],
+['A2','Neste uke skal vi på ferie til Spania.','Next week we’re going on holiday to Spain.',['adjektiv|neste','tid|uke','tid|ferie','land|Spania']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
@@ -5130,7 +5160,7 @@ function seDirUI(){$('seDirSel').value=seDir}
 const PROPER=new Set([...ALL.filter(w=>/^\p{Lu}/u.test(w.nb)&&w.g==='x').map(w=>w.nb),'Anna','Oslo']);
 /* Gap: hide one deck word (in any of its forms) that appears in the sentence */
 function seGap(x){if(x._g)return x._g;const s=x.nb,toks=[...s.matchAll(/[\p{L}’'-]+/gu)].map(m=>({t:m[0],a:m.index,b:m.index+m[0].length}));const hits=[];
-  x.w.forEach(w=>{const fs=new Set([w.nb.replace(/^å /,''),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase()));
+  x.w.forEach(w=>{const fs=new Set([...w.nb.split(' / ').map(x=>x.replace(/^å /,'')),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase()));
     fs.forEach(f=>{const fw=f.split(' ');for(let i=0;i+fw.length<=toks.length;i++)if(fw.every((p,k)=>toks[i+k].t.toLowerCase()===p))hits.push({a:toks[i].a,b:toks[i+fw.length-1].b})})});
   let h=hits.length?hits[Math.floor(Math.random()*hits.length)]:toks.reduce((m,t)=>t.t.length>m.t.length?t:m,toks[0]);
   return x._g={a:h.a,b:h.b,t:s.slice(h.a,h.b)}}
