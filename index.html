@@ -46,8 +46,8 @@ button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .clk .dot{fill:var(--red)}
 .digi{font:700 clamp(64px,20vw,104px)/1 Rubik,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .say{font:700 clamp(28px,7.5vw,42px)/1.15 Rubik,sans-serif;text-wrap:balance}
-#cMode,#nMode{display:inline-flex;flex:0 0 auto;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#cMode button,#nMode button{border:0;border-radius:0;min-width:96px}
+#cMode,#nMode,.wmode{display:inline-flex;flex:0 0 auto;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#cMode button,#nMode button,.wmode button{border:0;border-radius:0;min-width:96px}
 .card{position:relative;height:clamp(300px,52vh,380px);transform-style:preserve-3d;transition:transform .45s ease;cursor:pointer;border-radius:22px}
 .card.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;
@@ -69,6 +69,16 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
 .spk{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent}
 .spk svg{width:24px;height:24px;fill:var(--mut)}
+.wform{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wform input{flex:1 1 220px;min-width:0;min-height:52px;font:500 18px Inter,sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.wform input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.wform .wk{display:flex;gap:6px}.wform .wk button{width:48px;min-height:52px;padding:0;font:600 18px Inter}
+.wform .wgo{min-height:52px;padding:0 20px;font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wres{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.wres h3{margin:0 0 6px;font:700 18px Rubik,sans-serif}.wres.w-ok h3{color:var(--et)}.wres.w-near h3{color:#b7791f}.wres.w-no h3{color:var(--red)}
+.wres p{margin:4px 0;font-size:16px}.wres small{color:var(--mut);display:block;font-size:13px}.wres mark{background:color-mix(in srgb,#f6c343 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.wform .wback{min-height:52px;padding:0 14px}.wres .ans{display:flex;flex-wrap:wrap;gap:10px}.wres .ans button{flex:1 1 auto}.wres .ans .wback{flex:0 0 auto}
+.wres .wa{font:600 19px Rubik,sans-serif}.wres .ans{margin-top:12px}
 .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:10px;margin-top:16px}
 .ans button{font-weight:600;min-height:52px;padding:0 8px}
 button:disabled{opacity:.4;cursor:default}
@@ -255,6 +265,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="bar">
 <button id="dNo" class="on" aria-pressed="true">Norsk → English</button>
 <button id="dPt" aria-pressed="false">English → Norsk</button>
+<div id="fMode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div>
 <span class="brk" aria-hidden="true"></span>
 <select id="filt" aria-label="Filter">
 <option value="all" id="allOpt">All</option>
@@ -285,6 +296,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="bar">
 <button id="seNo" class="on" aria-pressed="true">Norsk → English</button>
 <button id="seEn" aria-pressed="false">English → Norsk</button>
+<div id="seMode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div>
 <span class="brk" aria-hidden="true"></span>
 <select id="seFilt" aria-label="Which sentences"></select>
 <button id="seShuf">Shuffle</button>
@@ -404,7 +416,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-flash">Flashcards</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-flash">Flashcards</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
 
 <h2 id="h-flash">Flashcards</h2>
@@ -449,6 +461,16 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Flashcards.</li>
+</ul>
+
+<h2 id="h-write">Write</h2>
+<p>In <b>Flashcards</b> and <b>Sentences</b>, switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
+<ul>
+<li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
+<li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing or wrong article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
+<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>.</li>
+<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
+<li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 </ul>
 
 <h2 id="h-verbs">Verbs</h2>
@@ -4559,6 +4581,58 @@ function loadTheme(id){
 
 let dir='no',deck=[],i=0,flipped=false;
 const full=w=>(ART.includes(w.g)?w.g+' ':'')+w.nb;
+/* ---- write mode (#4): answer checking ---- */
+const wNorm=t=>String(t).toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?,;:"“”«»()¡¿…–—]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b,eq=(x,y)=>x===y){const m=a.length,n=b.length,d=[...Array(m+1)].map((_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d}
+/* mark the parts of the expected text (b) that the typed text (a) got wrong */
+function wDiff(typed,exp,words){const A=words?wNorm(typed).split(' '):[...wNorm(typed)];const B=words?exp.split(' '):[...exp];const Bn=words?B.map(wNorm):[...wNorm(exp)];
+  if(!words&&Bn.length!==B.length)return esc(exp);
+  const d=lev(A,Bn);let i=A.length,j=B.length;const bad=new Set();
+  while(i>0||j>0){if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+(A[i-1]===Bn[j-1]?0:1)){if(A[i-1]!==Bn[j-1])bad.add(j-1);i--;j--}else if(j>0&&d[i][j]===d[i][j-1]+1){bad.add(j-1);j--}else i--}
+  return B.map((x,k)=>bad.has(k)?`<mark>${esc(x)}</mark>`:esc(x)).join(words?' ':'')}
+/* answers: [{t:'text shown', opt:[accepted variants]}]; extra rules give 'near' */
+function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let best=null;
+  if(o.en)t=t.replace(/^(to|a|an|the) /,'');
+  const tol=n=>n<=4?1:n<=10?2:Math.max(2,Math.round(n*.08));
+  for(const a of answers)for(const v of a.opt){const vn=wNorm(v);
+    if(t===vn)return{r:'ok',a};
+    if(o.sentence){const tw=t.split(' '),vw=vn.split(' '),D=lev(tw,vw,(x,y)=>fold(x)===fold(y))[tw.length][vw.length];if(D<=(vw.length<=8?1:2)&&!best){best={r:'near',a};continue}}
+    let r=null;if(fold(t)===fold(vn))r='near';
+    else if(o.art&&a.bare&&t===wNorm(a.bare))r='near';
+    else{const L=lev([...t],[...vn]),dd=L[t.length][vn.length];if(dd<=tol(vn.length))r='near'}
+    if(r&&!best)best={r,a}}
+  return best||{r:'no',a:answers[0]}}
+const stripP=x=>x.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+function ansEN(pt){const out=[];String(pt).split(/[;,]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{
+  const vs=new Set([x,stripP(x),x.replace(/[()]/g,'')]);[...vs].forEach(v=>{vs.add(v.replace(/^(to|a|an|the) /i,''))});out.push({t:x,opt:[...vs].filter(Boolean)})});
+  return out.length?out:[{t:pt,opt:[pt]}]}
+function ansNO(w){const alts=String(w.nb).split(' / ').map(x=>x.trim());const out=[];
+  alts.forEach(nb=>{const base=stripP(nb)||nb;
+    if(ART.includes(w.g)){const opt=[w.g+' '+base];if(w.g==='ei')opt.push('en '+base);out.push({t:w.g+' '+nb,opt,bare:base})}
+    else if(w.g==='verb'){out.push({t:nb,opt:[nb,base,base.replace(/^å /,'')]})}
+    else out.push({t:nb,opt:[nb,base]})});
+  if(alts.length>1)out.unshift({t:w.nb,opt:[w.nb]});return out}
+/* mounts the answer box under a card; yes/no are the page's own buttons */
+function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const yes=ans.querySelector('.yes'),no=ans.querySelector('.no'),back=ans.querySelector('button:not(.yes):not(.no)');
+  ans.style.display='none';if(back)back.classList.add('wback');
+  const f=document.createElement('form');f.className='wform';f.autocomplete='off';
+  f.innerHTML=`<input type="text" aria-label="Your answer" placeholder="${o.lang==='no'?'Type it in Norwegian':'Type it in English'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${o.lang==='no'?'<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div>':''}<button type="submit" class="wgo">Check</button>`;
+  ans.before(f);if(back)f.append(back);const inp=f.querySelector('input');
+  f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{const s0=inp.selectionStart??inp.value.length,e0=inp.selectionEnd??s0;inp.value=inp.value.slice(0,s0)+b.textContent+inp.value.slice(e0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
+  f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence});if(!res){inp.focus();return}
+    o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
+    const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
+    const shown=res.r==='near'?wDiff(inp.value,exp,o.sentence):esc(exp);
+    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>You wrote</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}
+      <div class="ans">${res.r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${res.r==='ok'?'yes':'no'}" data-k="${res.r==='ok'?1:0}">Next →</button>`}</div>`;
+    ans.before(box);if(back)box.querySelector('.ans').append(back);
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
+    const first=box.querySelector('[data-k]');first.focus({preventScroll:true})};
+  if(o.focus!==false)setTimeout(()=>inp.focus({preventScroll:true}),0)}
+let FMODE='tap';try{if(localStorage.getItem('kjp-fmode')==='write')FMODE='write'}catch(e){}
+function wModeUI(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+
 const nbHTML=w=>(ART.includes(w.g)?`<span class="art">${w.g} </span>`:'')+w.nb;
 const spkSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
@@ -4624,7 +4698,7 @@ function render(){
   const note=noteHTML(w);
   const front=dir==='no'?no:pt, back=dir==='no'?pt+note:no+note;
   st.innerHTML=`<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${w.n}</span>${dir==='no'?`<button class="spk" id="s1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">Tap to flip</span></div>
+  <div class="face"><span class="num">${w.n}</span>${dir==='no'?`<button class="spk" id="s1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${FMODE==='write'?'Type the answer below':'Tap to flip'}</span></div>
   <div class="face back"><span class="num">${w.n}</span><button class="spk" id="s2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div>
   </div></div>
   <div class="ans"><button class="no" id="bNo">Didn’t know</button><button class="yes" id="bYes">Knew it!</button><button id="bBack" ${i===0?'disabled':''}>← Back</button></div>`;
@@ -4636,6 +4710,7 @@ function render(){
   $('bYes').onclick=()=>{known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
   $('bNo').onclick=()=>{missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
+  if(FMODE==='write')wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(w.pt):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
   prog();
 }
 
@@ -4656,6 +4731,7 @@ function list(){
 function setDir(d){dir=d;$('dNo').classList.toggle('on',d==='no');$('dPt').classList.toggle('on',d==='pt');$('dNo').setAttribute('aria-pressed',d==='no');$('dPt').setAttribute('aria-pressed',d==='pt');render()}
 $('dNo').onclick=()=>setDir('no');
 $('dPt').onclick=()=>setDir('pt');
+wModeUI('fMode',FMODE);$('fMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;FMODE=b.dataset.m;try{localStorage.setItem('kjp-fmode',FMODE)}catch(e){}wModeUI('fMode',FMODE);render()};
 $('shuf').onclick=()=>build(true);
 $('filt').onchange=()=>{const f=$('filt').value;if(f==='miss'||!restorePos(f))build(true)};
 $('reset').onclick=()=>{known.clear();missed.clear();save();posDel(tKey+'-pos');posDel(tKey+'-ans');fA={};list();build(false)};
@@ -4919,9 +4995,9 @@ document.addEventListener('keydown',e=>{
 const PID=new Map(ALL.map(w=>[w.pid,w]));
 const SE=SENTS.map(([lv,nb,en,ws])=>({id:nb,lv,nb,en,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const LVS=['A1','A2','B1'];
-let seReady=false,seDeck=[],seI=0,seDir='no',seKnown=new Set(),seMissed=new Set(),seA=ansGet('kjp-sent-ans'),seB=0;
-try{const o=JSON.parse(localStorage.getItem('kjp-sent')||'{}');seKnown=new Set(o.k||[]);seMissed=new Set(o.m||[]);if(o.d==='en')seDir='en'}catch(e){}
-const seSave=()=>{try{localStorage.setItem('kjp-sent',JSON.stringify({k:[...seKnown],m:[...seMissed],d:seDir}))}catch(e){}};
+let seMode='tap',seReady=false,seDeck=[],seI=0,seDir='no',seKnown=new Set(),seMissed=new Set(),seA=ansGet('kjp-sent-ans'),seB=0;
+try{const o=JSON.parse(localStorage.getItem('kjp-sent')||'{}');seKnown=new Set(o.k||[]);seMissed=new Set(o.m||[]);if(o.d==='en')seDir='en';if(o.w==='write')seMode='write'}catch(e){}
+const seSave=()=>{try{localStorage.setItem('kjp-sent',JSON.stringify({k:[...seKnown],m:[...seMissed],d:seDir,w:seMode}))}catch(e){}};
 const seMark=id=>{seA[id]=Date.now();ansSet('kjp-sent-ans',seA)};
 const seSkip=()=>{while(seI<seDeck.length&&(seA[seDeck[seI].id]||0)>seB)seI++};
 const seSavePos=()=>posPut('kjp-sent-pos',$('seFilt').value,{d:seDeck.map(x=>x.id),i:seI,b:seB});
@@ -4950,7 +5026,7 @@ function seRender(){seSavePos();const st=$('seStage');
   const words=x.w.length?`<div class="swords">${x.w.map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(w.pt)}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${no?nbSide:enSide}<span class="hint">${no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
+  <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${no?nbSide:enSide}<span class="hint">${seMode==='write'?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
   <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${words}</div>
   </div></div>
   <div class="ans"><button class="no" id="seNoK">Didn’t know</button><button class="yes" id="seYes">Knew it!</button><button id="seBack" ${seI===0?'disabled':''}>← Back</button></div>`;
@@ -4959,12 +5035,14 @@ function seRender(){seSavePos();const st=$('seStage');
   if($('se1'))$('se1').onclick=e=>{e.stopPropagation();say(x.nb)};$('se2').onclick=e=>{e.stopPropagation();say(x.nb)};
   $('seYes').onclick=()=>{seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
   $('seNoK').onclick=()=>{seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
-  $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};seProg()}
+  $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
+  if(seMode==='write')wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()}});
+  seProg()}
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||!seRestore(f))seBuild(true)};
 $('seShuf').onclick=()=>seBuild(true);
 $('seNo').onclick=()=>{seDir='no';seSave();seDirUI();seRender()};$('seEn').onclick=()=>{seDir='en';seSave();seDirUI();seRender()};
 $('seReset').onclick=()=>{seKnown.clear();seMissed.clear();seSave();posDel('kjp-sent-pos');posDel('kjp-sent-ans');seA={};seBuild(true)};
-seDirUI();
+seDirUI();wModeUI('seMode',seMode);$('seMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;seMode=b.dataset.m;seSave();wModeUI('seMode',seMode);seRender()};
 document.addEventListener('keydown',e=>{
   if($('vSent').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
   if(e.key==='ArrowRight'&&$('seYes'))$('seYes').click();
