@@ -84,6 +84,11 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .wres{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
 .wres h3{margin:0 0 6px;font:700 18px Rubik,sans-serif}.wres.w-ok h3{color:var(--et)}.wres.w-near h3{color:#b7791f}.wres.w-no h3{color:var(--red)}
 .wres p{margin:4px 0;font-size:16px}.wres small{color:var(--mut);display:block;font-size:13px}.wres mark{background:color-mix(in srgb,#f6c343 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.oline{flex:1 1 100%;min-height:56px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.oline.empty::before{content:'Tap the words in the right order';color:var(--mut);font-size:14px;align-self:center;padding-left:6px}
+.opool{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 0}
+.otile{min-height:44px;padding:0 14px;font:600 17px Inter,sans-serif;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.oline .otile{background:var(--bg)}
 .wform .wback{min-height:52px;padding:0 14px}.wres .ans{display:flex;flex-wrap:wrap;gap:10px}.wres .ans button{flex:1 1 auto}.wres .ans .wback{flex:0 0 auto}
 .wres .wa{font:600 19px Rubik,sans-serif}.wres .ans{margin-top:12px}
 .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:10px;margin-top:16px}
@@ -304,7 +309,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <main class="band">
 <div class="bar">
 <select id="seDirSel" class="dsel" aria-label="Direction"><option value="no">Norsk → English</option><option value="en">English → Norsk</option><option value="ls">🔊 Listen → Norsk</option></select>
-<select id="seModeSel" class="msel" aria-label="How to answer"><option value="tap">Tap</option><option value="write">Write</option><option value="gap">Gap</option></select>
+<select id="seModeSel" class="msel" aria-label="How to answer"><option value="tap">Tap</option><option value="write">Write</option><option value="gap">Gap</option><option value="order">Order</option></select>
 <span class="brk" aria-hidden="true"></span>
 <select id="seFilt" aria-label="Which sentences"></select>
 <button id="seShuf">Shuffle</button>
@@ -469,7 +474,8 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Flashcards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>. Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
-<li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
+<li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
+<li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back), then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Flashcards.</li>
 </ul>
@@ -4624,7 +4630,7 @@ function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let bes
   const tol=n=>n<=4?1:n<=10?2:Math.max(2,Math.round(n*.08));
   for(const a of answers)for(const v of a.opt){const vn=wNorm(v);
     if(t===vn)return{r:'ok',a};
-    if(o.sentence){const tw=t.split(' '),vw=vn.split(' '),D=lev(tw,vw,(x,y)=>fold(x)===fold(y))[tw.length][vw.length];if(D<=(vw.length<=8?1:2)&&!best){best={r:'near',a};continue}}
+    if(o.sentence){const tw=t.split(' '),vw=vn.split(' '),D=lev(tw,vw,(x,y)=>fold(x)===fold(y))[tw.length][vw.length];if(D<=(o.order?2:vw.length<=8?1:2)&&!best){best={r:'near',a};continue}}
     let r=null;if(fold(t)===fold(vn))r='near';
     else if(o.art&&a.bare&&t===wNorm(a.bare))r='near';
     else{const L=lev([...t],[...vn]),dd=L[t.length][vn.length];if(dd<=tol(vn.length))r='near'}
@@ -4645,19 +4651,23 @@ function ansNO(w){const alts=String(w.nb).split(' / ').map(x=>x.trim());const ou
 function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const yes=ans.querySelector('.yes'),no=ans.querySelector('.no'),back=ans.querySelector('button:not(.yes):not(.no)');
   ans.style.display='none';if(back)back.classList.add('wback');
   const f=document.createElement('form');f.className='wform';f.autocomplete='off';
-  f.innerHTML=`<input type="text" aria-label="Your answer" placeholder="${o.lang==='no'?'Type it in Norwegian':'Type it in English'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${o.lang==='no'?'<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div>':''}<button type="submit" class="wgo">Check</button>`;
-  ans.before(f);if(back)f.append(back);const inp=f.querySelector('input');
+  f.innerHTML=o.order?`<div class="oline" aria-label="Your sentence"></div><div class="opool"></div><button type="submit" class="wgo">Check</button>`:`<input type="text" aria-label="Your answer" placeholder="${o.lang==='no'?'Type it in Norwegian':'Type it in English'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${o.lang==='no'?'<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div>':''}<button type="submit" class="wgo">Check</button>`;
+  ans.before(f);if(back)f.append(back);const inp=f.querySelector('input')||{value:'',focus(){}};
+  if(o.order){const line=f.querySelector('.oline'),pool=f.querySelector('.opool');
+    o.order.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='otile';b.textContent=t;pool.append(b)});
+    const sync=()=>{inp.value=[...line.children].map(b=>b.textContent).join(' ');line.classList.toggle('empty',!line.children.length)};
+    f.addEventListener('click',e=>{const b=e.target.closest('.otile');if(!b)return;(b.parentElement===pool?line:pool).append(b);sync()});sync()}
   f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{const s0=inp.selectionStart??inp.value.length,e0=inp.selectionEnd??s0;inp.value=inp.value.slice(0,s0)+b.textContent+inp.value.slice(e0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
-  f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence});if(!res){inp.focus();return}
+  f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence,order:!!o.order});if(!res){inp.focus();return}
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
     const shown=res.r==='near'?wDiff(inp.value,exp,o.sentence):esc(exp);
-    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>You wrote</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
+    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>${o.order?'Your order':'You wrote'}</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
       <div class="ans">${res.r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${res.r==='ok'?'yes':'no'}" data-k="${res.r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
     const first=box.querySelector('[data-k]');first.focus({preventScroll:true})};
-  if(o.focus!==false)setTimeout(()=>inp.focus({preventScroll:true}),0)}
+  if(o.focus!==false&&!o.order)setTimeout(()=>inp.focus({preventScroll:true}),0)}
 let FMODE='tap';try{if(localStorage.getItem('kjp-fmode')==='write')FMODE='write'}catch(e){}
 function wModeUI(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 
@@ -5028,7 +5038,7 @@ const PID=new Map(ALL.map(w=>[w.pid,w]));
 const SE=SENTS.map(([lv,nb,en,ws])=>({id:nb,lv,nb,en,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const LVS=['A1','A2','B1'];
 let seMode='tap',seReady=false,seDeck=[],seI=0,seDir='no',seKnown=new Set(),seMissed=new Set(),seA=ansGet('kjp-sent-ans'),seB=0;
-try{const o=JSON.parse(localStorage.getItem('kjp-sent')||'{}');seKnown=new Set(o.k||[]);seMissed=new Set(o.m||[]);if(o.d==='en'||o.d==='ls')seDir=o.d;if(o.w==='write'||o.w==='gap')seMode=o.w;if(seMode==='gap'&&seDir==='no')seDir='en'}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('kjp-sent')||'{}');seKnown=new Set(o.k||[]);seMissed=new Set(o.m||[]);if(o.d==='en'||o.d==='ls')seDir=o.d;if(['write','gap','order'].includes(o.w))seMode=o.w;if((seMode==='gap'||seMode==='order')&&seDir==='no')seDir='en'}catch(e){}
 const seSave=()=>{try{localStorage.setItem('kjp-sent',JSON.stringify({k:[...seKnown],m:[...seMissed],d:seDir,w:seMode}))}catch(e){}};
 const seMark=id=>{seA[id]=Date.now();ansSet('kjp-sent-ans',seA)};
 const seSkip=()=>{while(seI<seDeck.length&&(seA[seDeck[seI].id]||0)>seB)seI++};
@@ -5060,13 +5070,13 @@ function seRender(){seSavePos();const st=$('seStage');
   if(seI>=seDeck.length){const ok=seDeck.filter(x=>seKnown.has(x.id)).length;
     st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig! Round complete</h2><p>You knew ${ok} of ${seDeck.length}.</p><div class="ans"><button class="yes" id="seAgain">Again</button><button class="no" id="seRev">My misses (${SE.filter(x=>seMissed.has(x.id)).length})</button><button id="seBack2">← Back</button></div></div>`;
     $('seAgain').onclick=()=>seBuild(true);$('seRev').onclick=()=>{$('seFilt').value='miss';seBuild(true)};$('seBack2').onclick=()=>{seI--;seRender()};seProg();return}
-  const x=seDeck[seI],gp=seMode==='gap',no=seDir==='no'&&!gp,ls=seDir==='ls',wr=seMode==='write'||gp;
+  const x=seDeck[seI],gp=seMode==='gap',od=seMode==='order',no=seDir==='no'&&!gp&&!od,ls=seDir==='ls',wr=seMode==='write'||gp;
   const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
   const noTTS=ls&&!('speechSynthesis' in window),noVoice=ls&&!noTTS&&VOICES.length&&!VOICES.some(isNo);
   const words=x.w.length?`<div class="swords">${x.w.map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
+  <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
   <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<mark class="gapm">${esc(G.t)}</mark>${esc(x.nb.slice(G.b))}</div>`:no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${words}</div>
   </div></div>
   <div class="ans"><button class="no" id="seNoK">Didn’t know</button><button class="yes" id="seYes">Knew it!</button><button id="seBack" ${seI===0?'disabled':''}>← Back</button></div>`;
@@ -5077,14 +5087,16 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seYes').onclick=()=>{seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
   $('seNoK').onclick=()=>{seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
-  if(gp&&!noTTS)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
+  if(od&&!noTTS){const t=x.nb.match(/[\p{L}\d’'-]+/gu)||[];let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
+    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
+  else if(gp&&!noTTS)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
   else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()}});
   seProg()}
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||!seRestore(f))seBuild(true)};
 $('seShuf').onclick=()=>seBuild(true);
 $('seDirSel').onchange=()=>{seDir=$('seDirSel').value;seSave();seRender()};
 $('seReset').onclick=()=>{seKnown.clear();seMissed.clear();seSave();posDel('kjp-sent-pos');posDel('kjp-sent-ans');seA={};seBuild(true)};
-function seModeUI(){$('seModeSel').value=seMode;const o=$('seDirSel').querySelector('option[value=no]');o.disabled=seMode==='gap';if(seMode==='gap'&&seDir==='no'){seDir='en';seSave()}seDirUI()}
+function seModeUI(){$('seModeSel').value=seMode;const o=$('seDirSel').querySelector('option[value=no]');const nb=seMode==='gap'||seMode==='order';o.disabled=nb;if(nb&&seDir==='no'){seDir='en';seSave()}seDirUI()}
 seModeUI();$('seModeSel').onchange=()=>{seMode=$('seModeSel').value;seModeUI();seSave();seRender()};
 document.addEventListener('keydown',e=>{
   if($('vSent').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
