@@ -4519,7 +4519,7 @@ const N_MONO_EXTRA=['kar','svin','bud','bryn','ledd','skjell','renn','hopp','sø
 const N_VW=/[aeiouyæøå]+/g;
 const nSyl=x=>(x.match(N_VW)||[]).length;
 const N_V='aeiouyæøå';
-const N_SUF={bok:['boka','bøker','bøkene'],rot:['rota','røtter','røttene'],mann:['mannen','menn','mennene'],natt:['natta','netter','nettene'],hånd:['hånda','hender','hendene'],tann:['tannen','tenner','tennene'],fot:['foten','føtter','føttene'],strand:['stranda','strender','strendene']};
+const N_SUF={barn:['barnet','barn','barna'],bok:['boka','bøker','bøkene'],rot:['rota','røtter','røttene'],mann:['mannen','menn','mennene'],natt:['natta','netter','nettene'],hånd:['hånda','hender','hendene'],tann:['tannen','tenner','tennene'],fot:['foten','føtter','føttene'],strand:['stranda','strender','strendene']};
 function nounForms(g,nb,note,MONO_NT,IRR,MASS){
   if(/ /.test(nb))return null;
   if(IRR[nb])return IRR[nb];
