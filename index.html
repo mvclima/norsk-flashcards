@@ -126,6 +126,9 @@ nav.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:
 .side a.on{background:var(--red);color:#fff}
 .side a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h1{flex:1 1 0;min-width:0;margin:0}
+.top.withsel{flex-wrap:wrap;row-gap:12px}.top.withsel h1{order:5;flex-basis:100%}.top.withsel .lang{order:4}
+@media(max-width:599px){.top.withsel h1{order:1;flex:1 1 0}.top.withsel .lang{order:2}.top.withsel .tsel{order:3}}
 .top .tsel{margin:0;min-width:0;flex:0 1 auto}
 .top .tsel select{min-width:0;max-width:100%;flex:1 1 auto}
 .lang{display:inline-flex;margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.7);border-radius:12px;overflow:hidden}
@@ -603,6 +606,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Gender: <kbd>1</kbd> en · <kbd>2</kbd> ei · <kbd>3</kbd> et · <kbd>Enter</kbd> next</li>
 <li>Write: <kbd>Enter</kbd> checks the answer, then <kbd>Enter</kbd> again goes on (or picks <b>Count as known</b> when it is almost right). In Verbs, <kbd>Enter</kbd> jumps to the next form and checks on the last one.</li>
 <li><kbd>Esc</kbd> closes the menu on small screens</li>
+<li>On a phone, swipe right anywhere on the page to open the menu, and swipe left to close it</li>
 </ul>
 
 <h2 id="h-settings">Settings</h2>
@@ -5000,6 +5004,7 @@ function show(v){
 const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
+document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
 document.querySelectorAll('header .top').forEach(t=>t.insertAdjacentHTML('beforeend','<div class="lang" role="group" aria-label="Language of theme and group names"><button type="button" data-l="no" title="Norsk">NO</button><button type="button" data-l="en" title="English">EN</button></div>'));
 function langUI(){document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('tLab').textContent=LANG==='en'?'Theme':'Tema';$('theme').setAttribute('aria-label',LANG==='en'?'Theme':'Tema')}
 function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang',l)}catch(e){}langUI();fillThemes();
@@ -5024,6 +5029,12 @@ $('setNo').onclick=()=>{$('setAsk').hidden=true;$('setReset').hidden=false;$('se
 $('setYes').onclick=()=>{try{Object.keys(localStorage).filter(k=>/^kjp/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}location.reload()};
 $('scrim').onclick=()=>document.body.classList.remove('nav');
+/* phones: swipe right to open the menu, swipe left to close it */
+{let sx=null,sy=0;const narrow=()=>matchMedia('(max-width:899px)').matches;
+ document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=null;if(!narrow()||e.touches.length>1)return;if(e.target.closest('input,select,textarea,.otile,.oline,.opool,[contenteditable]'))return;sx=t.clientX;sy=t.clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;const open=document.body.classList.contains('nav');
+   if(dx>0&&!open)document.body.classList.add('nav');else if(dx<0&&open)document.body.classList.remove('nav')},{passive:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('nav')});
 ['navF','navV','navG','navC','navN','navS','navO','navT','navH'].forEach(id=>$(id).addEventListener('click',()=>document.body.classList.remove('nav')));
 /* ---- search ---- */
