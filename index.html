@@ -4318,6 +4318,7 @@ const gn=c=>{const p=String(c).split(' · ');return p.length<2?c:LANG==='en'?p[0
 const sn=x=>LANG==='en'?x:(SEC_NO[x]||x);
 /* positions kept per filter: {cur, by:{filter:{d,i,...}}} */
 const posGet=k=>{try{let s=JSON.parse(localStorage.getItem(k)||'null');if(!s||typeof s!=='object')return{cur:null,by:{}};if(!s.by)s={cur:s.f||null,by:s.f&&Array.isArray(s.d)?{[s.f]:{d:s.d,i:s.i}}:{}};return s}catch(e){return{cur:null,by:{}}}};
+const addNew=(d,full,from,id)=>{const have=new Set(d.map(id));for(const x of full)if(!have.has(id(x))){const j=from+Math.floor(Math.random()*(d.length-from+1));d.splice(j,0,x)}return d};
 const posPut=(k,f,o)=>{try{const s=posGet(k);s.cur=f;s.by[f]=o;localStorage.setItem(k,JSON.stringify(s))}catch(e){}};
 const posDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 /* imperative from the infinitive: drop the unstressed -e (spise → spis), keep it after hard clusters (sykle, åpne) */
@@ -4530,9 +4531,10 @@ function say(t){try{
   u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)
 }catch(e){}}
 
+const fPick=f=>W.filter(w=>f==='all'||(f==='miss'?missed.has(w.id):f==='new'?!known.has(w.id):/^t:/.test(f)?w.k===f.slice(2):/^c\d+$/.test(f)?w.cat===catList[+f.slice(1)]:w.g===f));
 function build(shuffle){
   const f=$('filt').value;
-  deck=W.filter(w=>f==='all'||(f==='miss'?missed.has(w.id):f==='new'?!known.has(w.id):/^t:/.test(f)?w.k===f.slice(2):/^c\d+$/.test(f)?w.cat===catList[+f.slice(1)]:w.g===f));
+  deck=fPick(f);
   if(VIRT)shuffle=true;
   if(shuffle)for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}
   i=0;fB=Date.now();render();
@@ -4545,7 +4547,8 @@ function restorePos(f){try{
   const P=posGet(tKey+'-pos');f=f||P.cur;const s=f&&P.by[f];if(!s||!Array.isArray(s.d))return false;s.f=f;
   if(![...$('filt').options].some(o=>o.value===s.f))return false;
   const by=new Map(W.map(w=>[w.id,w])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;
-  $('filt').value=s.f;deck=d;fB=+s.b||0;i=Math.max(0,Math.min(+s.i||0,d.length));fSkip();render();return true;
+  const i0=Math.max(0,Math.min(+s.i||0,d.length));if(s.f!=='miss'&&s.f!=='new')addNew(d,fPick(s.f),i0,w=>w.id);
+  $('filt').value=s.f;deck=d;fB=+s.b||0;i=i0;fSkip();render();return true;
 }catch(e){return false}}
 function render(){
   savePos();
@@ -4743,8 +4746,9 @@ const gSave=()=>{try{localStorage.setItem('kjp-gender',JSON.stringify({w:[...gWr
 function gFiltUI(){const c={en:0,ei:0,et:0};GN.forEach(x=>c[x.w.g]++);const v=$('gFilt').value||'all';
   $('gFilt').innerHTML=`<option value="all">All nouns (${GN.length.toLocaleString('en')})</option><option value="miss">Only my mistakes (${GN.filter(x=>gWrong.has(x.id)).length})</option><option value="en">Only en words (${c.en.toLocaleString('en')})</option><option value="ei">Only ei words (${c.ei.toLocaleString('en')})</option><option value="et">Only et words (${c.et.toLocaleString('en')})</option>`;
   $('gFilt').value=v}
+const gPick=f=>GN.filter(x=>f==='all'||(f==='miss'?gWrong.has(x.id):x.w.g===f));
 function gBuild(){gFiltUI();const f=$('gFilt').value;
-  gDeck=GN.filter(x=>f==='all'||(f==='miss'?gWrong.has(x.id):x.w.g===f));
+  gDeck=gPick(f);
   for(let k=gDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[gDeck[k],gDeck[j]]=[gDeck[j],gDeck[k]]}
   gI=0;gOk=0;gN=0;gStreak=0;gB=Date.now();gRender()}
 let gA=ansGet('kjp-gender-ans'),gB=0;
@@ -4752,7 +4756,8 @@ const gSavePos=()=>posPut('kjp-gender-pos',$('gFilt').value,{d:gDeck.map(x=>x.id
 const gSkip=()=>{while(gI<gDeck.length&&(gA[gDeck[gI].id]||0)>gB)gI++};
 function gRestore(f){try{gFiltUI();const P=posGet('kjp-gender-pos');f=f||P.cur;const s=f&&P.by[f];if(!s||!Array.isArray(s.d))return false;
   if(![...$('gFilt').options].some(o=>o.value===f))return false;const by=new Map(GN.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;
-  $('gFilt').value=f;gDeck=d;gB=+s.b||0;gI=Math.max(0,Math.min(+s.i||0,d.length));gSkip();gOk=+s.ok||0;gN=+s.n||0;gStreak=+s.st||0;gRender();return true}catch(e){return false}}
+  const i0=Math.max(0,Math.min(+s.i||0,d.length));if(f!=='miss')addNew(d,gPick(f),i0,x=>x.id);
+  $('gFilt').value=f;gDeck=d;gB=+s.b||0;gI=i0;gSkip();gOk=+s.ok||0;gN=+s.n||0;gStreak=+s.st||0;gRender();return true}catch(e){return false}}
 function gProg(){const n=gDeck.length;
   $('gTxt').textContent=n?(gI<n?`Word ${Math.min(gDeck.filter(x=>(gA[x.id]||0)>gB).length+(gDone?0:1),n).toLocaleString('en')} of ${n.toLocaleString('en')}`:'Done'):'';
   $('gScore').textContent=gN?`Right ${gOk} of ${gN}`+(gStreak>2?` · streak ${gStreak}`:''):(gTot.t?`All time: ${Math.round(gTot.r/gTot.t*100)}% right`:'');
@@ -4815,8 +4820,9 @@ $('vbDesc').textContent=`${VB.length} verbs. See the infinitive, say the present
 function vbFiltUI(){const v=$('vbFilt').value||'all';const cats=[...new Set(VB.map(x=>x.w.cat))];
   $('vbFilt').innerHTML=`<option value="all">All verbs (${VB.length})</option><option value="miss">Only the ones I missed (${VB.filter(x=>vbMissed.has(x.id)).length})</option><option value="strong">Strong verbs, vowel change (${VB.filter(x=>x.strong).length})</option>`+cats.map((c,k)=>`<option value="c${k}">Only ${esc(gn(c))}</option>`).join('');
   $('vbFilt').value=[...$('vbFilt').options].some(o=>o.value===v)?v:'all';return cats}
+const vbPick=(f,cats)=>VB.filter(x=>f==='all'||(f==='miss'?vbMissed.has(x.id):f==='strong'?x.strong:x.w.cat===cats[+f.slice(1)]));
 function vbBuild(shuffle){const cats=vbFiltUI(),f=$('vbFilt').value;
-  vbDeck=VB.filter(x=>f==='all'||(f==='miss'?vbMissed.has(x.id):f==='strong'?x.strong:x.w.cat===cats[+f.slice(1)]));
+  vbDeck=vbPick(f,cats);
   if(shuffle!==false)for(let k=vbDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[vbDeck[k],vbDeck[j]]=[vbDeck[j],vbDeck[k]]}
   vbI=0;vbB=Date.now();vbRender()}
 let vbA=ansGet('kjp-verbs-ans'),vbB=0;
@@ -4825,7 +4831,8 @@ const vbSkip=()=>{while(vbI<vbDeck.length&&(vbA[vbDeck[vbI].id]||0)>vbB)vbI++};
 const vbMark=id=>{vbA[id]=Date.now();ansSet('kjp-verbs-ans',vbA)};
 function vbRestore(f){try{vbFiltUI();const P=posGet('kjp-verbs-pos');f=f||P.cur;const s=f&&P.by[f];if(!s||!Array.isArray(s.d))return false;s.f=f;
   if(![...$('vbFilt').options].some(o=>o.value===s.f))return false;const by=new Map(VB.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;
-  $('vbFilt').value=s.f;vbDeck=d;vbB=+s.b||0;vbI=Math.max(0,Math.min(+s.i||0,d.length));vbSkip();vbRender();return true}catch(e){return false}}
+  const i0=Math.max(0,Math.min(+s.i||0,d.length));if(s.f!=='miss')addNew(d,vbPick(s.f,vbFiltUI()),i0,x=>x.id);
+  $('vbFilt').value=s.f;vbDeck=d;vbB=+s.b||0;vbI=i0;vbSkip();vbRender();return true}catch(e){return false}}
 function vbProg(){const n=vbDeck.length;
   $('vbTxt').textContent=n?(vbI<n?`Verb ${Math.min(vbDeck.filter(x=>(vbA[x.id]||0)>vbB).length+1,n)} of ${n}`:'Round complete'):'';
   const k=VB.filter(x=>vbKnown.has(x.id)).length;$('vbKnown').textContent=`Known ${k} of ${VB.length}`;$('vbBar').style.width=(k/VB.length*100)+'%'}
