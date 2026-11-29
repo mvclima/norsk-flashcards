@@ -344,7 +344,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Say the number in Norwegian, then flip to check.</p>
 </div></header>
 <main class="band">
-<div class="bar"><div id="nMode" role="group" aria-label="Kind of number"><button type="button" data-m="card">Cardinal</button><button type="button" data-m="ord">Ordinal</button></div><div id="nWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="nReset">Reset progress</button></div>
+<div class="bar"><div id="nMode" role="group" aria-label="Kind of number"><button type="button" data-m="card">Cardinal</button><button type="button" data-m="ord">Ordinal</button></div><button type="button" id="nLsB" aria-pressed="false">🔊 Listen</button><div id="nWmode" class="wmode" role="group" aria-label="How to answer"><button type="button" data-m="tap">Tap</button><button type="button" data-m="write">Write</button></div><button id="nReset">Reset progress</button></div>
 <div id="nStage"></div>
 <div class="prog"><span id="nTxt"></span><span id="nScore"></span></div>
 </main>
@@ -510,6 +510,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li><b>Cardinal</b>: 21 → <i>tjueen</i>. <b>Ordinal</b>: 21. → <i>tjueførste</i>. In Norwegian a dot after the number means it is ordinal.</li>
 <li>Numbers are written as one word: <i>tjuefem</i>, <i>førtiåtte</i>. Some have another accepted form, shown under the word (<i>sju / syv</i>).</li>
+<li><b>🔊 Listen</b> hides the number and plays it instead (tap the big speaker to hear it again, or <b>🐢 Slower</b>). With <b>Write</b> you can type what you hear in words or in digits.</li>
 <li>With <b>Write</b> you type the number in words (<i>tjuefire</i>, <i>tjuefjerde</i>); other accepted forms like <i>syv</i> also count. It is checked like in <a href="#h-write">Write</a>.</li>
 <li>Like Clock, there is no end: a new number comes after each answer. Each mode keeps its own score; <b>Reset progress</b> clears the score of the mode you are in.</li>
 </ul>
@@ -5138,9 +5139,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('cBack')&&!$('cBack').disabled)$('cBack').click();
 });
 /* ---- numbers trainer ---- */
-let nW='tap',nReady=false,nHist=[],nI=0,nMode='card',nSc={card:{ok:0,n:0},ord:{ok:0,n:0}};
-try{const s=JSON.parse(localStorage.getItem('kjp-numbers')||'{}');if(s.mode==='ord')nMode='ord';if(s.w==='write')nW='write';if(s.sc)['card','ord'].forEach(k=>{if(s.sc[k])nSc[k]={ok:+s.sc[k].ok||0,n:+s.sc[k].n||0}})}catch(e){}
-const nSave=()=>{try{localStorage.setItem('kjp-numbers',JSON.stringify({mode:nMode,sc:nSc,w:nW}))}catch(e){}};
+let nLs=false,nW='tap',nReady=false,nHist=[],nI=0,nMode='card',nSc={card:{ok:0,n:0},ord:{ok:0,n:0}};
+try{const s=JSON.parse(localStorage.getItem('kjp-numbers')||'{}');if(s.mode==='ord')nMode='ord';if(s.w==='write')nW='write';nLs=!!s.ls;if(s.sc)['card','ord'].forEach(k=>{if(s.sc[k])nSc[k]={ok:+s.sc[k].ok||0,n:+s.sc[k].n||0}})}catch(e){}
+const nSave=()=>{try{localStorage.setItem('kjp-numbers',JSON.stringify({mode:nMode,sc:nSc,w:nW,ls:nLs}))}catch(e){}};
 const N_C=['null','en','to','tre','fire','fem','seks','sju','åtte','ni','ti','elleve','tolv','tretten','fjorten','femten','seksten','sytten','atten','nitten'];
 const N_T=['','','tjue','tretti','førti','femti','seksti','sytti','åtti','nitti'];
 const N_O=['','første','andre','tredje','fjerde','femte','sjette','sjuende','åttende','niende','tiende','ellevte','tolvte','trettende','fjortende','femtende','sekstende','syttende','attende','nittende'];
@@ -5154,21 +5155,22 @@ function nModeUI(){document.querySelectorAll('#nMode button').forEach(b=>{const 
 function nProg(){const sc=nSc[nMode];$('nTxt').textContent='';$('nScore').textContent=sc.n?`Right ${sc.ok} of ${sc.n}`:''}
 function nRender(){const x=nHist[nI],st=$('nStage'),o=x.m==='ord',w=o?nOrd(x.n):nCard(x.n),alt=nAlt(x.n),f=o?x.n+'.':String(x.n);
   st.innerHTML=`<div class="scene"><div class="card" id="nCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${o?'ordinal':'cardinal'}</span><div class="digi">${f}</div><span class="hint">${nW==='write'?'Type it in Norwegian below':'How do you say it? Tap to flip'}</span></div>
-  <div class="face back"><span class="num">${f}</span><button class="spk" id="nSpk" aria-label="Hear pronunciation">${spkSVG}</button><div class="say">${w}</div>${alt?`<div class="note">${alt}</div>`:''}</div>
+  <div class="face"><span class="num">${o?'ordinal':'cardinal'}</span>${nLs?`<div class="lsb"><button class="lsplay" id="nL" aria-label="Play the number">${spkSVG}</button><button class="lsslow" id="nSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="digi">${f}</div>`}<span class="hint">${nLs?(nW==='write'?'Listen and type the number':'Listen: which number? Tap to flip'):nW==='write'?'Type it in Norwegian below':'How do you say it? Tap to flip'}</span></div>
+  <div class="face back"><span class="num">${f}</span>${nLs?`<div class="digi" style="font-size:clamp(48px,14vw,80px)">${f}</div>`:''}<button class="spk" id="nSpk" aria-label="Hear pronunciation">${spkSVG}</button><div class="say">${w}</div>${alt?`<div class="note">${alt}</div>`:''}</div>
   </div></div>
   <div class="ans"><button class="no" id="nNo">Didn’t know</button><button class="yes" id="nYes">Knew it!</button><button id="nBack" ${nI===0?'disabled':''}>← Back</button></div>`;
   const c=$('nCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk'))flip()};c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   $('nSpk').onclick=e=>{e.stopPropagation();say(w)};
+  if(nLs){$('nL').onclick=e=>{e.stopPropagation();say(w)};$('nSlow').onclick=e=>{e.stopPropagation();say(w,.55)};if(!$('vNumbers').hidden)setTimeout(()=>say(w),250)}
   const ans=ok=>{const sc=nSc[x.m];if(x.a===null){sc.n++;if(ok)sc.ok++;tick()}else if(x.a!==ok){sc.ok+=ok?1:-1}x.a=ok;nSave();nI++;if(nI>=nHist.length)nHist.push(nNew());if(nHist.length>50){nHist.shift();nI--}nRender()};
   $('nYes').onclick=()=>ans(true);$('nNo').onclick=()=>ans(false);
   $('nBack').onclick=()=>{if(nI>0){nI--;nRender()}};
-  if(nW==='write')wMount({stage:st,lang:'no',answers:[{t:w,opt:nAns(x.n,o)}],flip:()=>{if(!fl)flip()}});
+  if(nW==='write')wMount({stage:st,lang:'no',answers:[{t:w,opt:nAns(x.n,o).concat(nLs?[f,String(x.n)]:[])}],flip:()=>{if(!fl)flip()}});
   nProg()}
 $('nMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===nMode)return;nMode=b.dataset.m;nSave();nModeUI();if(nReady)nStart()};
 $('nReset').onclick=()=>{nSc[nMode]={ok:0,n:0};nSave();nStart()};
-wModeUI('nWmode',nW);$('nWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;nW=b.dataset.m;nSave();wModeUI('nWmode',nW);if(nReady)nRender()};
+wModeUI('nWmode',nW);const nLsUI=()=>{$('nLsB').classList.toggle('on',nLs);$('nLsB').setAttribute('aria-pressed',nLs)};nLsUI();$('nLsB').onclick=()=>{nLs=!nLs;nSave();nLsUI();if(nReady)nRender()};$('nWmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;nW=b.dataset.m;nSave();wModeUI('nWmode',nW);if(nReady)nRender()};
 nModeUI();
 document.addEventListener('keydown',e=>{
   if($('vNumbers').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
