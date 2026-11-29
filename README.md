@@ -7,6 +7,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 **Live app:** https://mvclima.github.io/norsk-flashcards/
 
 - **3,400+ words** in **32 themes** (food, home, work, society, the body, verbs, adjectives, expressions…), each with English translation, grammatical gender and a note: plurals, verb forms, example sentences or usage tips.
+- Practise **reading, writing and listening**: type your answers (with a forgiving check: right, almost or wrong), listen instead of reading, take dictations, and work with a small **sentence bank** (A1–B1) through fill-in-the-gap and word-order exercises.
 - Works on phone and computer, can be installed as an app and works offline.
 - No account, no tracking of personal data.
 
@@ -28,7 +29,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 | **NO / EN** | A switch in the header shows the names of themes, sections and word groups in Norwegian or English. |
 | **Settings** | Appearance (light, dark or automatic), daily goal, pronunciation voice, and a full reset with confirmation. |
 | **Help** | How everything works, inside the app. |
-| **Pronunciation** | Every card can be read aloud with the device’s Norwegian voice. |
+| **Pronunciation** | Every card can be read aloud with the device’s Norwegian voice; the 🔊 Listen modes play it by themselves, with a 🐢 slower option. |
 
 ## Technology
 
@@ -38,6 +39,9 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 - **localStorage** for all progress, positions, review schedule, daily goal and settings. Data never leaves the browser.
 - **Progressive Web App**: `manifest.webmanifest`, icons and a service worker (`sw.js`) for installation and offline use. Pages and files are fetched network-first, so updates arrive straight away, with the saved copy as fallback offline.
 - **Spaced repetition**: a simple Leitner-style system with six steps.
+- **Sentence bank**: a `SENTS` array of `[level, Norwegian, English, [word ids]]`. The word ids link each sentence to deck cards (shown on the back of the card and used to pick the word for *Gap*); a check before publishing makes sure every id exists.
+- **Answer checking** for the Write modes: normalised text, Levenshtein distance per letter (words) or per word (sentences), plus rules for articles (*en* accepted for *ei*, wrong gender = wrong) and special letters (*o* for *ø* = almost).
+- **Skills statistics**: every answer is logged per day, skill (reading, writing, listening) and page in localStorage.
 - **Hosting**: GitHub Pages.
 - **Visit counter**: [GoatCounter](https://www.goatcounter.com/), which counts visits without cookies or personal data.
 
@@ -52,7 +56,7 @@ I built this together with **Claude** (Anthropic’s AI assistant), in two long 
 
 **What I did**
 - **Starting point**: on 15 November 2026 I sent photos of my Norwegian textbook (chapter 6, *På kjøpesenteret*, p. 85) and asked for flashcards of the 42 clothing items in the pictures, and the app grew from there.
-- **Product decisions**: what the app should do and in what order: the themes and their order, the menu sections, switching the interface from Portuguese to English, button placement (Reset next to Shuffle, a Back button next to *Knew it!*), Practice, Search, the side menu, spaced repetition, the Gender and Verbs trainers, the daily goal, the Help page, the name and the icon.
+- **Product decisions**: what the app should do and in what order: the themes and their order, the menu sections, switching the interface from Portuguese to English, button placement (Reset next to Shuffle, a Back button next to *Knew it!*), Practice, Search, the side menu, spaced repetition, the Gender and Verbs trainers, the daily goal, the Help page, the name and the icon; later, the sentence bank (plain text plus word ids), the Write, Gap and Order exercises and their rules (the article is required, a wrong gender is wrong, a missing special letter is only almost right), the listening modes, the English article on countable nouns, the search settings and the skills statistics.
 - **Vocabulary sources and curation**: the words come from my textbook, from lists I typed in (for example the colours and a long list of adjectives), from my own vocabulary spreadsheet in Google Sheets (the A2/B1 verbs were picked from its Verbs tab), and from themes I described and Claude filled in (food, the home room by room). Since then I have kept adding words one by one from what I read and hear: a recruitment email, a language-lesson post, expressions on a whiteboard, everyday situations. I decided which words to add, where each one belongs and how it should be shown (for example, removing duplicates, using the singular with its gender instead of plural-only cards, and splitting themes and groups that had grown too large).
 - **Review**: I read the cards, questioned words and translations (spelling, meaning, false friends) and asked for corrections when something was wrong or unclear.
 - **Testing**: I used the app daily on Android and on a Windows computer, installed it as an app and reported problems, for example: the app not resuming at the last card, the Gender *Reset* button not resetting the score or the progress bar, the wrong first theme on first visit, and the old app name still showing in the install dialog.
