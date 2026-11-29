@@ -4698,7 +4698,7 @@ function search(){
   $('sRes').innerHTML=shown.map(([,w,via],ix)=>{
     const art=ART.includes(w.g)?`<span class="art" style="color:var(--mut)">${w.g} </span>`:'';
     const src=tn(w.k)+(w.cat?' › '+gn(w.cat):'');
-    return `<tr class="srow" data-ix="${ix}" aria-expanded="false" tabindex="0"><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${esc(w.note)}</span>`:''}</td></tr>`}).join('');
+    return `<tr class="srow" data-ix="${ix}" aria-expanded="false" tabindex="0"><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${via?hi(String(w.note),raw):esc(w.note)}</span>`:''}</td></tr>`}).join('');
 }
 $('sForm').onsubmit=e=>{e.preventDefault();search()};
 let sOpt={notes:false,forms:false};try{const o=JSON.parse(localStorage.getItem('kjp-sopts')||'{}');sOpt={notes:!!o.notes,forms:!!o.forms}}catch(e){}
