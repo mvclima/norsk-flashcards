@@ -423,6 +423,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
 <ul>
 <li><b>Norsk → English / English → Norsk</b> chooses which side you see first.</li>
+<li>Countable nouns show the English article too (<i>a cheese → en ost</i>, <i>an apple → et eple</i>), to remind you that the Norwegian word needs its article. Words you can’t count stay without it (<i>milk → ei melk</i>).</li>
 <li><b>Knew it!</b> marks the word as known; <b>Didn’t know</b> marks it as missed. Both move to the next card. <b>← Back</b> goes to the previous one.</li>
 <li>The list next to the buttons filters the cards: all, only the ones you missed, one group of the theme, or one kind of word (en, ei, et, verbs…). <b>Shuffle</b> mixes the order.</li>
 <li>The coloured label shows the kind of word: <b>en</b> masculine, <b>ei</b> feminine, <b>et</b> neuter, plural, adjective, verb or expression. The note under the translation gives plurals, examples and tips. On verb cards the four forms (present · past · perfect · imperative) are shown in boxes, on adjective cards the three forms (en/ei · et · plural and definite, e.g. <i>stor · stort · store</i>), and on noun cards the four forms (<i>en bil · bilen · biler · bilene</i>). Long nouns are shown in rows instead of boxes. Words with no plural, like <i>melk</i>, show — in the plural. Feminine words use the <i>-a</i> form (<i>jenta</i>); <i>jenten</i> is also correct.</li>
@@ -4477,6 +4478,18 @@ function nounForms(g,nb,note,MONO_NT,IRR,MASS){
 }
 
 let N_MONO=null;
+/* English meaning with a/an for countable nouns (to encourage the article) */
+const EN_AN=/^(hour|honest|honou?r|heir)/i,EN_A=/^(uni|use|usu|uro|eu|one|once|ewe|u-)/i;
+const EN_UNC=new Set(['bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','change','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
+const anA=x=>{const f=x.trim();if(/^[A-Z]{2,}\b/.test(f))return /^[AEFHILMNORSX]/.test(f)?'an':'a';return EN_AN.test(f)?'an':EN_A.test(f)?'a':/^[aeiou]/i.test(f)?'an':'a'};
+function enPt(w){if(!ART.includes(w.g)||w._ep===0)return w.pt;if(w._ep)return w._ep;const nf=nForms(w);
+  if(!nf||nf.f[2]==='—'){w._ep=0;return w.pt}
+  const segs=[];let dep=0,cur='';for(const ch of String(w.pt)){if(ch==='(')dep++;if(ch===')')dep--;if(dep===0&&(ch===';'||ch===',')){segs.push(cur,ch);cur=''}else cur+=ch}segs.push(cur);
+  const out=segs.map((x,k)=>{if(k%2)return x;const lead=x.match(/^\s*/)[0],t=x.slice(lead.length);
+    const core=t.replace(/\s*\([^)]*\)/g,'').trim(),head=core.split(/ (?:with|of|for|in|on|from|at|and)\b/)[0].split(' ').pop()||'';
+    if(!t||!core||/^(a|an|the|to|some|one)\b/i.test(t)||/^\d/.test(t)||EN_UNC.has(core.toLowerCase())||/[a-z][^su]s$|ies$|people$|children$/i.test(head)&&!/(ss|us|is|news)$/i.test(head))return x;
+    return lead+anA(core.replace(/^\(/,''))+' '+t}).join('');
+  return w._ep=out}
 function nForms(w){if(!ART.includes(w.g))return null;if(!N_MONO)N_MONO=new Set([...ALL.filter(x=>x.g==='et'&&nSyl(x.nb)===1).map(x=>x.nb),...N_MONO_EXTRA]);
   const f=nounForms(w.g,w.nb,w.note,N_MONO,N_IRR,N_MASS);if(!f)return null;
   const rest=String(w.note||'').split(' · ').map(x=>{if(!/^pl\. /.test(x))return x;return x.replace(/^pl\. [^ ·;,(]+( \(unchanged\))?;?\s*/,'')}).filter(Boolean).join(' · ');
@@ -4695,7 +4708,7 @@ function render(){
   const w=deck[i];
   const tag=`<span class="tag g-${w.g}">${gName[w.g]}</span>`;
   const no=`${tag}<div class="word">${nbHTML(w)}</div>`;
-  const pt=(w.sw?`<div class="sw" style="background:${w.sw}"></div>`:'')+`<div class="pt">${w.pt}</div>`;
+  const pt=(w.sw?`<div class="sw" style="background:${w.sw}"></div>`:'')+`<div class="pt">${enPt(w)}</div>`;
   const note=noteHTML(w);
   const front=dir==='no'?no:pt, back=dir==='no'?pt+note:no+note;
   st.innerHTML=`<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
@@ -4711,7 +4724,7 @@ function render(){
   $('bYes').onclick=()=>{known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
   $('bNo').onclick=()=>{missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
-  if(FMODE==='write')wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(w.pt):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
+  if(FMODE==='write')wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
   prog();
 }
 
@@ -4726,7 +4739,7 @@ function prog(){
 function list(){
   if(VIRT){$('list').innerHTML='';return}
   let last;
-  $('list').innerHTML=W.map(w=>(w.cat&&w.cat!==last?(last=w.cat,`<tr class="cat"><td colspan="3">${gn(w.cat)}</td></tr>`):'')+`<tr><td class="n">${w.n}</td><td class="nb"><span class="dot g-${w.g}"></span>${full(w)}</td><td>${w.pt}${w.sw?`<span class="sws" style="background:${w.sw}"></span>`:''}${known.has(w.id)?' <span class="k">✓</span>':''}</td></tr>`).join('');
+  $('list').innerHTML=W.map(w=>(w.cat&&w.cat!==last?(last=w.cat,`<tr class="cat"><td colspan="3">${gn(w.cat)}</td></tr>`):'')+`<tr><td class="n">${w.n}</td><td class="nb"><span class="dot g-${w.g}"></span>${full(w)}</td><td>${enPt(w)}${w.sw?`<span class="sws" style="background:${w.sw}"></span>`:''}${known.has(w.id)?' <span class="k">✓</span>':''}</td></tr>`).join('');
 }
 
 function setDir(d){dir=d;$('dNo').classList.toggle('on',d==='no');$('dPt').classList.toggle('on',d==='pt');$('dNo').setAttribute('aria-pressed',d==='no');$('dPt').setAttribute('aria-pressed',d==='pt');render()}
@@ -4832,7 +4845,7 @@ function search(){
   $('sRes').innerHTML=shown.map(([,w,via],ix)=>{
     const art=ART.includes(w.g)?`<span class="art" style="color:var(--mut)">${w.g} </span>`:'';
     const src=tn(w.k)+(w.cat?' › '+gn(w.cat):'');
-    return `<tr class="srow" data-ix="${ix}" aria-expanded="false" tabindex="0"><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(w.pt,q):esc(w.pt)}${w.note?`<span class="rn">${via?hi(String(w.note),raw):esc(w.note)}</span>`:''}</td></tr>`}).join('');
+    return `<tr class="srow" data-ix="${ix}" aria-expanded="false" tabindex="0"><td class="nb"><span class="dot g-${w.g}"></span>${art}${lang==='no'?hi(w.nb,q):esc(w.nb)}${via?`<span class="via">${esc(via)}</span>`:''}<button type="button" class="src" data-k="${w.k}" data-gi="${w.gi}" data-nb="${esc(w.nb)}">${esc(src)}</button></td><td>${w.sw?`<span class="sws" style="background:${w.sw};margin:0 6px 0 0"></span>`:''}${lang==='en'?hi(enPt(w),q):esc(enPt(w))}${w.note?`<span class="rn">${via?hi(String(w.note),raw):esc(w.note)}</span>`:''}</td></tr>`}).join('');
 }
 $('sForm').onsubmit=e=>{e.preventDefault();search()};
 let sOpt={notes:false,forms:false};try{const o=JSON.parse(localStorage.getItem('kjp-sopts')||'{}');sOpt={notes:!!o.notes,forms:!!o.forms}}catch(e){}
@@ -4898,7 +4911,7 @@ function gRender(){gDone=false;gSavePos();const st=$('gStage');
   if(gI>=gDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig!</h2><p>You got ${gOk} of ${gN} right.</p><div class="ans"><button class="yes" id="gAgain">Again</button>${gWrong.size?`<button class="no" id="gMiss">My mistakes (${gWrong.size})</button>`:''}</div></div>`;
     $('gAgain').onclick=gBuild;if($('gMiss'))$('gMiss').onclick=()=>{$('gFilt').value='miss';gBuild()};gProg();return}
   const x=gDeck[gI],w=x.w;
-  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${esc(tn(w.k))}</span><button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(w.pt)}</div></div>
+  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${esc(tn(w.k))}</span><button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div></div>
   <div class="gbtns">${ART.map((a,k)=>`<button class="b-${a}" data-a="${a}" aria-keyshortcuts="${k+1}">${a}</button>`).join('')}</div>
   <div class="gfb" id="gFb" aria-live="polite"></div><button id="gNext" hidden>Next →</button>`;
   $('gs').onclick=()=>say(w.nb);
@@ -5024,7 +5037,7 @@ function seRender(){seSavePos();const st=$('seStage');
     st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig! Round complete</h2><p>You knew ${ok} of ${seDeck.length}.</p><div class="ans"><button class="yes" id="seAgain">Again</button><button class="no" id="seRev">My misses (${SE.filter(x=>seMissed.has(x.id)).length})</button><button id="seBack2">← Back</button></div></div>`;
     $('seAgain').onclick=()=>seBuild(true);$('seRev').onclick=()=>{$('seFilt').value='miss';seBuild(true)};$('seBack2').onclick=()=>{seI--;seRender()};seProg();return}
   const x=seDeck[seI],no=seDir==='no';
-  const words=x.w.length?`<div class="swords">${x.w.map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(w.pt)}</span>`).join('')}</div>`:'';
+  const words=x.w.length?`<div class="swords">${x.w.map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${no?nbSide:enSide}<span class="hint">${seMode==='write'?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
