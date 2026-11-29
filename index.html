@@ -483,7 +483,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
-<li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back), then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
+<li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Vocabulary.</li>
 </ul>
@@ -5101,6 +5101,8 @@ function seFiltUI(){const v=$('seFilt').value||'all';
   $('seFilt').innerHTML=`<option value="all">All sentences (${SE.length})</option>`+LVS.map(l=>`<option value="${l}">Only ${l} (${SE.filter(x=>x.lv===l).length})</option>`).join('')+`<option value="miss">Only the ones I missed (${SE.filter(x=>seMissed.has(x.id)).length})</option>`;
   $('seFilt').value=v}
 function seDirUI(){$('seDirSel').value=seDir}
+/* Order: names keep their capital letter, every other word is shown in lower case */
+const PROPER=new Set([...ALL.filter(w=>/^\p{Lu}/u.test(w.nb)&&w.g==='x').map(w=>w.nb),'Anna','Oslo']);
 /* Gap: hide one deck word (in any of its forms) that appears in the sentence */
 function seGap(x){if(x._g)return x._g;const s=x.nb,toks=[...s.matchAll(/[\p{L}’'-]+/gu)].map(m=>({t:m[0],a:m.index,b:m.index+m[0].length}));const hits=[];
   x.w.forEach(w=>{const fs=new Set([w.nb.replace(/^å /,''),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase()));
@@ -5140,7 +5142,7 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seYes').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',true);seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
   $('seNoK').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',false);seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
-  if(od&&!noTTS){const t=x.nb.match(/[\p{L}\d’'-]+/gu)||[];let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
+  if(od&&!noTTS){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
   else if(gp&&!noTTS)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
   else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()}});
