@@ -557,7 +557,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>Topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …) and <b>verb + preposition</b> (vente på, snakke om …).</li>
+<li>Topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession with til</b> (boka til Per) and <b>movement or place</b> (hjem / hjemme, inn / inne).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5280,8 +5280,33 @@ const PREPS=[
 ['verb','Hvem stemte du __?',['på'],['for','til','om'],'Who did you vote for?','stemme på a party or person'],
 ['verb','Jeg har glemt å svare __ e-posten.',['på'],['til','om','for'],'I have forgotten to answer the email.','svare på = answer, reply to'],
 ['verb','Hun klager alltid __ været.',['på','over'],['om','av'],'She always complains about the weather.','klage på and klage over: both are right'],
+['transport','Jeg reiser __ buss til jobben.',['med'],['på','i','til'],'I go to work by bus.','Means of transport → med (med buss, med tog)'],
+['transport','Hun kom __ sykkel.',['på','med'],['i','til'],'She came by bike.','på sykkel and med sykkel: both are right'],
+['transport','Vi gikk __ fots til byen.',['til'],['på','med','i'],'We walked into town.','Fixed: til fots = on foot'],
+['transport','Han snakket __ telefonen i en time.',['i','på'],['med','til'],'He talked on the phone for an hour.','i telefonen and på telefonen: both are right'],
+['transport','Jeg sendte svaret __ e-post.',['på','per'],['i','til'],'I sent the answer by email.','på e-post and per e-post: both are right'],
+['transport','Hva heter det __ norsk?',['på'],['i','til','med'],'What is it called in Norwegian?','In a language → på (på norsk, på engelsk)'],
+['transport','Jeg så det __ TV i går.',['på'],['i','med','til'],'I saw it on TV yesterday.','på TV'],
+['transport','Jeg fant oppskriften __ nettet.',['på'],['i','med','til'],'I found the recipe online.','på nettet = online'],
+['transport','Vi reiste __ fly til Tromsø.',['med'],['på','i','til'],'We flew to Tromsø.','Means of transport → med'],
+['transport','Han sitter __ bussen nå.',['på'],['i','med','til'],'He is on the bus now.','Being on a bus, train or plane → på (på bussen, på toget)'],
+['possession','Dette er boka __ Per.',['til'],['av','for','fra'],'This is Per’s book.','Whose? → til (boka til Per)'],
+['possession','Bilen __ naboen er ny.',['til'],['av','for','med'],'The neighbour’s car is new.','Whose? → til'],
+['possession','Mora __ Anna er lærer.',['til'],['av','fra','for'],'Anna’s mother is a teacher.','Family: mora til Anna'],
+['possession','Leiligheten __ foreldrene mine er stor.',['til'],['av','for','på'],'My parents’ flat is big.','Whose? → til'],
+['possession','Taket __ huset er rødt.',['på'],['til','av','for'],'The roof of the house is red.','Part of a thing → på (taket på huset)'],
+['possession','Lokket __ boksen er borte.',['på'],['til','av','for'],'The lid of the box is gone.','Part of a thing → på'],
+['motion','Jeg går __ nå.',['hjem'],['hjemme','inn','inne'],'I’m going home now.','Movement → hjem'],
+['motion','Er du __ i kveld?',['hjemme'],['hjem','ute','ut'],'Are you at home tonight?','No movement, a place → hjemme'],
+['motion','Kom __, det er kaldt ute!',['inn'],['inne','ut','ute'],'Come in, it’s cold outside!','Movement → inn'],
+['motion','Barna leker __ i hagen.',['ute'],['ut','inne','inn'],'The children are playing outside in the garden.','Place → ute'],
+['motion','Vi skal gå __ og spise i kveld.',['ut'],['ute','inn','inne'],'We are going out to eat tonight.','Movement → ut (gå ut = go out)'],
+['motion','Han er __ på rommet sitt.',['oppe'],['opp','nede','ned'],'He is upstairs in his room.','Place (upstairs) → oppe'],
+['motion','Hun gikk __ trappa.',['opp'],['oppe','ned','nede'],'She went up the stairs.','Movement → opp'],
+['motion','Kom __ fra stolen!',['ned'],['nede','opp','oppe'],'Get down from the chair!','Movement → ned'],
+['motion','Hun gikk __ i huset.',['inn'],['inne','ut','ute'],'She went into the house.','Movement into → inn i'],
 ];
-const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition'};
+const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession with til',motion:'Movement or place'};
 /* ---- prepositions page ---- */
 const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
