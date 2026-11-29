@@ -499,13 +499,13 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Filter by all verbs, the ones you missed, <b>strong verbs</b> (they change the vowel in the past, like <i>skrive → skrev</i>), or one group.</li>
 <li>The speaker on the back reads all the forms.</li>
 <li><b>Write</b> gives you one field per form: type them (<kbd>Enter</kbd> jumps to the next field) and press <b>Check</b>. Each form gets ✅, 🟡 or ❌; <i>har</i> in the perfect is optional. All right counts as known, any wrong as missed, and if some are almost right you choose.</li>
-<li><b>🔊 Listen</b> hides the infinitive and its meaning: you hear the verb (also <b>🐢 Slower</b>) and give its forms.</li>
+<li><b>🔊 Listen</b> hides the infinitive, its meaning and its group: you hear the verb (also <b>🐢 Slower</b>) and give its forms.</li>
 </ul>
 
 <h2 id="h-gender">Gender</h2>
 <p>Choose the article for each noun: <b>en</b>, <b>ei</b> or <b>et</b>. You see the noun and its meaning; tap the article (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>).</p>
 <ul>
-<li><b>🔊 Listen</b> hides the word: you only hear the noun (without its article), choose en, ei or et, and then see the word and its meaning. <b>🐢 Slower</b> plays it slowly.</li>
+<li><b>🔊 Listen</b> hides the word and its theme: you only hear the noun (without its article), choose en, ei or et, and then see the word, its meaning and its theme. <b>🐢 Slower</b> plays it slowly.</li>
 <li>In Bokmål every <b>ei</b> word can also be used with <b>en</b>, so <i>en bok</i> is accepted for <i>ei bok</i>. Other accepted forms mentioned in the card’s note also count as right.</li>
 <li>Wrong answers are saved; choose <b>Only my mistakes</b> to practise them. <b>Reset progress</b> clears the score, the mistakes and starts a new round.</li>
 </ul>
@@ -4832,8 +4832,8 @@ function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang
   [...$('filt').options].forEach(o=>{if(/^c\d+$/.test(o.value))o.textContent='Only '+gn(catList[+o.value.slice(1)])});list();
   sFiltUI();if($('sQ').value.trim()&&!$('sTable').hidden)search();
   if(!$('vStats').hidden)oRender();
-  if(vbReady){const st=$('vbStage').querySelector('.face .num');if(st&&vbDeck[vbI])st.textContent=gn(vbDeck[vbI].w.cat);vbFiltUI()}
-  document.querySelectorAll('#gStage .num').forEach(n=>{const k=n.dataset.k;if(k)n.textContent=tn(k)})}
+  if(vbReady){const st=$('vbStage').querySelector('.face .num');if(st&&vbDeck[vbI]&&!vbLs)st.textContent=gn(vbDeck[vbI].w.cat);vbFiltUI()}
+  document.querySelectorAll('#gStage .num').forEach(n=>{const k=n.dataset.k;if(k&&(!gLs||gDone))n.textContent=tn(k)})}
 document.querySelectorAll('.lang').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 langUI();
 /* ---- settings: appearance ---- */
@@ -4942,7 +4942,7 @@ function gRender(){gDone=false;gSavePos();const st=$('gStage');
   if(gI>=gDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig!</h2><p>You got ${gOk} of ${gN} right.</p><div class="ans"><button class="yes" id="gAgain">Again</button>${gWrong.size?`<button class="no" id="gMiss">My mistakes (${gWrong.size})</button>`:''}</div></div>`;
     $('gAgain').onclick=gBuild;if($('gMiss'))$('gMiss').onclick=()=>{$('gFilt').value='miss';gBuild()};gProg();return}
   const x=gDeck[gI],w=x.w;
-  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${esc(tn(w.k))}</span>${gLs?`<div class="lsb"><button class="lsplay" id="gL" aria-label="Play the noun">${spkSVG}</button><button class="lsslow" id="gSlow" aria-label="Play slowly">🐢 Slower</button></div><div class="gpt" id="gHid">Listen: en, ei or et?</div>`:`<button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`}</div>
+  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${gLs?'':esc(tn(w.k))}</span>${gLs?`<div class="lsb"><button class="lsplay" id="gL" aria-label="Play the noun">${spkSVG}</button><button class="lsslow" id="gSlow" aria-label="Play slowly">🐢 Slower</button></div><div class="gpt" id="gHid">Listen: en, ei or et?</div>`:`<button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`}</div>
   <div class="gbtns">${ART.map((a,k)=>`<button class="b-${a}" data-a="${a}" aria-keyshortcuts="${k+1}">${a}</button>`).join('')}</div>
   <div class="gfb" id="gFb" aria-live="polite"></div><button id="gNext" hidden>Next →</button>`;
   if(gLs){$('gL').onclick=()=>say(w.nb);$('gSlow').onclick=()=>say(w.nb,.55);if(!$('vGender').hidden)setTimeout(()=>say(w.nb),250)}else $('gs').onclick=()=>say(w.nb);
@@ -4953,6 +4953,7 @@ function gAnswer(a){if(gDone)return;gDone=true;const x=gDeck[gI],w=x.w,ok=x.alt.
   $('gStage').querySelectorAll('.gbtns button').forEach(b=>{b.disabled=true;if(b.dataset.a===w.g)b.classList.add('right');else if(b.dataset.a===a&&!ok)b.classList.add('wrong');else if(b.dataset.a===a&&ok)b.classList.add('right')});
   const extra=a!==w.g&&ok?` · <i>${a} ${esc(w.nb)}</i> is also correct`:(w.g==='ei'&&a===w.g?' · <i>en</i> is also accepted in Bokmål':'');
   $('gFb').innerHTML=(ok?'<span class="ok">Riktig!</span> ':'<span class="bad">Feil.</span> ')+`It’s <b>${w.g} ${esc(w.nb)}</b>${extra}${w.note?`<br><span style="color:var(--mut);font-size:14px">${esc(w.note)}</span>`:''}`;
+  if(gLs){const n=$('gStage').querySelector('.gcard .num');if(n)n.textContent=tn(w.k)}
   if(gLs&&$('gHid'))$('gHid').outerHTML=`<div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`;
   $('gNext').hidden=false;$('gNext').focus();gProg();posPut('kjp-gender-pos',$('gFilt').value,{d:gDeck.map(x=>x.id),i:gI+1,ok:gOk,n:gN,st:gStreak,b:gB})}
 let gLs=false;try{gLs=localStorage.getItem('kjp-gls')==='1'}catch(e){}
@@ -5045,7 +5046,7 @@ function vbRender(){vbSavePos();const st=$('vbStage');
     $('vbAgain').onclick=()=>vbBuild(true);$('vbRev').onclick=()=>{$('vbFilt').value='miss';vbBuild(true)};$('vbBack2').onclick=()=>{vbI--;vbRender()};vbProg();return}
   const x=vbDeck[vbI],w=x.w;const L=['present','past','perfect','imperative'];
   st.innerHTML=`<div class="scene"><div class="card" id="vbCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.strong?' · strong':''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
+  <div class="face"><span class="num">${vbLs?'':esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.strong?' · strong':''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
   <div class="face back"><span class="num">${esc(w.nb)}${vbLs?' · '+esc(w.pt):''}</span><button class="spk" id="vb2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
   </div></div>
   <div class="ans"><button class="no" id="vbNo">Didn’t know</button><button class="yes" id="vbYes">Knew it!</button><button id="vbBack" ${vbI===0?'disabled':''}>← Back</button></div>`;
