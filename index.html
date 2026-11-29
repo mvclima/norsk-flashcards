@@ -557,7 +557,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>Topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession with til</b> (boka til Per) and <b>movement or place</b> (hjem / hjemme, inn / inne).</li>
+<li>Topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession with til</b> (boka til Per) <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5305,8 +5305,35 @@ const PREPS=[
 ['motion','Hun gikk __ trappa.',['opp'],['oppe','ned','nede'],'She went up the stairs.','Movement → opp'],
 ['motion','Kom __ fra stolen!',['ned'],['nede','opp','oppe'],'Get down from the chair!','Movement → ned'],
 ['motion','Hun gikk __ i huset.',['inn'],['inne','ut','ute'],'She went into the house.','Movement into → inn i'],
+['direction','Hun gikk __ butikken.',['inn i'],['ut av', 'opp på', 'ned fra'],'She went into the shop.','Into → inn i'],
+['direction','Han kom __ bilen.',['ut av'],['inn i', 'opp på', 'ned fra'],'He got out of the car.','Out of → ut av'],
+['direction','Katten hoppet __ bordet.',['opp på'],['inn i', 'ut av', 'ned fra'],'The cat jumped up onto the table.','Up onto → opp på'],
+['direction','Gutten falt __ stolen.',['ned fra'],['inn i', 'ut av', 'opp på'],'The boy fell down from the chair.','Down from → ned fra'],
+['direction','Hun tok melka __ kjøleskapet.',['ut av'],['inn i', 'opp på', 'ned fra'],'She took the milk out of the fridge.','Out of → ut av'],
+['direction','Sett melka __ kjøleskapet igjen.',['inn i'],['ut av', 'opp på', 'ned fra'],'Put the milk back in the fridge.','Into → inn i'],
+['direction','Vi klatret __ toppen av fjellet.',['opp på'],['inn i', 'ut av', 'ned fra'],'We climbed up onto the top of the mountain.','Up onto → opp på'],
+['noun','Jeg vet ikke svaret __ spørsmålet.',['på'],['til','om','for'],'I don’t know the answer to the question.','et svar på = an answer to'],
+['noun','Vi har et problem __ bilen.',['med'],['på','til','for'],'We have a problem with the car.','et problem med = a problem with'],
+['noun','Det er ingen grunn __ å være redd.',['til'],['for','på','om'],'There is no reason to be afraid.','en grunn til = a reason to / for'],
+['noun','Hun har stor interesse __ musikk.',['for'],['i','på','til'],'She has a great interest in music.','interesse for (≠ interessert i)'],
+['noun','Hvem har ansvar __ barna?',['for'],['til','på','med'],'Who is responsible for the children?','ansvar for = responsible for'],
+['noun','Han har ikke tid __ å lese.',['til'],['for','på','med'],'He has no time to read.','tid til = time for / to'],
+['noun','Jeg har en plan __ i morgen.',['for'],['til','på','om'],'I have a plan for tomorrow.','en plan for = a plan for'],
+['noun','Prisen __ bensin har økt.',['på'],['for','til','av'],'The price of petrol has gone up.','prisen på = the price of'],
+['measure','Eplene koster 30 kroner __ kilo.',['per'],['for','i','på'],'The apples cost 30 kroner a kilo.','Price per unit → per (per kilo, per person)'],
+['measure','Bilen kjørte 100 kilometer __ timen.',['i'],['per','på','om'],'The car drove 100 kilometres an hour.','Speed → i timen'],
+['measure','Jeg tar medisinen to ganger __ dagen.',['om','per'],['i','på'],'I take the medicine twice a day.','om dagen and per dag: both are right'],
+['measure','Vi kjøpte en sekk __ 25 kilo.',['på'],['med','av','for'],'We bought a 25-kilo bag.','Size or weight of something → på'],
+['measure','Leiligheten er __ 60 kvadratmeter.',['på'],['med','i','av'],'The flat is 60 square metres.','Size → på (en leilighet på 60 m²)'],
+['measure','Laget vant __ to poeng.',['med'],['på','av','for'],'The team won by two points.','Win / lose by → med'],
+['measure','Billetten koster 200 kroner __ person.',['per'],['for','i','på'],'The ticket costs 200 kroner per person.','Price per unit → per'],
+['av','Bordet er laget __ tre.',['av'],['på','med','i'],'The table is made of wood.','Material → av'],
+['av','Boka ble skrevet __ Knut Hamsun.',['av'],['fra','med','på'],'The book was written by Knut Hamsun.','Who did it (passive) → av'],
+['av','Han døde __ kreft.',['av'],['på','med','fra'],'He died of cancer.','Cause → av'],
+['av','Hun gråt __ glede.',['av'],['for','med','på'],'She cried with joy.','Cause of a feeling → av'],
+['av','Mange __ studentene bor i Oslo.',['av'],['på','i','til'],'Many of the students live in Oslo.','Part of a group → av (mange av, noen av)'],
 ];
-const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession with til',motion:'Movement or place'};
+const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession with til',motion:'Movement or place',direction:'Direction (inn i, ut av …)',noun:'Noun + preposition',measure:'Measures & prices',av:'Uses of av'};
 /* ---- prepositions page ---- */
 const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
