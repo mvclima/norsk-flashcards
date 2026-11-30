@@ -621,7 +621,8 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>The words on the cards don’t change. The app remembers your choice; it starts in <b>NO</b>.</p>
 
 <h2 id="h-voice">Pronunciation</h2>
-<p>Tap the speaker on a card to hear the word. In <b>Settings</b> you can choose the voice and test it.</p>
+<p>Tap the speaker on a card to hear the word. In <b>Settings</b> you can choose the voice and test it. The list shows the Norwegian voices first, then only voices in your device’s language and English.</p>
+<p>Natural voices (for example <b>Pernille</b> and <b>Finn</b> in <b>Microsoft Edge</b>) sound much better than the standard ones. If you never chose a voice, the app picks a natural Norwegian voice when there is one. They need internet: offline, the app falls back to a voice installed on your device.</p>
 <p>The same voice is used by the <b>🔊 Listen</b> modes in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers: the card plays by itself, the big speaker plays it again and <b>🐢 Slower</b> plays it slowly. Some browsers only allow sound after your first tap on the page; if the first card stays silent, tap the big speaker.</p>
 <div class="tip">If no Norwegian voice is listed, install one on your device. <b>Android:</b> Settings → Text-to-speech → Google → Install voice data → Norwegian. <b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices → Norwegian. <b>Windows:</b> Settings → Time &amp; language → Speech → Add voices → Norsk.</div>
 
@@ -5047,12 +5048,15 @@ const nbHTML=w=>(ART.includes(w.g)?`<span class="art">${w.g} </span>`:'')+w.nb;
 const spkSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
 let VOICES=[];
+const isNat=v=>/natural|neural|premium|enhanced|forbedret/i.test(v.name);
+const noVoices=()=>VOICES.filter(isNo).sort((a,b)=>isNat(b)-isNat(a));
 const isNo=v=>/^(nb|no|nn)([-_]|$)/i.test(v.lang)||/norsk|norwegian|bokm[åa]l/i.test(v.name);
 function loadVoices(){
   try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}
   const sel=$('vSel');if(!sel)return;
-  const no=VOICES.filter(isNo),other=VOICES.filter(v=>!isNo(v));
   let saved='';try{saved=localStorage.getItem('kjp-voice')||''}catch(e){}
+  const base=l=>String(l||'').toLowerCase().split(/[-_]/)[0],mine=new Set([base(navigator.language),'en']);
+  const no=noVoices(),other=VOICES.filter(v=>!isNo(v)&&(mine.has(base(v.lang))||v.name===saved));
   sel.innerHTML=(no.length?`<optgroup label="Norwegian">${no.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('')}</optgroup>`:'<option value="">No Norwegian voice found</option>')
     +(other.length?`<optgroup label="Other voices">${other.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('')}</optgroup>`:'');
   if(saved&&VOICES.some(v=>v.name===saved))sel.value=saved;else if(no.length)sel.value=no[0].name;
@@ -5063,8 +5067,8 @@ function say(t,rate){try{
   if(!VOICES.length)loadVoices();
   const u=new SpeechSynthesisUtterance(t);u.lang='nb-NO';
   const name=$('vSel')&&$('vSel').value;
-  const v=VOICES.find(x=>x.name===name)||VOICES.find(isNo);
-  if(v){u.voice=v;u.lang=v.lang}
+  const v=VOICES.find(x=>x.name===name)||noVoices()[0];
+  if(v){u.voice=v;u.lang=v.lang;if(v.localService===false){const loc=noVoices().find(x=>x.localService!==false);if(loc)u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;const w=new SpeechSynthesisUtterance(t);w.voice=loc;w.lang=loc.lang;w.rate=u.rate;speechSynthesis.speak(w)}}}
   u.rate=rate||.85;speechSynthesis.cancel();speechSynthesis.speak(u)
 }catch(e){}}
 

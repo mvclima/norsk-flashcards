@@ -30,7 +30,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 | **NO / EN** | A switch in the header shows the names of themes, sections and word groups in Norwegian or English. |
 | **Settings** | Appearance (light, dark or automatic), daily goal, pronunciation voice, and all resets in one place: one page at a time (Vocabulary per theme, Sentences per level, Verbs, Gender, Clock, Numbers) or everything, always with confirmation. |
 | **Help** | How everything works, inside the app. |
-| **Pronunciation** | Every card can be read aloud with the device’s Norwegian voice; the 🔊 Listen modes play it by themselves, with a 🐢 slower option. |
+| **Pronunciation** | Every card can be read aloud with the device’s Norwegian voice; the 🔊 Listen modes play it by themselves, with a 🐢 slower option. A natural voice (e.g. Pernille or Finn in Microsoft Edge) is picked when available, with fallback to an installed voice when offline. |
 
 ## Technology
 
