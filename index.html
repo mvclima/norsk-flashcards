@@ -1857,6 +1857,7 @@ skole:{name:'Skole',desc:'school and studying',key:'kjp-skole',groups:[
 ['ei','bok','book','pl. bøker'],
 ['ei','lærebok','textbook','lære + bok; also: tekstbok'],
 ['ei','ordbok','dictionary','ord + bok; ordbokene.no'],
+['et','kapittel','chapter','pl. kapitler · Les kapittel tre til i morgen. = Read chapter three for tomorrow.'],
 ['en','skolegård','schoolyard','pl. skolegårder'],
 ['en','forelesning','lecture','pl. forelesninger ← å forelese'],
 ['en','eksamen','exam','pl. eksamener · ta eksamen = sit an exam'],
@@ -4813,7 +4814,7 @@ const N_MONO_EXTRA=['kar','svin','bud','bryn','ledd','skjell','renn','hopp','sø
 const N_VW=/[aeiouyæøå]+/g;
 const nSyl=x=>(x.match(N_VW)||[]).length;
 const N_V='aeiouyæøå';
-const N_SUF={barn:['barnet','barn','barna'],bok:['boka','bøker','bøkene'],rot:['rota','røtter','røttene'],mann:['mannen','menn','mennene'],natt:['natta','netter','nettene'],hånd:['hånda','hender','hendene'],tann:['tannen','tenner','tennene'],fot:['foten','føtter','føttene'],strand:['stranda','strender','strendene']};
+const N_SUF={kapittel:['kapitlet','kapitler','kapitlene'],barn:['barnet','barn','barna'],bok:['boka','bøker','bøkene'],rot:['rota','røtter','røttene'],mann:['mannen','menn','mennene'],natt:['natta','netter','nettene'],hånd:['hånda','hender','hendene'],tann:['tannen','tenner','tennene'],fot:['foten','føtter','føttene'],strand:['stranda','strender','strendene']};
 function nounForms(g,nb,note,MONO_NT,IRR,MASS){
   if(/ /.test(nb))return null;
   if(IRR[nb])return IRR[nb];
