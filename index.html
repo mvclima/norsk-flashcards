@@ -139,7 +139,7 @@ nav.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:
 .menuBtn{display:none}
 .scrim{display:none}
 .sform{display:flex;gap:8px;margin-bottom:12px}
-#sCfg{width:52px;min-height:52px;padding:0;display:grid;place-items:center}#sCfg svg{width:22px;height:22px;fill:var(--ink)}#sCfg[aria-expanded=true]{border-color:var(--ink)}
+#sCfg,#sFlt{width:52px;min-height:52px;padding:0;display:grid;place-items:center;position:relative}#sCfg svg,#sFlt svg{width:22px;height:22px;fill:var(--ink)}#sCfg[aria-expanded=true],#sFlt[aria-expanded=true]{border-color:var(--ink)}#sFlt i{display:none;position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}#sFlt.act i{display:block}#sFiltBox[hidden]{display:none}
 .sopts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;display:grid;gap:10px}
 .sopts[hidden]{display:none}
 .sopts label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}.sopts input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red)}
@@ -169,7 +169,7 @@ body.nav nav.side{transform:none}
 body.nav .scrim{display:block}
 .menuBtn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;flex:none;background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff}
 .menuBtn svg{width:22px;height:22px;fill:#fff}}
-@media(max-width:480px){.sform{gap:6px}.sform input{flex:1 1 0;min-width:0;padding:0 12px}.sform select{flex:0 0 auto;padding-left:10px;padding-right:6px}#sCfg{width:46px}#sGo{width:50px}}
+@media(max-width:480px){.sform{gap:6px}.sform input{flex:1 1 0;min-width:0;padding:0 12px}.sform select{flex:0 0 auto;padding-left:10px;padding-right:6px}#sCfg,#sFlt{width:44px}#sGo{width:48px}}
 @media(prefers-reduced-motion:reduce){nav.side{transition:none}}
 .mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .mode button{font-weight:600}
@@ -585,7 +585,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Find any word in all themes. Type a whole word or part of one, choose its language (<b>NO</b> or <b>EN</b>) and press the magnifier.</p>
 <ul>
 <li>The gear ⚙ opens the search settings: <b>Search in the notes</b> (<i>stor bokstav</i> finds <i>bokstav</i>) and <b>Search in all forms</b> (<i>bøker</i> finds <i>bok</i>, <i>skrev</i> finds <i>å skrive</i>). Both are off by default; these results come after the direct matches, show where the word was found and highlight the matching text in the note.</li>
-<li>Use the two lists under the search box to show only one theme or one kind of word.</li>
+<li>The filter button opens two lists to show only one theme or one kind of word. A red dot on the button shows that a filter is on.</li>
 <li>Tap a result to open it: you see every form of the word in boxes (like on the card), the note and a 🔊 button to hear it. Tap again to close.</li>
 <li>You can type without special letters: <i>vaeske</i> finds <i>væske</i>, <i>o</i> finds <i>ø</i>, <i>a</i> finds <i>å</i>, and those letters are highlighted too (<i>lop</i> marks <i>løp</i>).</li>
 <li>Under each result is its theme and group. Tap it to open that card in Vocabulary.</li>
@@ -694,14 +694,14 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <form class="sform" id="sForm" role="search">
 <input id="sQ" type="search" placeholder="Type a word or part of it" aria-label="Word to search" autocomplete="off" autocapitalize="off" spellcheck="false">
 <select id="sLang" aria-label="Language of the word"><option value="no">NO</option><option value="en">EN</option></select>
-<button type="button" id="sCfg" aria-label="Search settings" aria-expanded="false" aria-controls="sOpts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 2h2.8l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.4 2.4-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.4 2.4-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-2.8l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.4-2.4 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.4-2.4 2.5.9c.5-.4 1.1-.7 1.7-.9L10.6 2zM12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" transform="translate(0 1.5)"/></svg></button>
+<button type="button" id="sFlt" aria-label="Search filters" aria-expanded="false" aria-controls="sFiltBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.2V19l-4 2v-7.8z"/></svg><i></i></button><button type="button" id="sCfg" aria-label="Search settings" aria-expanded="false" aria-controls="sOpts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 2h2.8l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.4 2.4-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.4 2.4-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-2.8l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.4-2.4 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.4-2.4 2.5.9c.5-.4 1.1-.7 1.7-.9L10.6 2zM12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" transform="translate(0 1.5)"/></svg></button>
 <button type="submit" id="sGo" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></button>
 </form>
 <div id="sOpts" class="sopts" hidden>
 <label><input type="checkbox" id="sOptNotes"><span>Search in the notes<small>e.g. “stor bokstav” finds bokstav</small></span></label>
 <label><input type="checkbox" id="sOptForms"><span>Search in all forms<small>e.g. “bøker” finds bok, “skrev” finds å skrive</small></span></label>
 </div>
-<div class="bar sfilt"><select id="sTheme" aria-label="Only this theme"></select><select id="sKind" aria-label="Only this kind of word"></select></div>
+<div class="bar sfilt" id="sFiltBox" hidden><select id="sTheme" aria-label="Only this theme"></select><select id="sKind" aria-label="Only this kind of word"></select></div>
 <p id="sInfo"></p>
 <table class="res" id="sTable" hidden><thead><tr><th>Norsk</th><th>English</th></tr></thead><tbody id="sRes"></tbody></table>
 </main>
@@ -5254,13 +5254,15 @@ let sOpt={notes:false,forms:false};try{const o=JSON.parse(localStorage.getItem('
 $('sOptNotes').checked=sOpt.notes;$('sOptForms').checked=sOpt.forms;
 const sOptSave=()=>{sOpt={notes:$('sOptNotes').checked,forms:$('sOptForms').checked};try{localStorage.setItem('kjp-sopts',JSON.stringify(sOpt))}catch(e){}if($('sQ').value.trim())search()};
 $('sOptNotes').onchange=sOptSave;$('sOptForms').onchange=sOptSave;
+$('sFlt').onclick=()=>{const o=$('sFiltBox').hidden;$('sFiltBox').hidden=!o;$('sFlt').setAttribute('aria-expanded',o)};
+function sFltDot(){$('sFlt').classList.toggle('act',!!($('sTheme').value||$('sKind').value))}
 $('sCfg').onclick=()=>{const o=$('sOpts').hidden;$('sOpts').hidden=!o;$('sCfg').setAttribute('aria-expanded',o)};
 function sFiltUI(){const t=$('sTheme').value,k=$('sKind').value;
   $('sTheme').innerHTML='<option value="">All themes</option>'+SECTIONS.flatMap(([,ids])=>ids).filter(x=>THEMES[x]).map(x=>`<option value="${x}">Only ${tn(x)}</option>`).join('');
   $('sKind').innerHTML='<option value="">All kinds of words</option>'+Object.keys(gFilt).map(g=>`<option value="${g}">${gFilt[g]}</option>`).join('');
-  $('sTheme').value=t||'';$('sKind').value=k||''}
+  $('sTheme').value=t||'';$('sKind').value=k||'';sFltDot()}
 sFiltUI();
-$('sTheme').onchange=$('sKind').onchange=()=>{if($('sQ').value.trim())search()};
+$('sTheme').onchange=$('sKind').onchange=()=>{sFltDot();if($('sQ').value.trim())search()};
 function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w),af=aForms(w),vf=vForms(w),po=posForms(w);
   if(po)f=po.f;else if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
   return w._f=f.filter(x=>x&&x!=='—'&&x!==w.nb)}
