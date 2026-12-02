@@ -56,7 +56,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .num{position:absolute;top:14px;left:18px;font:600 14px Inter;color:var(--mut)}
 .hint{position:absolute;bottom:14px;font-size:13px;color:var(--mut)}
 .tag{display:inline-block;font:600 14px Inter;padding:3px 12px;border-radius:99px;color:#fff;margin-bottom:12px}
-.g-en{background:var(--en)}.g-ei{background:var(--ei)}.g-et{background:var(--et)}.g-pl{background:var(--pl)}.g-adj{background:var(--adj)}.g-x{background:var(--mut)}.g-verb{background:var(--vb)}
+.g-en{background:var(--en)}.g-ei{background:var(--ei)}.g-et{background:var(--et)}.g-pl{background:var(--pl)}.g-adj{background:var(--adj)}.g-x{background:var(--mut)}.g-verb{background:var(--vb)}.dot.vk-strong{background:transparent;box-shadow:inset 0 0 0 3px var(--vb)}.dot.vk-modal{background:var(--vb);border-radius:2px}.dot.vk-weak{background:var(--vb)}
 .sw{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--line)}
 .sws{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:8px;vertical-align:-2px;border:1px solid var(--line)}
 .word{font:700 clamp(34px,9vw,52px)/1.08 Rubik,sans-serif;text-wrap:balance}
@@ -4936,6 +4936,7 @@ function srsGrade(key,ok){const c=SRS[key];const b=ok?(c?Math.min(c[0]+1,6):2):1
 
 const $=id=>document.getElementById(id);
 const gName={en:'en · masculine',ei:'ei · feminine',et:'et · neuter',pl:'plural',adj:'adjective',x:'word / expression',verb:'verb'};
+function legHTML(gs){return gs.map(g=>g==='verb'&&W.some(w=>vbKind(w))?[['strong','strong verb (sterkt: skrive → skrev)'],['weak','weak verb (svakt: snakke → snakket)'],['modal','modal verb (modalverb: kunne, skulle …)']].filter(([k])=>W.some(w=>vbKind(w)===k)).map(([k,l])=>`<span><span class="dot g-verb vk-${k}"></span>${l}</span>`).join('')+`<span>· forms: present · past · perfect · imperative</span>`:`<span><span class="dot g-${g}"></span>${gLeg[g]}</span>`).join('')}
 const gLeg={en:'en = masculine',ei:'ei = feminine',et:'et = neuter',pl:'plural',adj:'adjective (forms: en/ei · et · plural/definite)',x:'no article / expression',verb:'verb (forms: present · past · perfect · imperative)'};
 const gFilt={en:'Only “en” (masculine)',ei:'Only “ei” (feminine)',et:'Only “et” (neuter)',pl:'Only plurals',adj:'Only adjectives',x:'Only expressions',verb:'Only verbs'};
 const ART=['en','ei','et'];
@@ -4964,7 +4965,7 @@ function loadVirtual(id){
   const gs=Object.keys(gName).filter(g=>W.some(w=>w.g===g)),ks=SECTIONS.flatMap(([,ids])=>ids).filter(k=>THEMES[k]&&W.some(w=>w.k===k));
   $('filt').innerHTML=`<option value="all" id="allOpt">All</option><option value="new">Not known yet</option><option value="miss">Only the ones I missed</option>`+(gs.length>1?gs.map(g=>`<option value="${g}">${gFilt[g]}</option>`).join(''):'')+vkOpts()+(id==='mix'?ks.map(k=>`<option value="t:${k}">Only ${tn(k)}</option>`).join(''):'');
   catList=[];
-  $('legend').innerHTML=gs.map(g=>`<span><span class="dot g-${g}"></span>${gLeg[g]}</span>`).join('');
+  $('legend').innerHTML=legHTML(gs);
   known=new Set();missed=new Set();
   for(const k in THEMES){let s2={};try{s2=JSON.parse(localStorage.getItem(THEMES[k].key)||'{}')||{}}catch(e){}(s2.k||[]).forEach(x=>known.add(k+'|'+x));(s2.m||[]).forEach(x=>missed.add(k+'|'+x))}
   const ids=new Set(W.map(w=>w.id));if(id==='mix'){known=new Set([...known].filter(x=>ids.has(x)));missed=new Set([...missed].filter(x=>ids.has(x)&&!known.has(x)))}
@@ -4987,7 +4988,7 @@ function loadTheme(id){
   const gs=Object.keys(gName).filter(g=>W.some(w=>w.g===g));
   $('filt').innerHTML=`<option value="all" id="allOpt">All</option><option value="miss">Only the ones I missed</option>`+cats.map((c,k)=>`<option value="c${k}">Only ${gn(c)}</option>`).join('')+(gs.length>1?gs.map(g=>`<option value="${g}">${gFilt[g]}</option>`).join(''):'')+vkOpts();
   catList=cats;
-  $('legend').innerHTML=gs.map(g=>`<span><span class="dot g-${g}"></span>${gLeg[g]}</span>`).join('');
+  $('legend').innerHTML=legHTML(gs);
   known=new Set();missed=new Set();
   try{const s=JSON.parse(localStorage.getItem(tKey)||'{}');known=new Set(s.k||[]);missed=new Set(s.m||[])}catch(e){}
   fA=ansGet(tKey+'-ans');
@@ -5158,7 +5159,7 @@ function prog(){
 function list(){
   if(VIRT){$('list').innerHTML='';return}
   let last;
-  $('list').innerHTML=W.map(w=>(w.cat&&w.cat!==last?(last=w.cat,`<tr class="cat"><td colspan="3">${gn(w.cat)}</td></tr>`):'')+`<tr><td class="n">${w.n}</td><td class="nb"><span class="dot g-${w.g}"></span>${full(w)}</td><td>${enPt(w)}${w.sw?`<span class="sws" style="background:${w.sw}"></span>`:''}${known.has(w.id)?' <span class="k">✓</span>':''}</td></tr>`).join('');
+  $('list').innerHTML=W.map(w=>(w.cat&&w.cat!==last?(last=w.cat,`<tr class="cat"><td colspan="3">${gn(w.cat)}</td></tr>`):'')+`<tr><td class="n">${w.n}</td><td class="nb"><span class="dot g-${w.g}${vbKind(w)?' vk-'+vbKind(w):''}"></span>${full(w)}</td><td>${enPt(w)}${w.sw?`<span class="sws" style="background:${w.sw}"></span>`:''}${known.has(w.id)?' <span class="k">✓</span>':''}</td></tr>`).join('');
 }
 
 function setDir(d){dir=d;$('dSel').value=d;render()}
