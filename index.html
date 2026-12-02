@@ -5590,7 +5590,7 @@ const PREPS=[
 ['av','Han ble bitt __ en hund.',['av'],['fra','med','på'],'He was bitten by a dog.','Who did it (passive) → av'],
 ['av','Hun ble syk __ maten.',['av'],['fra','med','på'],'She got sick from the food.','Cause → av'],
 ];
-const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession with til',motion:'Movement or place',direction:'Direction (inn i, ut av …)',noun:'Noun + preposition',measure:'Measures & prices',av:'Uses of av'};
+const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession (til, på)',motion:'Movement or place',direction:'Direction (inn i, ut av …)',noun:'Noun + preposition',measure:'Measures & prices',av:'Uses of av'};
 /* ---- prepositions page ---- */
 const PR=PREPS.map(([c,t,ok,bad,en,rule])=>({id:t,c,t,ok,bad,en,rule}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
