@@ -558,7 +558,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>150 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
+<li>167 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5385,6 +5385,23 @@ const PREPS=[
 ['time','__ våren blir dagene lengre.',['Om'],['I','På','Til'],'In spring the days get longer.','Every spring (habit) → om + definite form'],
 ['time','__ høst skal jeg begynne på norskkurs.',['I'],['Om','På','Til'],'This autumn I’m going to start a Norwegian course.','This autumn (no article) → i'],
 ['time','Jeg trener tre ganger __ uka.',['i','om'],['på','til'],'I exercise three times a week.','Times per week: i uka and om uka are both right'],
+['time','Jeg drakk kaffe __ morges.',['i'],['om','på','til'],'I drank coffee this morning.','Earlier today → i morges'],
+['time','Hva skal du gjøre __ kveld?',['i'],['om','på','til'],'What are you doing this evening?','This evening → i kveld'],
+['time','Vi skal til fjellet __ påska.',['i'],['på','om','ved'],'We’re going to the mountains at Easter.','Holidays of several days → i påska, i ferien'],
+['time','Huset ble bygget __ 1800-tallet.',['på'],['i','om','under'],'The house was built in the 1800s.','Decades and centuries → på (but i 1850)'],
+['time','Hun ble ferdig med boka __ to dager.',['på'],['i','om','for'],'She finished the book in two days.','Time it takes to finish something → på'],
+['time','Jeg står opp tidlig __ morgenen.',['på','om'],['i','til'],'I get up early in the morning.','tidlig på morgenen (also: om morgenen)'],
+['time','Klokka er 07.15, altså kvart __ sju.',['over'],['på','i','til'],'It’s 7:15, so quarter past seven.','Quarter past → kvart over'],
+['time','Vi vasker opp __ middagen.',['etter'],['før','under','om'],'We do the dishes after dinner.','After → etter'],
+['time','Du må vaske hendene __ du spiser.',['før'],['etter','innen','til'],'You must wash your hands before you eat.','Before (+ sentence) → før'],
+['time','Søknaden må sendes __ fredag.',['innen','før'],['til','på'],'The application must be sent by Friday.','By / no later than → innen (før is also right)'],
+['time','Han sovnet __ filmen.',['under'],['i','på','gjennom'],'He fell asleep during the film.','During → under'],
+['time','Butikken er stengt __ tolv og ett.',['mellom'],['fra','på','til'],'The shop is closed between twelve and one.','Between two times → mellom … og'],
+['time','Jeg kommer __ klokka åtte.',['rundt','omkring'],['på','i','om'],'I’ll come around eight o’clock.','Approximately → rundt / omkring'],
+['time','Vi skal flytte __ sommeren.',['til'],['i','på','for'],'We’re moving next summer.','Next summer, next weekend … → til sommeren, til helga'],
+['time','Kom hit __ en gang!',['med'],['på','i','om'],'Come here at once!','Immediately → med en gang'],
+['time','Du blir vant til det __ tiden.',['med'],['i','på','over'],'You’ll get used to it in time.','Gradually → med tiden'],
+['time','Du kan bo her __ videre.',['inntil'],['til','etter','før'],'You can stay here until further notice.','Until further notice → inntil videre'],
 ['place','Jeg bor __ Norge.',['i'],['på','til','ved'],'I live in Norway.','Countries → i'],
 ['place','Hun bor __ Oslo.',['i'],['på','til','ved'],'She lives in Oslo.','Cities → i'],
 ['place','Vi bor __ Majorstuen.',['på'],['i','til','ved'],'We live at Majorstuen.','Many neighbourhoods and places take på (på Majorstuen, på Grünerløkka): learn them by heart'],
