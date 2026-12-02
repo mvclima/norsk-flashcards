@@ -558,7 +558,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>167 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
+<li>183 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5427,6 +5427,22 @@ const PREPS=[
 ['place','Han er __ ferie __ Spania.',['på / i'],['i / på','til / i','på / på'],'He is on holiday in Spain.','Fixed: på ferie · countries → i'],
 ['place','Jeg er __ jobb nå.',['på'],['i','til','hos'],'I’m at work now.','Fixed: på jobb = at work'],
 ['place','Hun studerer __ Universitetet i Oslo.',['ved','på'],['i','til'],'She studies at the University of Oslo.','ved is formal, på is everyday: both are right'],
+['place','Bilen står __ huset, ikke bak det.',['foran'],['bak','over','under'],'The car is parked in front of the house, not behind it.','In front of → foran'],
+['place','Hagen er __ huset, så du ser den ikke fra gata.',['bak'],['foran','over','i'],'The garden is behind the house, so you can’t see it from the street.','Behind → bak'],
+['place','Katten ligger __ bordet, på gulvet.',['under'],['på','over','bak'],'The cat is lying under the table, on the floor.','Under → under'],
+['place','Lampa henger __ spisebordet.',['over'],['under','på','bak'],'The lamp hangs above the dining table.','Above → over'],
+['place','Jeg sitter __ Ola, så vi kan snakke sammen.',['ved siden av'],['bak','under','over'],'I’m sitting next to Ola, so we can talk.','Next to → ved siden av'],
+['place','Apoteket ligger __ banken og posten.',['mellom'],['ved','bak','rundt'],'The pharmacy is between the bank and the post office.','Between → mellom … og'],
+['place','Vi syklet __ stranden hele dagen.',['langs'],['gjennom','mellom','under'],'We cycled along the beach all day.','Along → langs'],
+['place','Toget kjører __ en lang tunnel.',['gjennom'],['over','langs','mellom'],'The train goes through a long tunnel.','Through → gjennom'],
+['place','Vi gikk __ brua til den andre siden.',['over'],['gjennom','langs','mellom'],'We walked across the bridge to the other side.','Across → over'],
+['place','Barna løp __ huset tre ganger.',['rundt'],['mellom','under','foran'],'The children ran around the house three times.','Around → rundt'],
+['place','Banken ligger __ hotellet, på andre siden av gata.',['overfor'],['bak','mellom','under'],'The bank is opposite the hotel, on the other side of the street.','Opposite → overfor'],
+['place','Hun bor __ Storgata 5.',['i'],['på','ved','til'],'She lives at Storgata 5.','Streets and addresses → i'],
+['place','Vi var på ferie __ Island.',['på'],['i','til','ved'],'We were on holiday in Iceland.','Islands → på (but i Norge)'],
+['place','OL ble arrangert __ Lillehammer i 1994.',['på'],['i','til','ved'],'The Olympics were held in Lillehammer in 1994.','Many inland towns → på (på Røros, på Hamar)'],
+['place','Skal vi gå __ kafé?',['på'],['i','hos','ved'],'Shall we go to a café?','Going to a café, the cinema … → på'],
+['place','Vi skal __ besøk til tante Kari.',['på'],['i','til','hos'],'We’re going to visit Aunt Kari.','Fixed: på besøk til (but hos when you are there)'],
 ['fixed','Jeg er glad __ deg.',['i'],['på','for','med'],'I love you. / I’m fond of you.','glad i = to love, be fond of (≠ glad for)'],
 ['fixed','Jeg er glad __ hjelpen.',['for'],['i','på','med'],'I’m grateful for the help.','glad for = grateful for, happy about'],
 ['fixed','Hun er redd __ hunder.',['for'],['av','på','i'],'She is afraid of dogs.','redd for = afraid of'],
