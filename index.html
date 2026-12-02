@@ -514,7 +514,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 350 sentences (50 A1 · 143 A2 · 157 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 375 sentences (50 A1 · 143 A2 · 182 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -1545,6 +1545,7 @@ konjunksjoner:{name:'Konjunksjoner',desc:'conjunctions and linking words',key:'k
 ['x','for','because, for','formal; same word order as og'],
 ['x','så','so','Det regnet, så vi ble hjemme'],
 ['x','både … og','both … and','Hun snakker både norsk og engelsk. = She speaks both Norwegian and English.'],
+['x','ikke bare … men','not only … but (also)','Ikke bare snakker hun norsk, men hun skriver det også. · inversion after ikke bare'],
 ['x','jo … desto','the … the …','Jo mer jeg øver, desto bedre blir jeg. = The more I practise, the better I get. · also: jo … jo'],
 ['x','enten … eller','either … or','Vi drar enten i dag eller i morgen. = We’re leaving either today or tomorrow.'],
 ['x','verken … eller','neither … nor','Jeg drikker verken kaffe eller te. = I drink neither coffee nor tea.']]],
@@ -4810,6 +4811,31 @@ const SENTS=[
 ['B1','Naboen klager på at vi bråker om kvelden.','The neighbour complains that we make noise in the evening.',['folk|nabo','verb|å klage','konjunksjoner|at','verb|å bråke','tid|kveld']],
 ['B1','Vaskemaskinen er ødelagt, så jeg må ringe utleieren.','The washing machine is broken, so I have to call the landlord.',['hjem|vaskemaskin','adjektiv|ødelagt','konjunksjoner|så','verb|å måtte','verb|å ringe','hjem|utleier']],
 ['B1','Hvis du blir syk, må du gi beskjed til arbeidsgiveren din.','If you get ill, you must tell your employer.',['konjunksjoner|hvis','verb|å bli','adjektiv|syk','verb|å måtte','verb|å gi','hverdag|beskjed','arbeid|arbeidsgiver','pronomen|din']],
+['B1','Billetter kan kjøpes på nettet.','Tickets can be bought online.',['transport|billett','verb|å kunne','verb|å kjøpe','teknologi|nett']],
+['B1','Dørene stenges klokka ti.','The doors are closed at ten o’clock.',['hjem|dør','verb|å stenge','tid|klokke','tall|ti']],
+['B1','Norsk snakkes i hele landet.','Norwegian is spoken all over the country.',['land|norsk','verb|å snakke','adjektiv|hel','hverdag|land']],
+['B1','Skjemaet må fylles ut på norsk.','The form must be filled in in Norwegian.',['hverdag|skjema','verb|å måtte','verb|å fylle ut','land|norsk']],
+['B1','Det må gjøres noe med problemet.','Something must be done about the problem.',['verb|å måtte','verb|å gjøre','pronomen|noe','tanker|problem']],
+['B1','Butikken åpnes igjen etter jul.','The shop opens again after Christmas.',['byen|butikk','verb|å åpne','adverb|igjen','preposisjoner|etter','tid|jul']],
+['B1','Hun sa at hun aldri hadde vært i Tromsø.','She said that she had never been to Tromsø.',['verb|å si','konjunksjoner|at','adverb|aldri','verb|å ha','verb|å være']],
+['B1','Han spurte om jeg ville bli med på kino.','He asked if I wanted to come to the cinema.',['verb|å spørre','konjunksjoner|om','verb|å ville','verb|å bli med','byen|kino']],
+['B1','Læreren forklarte hvorfor man ikke kan si det slik.','The teacher explained why you can’t say it like that.',['yrker|lærer','verb|å forklare','pronomen|hvorfor','pronomen|man','verb|å kunne','verb|å si','adverb|slik']],
+['B1','Jeg lurer på hva som skjer etterpå.','I wonder what happens afterwards.',['verb|å lure','pronomen|hva','konjunksjoner|som','verb|å skje','adverb|etterpå']],
+['B1','De fortalte at de skulle flytte til Bergen.','They said they were going to move to Bergen.',['verb|å fortelle','konjunksjoner|at','verb|å skulle','verb|å flytte']],
+['B1','Vet du når toget går?','Do you know when the train leaves?',['verb|å vite','konjunksjoner|når','transport|tog','verb|å gå']],
+['B1','Hvis jeg var deg, ville jeg ringt legen.','If I were you, I would call the doctor.',['konjunksjoner|hvis','verb|å være','verb|å ville','verb|å ringe','yrker|lege']],
+['B1','Det ville vært fint å bo ved sjøen.','It would be nice to live by the sea.',['verb|å ville','verb|å være','adjektiv|fin','verb|å bo','preposisjoner|ved','natur|sjø']],
+['B1','Du skulle ha sett ansiktet hans!','You should have seen his face!',['verb|å skulle','verb|å ha','verb|å se','kroppen|ansikt','pronomen|hans']],
+['B1','Jeg skulle gjerne hjulpet deg, men jeg har ikke tid.','I would gladly have helped you, but I don’t have time.',['verb|å skulle','adverb|gjerne','verb|å hjelpe','konjunksjoner|men','verb|å ha','tid|tid']],
+['B1','Hadde jeg visst det, ville jeg ha kommet tidligere.','Had I known that, I would have come earlier.',['verb|å ha','verb|å vite','verb|å ville','verb|å komme','adjektiv|tidligere']],
+['B1','Boka jeg leser nå, er veldig spennende.','The book I’m reading now is very exciting.',['skole|bok','verb|å lese','adverb|nå','adverb|veldig','adjektiv|spennende']],
+['B1','Mannen du snakket med, er naboen min.','The man you talked to is my neighbour.',['folk|mann','verb|å snakke','folk|nabo','pronomen|min']],
+['B1','Det er den beste kaffen jeg har smakt.','It’s the best coffee I have tasted.',['adjektiv|best','mat|kaffe','verb|å smake']],
+['B1','Alt du trenger, finner du i butikken.','Everything you need, you’ll find in the shop.',['pronomen|alt','verb|å trenge','verb|å finne','byen|butikk']],
+['B1','Det tok lang tid før jeg forsto norsk humor.','It took a long time before I understood Norwegian humour.',['verb|å ta','adjektiv|lang','tid|tid','konjunksjoner|før','verb|å forstå','land|norsk','tanker|humor']],
+['B1','Den som kommer først, får den beste plassen.','Whoever comes first gets the best seat.',['konjunksjoner|som','verb|å komme','adverb|først','verb|å få','adjektiv|best','hverdag|plass']],
+['B1','Ikke bare snakker hun norsk, men hun skriver det også.','Not only does she speak Norwegian, she also writes it.',['konjunksjoner|ikke bare … men','verb|å snakke','land|norsk','verb|å skrive','adverb|også']],
+['B1','Etter å ha spist frokost gikk vi en tur.','After having breakfast, we went for a walk.',['preposisjoner|etter','verb|å ha','verb|å spise','mat|frokost','verb|å gå','fritid|tur']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
