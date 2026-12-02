@@ -538,7 +538,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Practise four forms of 500+ verbs. The card shows the infinitive (for example <i>å skrive · to write</i>). Say the <b>present · past · perfect · imperative</b> out loud, then flip to check (<i>skriver · skrev · har skrevet · skriv!</i>).</p>
 <ul><li>The <b>imperative</b> is the infinitive without the final <i>-e</i>: <i>spise → spis!</i>, <i>komme → kom!</i>. Verbs without <i>-e</i> stay the same (<i>gå!</i>, <i>se!</i>), and after hard clusters the <i>-e</i> stays (<i>sykle!</i>, <i>åpne!</i>). <i>seg</i> becomes <i>deg</i>: <i>sett deg!</i> Verbs that have no imperative, like <i>kunne</i> or <i>synes</i>, show —.</li></ul>
 <ul>
-<li>Filter by all verbs, the ones you missed, <b>strong verbs</b> (they change the vowel in the past, like <i>skrive → skrev</i>), or one group.</li>
+<li>Filter by all verbs, the ones you missed, <b>strong verbs</b> (they change the vowel in the past and take no ending, like <i>skrive → skrev</i>), <b>weak verbs</b> (they add <i>-et, -te, -de</i> or <i>-dde</i>, like <i>snakke → snakket</i>), <b>modal verbs</b> (<i>kunne, skulle, ville, måtte, burde</i>), or one group. The card shows which kind the verb is. The same filters are in Vocabulary, in the Verb theme and in All words.</li>
 <li>The speaker on the back reads all the forms.</li>
 <li><b>Write</b> gives you one field per form: type them (<kbd>Enter</kbd> jumps to the next field) and press <b>Check</b>. Each form gets ✅, 🟡 or ❌; <i>har</i> in the perfect is optional. All right counts as known, any wrong as missed, and if some are almost right you choose.</li>
 <li><b>🔊 Listen</b> hides the infinitive, its meaning and its group: you hear the verb (also <b>🐢 Slower</b>) and give its forms.</li>
@@ -4803,6 +4803,12 @@ function vbImp(nb){if(IMP_NONE.has(nb))return'';if(IMP_FIX[nb])return IMP_FIX[nb
     if(!V.includes(a)){const keep=(/[lr]/.test(a)&&b&&!V.includes(b)&&b!==a)||(a==='n'&&/[pdkbtf]/.test(b));iv=keep?v:(st.endsWith('mm')?st.slice(0,-1):st)}
     else if(v.length>3)iv=st}
   return [iv,...rest].join(' ')}
+const VB_MODAL=new Set(['å kunne','å skulle','å ville','å måtte','å burde']);
+const VK_NAME={strong:'strong',weak:'weak',modal:'modal'};
+function vbKind(w){if(!w||w.g!=='verb')return null;if(VB_MODAL.has(w.nb))return'modal';const p=String(w.note||'').split(' · ');if(p.length<3||!/^har /.test(p[2]))return null;
+  let pa=p[1].split(' ')[0];if(/s$/.test(w.nb.split(' ')[1]||''))pa=pa.replace(/s$/,'');return /(et|te|de|dde)$/.test(pa)?'weak':'strong'}
+function vkOpts(){const n=k=>W.filter(w=>vbKind(w)===k).length;if(W.filter(w=>w.g==='verb').length<10)return'';
+  return [['strong','Only strong verbs (vowel change)'],['weak','Only weak verbs (-et, -te, -de, -dde)'],['modal','Only modal verbs']].map(([k,l])=>n(k)?`<option value="vk:${k}">${l} (${n(k)})</option>`:'').join('')}
 function vForms(w){const n=String(w.note||'');if(w.g!=='verb')return null;const p=n.split(' · ');if(p.length<3||!/^har /.test(p[2]))return null;return{f:[...p.slice(0,3),vbImp(w.nb)||'—'],rest:p.slice(3).join(' · ')}}
 /* ---- noun forms: generated from rules, plural from the note when given ---- */
 const N_IRR={mann:['mannen','menn','mennene'],nordmann:['nordmannen','nordmenn','nordmennene'],sjømann:['sjømannen','sjømenn','sjømennene'],forretningsmann:['forretningsmannen','forretningsmenn','forretningsmennene'],
@@ -4956,7 +4962,7 @@ function loadVirtual(id){
   const src=id==='due'?dueList():ALL;
   W=src.map(w=>({n:tn(w.k),k:w.k,g:w.g,nb:w.nb,pt:w.pt,note:w.note,sw:w.sw,cat:w.cat,id:w.pid}));
   const gs=Object.keys(gName).filter(g=>W.some(w=>w.g===g)),ks=SECTIONS.flatMap(([,ids])=>ids).filter(k=>THEMES[k]&&W.some(w=>w.k===k));
-  $('filt').innerHTML=`<option value="all" id="allOpt">All</option><option value="new">Not known yet</option><option value="miss">Only the ones I missed</option>`+(gs.length>1?gs.map(g=>`<option value="${g}">${gFilt[g]}</option>`).join(''):'')+(id==='mix'?ks.map(k=>`<option value="t:${k}">Only ${tn(k)}</option>`).join(''):'');
+  $('filt').innerHTML=`<option value="all" id="allOpt">All</option><option value="new">Not known yet</option><option value="miss">Only the ones I missed</option>`+(gs.length>1?gs.map(g=>`<option value="${g}">${gFilt[g]}</option>`).join(''):'')+vkOpts()+(id==='mix'?ks.map(k=>`<option value="t:${k}">Only ${tn(k)}</option>`).join(''):'');
   catList=[];
   $('legend').innerHTML=gs.map(g=>`<span><span class="dot g-${g}"></span>${gLeg[g]}</span>`).join('');
   known=new Set();missed=new Set();
@@ -4979,7 +4985,7 @@ function loadTheme(id){
   else W=t.words.map(([n,g,nb,pt,note,sw])=>({n,g,nb,pt,note,sw}));
   const cats=t.groups?t.groups.map(c=>c[0]):[];
   const gs=Object.keys(gName).filter(g=>W.some(w=>w.g===g));
-  $('filt').innerHTML=`<option value="all" id="allOpt">All</option><option value="miss">Only the ones I missed</option>`+cats.map((c,k)=>`<option value="c${k}">Only ${gn(c)}</option>`).join('')+(gs.length>1?gs.map(g=>`<option value="${g}">${gFilt[g]}</option>`).join(''):'');
+  $('filt').innerHTML=`<option value="all" id="allOpt">All</option><option value="miss">Only the ones I missed</option>`+cats.map((c,k)=>`<option value="c${k}">Only ${gn(c)}</option>`).join('')+(gs.length>1?gs.map(g=>`<option value="${g}">${gFilt[g]}</option>`).join(''):'')+vkOpts();
   catList=cats;
   $('legend').innerHTML=gs.map(g=>`<span><span class="dot g-${g}"></span>${gLeg[g]}</span>`).join('');
   known=new Set();missed=new Set();
@@ -5082,7 +5088,7 @@ function say(t,rate){try{
   u.rate=rate||.85;speechSynthesis.cancel();speechSynthesis.speak(u)
 }catch(e){}}
 
-const fPick=f=>W.filter(w=>f==='all'||(f==='miss'?missed.has(w.id):f==='new'?!known.has(w.id):/^t:/.test(f)?w.k===f.slice(2):/^c\d+$/.test(f)?w.cat===catList[+f.slice(1)]:w.g===f));
+const fPick=f=>W.filter(w=>f==='all'||(/^vk:/.test(f)?vbKind(w)===f.slice(3):f==='miss'?missed.has(w.id):f==='new'?!known.has(w.id):/^t:/.test(f)?w.k===f.slice(2):/^c\d+$/.test(f)?w.cat===catList[+f.slice(1)]:w.g===f));
 function build(shuffle){
   const f=$('filt').value;
   deck=fPick(f);
@@ -5116,7 +5122,7 @@ function render(){
     prog();return;
   }
   const w=deck[i];
-  const tag=`<span class="tag g-${w.g}">${gName[w.g]}</span>`;
+  const vk=vbKind(w),tag=`<span class="tag g-${w.g}">${gName[w.g]}${vk?' · '+vk:''}</span>`;
   const no=`${tag}<div class="word">${nbHTML(w)}</div>`;
   const pt=(w.sw?`<div class="sw" style="background:${w.sw}"></div>`:'')+`<div class="pt">${enPt(w)}</div>`;
   const note=noteHTML(w);
@@ -5630,14 +5636,14 @@ $('oList').onclick=e=>{const r=e.target.closest('tr.row');if(!r)return;$('theme'
 $('oList').onkeydown=e=>{if(e.key==='Enter'){const r=e.target.closest('tr.row');if(r)r.click()}};
 /* ---- verb forms trainer ---- */
 let vbReady=false,vbDeck=[],vbI=0,vbKnown=new Set(),vbMissed=new Set();
-const VB=ALL.filter(w=>w.g==='verb').map(w=>{const p=String(w.note||'').split(' · ');return p.length>=3&&/^har /.test(p[2])?{w,id:w.pid,f:[...p.slice(0,3),vbImp(w.nb)||'—'],rest:p.slice(3).join(' · '),strong:!/(et|te|de|dde)$/.test(p[1].split(' ')[0])}:null}).filter(Boolean);
+const VB=ALL.filter(w=>w.g==='verb').map(w=>{const p=String(w.note||'').split(' · ');return p.length>=3&&/^har /.test(p[2])?{w,id:w.pid,f:[...p.slice(0,3),vbImp(w.nb)||'—'],rest:p.slice(3).join(' · '),kind:vbKind(w)}:null}).filter(Boolean);
 try{const s=JSON.parse(localStorage.getItem('kjp-verbs')||'{}');vbKnown=new Set(s.k||[]);vbMissed=new Set(s.m||[])}catch(e){}
 const vbSave=()=>{try{localStorage.setItem('kjp-verbs',JSON.stringify({k:[...vbKnown],m:[...vbMissed]}))}catch(e){}};
 $('vbDesc').textContent=`${VB.length} verbs · present · past · perfect · imperative`;
 function vbFiltUI(){const v=$('vbFilt').value||'all';const cats=[...new Set(VB.map(x=>x.w.cat))];
-  $('vbFilt').innerHTML=`<option value="all">All verbs (${VB.length})</option><option value="miss">Only the ones I missed (${VB.filter(x=>vbMissed.has(x.id)).length})</option><option value="strong">Strong verbs, vowel change (${VB.filter(x=>x.strong).length})</option>`+cats.map((c,k)=>`<option value="c${k}">Only ${esc(gn(c))}</option>`).join('');
+  $('vbFilt').innerHTML=`<option value="all">All verbs (${VB.length})</option><option value="miss">Only the ones I missed (${VB.filter(x=>vbMissed.has(x.id)).length})</option>`+[['strong','Strong verbs, vowel change'],['weak','Weak verbs, -et/-te/-de/-dde'],['modal','Modal verbs']].map(([k,l])=>`<option value="${k}">${l} (${VB.filter(x=>x.kind===k).length})</option>`).join('')+cats.map((c,k)=>`<option value="c${k}">Only ${esc(gn(c))}</option>`).join('');
   $('vbFilt').value=[...$('vbFilt').options].some(o=>o.value===v)?v:'all';return cats}
-const vbPick=(f,cats)=>VB.filter(x=>f==='all'||(f==='miss'?vbMissed.has(x.id):f==='strong'?x.strong:x.w.cat===cats[+f.slice(1)]));
+const vbPick=(f,cats)=>VB.filter(x=>f==='all'||(f==='miss'?vbMissed.has(x.id):/^(strong|weak|modal)$/.test(f)?x.kind===f:x.w.cat===cats[+f.slice(1)]));
 function vbBuild(shuffle){const cats=vbFiltUI(),f=$('vbFilt').value;
   vbDeck=vbPick(f,cats);
   if(shuffle!==false)for(let k=vbDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[vbDeck[k],vbDeck[j]]=[vbDeck[j],vbDeck[k]]}
@@ -5681,7 +5687,7 @@ function vbRender(){vbSavePos();const st=$('vbStage');
     $('vbAgain').onclick=()=>vbBuild(true);$('vbRev').onclick=()=>{$('vbFilt').value='miss';vbBuild(true)};$('vbBack2').onclick=()=>{vbI--;vbRender()};vbProg();return}
   const x=vbDeck[vbI],w=x.w;const L=['present','past','perfect','imperative'];
   st.innerHTML=`<div class="scene"><div class="card" id="vbCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${vbLs?'':esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.strong?' · strong':''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
+  <div class="face"><span class="num">${vbLs?'':esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.kind?' · '+x.kind:''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
   <div class="face back"><span class="num">${esc(w.nb)}${vbLs?' · '+esc(w.pt):''}</span><button class="spk" id="vb2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
   </div></div>
   <div class="ans"><button class="no" id="vbNo">Didn’t know</button><button class="yes" id="vbYes">Knew it!</button><button id="vbBack" ${vbI===0?'disabled':''}>← Back</button></div>`;
