@@ -514,7 +514,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 300 sentences (50 A1 · 120 A2 · 130 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 325 sentences (50 A1 · 132 A2 · 143 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4755,6 +4755,31 @@ const SENTS=[
 ['B1','Han ringte sjefen og sa at han var syk.','He called his boss and said that he was ill.',['verb|å ringe','arbeid|sjef','verb|å si','konjunksjoner|at','adjektiv|syk']],
 ['B1','Hvem sin jakke er dette?','Whose jacket is this?',['pronomen|hvem sin','klaer|jakke','pronomen|dette']],
 ['B1','Det er viktig at barna får nok søvn.','It’s important that the children get enough sleep.',['adjektiv|viktig','konjunksjoner|at','familie|barn','verb|å få','adverb|nok','hjem|søvn']],
+['A2','Det var en solrik dag, så vi spiste ute.','It was a sunny day, so we ate outside.',['verb|å være','adjektiv|solrik','tid|dag','konjunksjoner|så','verb|å spise','adverb|ut / ute']],
+['A2','I går var det vindfullt og kaldt.','Yesterday it was windy and cold.',['tid|i går','verb|å være','adjektiv|vindfull','adjektiv|kald']],
+['A2','Sommeren i fjor var veldig regnfull.','Last summer was very rainy.',['tid|sommer','tid|i fjor','verb|å være','adverb|veldig','adjektiv|regnfull']],
+['A2','Hvor stor er leiligheten din?','How big is your flat?',['pronomen|hvor stor','verb|å være','hjem|leilighet','pronomen|din']],
+['A2','Barna åpner en luke i adventskalenderen hver morgen.','The children open a window in the Advent calendar every morning.',['familie|barn','verb|å åpne','tid|luke','tid|adventskalender','pronomen|hver','tid|morgen']],
+['A2','Jeg brygger kaffe hver morgen.','I brew coffee every morning.',['verb|å brygge','mat|kaffe','pronomen|hver','tid|morgen']],
+['A2','Les kapittel fem til neste uke.','Read chapter five for next week.',['verb|å lese','skole|kapittel','tall|fem','adjektiv|neste','tid|uke']],
+['A2','Bare si fra hvis du vil være med.','Just let me know if you want to come along.',['adverb|bare','verb|å si fra','konjunksjoner|hvis','verb|å ville','verb|å være med']],
+['A2','Vi var med på en omvisning i museet.','We joined a guided tour of the museum.',['verb|å være med','reise|omvisning','byen|museum']],
+['A2','God høytid til deg og familien din!','Happy holidays to you and your family!',['adjektiv|god','tid|høytid','familie|familie','pronomen|din']],
+['A2','Noen har stjålet sykkelen min.','Someone has stolen my bike.',['pronomen|noen','verb|å stjele','transport|sykkel','pronomen|min']],
+['A2','Takk for tilbakemeldingen!','Thanks for the feedback!',['smaord|takk','arbeid|tilbakemelding']],
+['B1','Butikken har utvidede åpningstider i desember.','The shop has extended opening hours in December.',['byen|butikk','verb|å ha','verb|å utvide','klaer|åpningstid','tid|desember']],
+['B1','Firmaet skal utvikle en ny app neste år.','The company is going to develop a new app next year.',['arbeid|firma','verb|å skulle','verb|å utvikle','adjektiv|ny','teknologi|app','adjektiv|neste','tid|år']],
+['B1','Hun fikk god tilbakemelding fra sjefen sin.','She got good feedback from her boss.',['verb|å få','adjektiv|god','arbeid|tilbakemelding','preposisjoner|fra','arbeid|sjef','pronomen|sin']],
+['B1','Han søkte om oppholdstillatelse etter at han fikk jobb i Norge.','He applied for a residence permit after he got a job in Norway.',['verb|å søke','land|oppholdstillatelse','konjunksjoner|etter at','verb|å få','arbeid|jobb','land|Norge']],
+['B1','Under oppholdet i Bergen bodde vi på hotell.','During our stay in Bergen we stayed at a hotel.',['preposisjoner|under','land|opphold','verb|å bo','reise|hotell']],
+['B1','Hvordan bøyer man dette verbet?','How do you conjugate this verb?',['pronomen|hvordan','verb|å bøye','pronomen|man','skole|verb']],
+['B1','Endelsen -er viser at substantivet står i flertall.','The ending -er shows that the noun is in the plural.',['skole|endelse','verb|å vise','konjunksjoner|at','skole|substantiv','verb|å stå','skole|flertall']],
+['B1','Norsk har ni vokaler, mens portugisisk har færre.','Norwegian has nine vowels, while Portuguese has fewer.',['land|norsk','verb|å ha','tall|ni','skole|vokal','konjunksjoner|mens','land|portugisisk','adverb|færre']],
+['B1','Jeg vil gjerne sparre norsk med noen som er tålmodig.','I’d like to practise Norwegian with someone who is patient.',['verb|å ville','adverb|gjerne','verb|å sparre','land|norsk','pronomen|noen','konjunksjoner|som','adjektiv|tålmodig']],
+['B1','I høytiden er mange butikker stengt.','During the holidays many shops are closed.',['tid|høytid','adverb|mange','byen|butikk','adjektiv|stengt']],
+['B1','Tyven ble tatt mens han stjal en lommebok.','The thief was caught while he was stealing a wallet.',['folk|tyv','verb|å bli','verb|å ta','konjunksjoner|mens','verb|å stjele','samfunn|lommebok']],
+['B1','Det var så vindfullt at paraplyen min gikk i stykker.','It was so windy that my umbrella broke.',['adverb|så','adjektiv|vindfull','konjunksjoner|at','klaer|paraply','pronomen|min','verb|å gå i stykker']],
+['B1','Hun oppholder seg i Spania mens det er kaldt i Norge.','She is staying in Spain while it is cold in Norway.',['verb|å oppholde seg','land|Spania','konjunksjoner|mens','adjektiv|kald','land|Norge']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
