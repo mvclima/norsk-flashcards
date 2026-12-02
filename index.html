@@ -514,7 +514,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 375 sentences (50 A1 · 143 A2 · 182 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 400 sentences (60 A1 · 151 A2 · 189 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4516,6 +4516,16 @@ const SENTS=[
 ['A1','Jeg ser på TV om kvelden.','I watch TV in the evening.',['verb|å se på','hjem|TV','tid|kveld']],
 ['A1','Butikken er stengt på søndag.','The shop is closed on Sunday.',['byen|butikk','adjektiv|stengt','tid|søndag']],
 ['A1','Takk for maten!','Thank you for the meal!',['smaord|takk for maten!']],
+['A1','Barna leker i snøen.','The children are playing in the snow.',['familie|barn','verb|å leke','natur|snø']],
+['A1','Det er kaldt ute i dag.','It’s cold outside today.',['adjektiv|kald','adverb|ut / ute','tid|i dag']],
+['A1','Vi spiser middag klokka fem.','We eat dinner at five o’clock.',['verb|å spise','mat|middag','tid|klokke','tall|fem']],
+['A1','Kan jeg få et glass vann?','Can I have a glass of water?',['verb|å kunne','verb|å få','hjem|glass','mat|vann']],
+['A1','Bussen kommer snart.','The bus is coming soon.',['transport|buss','verb|å komme','tid|snart']],
+['A1','Jeg liker å bake til jul.','I like baking for Christmas.',['verb|å like','verb|å bake','tid|jul']],
+['A1','Hvor er badet?','Where is the bathroom?',['pronomen|hvor','verb|å være','hjem|bad']],
+['A1','Huset vårt har tre soverom.','Our house has three bedrooms.',['hjem|hus','pronomen|vår','verb|å ha','tall|tre','hjem|soverom']],
+['A1','Han jobber på et kontor i sentrum.','He works in an office in the city centre.',['verb|å jobbe','hjem|kontor','byen|sentrum']],
+['A1','Det er mørkt om morgenen nå.','It’s dark in the morning now.',['farger|mørk','tid|morgen','adverb|nå']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg']],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog']],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -4836,6 +4846,21 @@ const SENTS=[
 ['B1','Den som kommer først, får den beste plassen.','Whoever comes first gets the best seat.',['konjunksjoner|som','verb|å komme','adverb|først','verb|å få','adjektiv|best','hverdag|plass']],
 ['B1','Ikke bare snakker hun norsk, men hun skriver det også.','Not only does she speak Norwegian, she also writes it.',['konjunksjoner|ikke bare … men','verb|å snakke','land|norsk','verb|å skrive','adverb|også']],
 ['B1','Etter å ha spist frokost gikk vi en tur.','After having breakfast, we went for a walk.',['preposisjoner|etter','verb|å ha','verb|å spise','mat|frokost','verb|å gå','fritid|tur']],
+['A2','Vi pynter juletreet på julaften.','We decorate the Christmas tree on Christmas Eve.',['verb|å pynte','tid|juletre','tid|julaften']],
+['A2','Jeg har kjøpt julegaver til hele familien.','I have bought Christmas presents for the whole family.',['verb|å kjøpe','tid|julegave','adjektiv|hel','familie|familie']],
+['A2','Kan du ta med brød på vei hjem?','Can you bring some bread on your way home?',['verb|å kunne','verb|å ta med','mat|brød','byen|vei','adverb|hjem / hjemme']],
+['A2','Jeg pleier å gå tur med hunden før frokost.','I usually walk the dog before breakfast.',['verb|å pleie','verb|å gå','fritid|tur','dyr|hund','preposisjoner|før','mat|frokost']],
+['A2','Han glemte lua si på trikken.','He forgot his hat on the tram.',['verb|å glemme','klaer|lue','pronomen|sin','transport|trikk']],
+['A2','Vi har ikke vært på hytta siden i sommer.','We haven’t been to the cabin since this summer.',['verb|å være','hjem|hytte','preposisjoner|siden','tid|sommer']],
+['A2','Hun er flinkere i norsk enn broren sin.','She is better at Norwegian than her brother.',['adjektiv|flink','land|norsk','familie|bror','pronomen|sin']],
+['A2','Det er billigere å kjøpe mat i Sverige.','It’s cheaper to buy food in Sweden.',['adjektiv|billig','verb|å kjøpe','mat|mat','land|Sverige']],
+['B1','Det snødde så mye at skolen ble stengt.','It snowed so much that the school was closed.',['verb|å snø','adverb|så','adverb|mye','konjunksjoner|at','byen|skole','verb|å bli','adjektiv|stengt']],
+['B1','Etter at hun flyttet til Norge, begynte hun å lære norsk.','After she moved to Norway, she started to learn Norwegian.',['konjunksjoner|etter at','verb|å flytte','land|Norge','verb|å begynne','verb|å lære','land|norsk']],
+['B1','Jeg hadde aldri smakt pinnekjøtt før jeg kom til Norge.','I had never tasted pinnekjøtt before I came to Norway.',['verb|å ha','adverb|aldri','verb|å smake','tid|pinnekjøtt','konjunksjoner|før','verb|å komme','land|Norge']],
+['B1','Det er vanlig å ta av seg skoene når man kommer inn.','It’s usual to take your shoes off when you come in.',['adjektiv|vanlig','verb|å ta av seg','klaer|sko','konjunksjoner|når','pronomen|man','verb|å komme','adverb|inn / inne']],
+['B1','Uten vennene mine hadde jeg ikke klart det.','Without my friends I wouldn’t have managed it.',['preposisjoner|uten','folk|venn','pronomen|min','verb|å ha','verb|å klare']],
+['B1','Hun har bodd her så lenge at hun snakker som en nordmann.','She has lived here so long that she speaks like a Norwegian.',['verb|å bo','adverb|så','adverb|lenge','konjunksjoner|at','verb|å snakke','konjunksjoner|som','land|nordmann']],
+['B1','Jo tidligere du begynner, desto lettere blir det.','The earlier you start, the easier it gets.',['konjunksjoner|jo … desto','adjektiv|tidligere','verb|å begynne','adjektiv|lett','verb|å bli']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
