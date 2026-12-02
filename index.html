@@ -558,7 +558,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>183 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
+<li>214 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -5479,6 +5479,14 @@ const PREPS=[
 ['fixed','Jeg er opptatt __ jobben nå.',['med'],['av','på','i'],'I’m busy with work now.','opptatt med = busy with'],
 ['fixed','Er du fornøyd __ resultatet?',['med'],['av','på','over'],'Are you happy with the result?','fornøyd med = satisfied with'],
 ['fixed','Det er bra __ helsa.',['for'],['til','på','med'],'It’s good for your health.','bra for = good for'],
+['fixed','Hun er god __ å lage mat.',['til'],['i','på','med'],'She is good at cooking.','god til å + verb'],
+['fixed','Jeg er bekymret __ eksamen.',['for'],['på','av','med'],'I’m worried about the exam.','bekymret for (like redd for)'],
+['fixed','Han er misfornøyd __ lønna.',['med'],['av','på','for'],'He is unhappy with his pay.','misfornøyd med (like fornøyd med)'],
+['fixed','Vi er klare __ å dra.',['til'],['i','på','med'],'We are ready to leave.','klar til å + verb'],
+['fixed','Hun er nysgjerrig __ hva som skjedde.',['på'],['om','i','til'],'She is curious about what happened.','nysgjerrig på'],
+['fixed','Jeg er skuffet __ resultatet.',['over'],['til','i','for'],'I’m disappointed with the result.','skuffet over'],
+['fixed','Han er flau __ det han sa.',['over'],['på','til','i'],'He is embarrassed about what he said.','flau over'],
+['fixed','Byen er kjent __ fiskemarkedet.',['for'],['av','på','i'],'The city is known for its fish market.','kjent for = famous for'],
 ['verb','Vi venter __ bussen.',['på'],['til','for','etter'],'We are waiting for the bus.','vente på = wait for'],
 ['verb','Jeg tenker ofte __ deg.',['på'],['om','til','av'],'I often think about you.','tenke på = think of / about'],
 ['verb','Hva synes du __ filmen?',['om'],['på','av','for'],'What do you think of the film?','synes om = think of (opinion)'],
@@ -5504,6 +5512,16 @@ const PREPS=[
 ['verb','Hvem stemte du __?',['på'],['for','til','om'],'Who did you vote for?','stemme på a party or person'],
 ['verb','Jeg har glemt å svare __ e-posten.',['på'],['til','om','for'],'I have forgotten to answer the email.','svare på = answer, reply to'],
 ['verb','Hun klager alltid __ været.',['på','over'],['om','av'],'She always complains about the weather.','klage på and klage over: both are right'],
+['verb','Jeg ser __ en ny jobb.',['etter'],['for','om','til'],'I’m looking for a new job.','se etter = look for (like lete etter)'],
+['verb','Hun ble kjent __ mannen sin på jobben.',['med'],['på','av','til'],'She got to know her husband at work.','bli kjent med = get to know'],
+['verb','Han lurer __ hvorfor du ikke kom.',['på'],['om','over','av'],'He wonders why you didn’t come.','lure på = wonder'],
+['verb','Vi må forberede oss __ intervjuet.',['til','på'],['om','av','med'],'We must prepare for the interview.','forberede seg til / på'],
+['verb','Jeg har bestemt meg __ å flytte.',['for'],['til','på','om'],'I have decided to move.','bestemme seg for'],
+['verb','Han vil slutte __ å røyke.',['med'],['av','på','til'],'He wants to stop smoking.','slutte med (å) = stop doing'],
+['verb','Barna fikk lov __ å se film.',['til'],['for','på','om'],'The children were allowed to watch a film.','få / ha lov til'],
+['verb','Det minner meg __ barndommen.',['om'],['av','til','for'],'It reminds me of my childhood.','minne om = remind of'],
+['verb','Hun deltar __ et norskkurs.',['på','i'],['til','med'],'She is taking part in a Norwegian course.','delta på / i'],
+['verb','Hun søkte __ oppholdstillatelse.',['om'],['på','til','for'],'She applied for a residence permit.','søke om (a permit, leave) · søke på (a job)'],
 ['transport','Jeg reiser __ buss til jobben.',['med'],['på','i','til'],'I go to work by bus.','Means of transport → med (med buss, med tog)'],
 ['transport','Hun kom __ sykkel.',['på','med'],['i','til'],'She came by bike.','på sykkel and med sykkel: both are right'],
 ['transport','Vi gikk __ fots til byen.',['til'],['på','med','i'],'We walked into town.','Fixed: til fots = on foot'],
@@ -5514,6 +5532,9 @@ const PREPS=[
 ['transport','Jeg fant oppskriften __ nettet.',['på'],['i','med','til'],'I found the recipe online.','på nettet = online'],
 ['transport','Vi reiste __ fly til Tromsø.',['med'],['på','i','til'],'We flew to Tromsø.','Means of transport → med'],
 ['transport','Han sitter __ bussen nå.',['på'],['av','med','til'],'He is on the bus now.','Being on a bus, train or plane → på (på bussen, på toget)'],
+['transport','Hun reiste __ tog til Bergen.',['med'],['på','i','av'],'She travelled to Bergen by train.','By train, bus, plane → med'],
+['transport','Han kjører __ jobben hver dag.',['til'],['i','av','ved'],'He drives to work every day.','Movement to a place → til'],
+['transport','Er det plass __ bussen?',['på','i'],['med','av'],'Is there room on the bus?','på bussen (also: i bussen)'],
 ['possession','Dette er boka __ Per.',['til'],['i','ved','med'],'This is Per’s book.','Whose? → til (boka til Per)'],
 ['possession','Bilen __ naboen er ny.',['til'],['av','for','med'],'The neighbour’s car is new.','Whose? → til'],
 ['possession','Mora __ Anna er lærer.',['til'],['av','fra','for'],'Anna’s mother is a teacher.','Family: mora til Anna'],
@@ -5521,6 +5542,9 @@ const PREPS=[
 ['possession','Taket __ huset er rødt.',['på'],['med','av','for'],'The roof of the house is red.','Part of a thing → på (taket på huset)'],
 ['possession','Lokket __ boksen er borte.',['på'],['med','av','for'],'The lid of the box is gone.','Part of a thing → på'],
 ['possession','Hva er navnet __ filmen?',['på'],['med','av','for'],'What is the name of the film?','Name or title of a thing → på (navnet på filmen)'],
+['possession','Hunden __ Kari heter Bella.',['til'],['av','i','med'],'Kari’s dog is called Bella.','Owner (a person) → til'],
+['possession','Hjulet __ sykkelen er punktert.',['på'],['av','i','med'],'The bike’s wheel is punctured.','Part of a thing → på'],
+['possession','Dette er kontoret __ sjefen.',['til'],['av','med','i'],'This is the boss’s office.','Owner (a person) → til'],
 ['motion','Jeg går __ nå.',['hjem'],['hjemme','inne','ute'],'I’m going home now.','Movement → hjem'],
 ['motion','Er du __ i kveld?',['hjemme'],['hjem','inn','ut'],'Are you at home tonight?','No movement, a place → hjemme'],
 ['motion','Kom __, det er kaldt ute!',['inn'],['inne','ut','ute'],'Come in, it’s cold outside!','Movement → inn'],
@@ -5545,6 +5569,11 @@ const PREPS=[
 ['noun','Han har ikke tid __ å lese.',['til'],['av','på','med'],'He has no time to read.','tid til = time for / to'],
 ['noun','Jeg har en plan __ i morgen.',['for'],['til','på','om'],'I have a plan for tomorrow.','en plan for = a plan for'],
 ['noun','Prisen __ bensin har økt.',['på'],['med','til','av'],'The price of petrol has gone up.','prisen på = the price of'],
+['noun','Jeg har ikke råd __ en ny bil.',['til'],['for','på','med'],'I can’t afford a new car.','ha råd til = afford'],
+['noun','Hun har lang erfaring __ salg.',['med'],['på','av','til'],'She has long experience with sales.','erfaring med'],
+['noun','Han har en avtale __ tannlegen klokka tre.',['hos','med'],['til','av'],'He has an appointment at the dentist at three.','en avtale hos / med'],
+['noun','Det er stor forskjell __ norsk og dansk uttale.',['på','mellom'],['til','av'],'There is a big difference between Norwegian and Danish pronunciation.','forskjell på / mellom'],
+['noun','Hun fikk svar __ søknaden sin.',['på'],['til','med','for'],'She got an answer to her application.','svar på'],
 ['measure','Eplene koster 30 kroner __ kilo.',['per'],['for','i','på'],'The apples cost 30 kroner a kilo.','Price per unit → per (per kilo, per person)'],
 ['measure','Bilen kjørte 100 kilometer __ timen.',['i'],['for','på','om'],'The car drove 100 kilometres an hour.','Speed → i timen'],
 ['measure','Jeg tar medisinen to ganger __ dagen.',['om','per'],['i','på'],'I take the medicine twice a day.','om dagen and per dag: both are right'],
@@ -5558,6 +5587,8 @@ const PREPS=[
 ['av','Hun gråt __ glede.',['av'],['for','med','på'],'She cried with joy.','Cause of a feeling → av'],
 ['av','Mange __ studentene bor i Oslo.',['av'],['på','i','til'],'Many of the students live in Oslo.','Part of a group → av (mange av, noen av)'],
 ['av','Jeg fikk en fin gave __ bestemora mi.',['av','fra'],['til','på'],'I got a nice present from my grandmother.','Getting something from someone: få noe av noen (fra is also right)'],
+['av','Han ble bitt __ en hund.',['av'],['fra','med','på'],'He was bitten by a dog.','Who did it (passive) → av'],
+['av','Hun ble syk __ maten.',['av'],['fra','med','på'],'She got sick from the food.','Cause → av'],
 ];
 const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession with til',motion:'Movement or place',direction:'Direction (inn i, ut av …)',noun:'Noun + preposition',measure:'Measures & prices',av:'Uses of av'};
 /* ---- prepositions page ---- */
