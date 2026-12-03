@@ -219,7 +219,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 .forms small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
 .forms b{font:700 clamp(17px,4.4vw,22px)/1.15 Rubik,sans-serif;overflow-wrap:anywhere}
 .rsl{display:grid;gap:8px}.rsr{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:8px;align-items:center}.rsr select{min-width:0}.rsr button{min-height:44px}.rsr button.cf{background:var(--red);border-color:var(--red);color:#fff}.rsr button.dn{color:var(--et);border-color:var(--et)}
-@media(max-width:480px){.rsr{grid-template-columns:1fr 100px}.rsr b{grid-column:1/-1}.rsr span{display:none}.rsr span+button{grid-column:1/-1}}
+@media(max-width:480px){.rsr{grid-template-columns:88px minmax(0,1fr) 70px;gap:6px}.rsr b{font-size:14px}.rsr button{padding:0 6px}.rsr select{padding-left:8px;padding-right:4px;font-size:14px}}
 .setCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
 .setCard h2{font:700 20px/1.2 Rubik,sans-serif;margin:0 0 4px}
 .setCard p{margin:0 0 12px;color:var(--mut)}
@@ -449,7 +449,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="rsr"><b>Gender</b><span></span><button type="button" data-r="g">Reset</button></div>
 <div class="rsr"><b>Prepositions</b><span></span><button type="button" data-r="p">Reset</button></div>
 <div class="rsr"><b>Clock</b><span></span><button type="button" data-r="c">Reset</button></div>
-<div class="rsr"><b>Numbers</b><select id="rsN" aria-label="Which numbers"><option value="both">Cardinal and ordinal</option><option value="card">Cardinal</option><option value="ord">Ordinal</option></select><button type="button" data-r="n">Reset</button></div>
+<div class="rsr"><b>Numbers</b><span></span><button type="button" data-r="n">Reset</button></div>
 </div>
 </section>
 <section class="setCard">
@@ -656,7 +656,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <tr><td><b>Gender</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
 <tr><td><b>Prepositions</b></td><td>The score and your saved mistakes. A new round starts.</td></tr>
 <tr><td><b>Clock</b></td><td>The score.</td></tr>
-<tr><td><b>Numbers</b></td><td>The score of cardinal, ordinal or both.</td></tr>
+<tr><td><b>Numbers</b></td><td>The score of cardinal and ordinal numbers.</td></tr>
 <tr><td><b>Everything</b></td><td>All of the above, Review, skills, daily goal, streak and settings.</td></tr>
 </tbody></table>
 <ul>
@@ -6066,7 +6066,7 @@ rsUI();
 document.querySelectorAll('.rsr button').forEach(b=>{let tm;b.onclick=()=>{
   if(!b.classList.contains('cf')){document.querySelectorAll('.rsr button').forEach(x=>{x.classList.remove('cf','dn');x.textContent='Reset'});b.classList.add('cf');b.textContent='Confirm';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('cf');b.textContent='Reset'},5000);return}
   clearTimeout(tm);const r=b.dataset.r;
-  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='c')resetClock();else resetNumbers($('rsN').value);
+  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='c')resetClock();else resetNumbers('both');
   b.classList.remove('cf');b.classList.add('dn');b.textContent='Done ✓';tm=setTimeout(()=>{b.classList.remove('dn');b.textContent='Reset'},3000)}});
 search();
 route();
