@@ -518,7 +518,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
-<li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>) and the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
+<li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>) the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>) and reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
 <li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Vocabulary.</li>
@@ -5432,6 +5432,7 @@ function sFiltUI(){const t=$('sTheme').value,k=$('sKind').value;
   $('sTheme').value=t||'';$('sKind').value=k||'';sFltDot()}
 sFiltUI();
 $('sTheme').onchange=$('sKind').onchange=()=>{sFltDot();if($('sQ').value.trim())search()};
+const VB_ALT={'å brenne':['brente'],'å henge':['hengte']};
 const ADJ_IRR={god:['bedre','best','beste'],bra:['bedre','best','beste'],dårlig:['verre','verst','verste'],vond:['verre','verst','verste'],gammel:['eldre','eldst','eldste'],ung:['yngre','yngst','yngste'],stor:['større','størst','største'],liten:['mindre','minst','minste'],lang:['lengre','lengst','lengste'],tung:['tyngre','tyngst','tyngste'],nær:['nærmere','nærmest','nærmeste'],få:['færre','færrest','færreste'],mange:['flere','flest','fleste']};
 function adjCmp(nb){if(/ /.test(nb))return null;if(ADJ_IRR[nb])return ADJ_IRR[nb];
   if(/(e|et|ert|isk|ende|gt|kt|pt|dt|a|o|i|u|y|æ|ø|å)$/.test(nb))return null;
@@ -5441,6 +5442,8 @@ function adjCmp(nb){if(/ /.test(nb))return null;if(ADJ_IRR[nb])return ADJ_IRR[nb
 function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w),af=aForms(w),vf=vForms(w),po=posForms(w);
   if(po)f=po.f;else if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
   if(w.g==='adj'){const c=adjCmp(w.nb);if(c)f.push(...c)}
+  if(w.g==='verb'&&VB_ALT[w.nb])f.push(...VB_ALT[w.nb]);
+  if(w.g==='verb'&&/ seg\b/.test(w.nb)){const base=f.slice();['meg','deg','oss','dere'].forEach(p=>base.forEach(x=>{if(/\b(seg|deg)\b/.test(x))f.push(x.replace(/\b(seg|deg)\b/,p))}))}
   if(vf&&w.g==='verb'&&!VB_MODAL.has(w.nb)){const ps=w.nb.replace(/^å /,'').split(' ');if(!/s$/.test(ps[0])&&!ps.includes('seg'))f.push([ps[0]+'s',...ps.slice(1)].join(' '))}
   return w._f=f.filter(x=>x&&x!=='—'&&x!==w.nb)}
 $('sLang').onchange=()=>{if($('sQ').value.trim())search();else{try{localStorage.setItem('kjp-slang',$('sLang').value)}catch(e){}}};
