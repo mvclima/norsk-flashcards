@@ -559,7 +559,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>214 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
+<li>215 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
 <h2 id="h-clock">Clock</h2>
@@ -3700,6 +3700,8 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å ha lov til','to be allowed to','har lov til · hadde lov til · har hatt lov til'],
 ['verb','å komme til å','to be going to','kommer til å · kom til å · har kommet til å'],
 ['verb','å komme an på','to depend on','kommer an på · kom an på · har kommet an på · Det kommer an på = It depends'],
+['verb','å komme for sent','to be late, to arrive late','kommer for sent · kom for sent · har kommet for sent · komme for sent til jobben / på jobb = be late for work'],
+['verb','å være sent ute','to be running late','er sent ute · var sent ute · har vært sent ute · Jeg er sent ute! = I’m running late!'],
 ['verb','å ta vare på','to take care of','tar vare på · tok vare på · har tatt vare på'],
 ['verb','å ta hensyn til','to take into account, to be considerate of','tar hensyn · tok hensyn · har tatt hensyn · Vi må ta hensyn til naboene. = We must be considerate of the neighbours.'],
 ['verb','å gå tom for','to run out of','går tom for · gikk tom for · har gått tom for'],
@@ -5575,6 +5577,7 @@ const PREPS=[
 ['place','Han er __ butikken.',['i'],['av','til','hos'],'He is in the shop.','Shops → i',{'på':'He is at the shop.'}],
 ['place','Vi var __ kino i går.',['på'],['i','til','hos'],'We were at the cinema yesterday.','Events and entertainment → på (på kino, på konsert)'],
 ['place','Jeg skal __ legen i morgen.',['til'],['på','i','hos'],'I’m going to the doctor tomorrow.','Going to someone → til'],
+['place','Jeg kommer for sent __ jobben.',['til'],['i','med','av'],'I’m going to be late for work.','komme for sent til jobben (also: på jobb, without -en)',{'på':'I’m going to be late for work.'}],
 ['place','Hun er __ legen nå.',['hos'],['på','til','i'],'She is at the doctor’s now.','At someone’s place → hos'],
 ['place','Vi spiste middag __ besteforeldrene mine.',['hos'],['på','til','i'],'We had dinner at my grandparents’.','At someone’s home → hos'],
 ['place','Bilen står __ garasjen.',['i'],['på','til','hos'],'The car is in the garage.','Inside a building or room → i'],
