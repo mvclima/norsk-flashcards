@@ -5975,8 +5975,8 @@ function seOrd(x){if(x._o)return x._o;const toks=[...x.nb.matchAll(/[\p{L}’'-]
   x.w.forEach((w,k)=>{if(P[k]!==null)return;const head=w.nb.replace(/^(å|jeg) /,'').split(' ')[0].toLowerCase();const i=toks.findIndex(t=>t.startsWith(head.slice(0,Math.max(3,head.length-2))));P[k]=i>=0?i+.5:1e9});
   return x._o=x.w.map((w,k)=>[P[k],k,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2])}
 function seGap(x){if(x._g)return x._g;const s=x.nb,toks=[...s.matchAll(/[\p{L}’'-]+/gu)].map(m=>({t:m[0],a:m.index,b:m.index+m[0].length}));const hits=[];
-  x.w.forEach(w=>{const fs=new Set([...w.nb.split(' / ').map(x=>x.replace(/^å /,'')),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase()));
-    fs.forEach(f=>{const fw=f.split(' ');for(let i=0;i+fw.length<=toks.length;i++)if(fw.every((p,k)=>toks[i+k].t.toLowerCase()===p))hits.push({a:toks[i].a,b:toks[i+fw.length-1].b})})});
+  x.w.forEach(w=>{const fs=new Set([...w.nb.split(' / ').map(x=>x.replace(/^å /,'')),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase().replace(/[!?.]+$/,'').replace(/ …$/,'')));
+    fs.forEach(f=>{if(!f)return;const fw=f.split(' ');for(let i=0;i+fw.length<=toks.length;i++)if(fw.every((p,k)=>toks[i+k].t.toLowerCase()===p))hits.push({a:toks[i].a,b:toks[i+fw.length-1].b})})});
   let h=hits.length?hits[Math.floor(Math.random()*hits.length)]:toks.reduce((m,t)=>t.t.length>m.t.length?t:m,toks[0]);
   return x._g={a:h.a,b:h.b,t:s.slice(h.a,h.b)}}
 function seBuild(shuffle){SE.forEach(x=>delete x._g);seFiltUI();seDeck=sePick($('seFilt').value);
