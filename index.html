@@ -222,7 +222,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 @media(max-width:480px){.rsr{grid-template-columns:88px minmax(0,1fr) 70px;gap:6px}.rsr b{font-size:14px}.rsr button{padding:0 6px}.rsr select{padding-left:8px;padding-right:4px;font-size:14px}}
 .setCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
 .setCard h2{font:700 20px/1.2 Rubik,sans-serif;margin:0 0 4px}
-.setCard p{margin:0 0 12px;color:var(--mut)}
+.setCard p{margin:0 0 12px;color:var(--mut)}.bkrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.bkrow button,.bkpick{flex:1 1 160px;min-height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}#bkOut,#bkPaste{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);margin:0 0 10px;resize:vertical}.bkh{font:700 16px/1.2 Rubik,sans-serif;margin:14px 0 8px}.bkmsg{min-height:1em;font-size:14px}.bkmsg.ok{color:var(--et)}.bkmsg.bad{color:var(--red)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{flex:1 1 0;min-width:0;padding:0 8px}
 .help h2{font:700 22px/1.15 Rubik,sans-serif;margin:30px 0 8px;display:flex;align-items:center;gap:10px}
@@ -452,6 +452,21 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="rsr"><b>Numbers</b><span></span><button type="button" data-r="n">Reset</button></div>
 </div>
 </section>
+<section class="setCard" id="bkCard">
+<h2>Back up and move progress</h2>
+<p>Save your progress as a file or a code, and load it on another device or browser. The voice choice stays on each device.</p>
+<div class="bkrow"><button type="button" id="bkFile">Download file</button><button type="button" id="bkCopy">Copy code</button></div>
+<textarea id="bkOut" readonly hidden aria-label="Backup code" rows="3"></textarea>
+<p id="bkMsg" class="bkmsg" role="status"></p>
+<h3 class="bkh">Load progress</h3>
+<div class="bkrow"><label class="bkpick"><input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden>Choose file</label></div>
+<textarea id="bkPaste" rows="3" placeholder="…or paste a backup code here" aria-label="Paste backup code"></textarea>
+<div class="bkrow"><button type="button" id="bkLoad">Load</button></div>
+<div id="bkAsk" hidden>
+<p role="alert" style="color:var(--ink);margin:8px 0 12px" id="bkAskTxt"></p>
+<div class="seg"><button type="button" class="no" id="bkYes">Yes, replace</button><button type="button" id="bkNo">Cancel</button></div>
+</div>
+</section>
 <section class="setCard">
 <h2>Reset everything</h2>
 <p>Delete everything this app has saved in this browser: progress in every theme, Review, Sentences, Verbs, Gender, Prepositions, Clock, Numbers, skills, daily goal, streak and settings. The app starts again as for a new user.</p>
@@ -644,6 +659,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Appearance</b>: <b>Automatic</b> follows your device’s light or dark mode; <b>Light</b> or <b>Dark</b> keeps it fixed.</li>
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
+<li><b>Back up and move progress</b>: <b>Download file</b> or <b>Copy code</b> saves all your progress and settings (not the voice). On another device or browser, open Settings, <b>Choose file</b> or paste the code, tap <b>Load</b> and confirm. It replaces the progress there. Good for a new phone, a second computer, or between the GitHub and Claude versions of the app.</li>
 <li><b>Reset one page</b> and <b>Reset everything</b>, see <a href="#h-reset">Reset progress</a>.</li>
 </ul>
 
@@ -5392,6 +5408,22 @@ $('setTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
 themeUI();
 $('setReset').onclick=()=>{$('setReset').hidden=true;$('setAsk').hidden=false;$('setNo').focus()};
 $('setNo').onclick=()=>{$('setAsk').hidden=true;$('setReset').hidden=false;$('setReset').focus()};
+(function(){
+  const KEEP=k=>/^kjp/.test(k)&&k!=='kjp-voice';
+  const pack=()=>{const d={};try{Object.keys(localStorage).filter(KEEP).forEach(k=>d[k]=localStorage.getItem(k))}catch(e){}return{app:'norsk-flashcards',v:1,date:new Date().toISOString(),data:d}};
+  const b64=t=>btoa(unescape(encodeURIComponent(t))),unb64=t=>decodeURIComponent(escape(atob(t)));
+  const msg=(t,c)=>{const m=$('bkMsg');m.textContent=t;m.className='bkmsg '+(c||'')};
+  const stamp=()=>new Date().toISOString().slice(0,10);
+  $('bkFile').onclick=()=>{const j=JSON.stringify(pack());try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='norsk-flashcards-'+stamp()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);msg('File saved. If nothing was downloaded, use Copy code.','ok')}catch(e){msg('This browser could not save the file. Use Copy code instead.','bad')}};
+  $('bkCopy').onclick=async()=>{const c='NFK1:'+b64(JSON.stringify(pack()));const o=$('bkOut');o.value=c;o.hidden=false;o.select();let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}msg(ok?'Code copied. Paste it into the app on the other device.':'Select the code above and copy it.',ok?'ok':'')};
+  let pend=null;
+  const read=t=>{t=String(t||'').trim();if(!t)throw 0;let j;if(/^NFK1:/.test(t))j=JSON.parse(unb64(t.slice(5).replace(/\s+/g,'')));else j=JSON.parse(t);if(!j||j.app!=='norsk-flashcards'||typeof j.data!=='object')throw 0;return j};
+  const ask=j=>{pend=j;const n=Object.keys(j.data).length,d=(j.date||'').slice(0,10);$('bkAskTxt').innerHTML=`<b>Replace the progress on this device</b> with the backup from ${d||'?'} (${n} items)? What is saved here now will be lost.`;$('bkAsk').hidden=false;msg('')};
+  $('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{ask(read(r.result))}catch(x){msg('This file is not a Norsk Flashcards backup.','bad')}};r.readAsText(f);e.target.value=''};
+  $('bkLoad').onclick=()=>{try{ask(read($('bkPaste').value))}catch(x){msg('This code is not a Norsk Flashcards backup. Copy the whole code, starting with NFK1:','bad')}};
+  $('bkNo').onclick=()=>{pend=null;$('bkAsk').hidden=true};
+  $('bkYes').onclick=()=>{if(!pend)return;try{Object.keys(localStorage).filter(KEEP).forEach(k=>localStorage.removeItem(k));Object.entries(pend.data).forEach(([k,v])=>{if(KEEP(k)&&typeof v==='string')localStorage.setItem(k,v)})}catch(e){msg('Could not save in this browser.','bad');return}msg('Progress loaded. Restarting…','ok');setTimeout(()=>location.reload(),600)};
+})();
 $('setYes').onclick=()=>{try{Object.keys(localStorage).filter(k=>/^kjp/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}location.reload()};
 $('scrim').onclick=()=>document.body.classList.remove('nav');
