@@ -529,7 +529,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 425 sentences (68 A1 · 160 A2 · 197 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 450 sentences (76 A1 · 169 A2 · 205 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -2672,6 +2672,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['en','julepynt','Christmas decorations',''],
 ['en','julenisse','Father Christmas','also: nissen'],
 ['en','adventskalender','Advent calendar','pl. adventskalendere'],
+['et','julemarked','Christmas market','jul + marked · pl. julemarkeder · gå på julemarkedet = go to the Christmas market'],
 ['ei','luke','hatch; window (of an Advent calendar)','pl. luker · åpne dagens luke = open today’s window · also: en luke, luken'],
 ['ei','pepperkake','gingerbread biscuit','pl. pepperkaker'],
 ['ei','ribbe','roast pork belly','classic Christmas Eve dinner'],
@@ -3412,6 +3413,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å løse','to solve','løser · løste · har løst'],
 ['verb','å velge','to choose','velger · valgte · har valgt'],
 ['verb','å akseptere','to accept','aksepterer · aksepterte · har akseptert'],
+['verb','å godkjenne','to approve, to accept','godkjenner · godkjente · har godkjent · Søknaden ble godkjent. = The application was approved. · ≠ å avslå'],
 ['verb','å avslå','to reject, turn down, decline','avslår · avslo · har avslått · Søknaden ble avslått. = The application was rejected. · avslå et tilbud = turn down an offer · nekte = refuse (to do)'],
 ['verb','å avgjøre','to decide','avgjør · avgjorde · har avgjort'],
 ['verb','å avhenge av','to depend on','avhenger av · avhang av · har avhengt av'],
@@ -4568,6 +4570,14 @@ const SENTS=[
 ['A1','Jeg er trøtt i dag.','I’m tired today.',['verb|å være','adjektiv|trøtt','tid|i dag']],
 ['A1','Han sykler til jobben hver dag.','He cycles to work every day.',['verb|å sykle','arbeid|jobb','pronomen|hver','tid|dag']],
 ['A1','Det regner i dag.','It’s raining today.',['verb|å regne','tid|i dag']],
+['A1','Han spiller sjakk med bestefaren sin.','He plays chess with his grandfather.',['verb|å spille','fritid|sjakk','familie|bestefar','pronomen|sin']],
+['A1','Toget er forsinket.','The train is delayed.',['transport|tog','verb|å være','reise|forsinket']],
+['A1','Hurra, det er fredag!','Hooray, it’s Friday!',['smaord|hurra!','verb|å være','tid|fredag']],
+['A1','Vi har mange venner i Oslo.','We have many friends in Oslo.',['verb|å ha','adverb|mange','folk|venn']],
+['A1','Jeg kommer for sent!','I’m going to be late!',['verb|å komme for sent']],
+['A1','Hun er sent ute i dag.','She is running late today.',['verb|å være sent ute','tid|i dag']],
+['A1','Kaffen er varm.','The coffee is hot.',['mat|kaffe','verb|å være','adjektiv|varm']],
+['A1','Jeg sov godt i natt.','I slept well last night.',['verb|å sove','adverb|godt','tid|i natt']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg']],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog']],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -4920,6 +4930,23 @@ const SENTS=[
 ['B1','Det er billigere å leie enn å kjøpe bolig i byen.','It’s cheaper to rent than to buy a home in the city.',['adjektiv|billig','verb|å leie','konjunksjoner|enn','verb|å kjøpe','hjem|bolig','byen|by']],
 ['B1','Hun har bodd her lenge nok til å klare seg på norsk.','She has lived here long enough to get by in Norwegian.',['verb|å bo','adverb|her','adverb|lenge','adverb|nok','verb|å klare seg','land|norsk']],
 ['B1','Vi ble enige om å møtes igjen neste uke.','We agreed to meet again next week.',['verb|å bli','adjektiv|enig','verb|å møtes','adverb|igjen','adjektiv|neste','tid|uke']],
+['A2','Det var massevis av folk på julemarkedet.','There were loads of people at the Christmas market.',['verb|å være','adverb|massevis av','tid|julemarked']],
+['A2','Tusenvis av turister besøker Bergen hver sommer.','Thousands of tourists visit Bergen every summer.',['adverb|tusenvis av','reise|turist','verb|å besøke','pronomen|hver','tid|sommer']],
+['A2','Jeg synes synd på naboen som er syk.','I feel sorry for the neighbour who is ill.',['verb|å synes synd på','folk|nabo','konjunksjoner|som','adjektiv|syk']],
+['A2','Moren min er syk. – Så leit å høre!','My mother is ill. – I’m sorry to hear that!',['familie|mor','pronomen|min','adjektiv|syk','uttrykk|så leit!','verb|å høre']],
+['A2','Bussen var forsinket, så jeg kom for sent til jobben.','The bus was delayed, so I was late for work.',['transport|buss','reise|forsinket','konjunksjoner|så','verb|å komme for sent','arbeid|jobb']],
+['A2','Han har haugevis av klær som han aldri bruker.','He has heaps of clothes that he never wears.',['verb|å ha','adverb|haugevis av','klaer|klær','konjunksjoner|som','adverb|aldri','verb|å bruke']],
+['A2','Vi spilte sjakk hele kvelden.','We played chess all evening.',['verb|å spille','fritid|sjakk','adjektiv|hel','tid|kveld']],
+['A2','Hun dro fra de andre i løpet.','She pulled away from the others in the race.',['verb|å dra fra','pronomen|annen','fritid|løp']],
+['A2','Hundrevis av mennesker sto i kø.','Hundreds of people were standing in line.',['adverb|hundrevis av','folk|menneske','verb|å stå','klaer|kø']],
+['B1','Han dro fra familien sin da barna var små.','He left his family when the children were small.',['verb|å dra fra','familie|familie','pronomen|sin','konjunksjoner|da','familie|barn','adjektiv|liten']],
+['B1','Hvis du er sent ute, må du si fra til sjefen.','If you are running late, you must let the boss know.',['konjunksjoner|hvis','verb|å være sent ute','verb|å måtte','verb|å si fra','arbeid|sjef']],
+['B1','Det er lett å synes synd på seg selv når det går dårlig.','It’s easy to feel sorry for yourself when things go badly.',['adjektiv|lett','verb|å synes synd på','konjunksjoner|når','verb|å gå','adjektiv|dårlig']],
+['B1','Etter at flyet ble forsinket, måtte vi overnatte i Amsterdam.','After the plane was delayed, we had to stay the night in Amsterdam.',['konjunksjoner|etter at','transport|fly','verb|å bli','reise|forsinket','verb|å måtte','verb|å overnatte']],
+['B1','Hurra! Søknaden om oppholdstillatelse ble godkjent.','Hooray! The application for a residence permit was approved.',['smaord|hurra!','arbeid|søknad','land|oppholdstillatelse','verb|å bli','verb|å godkjenne']],
+['B1','Selv om hun hadde jobbet hele natta, klarte hun seg fint på eksamen.','Even though she had worked all night, she did fine in the exam.',['konjunksjoner|selv om','verb|å jobbe','adjektiv|hel','tid|natt','verb|å klare seg','adjektiv|fin','skole|eksamen']],
+['B1','Under oppholdet i Tromsø så vi nordlyset flere ganger.','During our stay in Tromsø we saw the northern lights several times.',['preposisjoner|under','land|opphold','verb|å se','natur|nordlys','adverb|flere','adverb|gang']],
+['B1','Tusenvis av mennesker var ute i gatene for å feire syttende mai.','Thousands of people were out in the streets to celebrate 17 May.',['adverb|tusenvis av','folk|menneske','adverb|ut / ute','byen|gate','preposisjoner|for å','verb|å feire','tid|syttende mai']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
