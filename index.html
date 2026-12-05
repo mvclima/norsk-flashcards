@@ -529,7 +529,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 475 sentences (80 A1 · 178 A2 · 217 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 500 sentences (84 A1 · 187 A2 · 229 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -2664,6 +2664,8 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['en','høytid','festive season, (religious) holiday','høy + tid · i høytiden = over the holidays · God høytid! = Happy holidays! · also: ei høytid, høytida'],
 ['x','påske','Easter','påskeferie: skiing and Kvikk Lunsj'],
 ['x','nyttår','New Year','Godt nytt år!'],
+['x','nyttårsaften','New Year’s Eve','31 December · fyrverkeri ved midnatt = fireworks at midnight'],
+['et','nyttårsforsett','New Year’s resolution','nyttår + forsett (intention) · pl. nyttårsforsett · Hva er nyttårsforsettet ditt?'],
 ['x','syttende mai','17 May, National Day','Gratulerer med dagen!']]],
 ['Christmas · jul',[
 ['x','jul','Christmas','God jul! = Merry Christmas!'],
@@ -4585,6 +4587,10 @@ const SENTS=[
 ['A1','Hun liker å gå på ski.','She likes skiing.',['verb|å like','verb|å gå på ski']],
 ['A1','Jeg drikker kaffe med melk.','I drink coffee with milk.',['verb|å drikke','mat|kaffe','preposisjoner|med','mat|melk']],
 ['A1','Barna sover nå.','The children are asleep now.',['familie|barn','verb|å sove','adverb|nå']],
+['A1','Hun har en rød bil.','She has a red car.',['verb|å ha','farger|rød','transport|bil']],
+['A1','Vi ser på film i kveld.','We’re watching a film tonight.',['verb|å se på','fritid|film','tid|i kveld']],
+['A1','Jeg bor i andre etasje.','I live on the second floor.',['verb|å bo','tall|andre','hjem|etasje']],
+['A1','Vi går til skolen sammen.','We walk to school together.',['verb|å gå','byen|skole','adverb|sammen']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg']],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog']],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -4975,6 +4981,27 @@ const SENTS=[
 ['B1','Vi diskuterte forslaget, men ble ikke enige.','We discussed the proposal but didn’t agree.',['verb|å diskutere','tanker|forslag','konjunksjoner|men','verb|å bli','adjektiv|enig']],
 ['B1','Han angrer på at han ikke lærte norsk tidligere.','He regrets that he didn’t learn Norwegian earlier.',['verb|å angre','konjunksjoner|at','verb|å lære','land|norsk','adjektiv|tidligere']],
 ['B1','Etter jul blir dagene lengre.','After Christmas the days get longer.',['preposisjoner|etter','tid|jul','verb|å bli','tid|dag','adjektiv|lang']],
+['A2','Jeg skal på julebord på fredag.','I’m going to a Christmas party on Friday.',['verb|å skulle','tid|julebord','tid|fredag']],
+['A2','Kan du hjelpe meg med å bære kofferten?','Can you help me carry the suitcase?',['verb|å kunne','verb|å hjelpe','verb|å bære','klaer|koffert']],
+['A2','Barna ble glade da de fikk gavene.','The children were happy when they got the presents.',['familie|barn','verb|å bli','adjektiv|glad','konjunksjoner|da','verb|å få','hverdag|gave']],
+['A2','Vi feirer nyttårsaften hos venner.','We celebrate New Year’s Eve with friends.',['verb|å feire','tid|nyttårsaften','preposisjoner|hos','folk|venn']],
+['A2','Jeg har mistet nøklene mine.','I have lost my keys.',['verb|å miste','hjem|nøkkel','pronomen|min']],
+['A2','Han trener tre ganger i uka.','He trains three times a week.',['verb|å trene','tall|tre','adverb|gang','tid|uke']],
+['A2','Det er for kaldt til å sykle i dag.','It’s too cold to cycle today.',['adjektiv|kald','verb|å sykle','tid|i dag']],
+['A2','Vi må handle før butikken stenger.','We have to shop before the shop closes.',['verb|å måtte','verb|å handle','konjunksjoner|før','byen|butikk','verb|å stenge']],
+['A2','Han er alltid blid om morgenen.','He is always cheerful in the morning.',['adverb|alltid','adjektiv|blid','tid|morgen']],
+['B1','Jeg lurer på om vi rekker å spise før filmen begynner.','I wonder if we’ll have time to eat before the film starts.',['verb|å lure','konjunksjoner|om','verb|å rekke','verb|å spise','konjunksjoner|før','fritid|film','verb|å begynne']],
+['B1','Det er ikke lett å finne en leilighet som passer for hele familien.','It’s not easy to find a flat that suits the whole family.',['adjektiv|lett','verb|å finne','hjem|leilighet','konjunksjoner|som','verb|å passe','adjektiv|hel','familie|familie']],
+['B1','Hun bestemte seg for å ta et nytt kurs i norsk.','She decided to take a new course in Norwegian.',['verb|å bestemme','verb|å ta','adjektiv|ny','skole|kurs','land|norsk']],
+['B1','Legen sa at jeg burde hvile i noen dager.','The doctor said I should rest for a few days.',['yrker|lege','verb|å si','konjunksjoner|at','verb|å burde','verb|å hvile','pronomen|noen','tid|dag']],
+['B1','Hvis det snør mye i natt, blir bussene sikkert forsinket.','If it snows a lot tonight, the buses will probably be delayed.',['konjunksjoner|hvis','verb|å snø','adverb|mye','tid|i natt','verb|å bli','transport|buss','adjektiv|sikker','reise|forsinket']],
+['B1','Nyttårsforsettet mitt er å snakke mer norsk på jobben.','My New Year’s resolution is to speak more Norwegian at work.',['tid|nyttårsforsett','pronomen|min','verb|å snakke','adverb|mer','land|norsk','arbeid|jobb']],
+['B1','Vi har bodd i Norge i to år, men har ennå ikke vært i Nord-Norge.','We have lived in Norway for two years but haven’t been to North Norway yet.',['verb|å bo','land|Norge','tall|to','tid|år','konjunksjoner|men','adverb|ennå','verb|å være']],
+['B1','Jo mer jeg leser, desto flere ord forstår jeg.','The more I read, the more words I understand.',['konjunksjoner|jo … desto','adverb|mer','verb|å lese','adverb|flere','hverdag|ord','verb|å forstå']],
+['B1','Det ble bestemt at møtet skulle flyttes til mandag.','It was decided that the meeting would be moved to Monday.',['verb|å bli','verb|å bestemme','konjunksjoner|at','arbeid|møte','verb|å skulle','verb|å flytte','tid|mandag']],
+['B1','Hun har alltid drømt om å se nordlyset.','She has always dreamed of seeing the northern lights.',['adverb|alltid','verb|å drømme','verb|å se','natur|nordlys']],
+['B1','Uten å si noe forlot han rommet.','Without saying anything, he left the room.',['preposisjoner|uten','verb|å si','pronomen|noe','verb|å forlate','hjem|rom']],
+['B1','Jeg skulle ønske at det var sommer hele året.','I wish it were summer all year round.',['verb|å skulle','verb|å ønske','konjunksjoner|at','verb|å være','tid|sommer','adjektiv|hel','tid|år']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
