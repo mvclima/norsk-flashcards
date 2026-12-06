@@ -529,7 +529,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 525 sentences (88 A1 · 196 A2 · 241 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 550 sentences (92 A1 · 205 A2 · 253 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4597,6 +4597,10 @@ const SENTS=[
 ['A1','Barna har en kanin og to gullfisker.','The children have a rabbit and two goldfish.',['familie|barn','verb|å ha','dyr|kanin','tall|to','dyr|gullfisk']],
 ['A1','Mamma lager suppe med gulrøtter og poteter.','Mum is making soup with carrots and potatoes.',['familie|mamma','verb|å lage','mat|suppe','preposisjoner|med','mat|gulrot','mat|potet']],
 ['A1','Jeg spiser et eple og en banan til lunsj.','I eat an apple and a banana for lunch.',['verb|å spise','mat|eple','mat|banan','mat|lunsj']],
+['A1','Hesten spiser gress, og grisen spiser alt.','The horse eats grass, and the pig eats everything.',['dyr|hest','verb|å spise','natur|gress','dyr|gris','pronomen|alt']],
+['A1','Jeg drikker juice og spiser et rundstykke med ost.','I drink juice and eat a bread roll with cheese.',['verb|å drikke','mat|juice','verb|å spise','mat|rundstykke','preposisjoner|med','mat|ost']],
+['A1','Faren min er snekker, og moren min er frisør.','My father is a carpenter, and my mother is a hairdresser.',['familie|far','yrker|snekker','familie|mor','yrker|frisør']],
+['A1','Det sitter en fugl i treet.','There is a bird sitting in the tree.',['verb|å sitte','dyr|fugl','natur|tre']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg']],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog']],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -5029,6 +5033,27 @@ const SENTS=[
 ['B1','Avgjørelsen ble tatt etter en lang diskusjon på møtet.','The decision was made after a long discussion at the meeting.',['abstrakt|avgjørelse','verb|å bli','verb|å ta','preposisjoner|etter','adjektiv|lang','abstrakt|diskusjon','arbeid|møte']],
 ['B1','Han hadde dårlig samvittighet fordi han hadde glemt bursdagen til søsteren sin.','He had a bad conscience because he had forgotten his sister\'s birthday.',['adjektiv|dårlig','abstrakt|samvittighet','konjunksjoner|fordi','verb|å glemme','tid|bursdag','familie|søster']],
 ['B1','Ulempen er at det tar lang tid, men fordelen er at det er billigere.','The downside is that it takes a long time, but the upside is that it is cheaper.',['uttrykk|ulempen er at …','verb|å ta','adjektiv|lang','tid|tid','konjunksjoner|men','uttrykk|fordelen er at …','adjektiv|billig']],
+['A2','Kunne vi få regningen, takk?','Could we have the bill, please?',['uttrykk|kunne vi få regningen?','smaord|takk']],
+['A2','Jeg trenger en ny skriver og et tastatur til kontoret.','I need a new printer and a keyboard for the office.',['verb|å trenge','adjektiv|ny','teknologi|skriver','teknologi|tastatur','hjem|kontor']],
+['A2','Vi plukket blåbær og bringebær i skogen.','We picked blueberries and raspberries in the forest.',['verb|å plukke','mat|blåbær','mat|bringebær','natur|skog']],
+['A2','Maleren og elektrikeren jobber på huset vårt denne uka.','The painter and the electrician are working on our house this week.',['yrker|maler','yrker|elektriker','verb|å jobbe','hjem|hus','pronomen|denne','tid|uke']],
+['A2','Til frokost spiser jeg havregryn med yoghurt og honning.','For breakfast I eat oats with yoghurt and honey.',['mat|frokost','verb|å spise','mat|havregryn','mat|yoghurt','mat|honning']],
+['A2','Ekornet løp opp i grana.','The squirrel ran up the spruce.',['dyr|ekorn','verb|å løpe','adverb|opp / oppe','natur|gran']],
+['A2','Fetteren min studerer for å bli ingeniør.','My cousin is studying to become an engineer.',['familie|fetter','verb|å studere','preposisjoner|for å','verb|å bli','yrker|ingeniør']],
+['A2','Vil du hilse på kjæresten min?','Would you like to meet my girlfriend?',['verb|å ville','verb|å hilse','familie|kjæreste']],
+['A2','God bedring! Jeg håper du blir frisk snart.','Get well soon! I hope you get better soon.',['smaord|god bedring!','verb|å håpe','verb|å bli','adjektiv|frisk','tid|snart']],
+['B1','Barn har en naturlig nysgjerrighet som voksne ofte mister.','Children have a natural curiosity that adults often lose.',['familie|barn','adjektiv|naturlig','abstrakt|nysgjerrighet','folk|voksen','adverb|ofte','verb|å miste']],
+['B1','Organisasjonen trenger frivillige til dugnaden på lørdag.','The organisation needs volunteers for the community work on Saturday.',['abstrakt|organisasjon','verb|å trenge','folk|frivillig','samfunn|dugnad','tid|lørdag']],
+['B1','Det er nødvendig å ha BankID for å logge inn i nettbanken.','You need BankID to log in to online banking.',['adjektiv|nødvendig','teknologi|BankID','preposisjoner|for å','verb|å logge inn','samfunn|nettbank']],
+['B1','Ifølge meteorologen blir det storm og kraftig regn i morgen.','According to the meteorologist, there will be a storm and heavy rain tomorrow.',['preposisjoner|ifølge','yrker|meteorolog','natur|storm','adjektiv|kraftig','natur|regn','tid|i morgen']],
+['B1','Fotografen tok mange bilder av nordlyset over fjorden.','The photographer took many pictures of the northern lights over the fjord.',['yrker|fotograf','verb|å ta','adverb|mange','hjem|bilde','natur|nordlys','preposisjoner|over','natur|fjord']],
+['B1','Hemmeligheten bak en god grøt er å røre hele tiden.','The secret behind a good porridge is to stir all the time.',['abstrakt|hemmelighet','preposisjoner|bak','adjektiv|god','mat|grøt','verb|å røre','tid|hele tiden']],
+['B1','Mange i min generasjon bruker sosiale medier hver eneste dag.','Many people in my generation use social media every single day.',['adverb|mange','abstrakt|generasjon','verb|å bruke','teknologi|sosiale medier','pronomen|hver','adjektiv|eneste','tid|dag']],
+['B1','Kommunen har ansvar for sikkerheten på skoleveien.','The municipality is responsible for safety on the way to school.',['samfunn|kommune','tanker|ansvar','abstrakt|sikkerhet']],
+['B1','Vi diskuterte fordeler og ulemper før vi tok en beslutning.','We discussed pros and cons before we made a decision.',['verb|å diskutere','tanker|fordel','tanker|ulempe','konjunksjoner|før','verb|å ta','abstrakt|beslutning']],
+['B1','Hvis du blir bitt av en flått, bør du følge med på huden i noen uker.','If you get bitten by a tick, you should keep an eye on your skin for a few weeks.',['konjunksjoner|hvis','verb|å bli','verb|å bite','dyr|flått','verb|å burde','verb|å følge med','kroppen|hud','tid|uke']],
+['B1','Det var en fantastisk opplevelse å se en ørn så nær.','It was a fantastic experience to see an eagle so close.',['adjektiv|fantastisk','abstrakt|opplevelse','verb|å se','dyr|ørn','adjektiv|nær']],
+['B1','Leietakeren fikk et varsel om at husleia skulle øke.','The tenant got a notice that the rent would go up.',['folk|leietaker','verb|å få','samfunn|varsel','hjem|husleie','verb|å skulle','verb|å øke']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
