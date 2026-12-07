@@ -539,6 +539,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </ol>
 <ul>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
+<li>Once you have tapped <b>Check</b>, the answer stays: if you leave Daily practice or close the app before going on, you come back to the same result, not to a fresh card.</li>
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
 <li>When there are few words to review, the session takes more sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
@@ -5482,6 +5483,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     sync()}
   f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{const s0=inp.selectionStart??inp.value.length,e0=inp.selectionEnd??s0;inp.value=inp.value.slice(0,s0)+b.textContent+inp.value.slice(e0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
   f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence,order:!!o.order});if(!res){inp.focus();return}
+    if(o.onResult)o.onResult(inp.value);
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
     const shown=res.r==='near'?wDiff(inp.value,exp,o.sentence):esc(exp);
@@ -5490,6 +5492,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
     const first=box.querySelector('[data-k]');first.focus({preventScroll:true})};
+  if(o.replay!=null){inp.value=o.replay;f.onsubmit(new Event('submit'));return}
   if(o.focus!==false&&!o.order)setTimeout(()=>inp.focus({preventScroll:true}),0)}
 let FMODE='tap';try{if(localStorage.getItem('kjp-fmode')==='write')FMODE='write'}catch(e){}
 function wModeUI(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
@@ -6334,7 +6337,7 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%3]}))];
   DS={day:today(),q,i:0,r:{}};dSave();dailyUI();dRender()}
 function dOpen(){if(!dCur())dBuild();else dRender()}
-function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;
+function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.pv;
   if(!ok&&!it.rq){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
   DS.i++;dSave();dailyUI();dRender()}
 function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!second||!ok){vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok)}tick();
@@ -6364,8 +6367,11 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
-  if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()}})}
+  if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
+/* an answer you have checked stays checked: leaving and coming back shows the same result, not a fresh card */
+function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};dSave()},replay:DS.pv&&DS.pv.i===i?DS.pv.v:null}}
 function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',wr=it.m==='write';
+  if(gp){if(it.g)x._g=it.g;else{delete x._g;it.g=seGap(x);dSave()}}
   const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
@@ -6378,9 +6384,9 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});
   $('dYes').onclick=()=>{dGradeS(x,true,!no);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no);dAns(false)};
   if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
-    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
-  else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
-  else if(wr)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
+    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
+  else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()},...dKeep()});
+  else if(wr)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
   const row=(b,w2)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2);if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
   const wMiss=new Set(first.filter(([it,r])=>it.w2&&r!==1).map(([it])=>it.id));
