@@ -463,7 +463,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2>Daily practice</h2>
 <p>How long the session behind <b>Daily practice</b> in the menu is. The change applies to your next session.</p>
 <div class="seg" role="group" aria-label="Daily practice length" id="setDLen">
-<button type="button" data-l="short">Short · ~5 min</button><button type="button" data-l="normal">Normal · ~15 min</button><button type="button" data-l="long">Long · ~25 min</button>
+<button type="button" data-l="short">Short · ~5 min</button><button type="button" data-l="normal">Normal · ~15–20 min</button><button type="button" data-l="long">Long · ~25 min</button>
 </div>
 </section>
 <section class="setCard">
@@ -542,7 +542,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
 <li>When there are few words to review, the session takes more sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
-<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15 min, about 45–50 cards) or <b>Long</b> (~25 min).</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15–20 min, about 50–55 cards) or <b>Long</b> (~25 min).</li>
 </ul>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -6303,7 +6303,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:8,nw:6,se:6},normal:{rev:15,nw:12,se:12},long:{rev:25,nw:18,se:18}};
+const DLEN={short:{rev:8,nw:6,se:9},normal:{rev:15,nw:12,se:18},long:{rev:25,nw:18,se:27}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
