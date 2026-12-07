@@ -530,16 +530,16 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Tap <b>Daily practice</b> at the top of the menu, above the pages, for a ready-made session of about 15 minutes. You don’t choose anything: the app puts it together from your own progress.</p>
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
-<li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from.</li>
+<li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from. First you meet each word with Tap (Norsk → English); then you write them all once more, English → Norsk with the article, in a new order. Missing a word in the writing round marks it as missed for review; getting it right doesn’t move it on twice.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order and Write (you type the whole sentence in Norwegian).</li>
-<li><b>Summary</b>: how many you got right the first time in each step, today’s new words (missed ones in red), your daily goal and streak.</li>
+<li><b>Summary</b>: how many you got right the first time in each step, today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
 <ul>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
-<li>When there are few words to review, the session takes more new words and sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
-<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15 min, about 45 cards) or <b>Long</b> (~25 min).</li>
+<li>When there are few words to review, the session takes more sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15 min, about 45–50 cards) or <b>Long</b> (~25 min).</li>
 </ul>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -6286,7 +6286,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:10,nw:6,se:6},normal:{rev:20,nw:12,se:14},long:{rev:35,nw:18,se:20}};
+const DLEN={short:{rev:8,nw:6,se:6},normal:{rev:15,nw:12,se:12},long:{rev:25,nw:18,se:18}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
@@ -6301,25 +6301,26 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   const due=dueList().sort((a,b)=>SRS[a.pid][1]-SRS[b.pid][1]||SRS[a.pid][0]-SRS[b.pid][0]).slice(0,L.rev);
   const spare=Math.max(0,L.rev-due.length);
   /* 2. new words from the least-seen themes: a few from each, in the theme's own order */
-  const nN=Math.min(Math.round(L.nw*1.5),L.nw+Math.floor(spare/2));
+  const nN=L.nw;
   const ths=Object.keys(THEMES).map(k=>{const ws=ALL.filter(w=>w.k===k);return{ws,f:ws.filter(w=>seen.has(w.pid)).length/ws.length,r:Math.random()}}).filter(o=>o.f<1).sort((a,b)=>a.f-b.f||a.r-b.r);
   const nw=[],took=new Set();for(let pass=0;pass<50&&nw.length<nN;pass++){let any=false;for(const o of ths){if(nw.length>=nN)break;let c=0;for(const w of o.ws){if(c>=3||nw.length>=nN)break;if(!seen.has(w.pid)&&!took.has(w.pid)){nw.push(w);took.add(w.pid);c++;any=true}}}if(!any)break}
   nw.sort((a,b)=>ths.findIndex(o=>o.ws[0].k===a.k)-ths.findIndex(o=>o.ws[0].k===b.k));
   /* 3. sentences: due ones, then new ones that use today's new words and words you have seen */
-  const sN=L.se+Math.floor(spare*2/3),np=new Set(nw.map(w=>w.pid));
+  const sN=L.se+Math.floor(spare/2),np=new Set(nw.map(w=>w.pid));
   const sd=seDue().sort((a,b)=>SSR[a.id][1]-SSR[b.id][1]).slice(0,Math.ceil(sN/2));
   const sc=x=>(x.w.some(w=>np.has(w.pid))?3:0)+(x.w.length?x.w.filter(w=>seen.has(w.pid)||np.has(w.pid)).length/x.w.length:0)+Math.random()*.3;
   const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
   const SM=['gap','order','write'];
   const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
+    ...dShuf(nw.slice()).map(w=>({t:'w',b:'new',id:w.pid,d:'en',m:'write',w2:1})),
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%3]}))];
   DS={day:today(),q,i:0,r:{}};dSave();dailyUI();dRender()}
 function dOpen(){if(!dCur())dBuild();else dRender()}
 function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;
   if(!ok&&!it.rq){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
   DS.i++;dSave();dailyUI();dRender()}
-function dGradeW(w,ok,write){skRec('Vocabulary',write,false,ok);vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok);tick();
+function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!second||!ok){vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok)}tick();
   const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
 function dGradeS(x,ok,write){skRec('Sentences',write,false,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
@@ -6336,7 +6337,7 @@ function dRender(){const st=$('dStage');dProg();
 function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   const vk=vbKind(w),tag=`<span class="tag g-${w.g}">${gName[w.g]}${vk?' · '+vk:''}</span>`;
   const no=`${tag}<div class="word">${nbHTML(w)}</div>`,pt=(w.sw?`<div class="sw" style="background:${w.sw}"></div>`:'')+`<div class="pt">${enPt(w)}</div>`;
-  const lab=`<span class="num">${it.b==='new'?'<b class="dnew">New</b> · ':''}${tn(w.k)}</span>`;
+  const lab=`<span class="num">${it.b==='new'?'<b class="dnew">New</b> · ':''}${tn(w.k)}${it.w2?' · write it':''}</span>`;
   const front=dir==='no'?no:pt,back=dir==='no'?pt+noteHTML(w):no+noteHTML(w);
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${lab}${dir==='no'?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${wr?'Type the answer below':'Tap to flip'}</span></div>
@@ -6345,7 +6346,7 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
-  $('dYes').onclick=()=>{dGradeW(w,true,wr);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr);dAns(false)};
+  $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()}})}
 function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',wr=it.m==='write';
   const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
@@ -6364,11 +6365,12 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
   else if(wr)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
-  const row=b=>{const r=first.filter(([it])=>it.b===b);if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
-  const nw=first.filter(([it])=>it.b==='new').map(([it,r])=>{const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
+  const row=(b,w2)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2);if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
+  const wMiss=new Set(first.filter(([it,r])=>it.w2&&r!==1).map(([it])=>it.id));
+  const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('sen')}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('sen')}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
