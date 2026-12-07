@@ -531,7 +531,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
 <li><b>New words</b>: words you haven’t seen yet, from the theme you have seen least, in that theme’s own order.</li>
-<li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order and Tap.</li>
+<li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order and Write (you type the whole sentence in Norwegian).</li>
 <li><b>Summary</b>: how many you got right the first time in each step, today’s new words (missed ones in red), your daily goal and streak.</li>
 </ol>
 <ul>
@@ -6286,6 +6286,7 @@ document.addEventListener('keydown',e=>{
 const DLEN={short:{rev:10,nw:4,se:6},normal:{rev:20,nw:8,se:14},long:{rev:35,nw:12,se:20}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
+try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
 let fStale=false,sStale=false;
 const dCur=()=>DS&&DS.day===today()&&Array.isArray(DS.q)?DS:null;
 const dSave=()=>{try{localStorage.setItem('kjp-session',JSON.stringify(DS))}catch(e){}};
@@ -6305,7 +6306,7 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   const sd=seDue().sort((a,b)=>SSR[a.id][1]-SSR[b.id][1]).slice(0,Math.ceil(sN/2));
   const sc=x=>(x.w.some(w=>np.has(w.pid))?3:0)+(x.w.length?x.w.filter(w=>seen.has(w.pid)||np.has(w.pid)).length/x.w.length:0)+Math.random()*.3;
   const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
-  const SM=['gap','order','tap'];
+  const SM=['gap','order','write'];
   const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%3]}))];
@@ -6342,12 +6343,12 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
   $('dYes').onclick=()=>{dGradeW(w,true,wr);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()}})}
-function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap';
+function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',wr=it.m==='write';
   const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':'Say what it means, then tap to flip'}</span></div>
+  <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
   <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<mark class="gapm">${esc(G.t)}</mark>${esc(x.nb.slice(G.b))}</div>`:no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${words}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
@@ -6356,7 +6357,8 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   $('dYes').onclick=()=>{dGradeS(x,true,!no);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no);dAns(false)};
   if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
-  else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}})}
+  else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
+  else if(wr)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
   const row=b=>{const r=first.filter(([it])=>it.b===b);if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
   const nw=first.filter(([it])=>it.b==='new').map(([it,r])=>{const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
