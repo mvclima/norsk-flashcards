@@ -209,9 +209,26 @@ table.ov tr.row:hover td{background:var(--bg)}
 table.ov .pc{width:30%;min-width:90px}
 table.ov .pc .track{margin:0}
 table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14px}
-.side .today{margin:-8px 14px 14px;font-size:13px;color:var(--mut);line-height:1.35}
-.side .today .track{margin-top:5px;height:6px}
-.side .today b{color:var(--ink)}
+.side a.today{display:block;min-height:0;margin:-8px 6px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:400;color:var(--mut);line-height:1.35}
+.side a.today .dp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font:600 14px/1.2 Rubik,sans-serif;color:var(--red);white-space:nowrap}
+.side a.today .dp i{font:600 11px/1 Inter,sans-serif;font-style:normal;padding:3px 7px;border-radius:99px;background:var(--red);color:#fff;white-space:nowrap}
+.side a.today:hover:not(.on){background:var(--bg);border-color:var(--red)}
+.side a.today .track{margin-top:5px;height:6px}
+.side a.today b{color:var(--ink)}
+.side a.today.on{background:var(--red);border-color:var(--red);color:#fff}
+.side a.today.on .dp,.side a.today.on b{color:#fff}
+.side a.today.on .dp i{background:#fff;color:var(--red)}
+.side a.today.on .track{background:rgba(255,255,255,.35)}.side a.today.on .track i{background:#fff}
+.dsteps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dsteps span{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:14px}
+.dsteps span b{font-weight:600;margin-left:4px}
+.dsteps span.on{border-color:var(--red);color:var(--ink);font-weight:600}
+.dsteps span.ok{color:var(--ink)}.dsteps span.ok::before{content:'✓ ';color:#2e9e5b}
+.num .dnew{color:var(--red)}
+.dsum{text-align:left;align-items:stretch}.dsum h2,.dsum>p{text-align:center}
+.dsum h3{font:600 16px Rubik,sans-serif;margin:16px 0 6px}
+.dtab{width:100%;margin:8px 0}.dtab td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.dsum .swords span.miss b{color:var(--red)}
 .forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:620px;margin-top:6px}
 @media(max-width:520px){.forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .face.back:has(.forms.sm){padding:22px 16px}.face.back:has(.forms.sm) .pt{font-size:clamp(24px,6.5vw,36px)}.forms.sm{margin-top:12px;gap:6px}.forms.two,.forms.sm.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}.nrows{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline;margin:12px auto 0;max-width:440px;width:100%;text-align:left;background:var(--bg);border-radius:12px;padding:10px 14px}.nrows small{font-size:12px;color:var(--mut)}.nrows b{font:700 clamp(16px,4.2vw,19px)/1.2 Rubik,sans-serif;overflow-wrap:anywhere}.nrows+.note{margin-top:8px;font-size:14px}.face.back:has(.nrows){padding:22px 16px}.face.back:has(.nrows) .pt{font-size:clamp(24px,6.5vw,36px)}.forms.three,.forms.sm.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px}.forms.sm+.note{margin-top:8px;font-size:14px}.forms.sm div{padding:7px 4px}.forms.sm b{font-size:clamp(15px,3.8vw,19px)}.forms.sm small{font-size:11px}
@@ -267,7 +284,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <div class="app">
 <nav class="side" id="side" aria-label="Main menu">
 <div class="brand">Norsk Flashcards</div>
-<div class="today" id="today"></div>
+<a class="today" id="today" href="#daily"></a>
 <a href="#vocabulary" id="navF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h11V7H4zm15-4a2 2 0 0 1 2 2v12h-2V5H7V3h12z"/></svg>Vocabulary</a>
 <a href="#sentences" id="navE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h2v2l2.5-2H20V5H4zm2 2h12v2H6zm0 4h8v2H6z"/></svg>Sentences</a>
 <a href="#verbs" id="navV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm13-12l4 2-4 2z"/></svg>Verbs</a>
@@ -314,6 +331,19 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <h2 class="sec">Full list</h2>
 <div class="legend" id="legend"></div>
 <table><tbody id="list"></tbody></table></section>
+</main>
+</div>
+<div id="vDaily" hidden>
+<header><div class="band">
+<div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
+<h1>Daily practice</h1>
+<p>Today’s session: words to review, new words and sentences</p>
+</div></header>
+<main class="band">
+<div class="dsteps" id="dSteps"></div>
+<div id="dStage"></div>
+<div class="prog"><span id="dTxt"></span><span></span></div>
+<div class="track"><i id="dBar" style="width:0"></i></div>
 </main>
 </div>
 <div id="vSent" hidden>
@@ -427,6 +457,13 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </div>
 </section>
 <section class="setCard">
+<h2>Daily practice</h2>
+<p>How long the session behind <b>Daily practice</b> in the menu is. The change applies to your next session.</p>
+<div class="seg" role="group" aria-label="Daily practice length" id="setDLen">
+<button type="button" data-l="short">Short · ~5 min</button><button type="button" data-l="normal">Normal · ~15 min</button><button type="button" data-l="long">Long · ~25 min</button>
+</div>
+</section>
+<section class="setCard">
 <h2>Daily goal</h2>
 <p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers counts.</p>
 <div class="seg" role="group" aria-label="Daily goal" id="setGoal">
@@ -486,8 +523,24 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-daily">Daily practice</a><a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
+
+<h2 id="h-daily">Daily practice</h2>
+<p>Tap <b>Daily practice</b> at the top of the menu, above the pages, for a ready-made session of about 15 minutes. You don’t choose anything: the app puts it together from your own progress.</p>
+<ol>
+<li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
+<li><b>New words</b>: words you haven’t seen yet, from the theme you have seen least, in that theme’s own order.</li>
+<li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order and Tap.</li>
+<li><b>Summary</b>: how many you got right the first time in each step, today’s new words (missed ones in red), your daily goal and streak.</li>
+</ol>
+<ul>
+<li>A word or sentence you miss comes back once at the end of its step.</li>
+<li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
+<li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
+<li>When there are few words to review, the session takes more new words and sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15 min, about 40 cards) or <b>Long</b> (~25 min).</li>
+</ul>
 
 <h2 id="h-flash">Vocabulary</h2>
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
@@ -621,7 +674,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 
 <h2 id="h-goal">Daily goal and streak</h2>
 <ul>
-<li>Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers counts towards today’s goal. It is shown under the app name in the menu.</li>
+<li>Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers counts towards today’s goal. It is shown under <b>Daily practice</b> at the top of the menu.</li>
 <li>Choose the goal in <b>Settings</b>: 10, 20, 30, 50 or 100 cards a day. It starts at 20.</li>
 <li>Your <b>streak</b> counts the days in a row on which you reached the goal. If you haven’t reached it yet today, yesterday’s streak still counts until the day is over.</li>
 </ul>
@@ -657,6 +710,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Open <b>Settings</b> in the menu to change:</p>
 <ul>
 <li><b>Appearance</b>: <b>Automatic</b> follows your device’s light or dark mode; <b>Light</b> or <b>Dark</b> keeps it fixed.</li>
+<li><b>Daily practice</b>: how long the session is (Short, Normal or Long), see <a href="#h-daily">Daily practice</a>.</li>
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
 <li><b>Back up and move progress</b>: <b>Download file</b> or <b>Copy code</b> saves all your progress and settings (not the voice). On another device or browser, open Settings, <b>Choose file</b> or paste the code, tap <b>Load</b> and confirm. It replaces the progress there. Good for a new phone, a second computer, or between the GitHub and Claude versions of the app.</li>
@@ -5564,8 +5618,8 @@ const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(l
   return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))};
 function show(v){
   const s=v==='search';
-  [['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
-  document.title={search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
+  [['daily','vDaily','today'],['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
+  document.title={daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
   if(v==='prepositions'&&!pReady){pReady=true;if(!pRestore())pBuild()}
   if(v==='clock'&&!cReady){cReady=true;cStart()}
@@ -5573,10 +5627,13 @@ function show(v){
   if(v==='verbs'&&!vbReady){vbReady=true;if(!vbRestore())vbBuild()}
   if(v==='sentences'&&!seReady){seReady=true;if(!seRestore())seBuild()}
   if(v==='progress')oRender();
+  if(v==='daily')dOpen();
+  if(v==='flash'&&fStale){fStale=false;loadTheme(curK)}
+  if(v==='sentences'&&seReady&&sStale){sStale=false;seSkip();seFiltUI();seRender()}
   document.body.classList.remove('nav');window.scrollTo(0,0);
   if(s&&matchMedia('(min-width:900px)').matches)setTimeout(()=>$('sQ').focus(),0);
 }
-const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
+const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
 document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
@@ -6225,11 +6282,105 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'&&$('seNoK'))$('seNoK').click();
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
+/* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
+const DLEN={short:{rev:10,nw:4,se:6},normal:{rev:20,nw:8,se:14},long:{rev:35,nw:12,se:20}};
+let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
+let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
+let fStale=false,sStale=false;
+const dCur=()=>DS&&DS.day===today()&&Array.isArray(DS.q)?DS:null;
+const dSave=()=>{try{localStorage.setItem('kjp-session',JSON.stringify(DS))}catch(e){}};
+const DBL={rev:'Review',new:'New words',sen:'Sentences'};
+const dShuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function dSeen(){const s=new Set(Object.keys(SRS));for(const k in THEMES){let o={};try{o=JSON.parse(localStorage.getItem(THEMES[k].key)||'{}')||{}}catch(e){}[...(o.k||[]),...(o.m||[])].forEach(x=>s.add(k+'|'+x))}return s}
+function dBuild(){const L=DLEN[DSET],seen=dSeen();
+  /* 1. words due for review: most overdue first */
+  const due=dueList().sort((a,b)=>SRS[a.pid][1]-SRS[b.pid][1]||SRS[a.pid][0]-SRS[b.pid][0]).slice(0,L.rev);
+  const spare=Math.max(0,L.rev-due.length);
+  /* 2. new words from the least-seen themes, in the theme's own order */
+  const nN=Math.min(Math.round(L.nw*1.5),L.nw+Math.floor(spare/2));
+  const ths=Object.keys(THEMES).map(k=>{const ws=ALL.filter(w=>w.k===k);return{ws,f:ws.filter(w=>seen.has(w.pid)).length/ws.length,r:Math.random()}}).filter(o=>o.f<1).sort((a,b)=>a.f-b.f||a.r-b.r);
+  const nw=[];for(const o of ths){for(const w of o.ws){if(nw.length>=nN)break;if(!seen.has(w.pid))nw.push(w)}if(nw.length>=nN)break}
+  /* 3. sentences: due ones, then new ones that use today's new words and words you have seen */
+  const sN=L.se+Math.floor(spare*2/3),np=new Set(nw.map(w=>w.pid));
+  const sd=seDue().sort((a,b)=>SSR[a.id][1]-SSR[b.id][1]).slice(0,Math.ceil(sN/2));
+  const sc=x=>(x.w.some(w=>np.has(w.pid))?3:0)+(x.w.length?x.w.filter(w=>seen.has(w.pid)||np.has(w.pid)).length/x.w.length:0)+Math.random()*.3;
+  const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
+  const SM=['gap','order','tap'];
+  const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
+    ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
+    ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%3]}))];
+  DS={day:today(),q,i:0,r:{}};dSave();dailyUI();dRender()}
+function dOpen(){if(!dCur())dBuild();else dRender()}
+function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;
+  if(!ok&&!it.rq){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
+  DS.i++;dSave();dailyUI();dRender()}
+function dGradeW(w,ok,write){skRec('Vocabulary',write,false,ok);vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok);tick();
+  const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
+function dGradeS(x,ok,write){skRec('Sentences',write,false,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
+function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
+  const bs=['rev','new','sen'].filter(b=>q.some(it=>it.b===b));
+  $('dSteps').innerHTML=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
+    return `<span class="${b===cur?'on':done===all?'ok':''}">${k+1}. ${DBL[b]} <b>${done}/${all}</b></span>`}).join('')+(n?`<span class="${i>=n?'on':''}">${bs.length+1}. Summary</span>`:'');
+  $('dTxt').textContent=n?(i<n?`Card ${i+1} of ${n}`:'Session complete'):'';
+  $('dBar').style.width=(n?i/n*100:0)+'%'}
+function dRender(){const st=$('dStage');dProg();
+  if(!DS||!DS.q.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing to practise</h2><p>No words or sentences are due, and you have seen every word. Impressive!</p></div>`;return}
+  if(DS.i>=DS.q.length)return dSummary();
+  const it=DS.q[DS.i];if(it.t==='w'){const w=PID.get(it.id);if(!w){DS.i++;return dRender()}return dWord(it,w)}
+  const x=SE.find(s=>s.id===it.id);if(!x){DS.i++;return dRender()}dSent(it,x)}
+function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
+  const vk=vbKind(w),tag=`<span class="tag g-${w.g}">${gName[w.g]}${vk?' · '+vk:''}</span>`;
+  const no=`${tag}<div class="word">${nbHTML(w)}</div>`,pt=(w.sw?`<div class="sw" style="background:${w.sw}"></div>`:'')+`<div class="pt">${enPt(w)}</div>`;
+  const lab=`<span class="num">${it.b==='new'?'<b class="dnew">New</b> · ':''}${tn(w.k)}</span>`;
+  const front=dir==='no'?no:pt,back=dir==='no'?pt+noteHTML(w):no+noteHTML(w);
+  st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
+  <div class="face">${lab}${dir==='no'?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${wr?'Type the answer below':'Tap to flip'}</span></div>
+  <div class="face back">${lab}<button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div></div></div>
+  <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
+  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
+  c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
+  $('dYes').onclick=()=>{dGradeW(w,true,wr);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr);dAns(false)};
+  if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()}})}
+function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap';
+  const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
+  const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
+  const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
+  st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
+  <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':'Say what it means, then tap to flip'}</span></div>
+  <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<mark class="gapm">${esc(G.t)}</mark>${esc(x.nb.slice(G.b))}</div>`:no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${words}</div></div></div>
+  <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
+  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
+  c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});
+  $('dYes').onclick=()=>{dGradeS(x,true,!no);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no);dAns(false)};
+  if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
+    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
+  else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}})}
+function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
+  const row=b=>{const r=first.filter(([it])=>it.b===b);if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
+  const nw=first.filter(([it])=>it.b==='new').map(([it,r])=>{const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
+  const n=DAILY.days[dayKey(0)]||0,s=streak();
+  $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('sen')}</tbody></table>
+  ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
+  <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
+  <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
+  $('dMore').onclick=()=>dBuild();$('dDone').onclick=()=>{location.hash='#vocabulary'}}
+document.addEventListener('keydown',e=>{
+  if(!$('vDaily')||$('vDaily').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'&&$('dYes'))$('dYes').click();
+  if(e.key==='ArrowLeft'&&$('dNo'))$('dNo').click()});
+function dLenUI(){document.querySelectorAll('#setDLen button').forEach(b=>{const on=b.dataset.l===DSET;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+$('setDLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSET=b.dataset.l;try{localStorage.setItem('kjp-dlen',DSET)}catch(e){}dLenUI()};
+dLenUI();
 /* ---- daily goal & streak UI ---- */
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 function streak(){let s=0,off=(DAILY.days[dayKey(0)]||0)>=DAILY.goal?0:1;while((DAILY.days[dayKey(off)]||0)>=DAILY.goal){s++;off++}return s}
 function dailyUI(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
-  $('today').innerHTML=`Today <b>${n} / ${g}</b>${st?` · ${st}-day streak`:''}<div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>`;
+  const d=dCur(),ds=!d?'Start':d.i<d.q.length?(d.i?`${d.i}/${d.q.length}`:'Start'):'✓';
+  $('today').innerHTML=`<span class="dp">Daily practice<i>${ds}</i></span>Today <b>${n} / ${g}</b>${st?` · ${st}-day streak`:''}<div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>`;
+  $('today').setAttribute('aria-label',`Daily practice: ${ds}. Today ${n} of ${g} cards${st?`, ${st}-day streak`:''}`);
   if(!$('vStats').hidden&&$('oDaily'))oDaily()}
 let skSpan='all',skOpen='';
 function oSkills(){const el=$('oSkills');if(!el)return;const cut=skSpan==='7'?dayKey(6):'';
