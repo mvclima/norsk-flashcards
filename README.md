@@ -1,12 +1,12 @@
 # Norsk Flashcards
 
-[![Norsk Flashcards: learn Norwegian words and sentences. 3,400+ words, 500+ verbs, A1–B1 sentences; read, write, listen](assets/thumbnail.png)](https://mvclima.github.io/norsk-flashcards/)
+[![Norsk Flashcards: learn Norwegian words and sentences. 3,500+ words, 500+ verbs, A1–B1 sentences; read, write, listen](assets/thumbnail.png)](https://mvclima.github.io/norsk-flashcards/)
 
 A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Lima** ([LinkedIn](https://www.linkedin.com/in/mvcarvalholima/)) for his own study of Norwegian, working towards level A2–B1.
 
 **Live app:** https://mvclima.github.io/norsk-flashcards/
 
-- **3,400+ words** in **32 themes** (food, home, work, society, the body, verbs, adjectives, expressions…), each with English translation, grammatical gender and a note: plurals, verb forms, example sentences or usage tips.
+- **3,500+ words** in **32 themes** (food, home, work, society, the body, verbs, adjectives, expressions…), each with English translation, grammatical gender and a note: plurals, verb forms, example sentences or usage tips.
 - Practise **reading, writing and listening**: type your answers (with a forgiving check: right, almost or wrong), listen instead of reading, take dictations, and work with a **sentence bank** of 600 sentences (A1 100 · A2 223 · B1 277) through fill-in-the-gap and word-order exercises.
 - Works on phone and computer, can be installed as an app and works offline.
 - No account, no tracking of personal data.
