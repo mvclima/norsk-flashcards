@@ -5675,10 +5675,13 @@ $('setNo').onclick=()=>{$('setAsk').hidden=true;$('setReset').hidden=false;$('se
   $('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{ask(read(r.result))}catch(x){msg('This file is not a Norsk Flashcards backup.','bad')}};r.readAsText(f);e.target.value=''};
   $('bkLoad').onclick=()=>{try{ask(read($('bkPaste').value))}catch(x){msg('This code is not a Norsk Flashcards backup. Copy the whole code, starting with NFK1:','bad')}};
   $('bkNo').onclick=()=>{pend=null;$('bkAsk').hidden=true};
-  $('bkYes').onclick=()=>{if(!pend)return;try{Object.keys(localStorage).filter(KEEP).forEach(k=>localStorage.removeItem(k));Object.entries(pend.data).forEach(([k,v])=>{if(KEEP(k)&&typeof v==='string')localStorage.setItem(k,v)})}catch(e){msg('Could not save in this browser.','bad');return}msg('Progress loaded. Restarting…','ok');setTimeout(()=>location.reload(),600)};
+  $('bkYes').onclick=()=>{if(!pend)return;try{Object.keys(localStorage).filter(KEEP).forEach(k=>localStorage.removeItem(k));Object.entries(pend.data).forEach(([k,v])=>{if(KEEP(k)&&typeof v==='string')localStorage.setItem(k,v)})}catch(e){msg('Could not save in this browser.','bad');return}msg('Progress loaded. Restarting…','ok');setTimeout(topReload,600)};
 })();
+/* restart the app at the top of the page, not where the browser was scrolled to */
+function topReload(){try{history.scrollRestoration='manual'}catch(e){}try{sessionStorage.setItem('kjp-top','1')}catch(e){}window.scrollTo(0,0);location.reload()}
+try{if(sessionStorage.getItem('kjp-top')){sessionStorage.removeItem('kjp-top');history.scrollRestoration='manual';window.scrollTo(0,0);addEventListener('load',()=>window.scrollTo(0,0))}}catch(e){}
 $('setYes').onclick=()=>{try{Object.keys(localStorage).filter(k=>/^kjp/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}location.reload()};
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}topReload()};
 $('scrim').onclick=()=>document.body.classList.remove('nav');
 /* phones: swipe right to open the menu, swipe left to close it */
 {let sx=null,sy=0;const narrow=()=>matchMedia('(max-width:899px)').matches;
