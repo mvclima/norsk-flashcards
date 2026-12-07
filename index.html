@@ -534,7 +534,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
 <li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from. First you meet each word with Tap (Norsk → English); then you write them all once more, English → Norsk with the article, in a new order. Missing a word in the writing round marks it as missed for review; getting it right doesn’t move it on twice.</li>
-<li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order and Write (you type the whole sentence in Norwegian).</li>
+<li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
 <li><b>Summary</b>: how many you got right the first time in each step, today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
 <ul>
@@ -6335,11 +6335,11 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   const sd=seDue().sort((a,b)=>SSR[a.id][1]-SSR[b.id][1]).slice(0,Math.ceil(sN/2));
   const sc=x=>(x.w.some(w=>np.has(w.pid))?3:0)+(x.w.length?x.w.filter(w=>seen.has(w.pid)||np.has(w.pid)).length/x.w.length:0)+Math.random()*.3;
   const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
-  const SM=['gap','order','write'];
+  const SM=['gap','order','write','listen'];
   const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
     ...dShuf(nw.slice()).map(w=>({t:'w',b:'new',id:w.pid,d:'en',m:'write',w2:1})),
-    ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%3]}))];
+    ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%SM.length]}))];
   DS={day:today(),q,i:0,r:{}};dSave();dailyUI();dRender()}
 function dOpen(){if(!dCur())dBuild();else dRender()}
 function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.pv;
@@ -6347,7 +6347,7 @@ function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.
   DS.i++;dSave();dailyUI();dRender()}
 function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!second||!ok){vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok)}tick();
   const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
-function dGradeS(x,ok,write){skRec('Sentences',write,false,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
+function dGradeS(x,ok,write,listen){skRec('Sentences',write,!!listen,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
   const bs=['rev','new','sen'].filter(b=>q.some(it=>it.b===b));
   $('dSteps').innerHTML=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
@@ -6375,30 +6375,31 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
 /* an answer you have checked stays checked: leaving and coming back shows the same result, not a fresh card */
 function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};dSave()},replay:DS.pv&&DS.pv.i===i?DS.pv.v:null}}
-function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',wr=it.m==='write';
+function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',ls=it.m==='listen'&&('speechSynthesis' in window),wr=it.m==='write'||(it.m==='listen'&&!ls);
   if(gp){if(it.g)x._g=it.g;else{delete x._g;it.g=seGap(x);dSave()}}
   const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
+  <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
   <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<mark class="gapm">${esc(G.t)}</mark>${esc(x.nb.slice(G.b))}</div>`:no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${words}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});
-  $('dYes').onclick=()=>{dGradeS(x,true,!no);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no);dAns(false)};
+  if(ls){$('dL').onclick=e=>{e.stopPropagation();say(x.nb)};$('dSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vDaily').hidden&&!(DS.pv&&DS.pv.i===DS.i))setTimeout(()=>say(x.nb),250)}
+  $('dYes').onclick=()=>{dGradeS(x,true,!no,ls);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no,ls);dAns(false)};
   if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
   else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()},...dKeep()});
-  else if(wr)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
+  else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
-  const row=(b,w2)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2);if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
+  const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
   const wMiss=new Set(first.filter(([it,r])=>it.w2&&r!==1).map(([it])=>it.id));
   const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('sen')}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('sen',0,false)}${row('sen',0,true)}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
