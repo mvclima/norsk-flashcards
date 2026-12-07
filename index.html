@@ -530,7 +530,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <p>Tap <b>Daily practice</b> at the top of the menu, above the pages, for a ready-made session of about 15 minutes. You don’t choose anything: the app puts it together from your own progress.</p>
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
-<li><b>New words</b>: words you haven’t seen yet, from the theme you have seen least, in that theme’s own order.</li>
+<li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order and Write (you type the whole sentence in Norwegian).</li>
 <li><b>Summary</b>: how many you got right the first time in each step, today’s new words (missed ones in red), your daily goal and streak.</li>
 </ol>
@@ -539,7 +539,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
 <li>When there are few words to review, the session takes more new words and sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
-<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15 min, about 40 cards) or <b>Long</b> (~25 min).</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~15 min, about 45 cards) or <b>Long</b> (~25 min).</li>
 </ul>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -6283,7 +6283,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:10,nw:4,se:6},normal:{rev:20,nw:8,se:14},long:{rev:35,nw:12,se:20}};
+const DLEN={short:{rev:10,nw:6,se:6},normal:{rev:20,nw:12,se:14},long:{rev:35,nw:18,se:20}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
@@ -6297,10 +6297,11 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   /* 1. words due for review: most overdue first */
   const due=dueList().sort((a,b)=>SRS[a.pid][1]-SRS[b.pid][1]||SRS[a.pid][0]-SRS[b.pid][0]).slice(0,L.rev);
   const spare=Math.max(0,L.rev-due.length);
-  /* 2. new words from the least-seen themes, in the theme's own order */
+  /* 2. new words from the least-seen themes: a few from each, in the theme's own order */
   const nN=Math.min(Math.round(L.nw*1.5),L.nw+Math.floor(spare/2));
   const ths=Object.keys(THEMES).map(k=>{const ws=ALL.filter(w=>w.k===k);return{ws,f:ws.filter(w=>seen.has(w.pid)).length/ws.length,r:Math.random()}}).filter(o=>o.f<1).sort((a,b)=>a.f-b.f||a.r-b.r);
-  const nw=[];for(const o of ths){for(const w of o.ws){if(nw.length>=nN)break;if(!seen.has(w.pid))nw.push(w)}if(nw.length>=nN)break}
+  const nw=[],took=new Set();for(let pass=0;pass<50&&nw.length<nN;pass++){let any=false;for(const o of ths){if(nw.length>=nN)break;let c=0;for(const w of o.ws){if(c>=3||nw.length>=nN)break;if(!seen.has(w.pid)&&!took.has(w.pid)){nw.push(w);took.add(w.pid);c++;any=true}}}if(!any)break}
+  nw.sort((a,b)=>ths.findIndex(o=>o.ws[0].k===a.k)-ths.findIndex(o=>o.ws[0].k===b.k));
   /* 3. sentences: due ones, then new ones that use today's new words and words you have seen */
   const sN=L.se+Math.floor(spare*2/3),np=new Set(nw.map(w=>w.pid));
   const sd=seDue().sort((a,b)=>SSR[a.id][1]-SSR[b.id][1]).slice(0,Math.ceil(sN/2));
