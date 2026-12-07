@@ -604,6 +604,7 @@ table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
+<li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
 </ul>
 
 <h2 id="h-verbs">Verbs</h2>
@@ -5458,6 +5459,9 @@ function ansNO(w){const alts=String(w.nb).split(' / ').map(x=>x.trim());const ou
     else out.push({t:nb,opt:[nb,base]})});
   if(alts.length>1)out.unshift({t:w.nb,opt:[w.nb]});return out}
 /* mounts the answer box under a card; yes/no are the page's own buttons */
+/* a checked answer stays checked on the same card (#keep): leaving, reloading or coming back shows the result again */
+let PEND={};try{PEND=JSON.parse(localStorage.getItem('kjp-pend')||'{}')||{}}catch(e){}
+function wKeep(pg,k,extra){const P=PEND[pg];return{onResult:v=>{PEND[pg]={k,v,...(extra||{})};try{localStorage.setItem('kjp-pend',JSON.stringify(PEND))}catch(e){}},replay:P&&P.k===k?P.v:null}}
 function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const yes=ans.querySelector('.yes'),no=ans.querySelector('.no'),back=ans.querySelector('button:not(.yes):not(.no)');
   ans.style.display='none';if(back)back.classList.add('wback');
   const f=document.createElement('form');f.className='wform';f.autocomplete='off';
@@ -5492,7 +5496,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
     const first=box.querySelector('[data-k]');first.focus({preventScroll:true})};
-  if(o.replay!=null){inp.value=o.replay;f.onsubmit(new Event('submit'));return}
+  if(o.replay!=null){inp.value=o.replay;setTimeout(()=>{if(f.isConnected)f.onsubmit(new Event('submit'))},0);return}
   if(o.focus!==false&&!o.order)setTimeout(()=>inp.focus({preventScroll:true}),0)}
 let FMODE='tap';try{if(localStorage.getItem('kjp-fmode')==='write')FMODE='write'}catch(e){}
 function wModeUI(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
@@ -5580,7 +5584,7 @@ function render(){
   $('bYes').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',true);known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
   $('bNo').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',false);missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
-  if(FMODE==='write'&&!noTTS)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()}});
+  if(FMODE==='write'&&!noTTS)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!flipped)flip()},...wKeep('vocab',[tKey,fB,i,w.id,dir].join('|'))});
   prog();
 }
 
@@ -6272,6 +6276,7 @@ function seRender(){seSavePos();const st=$('seStage');
     st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig! Round complete</h2><p>You knew ${ok} of ${seDeck.length}.</p><div class="ans"><button class="yes" id="seAgain">Again</button><button class="no" id="seRev">My misses (${SE.filter(x=>seMissed.has(x.id)).length})</button><button id="seBack2">← Back</button></div></div>`;
     $('seAgain').onclick=()=>seBuild(true);$('seRev').onclick=()=>{$('seFilt').value='miss';seBuild(true)};$('seBack2').onclick=()=>{seI--;seRender()};seProg();return}
   const x=seDeck[seI],gp=seMode==='gap',od=seMode==='order',no=seDir==='no'&&!gp&&!od,ls=seDir==='ls',wr=seMode==='write'||gp;
+  const kk=[seB,seI,x.id,seMode,seDir].join('|');if(gp&&PEND.sent&&PEND.sent.k===kk&&PEND.sent.g)x._g=PEND.sent.g;
   const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
   const noTTS=ls&&!('speechSynthesis' in window),noVoice=ls&&!noTTS&&VOICES.length&&!VOICES.some(isNo);
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
@@ -6289,9 +6294,9 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seNoK').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',false);ssrGrade(x.id,false);seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
   if(od&&!noTTS){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
-    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()}})}
-  else if(gp&&!noTTS)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()}});
-  else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()}});
+    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
+  else if(gp&&!noTTS)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
+  else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
   seProg()}
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||f==='due'||!seRestore(f))seBuild(true)};
 $('seShuf').onclick=()=>seBuild(true);
