@@ -122,7 +122,6 @@ tr.cat td{font:700 16px Rubik,sans-serif;padding-top:18px;background:var(--bg)}
 .vnote b{color:var(--ink)}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 nav.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:6px;z-index:20}
-.side .brand{font:700 18px/1.1 Rubik,sans-serif;padding:6px 14px 16px;color:var(--red);white-space:nowrap}
 .side a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
 .side a svg{width:22px;height:22px;fill:currentColor;flex:none}
 .side a:hover:not(.on){background:var(--bg)}
@@ -213,7 +212,7 @@ table.ov .pc{width:30%;min-width:90px}
 table.ov .pc .track{margin:0}
 table.ov .num2{text-align:right;white-space:nowrap;color:var(--mut);font-size:14px}
 nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
-.side a.today{display:block;min-height:0;margin:-8px 6px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:400;color:var(--mut);line-height:1.35}
+.side a.today{display:block;min-height:0;margin:2px 6px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:400;color:var(--mut);line-height:1.35}
 .side a.today .dp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font:600 14px/1.2 Rubik,sans-serif;color:var(--red);white-space:nowrap}
 .side a.today .dp i{font:600 11px/1 Inter,sans-serif;font-style:normal;padding:3px 7px;border-radius:99px;background:var(--red);color:#fff;white-space:nowrap}
 .side a.today:hover:not(.on){background:var(--bg);border-color:var(--red)}
@@ -287,7 +286,6 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <body>
 <div class="app">
 <nav class="side" id="side" aria-label="Main menu">
-<div class="brand">Norsk Flashcards</div>
 <a class="today" id="today" href="#daily"></a>
 <a href="#vocabulary" id="navF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h11V7H4zm15-4a2 2 0 0 1 2 2v12h-2V5H7V3h12z"/></svg>Vocabulary</a>
 <a href="#sentences" id="navE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h2v2l2.5-2H20V5H4zm2 2h12v2H6zm0 4h8v2H6z"/></svg>Sentences</a>
