@@ -80,6 +80,9 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .wform input{flex:1 1 100%;min-width:0;min-height:52px;font:500 18px Inter,sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .wform input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .wform .wk{display:flex;gap:6px}.wform .wk button{width:48px;min-height:52px;padding:0;font:600 18px Inter}
+.wform .wn{flex:1 1 200px;display:flex;align-items:center;gap:8px;min-width:0}.wform .wn b{font:700 15px Rubik,sans-serif;color:var(--red);width:14px;text-align:center}.wform .wn input{flex:1 1 auto}
+.gap sup{font:700 11px Inter,sans-serif;color:var(--red);vertical-align:top;position:relative;top:-.6em}
+.wres .wg{margin:6px 0}.wres .wgn{color:var(--red);margin-right:4px}.wres .wg .wa{font:600 18px Rubik,sans-serif}
 .wform .wgo{min-height:52px;padding:0 20px;font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wres{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
 .wres h3{margin:0 0 6px;font:700 18px Rubik,sans-serif}.wres.w-ok h3{color:var(--et)}.wres.w-near h3{color:#b7791f}.wres.w-no h3{color:var(--red)}
@@ -589,7 +592,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
-<li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>), the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>), reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>), the <i>-en</i> form of <i>ei</i> words (<i>søsteren</i> = <i>søstera</i>) and other accepted plurals (<i>kuer</i> = <i>kyr</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
+<li>The second list chooses how you answer: <b>Tap</b> (say it and flip), <b>Write</b> (type the whole sentence), <b>Order</b> (see below) or <b>Gap</b>: one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). Long B1 sentences (10 words or more) have two gaps, numbered 1 and 2, apart from each other and if possible of different word types: type one word in each box (<kbd>Enter</kbd> in box 1 goes to box 2). Both right is <i>Riktig</i>, both wrong is <i>Feil</i>, anything in between is <i>Nesten</i> and you choose. Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>), the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>), reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>), the <i>-en</i> form of <i>ei</i> words (<i>søsteren</i> = <i>søstera</i>) and other accepted plurals (<i>kuer</i> = <i>kyr</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
 <li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). You can also drag a word, with the mouse or your finger, to any place in your sentence, or back down to the others. The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Vocabulary.</li>
@@ -5464,8 +5467,11 @@ function wKeep(pg,k,extra){const P=PEND[pg];return{onResult:v=>{PEND[pg]={k,v,..
 function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const yes=ans.querySelector('.yes'),no=ans.querySelector('.no'),back=ans.querySelector('button:not(.yes):not(.no)');
   ans.style.display='none';if(back)back.classList.add('wback');
   const f=document.createElement('form');f.className='wform';f.autocomplete='off';
-  f.innerHTML=o.order?`<div class="oline" aria-label="Your sentence"></div><div class="opool"></div><button type="submit" class="wgo">Check</button>`:`<input type="text" aria-label="Your answer" placeholder="${o.lang==='no'?'Type it in Norwegian':'Type it in English'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${o.lang==='no'?'<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div>':''}<button type="submit" class="wgo">Check</button>`;
-  ans.before(f);if(back)f.append(back);const inp=f.querySelector('input')||{value:'',focus(){}};
+  const IN=(l,n)=>`<input type="text" aria-label="${n?'Gap '+n:'Your answer'}" placeholder="${n?'Gap '+n:l==='no'?'Type it in Norwegian':'Type it in English'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${n===1?'next':'done'}">`;
+  if(o.multi)f.classList.add('two');
+  f.innerHTML=o.order?`<div class="oline" aria-label="Your sentence"></div><div class="opool"></div><button type="submit" class="wgo">Check</button>`:`${o.multi?`<label class="wn"><b>1</b>${IN('no',1)}</label><label class="wn"><b>2</b>${IN('no',2)}</label>`:IN(o.lang)}${o.lang==='no'?'<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div>':''}<button type="submit" class="wgo">Check</button>`;
+  ans.before(f);if(back)f.append(back);const INS=[...f.querySelectorAll('input')];let inp=INS[0]||{value:'',focus(){}};
+  if(o.multi){INS.forEach(x=>x.addEventListener('focus',()=>{inp=x}));INS[0].addEventListener('keydown',e=>{if(e.key==='Enter'&&!INS[1].value.trim()){e.preventDefault();INS[1].focus()}})}
   if(o.order){const line=f.querySelector('.oline'),pool=f.querySelector('.opool');
     o.order.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='otile';b.textContent=t;pool.append(b)});
     const sync=()=>{inp.value=[...line.children].map(b=>b.textContent).join(' ');line.classList.toggle('empty',!line.children.length)};
@@ -5485,7 +5491,16 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
       d.ph.replaceWith(d.b);d.b.classList.remove('odrag');d.b.style.left=d.b.style.top=d.b.style.width='';sync()};
     sync()}
   f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{const s0=inp.selectionStart??inp.value.length,e0=inp.selectionEnd??s0;inp.value=inp.value.slice(0,s0)+b.textContent+inp.value.slice(e0);inp.focus();inp.setSelectionRange(s0+1,s0+1)});
-  f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence,order:!!o.order});if(!res){inp.focus();return}
+  if(o.multi)f.onsubmit=e=>{e.preventDefault();const empty=INS.find(x=>!x.value.trim());if(empty){empty.focus();return}
+    const RS=INS.map((x,k)=>wCheck(x.value,o.multi[k],{}));const v=INS.map(x=>x.value);if(o.onResult)o.onResult(v.join('\u241e'));
+    const r=RS.every(x=>x.r==='ok')?'ok':RS.every(x=>x.r==='no')?'no':'near';
+    o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+r;
+    const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[r];
+    box.innerHTML=`<h3>${head}</h3>${RS.map((x,k)=>`<p class="wg"><b class="wgn">${k+1}</b> ${x.r==='ok'?'✓ ':''}<span class="wa">${x.r==='near'?wDiff(v[k],x.a.t):esc(x.a.t)}</span>${x.r!=='ok'||wNorm(v[k])!==wNorm(x.a.t)?`<small>You wrote: ${esc(v[k])}</small>`:''}</p>`).join('')}
+      <div class="ans">${r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${r==='ok'?'yes':'no'}" data-k="${r==='ok'?1:0}">Next →</button>`}</div>`;
+    ans.before(box);if(back)box.querySelector('.ans').append(back);
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());box.querySelector('[data-k]').focus({preventScroll:true})};
+  else f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence,order:!!o.order});if(!res){inp.focus();return}
     if(o.onResult)o.onResult(inp.value);
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
@@ -5495,7 +5510,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
     const first=box.querySelector('[data-k]');first.focus({preventScroll:true})};
-  if(o.replay!=null){inp.value=o.replay;setTimeout(()=>{if(f.isConnected)f.onsubmit(new Event('submit'))},0);return}
+  if(o.replay!=null){if(o.multi){const pv=String(o.replay).split('\u241e');INS.forEach((x,k)=>{x.value=pv[k]||''})}else inp.value=o.replay;setTimeout(()=>{if(f.isConnected)f.onsubmit(new Event('submit'))},0);return}
   if(o.focus!==false&&!o.order)setTimeout(()=>inp.focus({preventScroll:true}),0)}
 let FMODE='tap';try{if(localStorage.getItem('kjp-fmode')==='write')FMODE='write'}catch(e){}
 function wModeUI(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
@@ -6253,11 +6268,19 @@ function seOrd(x){if(x._o)return x._o;const toks=[...x.nb.matchAll(/[\p{L}’'-]
   x.w.forEach((w,k)=>{if(P[k]===null)take(k,hits(wForms(w).map(f=>f.replace(/^(har|å) /,''))))});
   x.w.forEach((w,k)=>{if(P[k]!==null)return;const head=w.nb.replace(/^(å|jeg) /,'').split(' ')[0].toLowerCase();const i=toks.findIndex(t=>t.startsWith(head.slice(0,Math.max(3,head.length-2))));P[k]=i>=0?i+.5:1e9});
   return x._o=x.w.map((w,k)=>[P[k],k,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2])}
+/* the gap(s) of a sentence: long B1 sentences (10+ words) get two, apart and if possible of different word types */
 function seGap(x){if(x._g)return x._g;const s=x.nb,toks=[...s.matchAll(/[\p{L}’'-]+/gu)].map(m=>({t:m[0],a:m.index,b:m.index+m[0].length}));const hits=[];
   x.w.forEach(w=>{const fs=new Set([...w.nb.split(' / ').map(x=>x.replace(/^å /,'')),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase().replace(/[!?.]+$/,'').replace(/ …$/,'')));
-    fs.forEach(f=>{if(!f)return;const fw=f.split(' ');for(let i=0;i+fw.length<=toks.length;i++)if(fw.every((p,k)=>toks[i+k].t.toLowerCase()===p))hits.push({a:toks[i].a,b:toks[i+fw.length-1].b})})});
-  let h=hits.length?hits[Math.floor(Math.random()*hits.length)]:toks.reduce((m,t)=>t.t.length>m.t.length?t:m,toks[0]);
+    fs.forEach(f=>{if(!f)return;const fw=f.split(' ');for(let i=0;i+fw.length<=toks.length;i++)if(fw.every((p,k)=>toks[i+k].t.toLowerCase()===p))hits.push({a:toks[i].a,b:toks[i+fw.length-1].b,s:i,e:i+fw.length-1,g:w.g})})});
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const h=hits.length?rnd(hits):toks.reduce((m,t)=>t.t.length>m.t.length?t:m,toks[0]);
+  if(x.lv==='B1'&&toks.length>=10&&hits.length>1){const ok=hits.filter(o=>o.s>h.e+1||o.e<h.s-1);
+    if(ok.length){const df=ok.filter(o=>o.g!==h.g),h2=rnd(df.length?df:ok),[p,q]=h2.a<h.a?[h2,h]:[h,h2];
+      return x._g={a:p.a,b:p.b,t:s.slice(p.a,p.b),two:{a:q.a,b:q.b,t:s.slice(q.a,q.b)}}}}
   return x._g={a:h.a,b:h.b,t:s.slice(h.a,h.b)}}
+const gapParts=G=>[[G.a,G.b,G.t],...(G.two?[[G.two.a,G.two.b,G.two.t]]:[])];
+function gapHTML(x,G,back){let out='',p=0;gapParts(G).forEach(([a,b,t],k)=>{out+=esc(x.nb.slice(p,a))+(back?`<mark class="gapm">${esc(t)}</mark>`:`<span class="gap" style="min-width:${Math.max(3,t.length)}ch">${G.two?`<sup>${k+1}</sup>`:''}</span>`);p=b});return `<div class="word sent">${out}${esc(x.nb.slice(p))}</div>`}
+const gapAns=G=>G.two?{multi:gapParts(G).map(([a,b,t])=>[{t,opt:[t]}])}:{answers:[{t:G.t,opt:[G.t]}]};
 function seBuild(shuffle){SE.forEach(x=>delete x._g);seFiltUI();seDeck=sePick($('seFilt').value);
   if(shuffle!==false)for(let k=seDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[seDeck[k],seDeck[j]]=[seDeck[j],seDeck[k]]}
   seI=0;seB=Date.now();seRender()}
@@ -6276,13 +6299,13 @@ function seRender(){seSavePos();const st=$('seStage');
     $('seAgain').onclick=()=>seBuild(true);$('seRev').onclick=()=>{$('seFilt').value='miss';seBuild(true)};$('seBack2').onclick=()=>{seI--;seRender()};seProg();return}
   const x=seDeck[seI],gp=seMode==='gap',od=seMode==='order',no=seDir==='no'&&!gp&&!od,ls=seDir==='ls',wr=seMode==='write'||gp;
   const kk=[seB,seI,x.id,seMode,seDir].join('|');if(gp&&PEND.sent&&PEND.sent.k===kk&&PEND.sent.g)x._g=PEND.sent.g;
-  const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
+  const G=gp?seGap(x):null,gapF=G?gapHTML(x,G):'';
   const noTTS=ls&&!('speechSynthesis' in window),noVoice=ls&&!noTTS&&VOICES.length&&!VOICES.some(isNo);
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
-  <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<mark class="gapm">${esc(G.t)}</mark>${esc(x.nb.slice(G.b))}</div>`:no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${words}</div>
+  <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${words}</div>
   </div></div>
   <div class="ans"><button class="no" id="seNoK">Didn’t know</button><button class="yes" id="seYes">Knew it!</button><button id="seBack" ${seI===0?'disabled':''}>← Back</button></div>`;
   const c=$('seCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
@@ -6294,7 +6317,7 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
   if(od&&!noTTS){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
-  else if(gp&&!noTTS)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
+  else if(gp&&!noTTS)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
   else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
   seProg()}
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||f==='due'||!seRestore(f))seBuild(true)};
@@ -6376,12 +6399,12 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
 function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};dSave()},replay:DS.pv&&DS.pv.i===i?DS.pv.v:null}}
 function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',ls=it.m==='listen'&&('speechSynthesis' in window),wr=it.m==='write'||(it.m==='listen'&&!ls);
   if(gp){if(it.g)x._g=it.g;else{delete x._g;it.g=seGap(x);dSave()}}
-  const G=gp?seGap(x):null,gapF=G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<span class="gap" style="min-width:${Math.max(3,G.t.length)}ch"></span>${esc(x.nb.slice(G.b))}</div>`:'';
+  const G=gp?seGap(x):null,gapF=G?gapHTML(x,G):'';
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
-  <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?`<div class="word sent">${esc(x.nb.slice(0,G.a))}<mark class="gapm">${esc(G.t)}</mark>${esc(x.nb.slice(G.b))}</div>`:no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${words}</div></div></div>
+  <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${words}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
@@ -6390,7 +6413,7 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   $('dYes').onclick=()=>{dGradeS(x,true,!no,ls);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no,ls);dAns(false)};
   if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
-  else if(gp)wMount({stage:st,lang:'no',answers:[{t:G.t,opt:[G.t]}],flip:()=>{if(!fl)flip()},...dKeep()});
+  else if(gp)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...dKeep()});
   else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
   const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
