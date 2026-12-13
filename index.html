@@ -650,7 +650,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-dlg">Dialogues</h2>
 <p>Ten everyday conversations from life in Norway, at A2–B1 level: calling the GP, at Nav, viewing a flat, a job interview, the first day at work, the neighbour and the <i>dugnad</i>, returning a faulty product, a meeting at the kindergarten, planning a cabin trip and calling the bank about a scam. You are <b>Du</b>; when someone needs your name, you are Alex. Each dialogue shows your best result in the list.</p>
 <ul>
-<li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line, <b>⏸ Pause</b> stops it and <b>▶ Play</b> goes on from the same line, <b>↻ Repeat</b> reads the current line again, and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
+<li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>↻ Repeat</b> reads the current line again, and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
 <li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
 <li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
 <li>Dialogues can be reset on their own in <b>Settings</b>.</li>
@@ -6890,7 +6890,7 @@ const dgWho=(d,x)=>x.s==='D'?'Du':d.p.a;
 function dgSay(t,me,onend){try{const nv=noVoices(),sel=$('vSel')&&$('vSel').value,a=nv.find(v=>v.name===sel)||nv[0],b=nv.find(v=>a&&v.name!==a.name);
   const u=new SpeechSynthesisUtterance(t);u.lang='nb-NO';const v=me?(b||a):a;if(v){u.voice=v;u.lang=v.lang}u.pitch=me&&!b?.8:1;u.rate=dgSlow?.6:.88;
   if(onend){let done=false;const f=()=>{if(!done){done=true;onend()}};u.onend=f;u.onerror=f}speechSynthesis.speak(u)}catch(e){onend&&onend()}}
-function dgStop(){dgTok++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.dgb.on').forEach(b=>b.classList.remove('on'))}
+function dgStop(){dgTok++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.dgb.on').forEach(b=>b.classList.remove('on'));const p=$('dgPlay');if(p){p.textContent='▶ Play';p.setAttribute('aria-label','Play')}}
 function dgChips(x){return x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:''}
 function dgBubble(d,x,i,o){o=o||{};return `<div class="dgb${x.s==='D'?' me':''}${o.res===0?' miss':''}" data-i="${i}"><div class="dgwho">${esc(dgWho(d,x))}${o.res===1?' <span class="dgok">✓</span>':o.res===0?' <span class="dgno">✗</span>':''}</div>
   <div class="dgtx"><span>${esc(x.nb)}</span><button class="dgspk" aria-label="Hear this line">${spkSVG}</button></div><div class="dgen">${esc(x.en)}${o.chips?dgChips(x):''}</div></div>`}
@@ -6907,16 +6907,17 @@ function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgL
   document.querySelectorAll('#dgMode button').forEach(b=>{const on=b.dataset.m===dgV.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>dgOpen(id,b.dataset.m)});
   dgV.mode==='role'?dgRole(d):dgRead(d);window.scrollTo(0,0)}
 function dgRead(d){const B=$('dgBody');
-  B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay">▶ Play</button><button type="button" id="dgPause">❚❚ Pause</button><button type="button" id="dgRep">↻ Repeat</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button></div><p class="dghint">Tap a line to see the translation</p><div class="dgchat dgscroll" id="dgRChat">${d.l.map((x,i)=>dgBubble(d,x,i,{chips:1})).join('')}</div>`;
+  B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay" aria-label="Play">▶ Play</button><button type="button" id="dgRep">↻ Repeat</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button></div><p class="dghint">Tap a line to see the translation</p><div class="dgchat dgscroll" id="dgRChat">${d.l.map((x,i)=>dgBubble(d,x,i,{chips:1})).join('')}</div>`;
   dgBind(d,B);const bs=[...B.querySelectorAll('.dgb')];let cur=0;
   const mark=i=>{bs.forEach(b=>b.classList.remove('on'));if(bs[i]){bs[i].classList.add('on');bs[i].scrollIntoView({block:'nearest',behavior:'smooth'})}};
   /* the line being read (or last read) is the current one; tapping 🔊 on a line makes it current too */
   bs.forEach((b,i)=>b.querySelector('.dgspk').addEventListener('click',()=>{cur=i;mark(i)}));
-  const play=from=>{dgStop();const tk=dgTok;const go=i=>{if(tk!==dgTok)return;if(i>=d.l.length){cur=0;bs.forEach(b=>b.classList.remove('on'));return}
+  const btn=$('dgPlay'),lbl=on=>{btn.textContent=on?'❚❚ Pause':'▶ Play';btn.setAttribute('aria-label',on?'Pause':'Play')};
+  const play=from=>{dgStop();const tk=dgTok;lbl(true);const go=i=>{if(tk!==dgTok)return;if(i>=d.l.length){cur=0;bs.forEach(b=>b.classList.remove('on'));lbl(false);return}
     cur=i;mark(i);dgSay(d.l[i].nb,d.l[i].s==='D',()=>setTimeout(()=>go(i+1),350))};go(from)};
-  $('dgPlay').onclick=()=>play(cur);
-  $('dgPause').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}};
-  $('dgRep').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}mark(cur);dgSay(d.l[cur].nb,d.l[cur].s==='D')};
+  /* one button: Play when the dialogue is not running, Pause while it runs; Play goes on from the same line */
+  btn.onclick=()=>{if(btn.textContent.startsWith('❚❚')){dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false)}else play(cur)};
+  $('dgRep').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false);mark(cur);dgSay(d.l[cur].nb,d.l[cur].s==='D')};
   $('dgSlowB').onclick=()=>{dgSlow=!dgSlow;$('dgSlowB').classList.toggle('on',dgSlow);$('dgSlowB').setAttribute('aria-pressed',dgSlow)};
   dgFit()}
 /* in Read & listen only the bubbles scroll: the list fills the screen below the buttons */
