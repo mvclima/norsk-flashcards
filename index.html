@@ -646,7 +646,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <p>Ten everyday conversations from life in Norway, at A2–B1 level: calling the GP, at Nav, viewing a flat, a job interview, the first day at work, the neighbour and the <i>dugnad</i>, returning a faulty product, a meeting at the kindergarten, planning a cabin trip and calling the bank about a scam. You are <b>Du</b>; when someone needs your name, you are Alex. Each dialogue shows your best result in the list.</p>
 <ul>
 <li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play all</b> reads the whole dialogue, a line at a time, and <b>🐢 Slower</b> slows it down. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
-<li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (long lines go to Order or Gap instead of Write, and the longest to Gap). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
+<li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
 <li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
 <li>Dialogues can be reset on their own in <b>Settings</b>.</li>
 </ul>
@@ -6909,7 +6909,7 @@ function dgRead(d){const B=$('dgBody');
     const bs=[...B.querySelectorAll('.dgb')];const go=i=>{if(tk!==dgTok)return;bs.forEach(b=>b.classList.remove('on'));if(i>=d.l.length){$('dgPlay').textContent='▶ Play all';return}
       bs[i].classList.add('on');bs[i].scrollIntoView({block:'nearest',behavior:'smooth'});dgSay(d.l[i].nb,d.l[i].s==='D',()=>setTimeout(()=>go(i+1),350))};go(0)}}
 /* Play a role: the other person's lines come by themselves; yours are exercises in Order, Gap or Write */
-function dgMode(x,k){const n=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).length;let m=['order','gap','write'][k%3];if(m==='order'&&n>12)m='gap';if(m==='write'&&n>10)m=n>12?'gap':'order';return m}
+function dgMode(x,k){const n=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).length;let m=['order','gap','write'][k%3];if(m==='order'&&n>12)m='gap';if(m==='write'&&n>12)m='gap';return m}
 function dgRole(d,restart){if(restart||!DGC||DGC.id!==d.id)DGC={id:d.id,run:Date.now(),i:0,r:{},m:{},g:{}};dgSave();
   $('dgBody').innerHTML=`<div class="dgchat" id="dgChat">${d.l.slice(0,DGC.i).map((x,i)=>dgBubble(d,x,i,{res:x.s==='D'?DGC.r[i]:undefined})).join('')}</div><div id="dgEx"></div>`;
   dgBind(d,$('dgChat'));dgStep(d)}
