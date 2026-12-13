@@ -6599,10 +6599,9 @@ function oSkills(){const el=$('oSkills');if(!el)return;const cut=skSpan==='7'?da
   el.innerHTML=`<div class="skh"><b>Skills</b><div class="seg sksw"><button type="button" data-s="all" class="${skSpan==='all'?'on':''}">All time</button><button type="button" data-s="7" class="${skSpan==='7'?'on':''}">7 days</button></div></div>${rows}<div class="lab" style="margin-top:6px">Tap a skill to see it per page. <a class="q" href="#h-skills">What counts where?</a></div>`;
   el.querySelectorAll('.sksw button').forEach(b=>b.onclick=()=>{skSpan=b.dataset.s;oSkills()});
   el.querySelectorAll('.skrow').forEach(b=>b.onclick=()=>{skOpen=skOpen===b.dataset.k?'':b.dataset.k;oSkills()})}
-function oDaily(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak(),wk=[...Array(7)].map((_,k)=>DAILY.days[dayKey(6-k)]||0);
+function oDaily(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
   const best=(()=>{const ks=Object.keys(DAILY.days).sort();let b=0,c=0,prev=null;ks.forEach(k=>{const ok=DAILY.days[k]>=g;const d=new Date(k);if(ok){c=prev&&(d-prev)/864e5===1?c+1:1;b=Math.max(b,c);prev=d}else{c=0;prev=null}});return b})();
   $('oDaily').innerHTML=`<div class="big">${n} <span style="font-size:20px;color:var(--mut)">/ ${g}</span></div><div class="lab">cards today${n>=g?' · goal reached!':''} · streak ${st} day${st===1?'':'s'} (best ${best})</div><div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>
-  <div class="lab" style="margin-top:8px">Last 7 days: ${wk.join(' · ')}</div>
   <a class="q" href="#settings">Change the daily goal</a>`}
 function goalUI(){document.querySelectorAll('#setGoal button').forEach(b=>{const on=+b.dataset.g===DAILY.goal;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('setGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;DAILY.goal=+b.dataset.g;try{localStorage.setItem('kjp-daily',JSON.stringify(DAILY))}catch(e){}dailyUI();goalUI()};
