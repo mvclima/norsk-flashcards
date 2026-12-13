@@ -241,8 +241,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dgbar button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.dgbar button.on{border-color:var(--red);color:var(--red)}
 .dgchat{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .dgscroll{overflow-y:auto;overscroll-behavior:contain;margin-bottom:0;padding:2px 4px 8px}.dghint{color:var(--mut);font-size:13px;margin:0 0 10px}
-.dgbar button{padding:0 12px}
-@media(max-width:600px){.dgbar{gap:6px;flex-wrap:nowrap}.dgbar button{padding:0 9px;font-size:13px;min-height:36px;white-space:nowrap}.dgtop{gap:6px}.dgtop .seg{gap:6px}.dgtop .seg button{padding:0 10px;font-size:14px}.dgback{font-size:14px}}
+.dgbar button{padding:0 12px}#dgPlay{min-width:84px}
+@media(max-width:600px){.dgbar{gap:5px;flex-wrap:nowrap}.dgbar button{padding:0 8px;font-size:13px;min-height:36px;white-space:nowrap;flex:0 1 auto;min-width:0}.dgtop{gap:6px}.dgtop .seg{gap:6px}.dgtop .seg button{padding:0 10px;font-size:14px}.dgback{font-size:14px}}
 .dgb{max-width:85%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;cursor:pointer}
 .dgb.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--bg);border-color:var(--red)}
 .dgb.on{box-shadow:0 0 0 3px rgba(226,68,46,.35)}.dgb.miss{border-style:dashed}
@@ -650,7 +650,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-dlg">Dialogues</h2>
 <p>Ten everyday conversations from life in Norway, at A2–B1 level: calling the GP, at Nav, viewing a flat, a job interview, the first day at work, the neighbour and the <i>dugnad</i>, returning a faulty product, a meeting at the kindergarten, planning a cabin trip and calling the bank about a scam. You are <b>Du</b>; when someone needs your name, you are Alex. Each dialogue shows your best result in the list.</p>
 <ul>
-<li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>↻ Repeat</b> reads the current line again, and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
+<li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>■ Stop</b> ends it and goes back to the first line; <b>↻ Repeat</b> reads the current line again, and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
 <li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
 <li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
 <li>Dialogues can be reset on their own in <b>Settings</b>.</li>
@@ -6907,7 +6907,7 @@ function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgL
   document.querySelectorAll('#dgMode button').forEach(b=>{const on=b.dataset.m===dgV.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>dgOpen(id,b.dataset.m)});
   dgV.mode==='role'?dgRole(d):dgRead(d);window.scrollTo(0,0)}
 function dgRead(d){const B=$('dgBody');
-  B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay" aria-label="Play">▶ Play</button><button type="button" id="dgRep">↻ Repeat</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button></div><p class="dghint">Tap a line to see the translation</p><div class="dgchat dgscroll" id="dgRChat">${d.l.map((x,i)=>dgBubble(d,x,i,{chips:1})).join('')}</div>`;
+  B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay" aria-label="Play">▶ Play</button><button type="button" id="dgStopB" aria-label="Stop">■ Stop</button><button type="button" id="dgRep">↻ Repeat</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button></div><p class="dghint">Tap a line to see the translation</p><div class="dgchat dgscroll" id="dgRChat">${d.l.map((x,i)=>dgBubble(d,x,i,{chips:1})).join('')}</div>`;
   dgBind(d,B);const bs=[...B.querySelectorAll('.dgb')];let cur=0;
   const mark=i=>{bs.forEach(b=>b.classList.remove('on'));if(bs[i]){bs[i].classList.add('on');bs[i].scrollIntoView({block:'nearest',behavior:'smooth'})}};
   /* the line being read (or last read) is the current one; tapping 🔊 on a line makes it current too */
@@ -6917,6 +6917,8 @@ function dgRead(d){const B=$('dgBody');
     cur=i;mark(i);dgSay(d.l[i].nb,d.l[i].s==='D',()=>setTimeout(()=>go(i+1),350))};go(from)};
   /* one button: Play when the dialogue is not running, Pause while it runs; Play goes on from the same line */
   btn.onclick=()=>{if(btn.textContent.startsWith('❚❚')){dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false)}else play(cur)};
+  /* Stop: end the reading and go back to the first line */
+  $('dgStopB').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false);cur=0;bs.forEach(b=>b.classList.remove('on'));const c=$('dgRChat');if(c)c.scrollTo({top:0,behavior:'smooth'})};
   $('dgRep').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false);mark(cur);dgSay(d.l[cur].nb,d.l[cur].s==='D')};
   $('dgSlowB').onclick=()=>{dgSlow=!dgSlow;$('dgSlowB').classList.toggle('on',dgSlow);$('dgSlowB').setAttribute('aria-pressed',dgSlow)};
   dgFit()}
