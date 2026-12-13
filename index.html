@@ -225,6 +225,29 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .side a.today.on .dp,.side a.today.on b{color:#fff}
 .side a.today.on .dp i{background:#fff;color:var(--red)}
 .side a.today.on .track{background:rgba(255,255,255,.35)}.side a.today.on .track i{background:#fff}
+.dglist{display:grid;gap:10px}
+.dgcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.dgcard:hover{border-color:var(--red)}
+.dgnum{font:700 18px Rubik,sans-serif;color:var(--red);width:24px;text-align:center;flex:0 0 auto}
+.dgct{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}.dgct b{font:600 17px Rubik,sans-serif}.dgct small{color:var(--mut);font-size:14px}
+.dgmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--mut);flex:0 0 auto}
+.dgok{color:#2e9e5b;font-weight:600}.dgno{color:var(--red);font-weight:600}
+.dgtop .seg button{white-space:nowrap}
+.dgtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dgback{background:none;border:0;color:var(--red);font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 0}
+.dgbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.dgbar span{color:var(--mut);font-size:13px}
+.dgbar button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.dgbar button.on{border-color:var(--red);color:var(--red)}
+.dgchat{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.dgb{max-width:85%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;cursor:pointer}
+.dgb.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--bg);border-color:var(--red)}
+.dgb.on{box-shadow:0 0 0 3px rgba(226,68,46,.35)}.dgb.miss{border-style:dashed}
+.dgwho{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.dgtx{display:flex;gap:8px;align-items:flex-start;font-size:17px;line-height:1.4;color:var(--ink)}.dgtx span{flex:1 1 auto}
+.dgspk{flex:0 0 auto;width:30px;height:30px;border:0;background:none;color:var(--mut);cursor:pointer;padding:3px}.dgspk svg{width:20px;height:20px;fill:currentColor}
+.dgen{display:none;margin-top:6px;font-size:14px;color:var(--mut)}.dgb.open .dgen{display:block}.dgen .swords{justify-content:flex-start;margin-top:8px}
+.dgq{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
+.dgq .word.sent{font-size:20px;text-align:left;margin:6px 0}.dgprompt{font:600 17px Rubik,sans-serif;margin:6px 0 10px}
+.dgsum{text-align:left;align-items:stretch}.dgsum h2{text-align:center}.dgsum ul{padding-left:18px}.dgsum li{margin:6px 0}
 .dsteps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .dsteps span{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:14px}
 .dsteps span b{font-weight:600;margin-left:4px}
@@ -292,6 +315,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <a class="today" id="today" href="#daily"></a>
 <a href="#vocabulary" id="navF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h11V7H4zm15-4a2 2 0 0 1 2 2v12h-2V5H7V3h12z"/></svg>Vocabulary</a>
 <a href="#sentences" id="navE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h2v2l2.5-2H20V5H4zm2 2h12v2H6zm0 4h8v2H6z"/></svg>Sentences</a>
+<a href="#dialogues" id="navD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3v-3H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v6h2v1l1.3-1H15V6H3zm16 3h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-5a2 2 0 0 1-2-2v-1h2v1h5.7l1.3 1v-1h2v-6h-2V9z"/></svg>Dialogues</a>
 <a href="#verbs" id="navV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm13-12l4 2-4 2z"/></svg>Verbs</a>
 <a href="#gender" id="navG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v14H3V5zm6.5 0h5v14h-5V5zM16 5h5v14h-5V5zM4.5 6.5v11h2v-11h-2zm6.5 0v11h2v-11h-2zm6.5 0v11h2v-11h-2z"/></svg>Gender</a>
 <a href="#prepositions" id="navP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h11.2l-3.6-3.6L12 6l6 6-6 6-1.4-1.4 3.6-3.6H3v-2zm17-6h2v14h-2V5z"/></svg>Prepositions</a>
@@ -350,6 +374,14 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <div class="prog"><span id="dTxt"></span><span></span></div>
 <div class="track"><i id="dBar" style="width:0"></i></div>
 </main>
+</div>
+<div id="vDlg" hidden>
+<header><div class="band">
+<div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
+<h1 id="dgTitle">Dialogues</h1>
+<p id="dgSub">Everyday conversations in Norway: read, listen and play a role</p>
+</div></header>
+<main class="band"><div id="dgStage"></div></main>
 </div>
 <div id="vSent" hidden>
 <header><div class="band">
@@ -491,6 +523,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <div class="rsr"><b>Gender</b><span></span><button type="button" data-r="g">Reset</button></div>
 <div class="rsr"><b>Prepositions</b><span></span><button type="button" data-r="p">Reset</button></div>
 <div class="rsr"><b>Clock</b><span></span><button type="button" data-r="c">Reset</button></div>
+<div class="rsr"><b>Dialogues</b><span></span><button type="button" data-r="d">Reset</button></div>
 <div class="rsr"><b>Numbers</b><span></span><button type="button" data-r="n">Reset</button></div>
 </div>
 </section>
@@ -528,7 +561,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-daily">Daily practice</a><a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-daily">Daily practice</a><a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-dlg">Dialogues</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
 
 <h2 id="h-daily">Daily practice</h2>
@@ -607,6 +640,15 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 <li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
+</ul>
+
+<h2 id="h-dlg">Dialogues</h2>
+<p>Ten everyday conversations from life in Norway, at A2–B1 level: calling the GP, at Nav, viewing a flat, a job interview, the first day at work, the neighbour and the <i>dugnad</i>, returning a faulty product, a meeting at the kindergarten, planning a cabin trip and calling the bank about a scam. You are <b>Du</b>; when someone needs your name, you are Alex. Each dialogue shows your best result in the list.</p>
+<ul>
+<li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play all</b> reads the whole dialogue, a line at a time, and <b>🐢 Slower</b> slows it down. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
+<li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (long lines go to Order or Gap instead of Write, and the longest to Gap). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
+<li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
+<li>Dialogues can be reset on their own in <b>Settings</b>.</li>
 </ul>
 
 <h2 id="h-verbs">Verbs</h2>
@@ -721,7 +763,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
 <li><b>Back up and move progress</b>: <b>Download file</b> or <b>Copy code</b> saves all your progress and settings (not the voice). On another device or browser, open Settings, <b>Choose file</b> or paste the code, tap <b>Load</b> and confirm. It replaces the progress there. Good for a new phone, a second computer, or between the GitHub and Claude versions of the app.</li>
-<li><b>Reset one page</b> and <b>Reset everything</b>, see <a href="#h-reset">Reset progress</a>.</li>
+<li><b>Reset one page</b> (Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Clock, Numbers) and <b>Reset everything</b>, see <a href="#h-reset">Reset progress</a>.</li>
 </ul>
 
 <h2 id="h-reset">Reset progress</h2>
@@ -5733,8 +5775,8 @@ const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(l
   return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))};
 function show(v){
   const s=v==='search';
-  [['daily','vDaily','today'],['flash','vFlash','navF'],['sentences','vSent','navE'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
-  document.title={daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
+  [['daily','vDaily','today'],['flash','vFlash','navF'],['sentences','vSent','navE'],['dialogues','vDlg','navD'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
+  document.title={dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
   if(v==='prepositions'&&!pReady){pReady=true;if(!pRestore())pBuild()}
   if(v==='clock'&&!cReady){cReady=true;cStart()}
@@ -5743,12 +5785,13 @@ function show(v){
   if(v==='sentences'&&!seReady){seReady=true;if(!seRestore())seBuild()}
   if(v==='progress')oRender();
   if(v==='daily')dOpen();
+  if(v==='dialogues')dgShow();else if(typeof dgStop==='function')dgStop();
   if(v==='flash'&&fStale){fStale=false;loadTheme(curK)}
   if(v==='sentences'&&seReady&&sStale){sStale=false;seSkip();seFiltUI();seRender()}
   document.body.classList.remove('nav');window.scrollTo(0,0);
   if(s&&matchMedia('(min-width:900px)').matches)setTimeout(()=>$('sQ').focus(),0);
 }
-const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
+const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#dialogues':'dialogues','#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
 document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
@@ -6621,13 +6664,291 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'&&$('nNo'))$('nNo').click();
   if(e.key==='Backspace'&&$('nBack')&&!$('nBack').disabled)$('nBack').click();
 });
+/* ---- Dialogues (#27): everyday conversations in Norway. 'D' = you (Du); 'a' = the other person. Each line: [speaker, Norwegian, English, deck word ids] ---- */
+const DIALOGS=[
+{id:'fastlege',t:'Ringe fastlegen',en:'Calling the GP',lv:'A2/B1',p:{a:'Kari'},l:[
+['a','Legekontoret, det er Kari. Hva kan jeg hjelpe deg med?','Doctor’s office, this is Kari. How can I help you?',['byen|legekontor','verb|å kunne','verb|å hjelpe']],
+['D','Hei, jeg heter Alex Silva. Jeg vil gjerne bestille en time hos fastlegen min.','Hi, my name is Alex Silva. I’d like to book an appointment with my GP.',['smaord|hei','verb|å hete','verb|å ville','adverb|gjerne','verb|å bestille','kroppen|time','preposisjoner|hos','kroppen|fastlege','pronomen|min']],
+['a','Ja, hvem er fastlegen din?','Yes, who is your GP?',['uttrykk|ja','kroppen|fastlege','pronomen|din']],
+['D','Det er doktor Berg.','It’s Dr Berg.',[]],
+['a','Kan jeg få fødselsnummeret ditt?','Can I have your national ID number?',['verb|å kunne','verb|å få','samfunn|fødselsnummer','pronomen|din']],
+['D','Ja, et øyeblikk, jeg skal bare finne det.','Yes, one moment, I’ll just find it.',['uttrykk|ja','hverdag|øyeblikk','verb|å skulle','adverb|bare','verb|å finne']],
+['a','Takk. Hva gjelder det?','Thanks. What is it about?',['smaord|takk','uttrykk|hva gjelder det?']],
+['D','Jeg har hatt vondt i ryggen i over to uker, og det blir ikke bedre.','I’ve had back pain for over two weeks, and it isn’t getting better.',['verb|å ha','adjektiv|vond','kroppen|rygg','preposisjoner|over','tall|to','tid|uke','verb|å bli','adjektiv|bedre']],
+['a','Det høres ikke bra ut. Har du feber eller andre symptomer?','That doesn’t sound good. Do you have a fever or other symptoms?',['verb|å høres','adjektiv|bra','adverb|ut / ute','kroppen|feber','tall|andre','kroppen|symptom']],
+['D','Nei, ingen feber. Men det er vanskelig å sitte lenge på jobben.','No, no fever. But it’s hard to sit for long at work.',['uttrykk|nei','pronomen|ingen','kroppen|feber','adjektiv|vanskelig','verb|å sitte','adverb|lenge','arbeid|jobb']],
+['a','Jeg forstår. Doktor Berg har en ledig time på torsdag klokka halv ni. Passer det?','I see. Dr Berg has a free slot on Thursday at half past eight. Does that suit you?',['verb|å forstå','adjektiv|ledig','kroppen|time','tid|torsdag','tid|klokke','tid|halv','tall|ni','verb|å passe']],
+['D','Det passer dessverre ikke så godt. Har du noe senere på dagen?','Unfortunately that doesn’t suit me very well. Do you have anything later in the day?',['verb|å passe','adverb|dessverre','adverb|godt','adverb|senere','tid|dag']],
+['a','Ja, torsdag klokka kvart over to. Går det bra?','Yes, Thursday at a quarter past two. Is that OK?',['uttrykk|ja','tid|torsdag','tid|klokke','tid|kvart over','tall|to','verb|å gå','adjektiv|bra']],
+['D','Ja, det passer fint.','Yes, that suits me fine.',['uttrykk|ja','verb|å passe','adjektiv|fin']],
+['a','Da har du time torsdag klokka 14.15. Du får en SMS med bekreftelse. Husk å avbestille senest 24 timer før hvis du ikke kan komme.','Then you have an appointment on Thursday at 14:15. You’ll get a text to confirm. Remember to cancel at least 24 hours before if you can’t come.',['kroppen|time','tid|torsdag','tid|klokke','verb|å få','hverdag|SMS','samfunn|bekreftelse','verb|å huske','verb|å avbestille','tid|time','preposisjoner|før','konjunksjoner|hvis','verb|å kunne','verb|å komme']],
+['D','Det skal jeg huske. Må jeg ta med noe?','I’ll remember that. Do I need to bring anything?',['verb|å skulle','verb|å huske','verb|å måtte','verb|å ta med']],
+['a','Ta med legitimasjon. Og hvis du blir verre før torsdag, kan du ringe legevakten på 116 117.','Bring ID. And if you get worse before Thursday, you can call the out-of-hours clinic on 116 117.',['verb|å ta med','samfunn|legitimasjon','konjunksjoner|hvis','verb|å bli','adjektiv|verre','preposisjoner|før','tid|torsdag','verb|å kunne','verb|å ringe','kroppen|legevakt']],
+['D','Takk for hjelpen!','Thanks for your help!',['smaord|takk for hjelpen']],
+['a','Bare hyggelig. Ha en fin dag!','You’re welcome. Have a nice day!',['smaord|bare hyggelig','smaord|ha en fin dag!']]]},
+{id:'nav',t:'På Nav-kontoret',en:'At the Nav office',lv:'B1',p:{a:'Ingrid'},l:[
+['a','Hei, velkommen til Nav. Jeg heter Ingrid, og jeg er veilederen din. Hva kan jeg hjelpe deg med i dag?','Hi, welcome to Nav. I’m Ingrid, your adviser. What can I help you with today?',['smaord|hei','smaord|velkommen','samfunn|NAV','verb|å hete','arbeid|veileder','pronomen|din','verb|å kunne','verb|å hjelpe','tid|i dag']],
+['D','Hei. Jeg mistet jobben for en måned siden, og jeg har søkt om dagpenger.','Hi. I lost my job a month ago, and I’ve applied for unemployment benefit.',['smaord|hei','verb|å miste','arbeid|jobb','tid|måned','tid|for … siden','verb|å søke','samfunn|dagpenger']],
+['a','Ja, jeg ser søknaden din her. Har du registrert deg som arbeidssøker?','Yes, I can see your application here. Have you registered as a jobseeker?',['uttrykk|ja','verb|å se','arbeid|søknad','pronomen|din','adverb|her','verb|å registrere','arbeid|arbeidssøker']],
+['D','Ja, det gjorde jeg på nett samme dag.','Yes, I did it online the same day.',['uttrykk|ja','verb|å gjøre','teknologi|nett','pronomen|samme','tid|dag']],
+['a','Bra. Da må du huske å sende meldekort hver fjortende dag.','Good. Then you must remember to send the employment status form every fortnight.',['adjektiv|bra','verb|å måtte','verb|å huske','verb|å sende','samfunn|meldekort','pronomen|hver','tall|fjortende','tid|dag']],
+['D','Hva skjer hvis jeg glemmer det?','What happens if I forget?',['verb|å skje','konjunksjoner|hvis','verb|å glemme']],
+['a','Da kan du miste dagpengene for den perioden. Du får en påminnelse på SMS.','Then you may lose the benefit for that period. You’ll get a reminder by text.',['verb|å kunne','verb|å miste','verb|å få','hverdag|påminnelse','hverdag|SMS']],
+['D','Ok. Hva må jeg skrive i meldekortet?','OK. What do I have to write in the form?',['verb|å måtte','verb|å skrive','samfunn|meldekort']],
+['a','Du svarer på om du har jobbet, vært syk eller på kurs, og om du fortsatt vil være registrert som arbeidssøker.','You say whether you have worked, been ill or on a course, and whether you still want to be registered as a jobseeker.',['verb|å svare','verb|å jobbe','verb|å være','adjektiv|syk','skole|kurs','adverb|fortsatt','verb|å ville','verb|å registrere','arbeid|arbeidssøker']],
+['D','Jeg forstår. Når får jeg svar på søknaden?','I see. When will I get an answer to my application?',['verb|å forstå','konjunksjoner|når','verb|å få','skole|svar','arbeid|søknad']],
+['a','Saksbehandlingstiden er for tiden omtrent fire uker. Du får beskjed på nav.no.','The processing time is currently about four weeks. You’ll be notified on nav.no.',['samfunn|saksbehandlingstid','tid|tid','adverb|omtrent','tall|fire','tid|uke','verb|å få','hverdag|beskjed','samfunn|NAV']],
+['D','Kan jeg ta et norskkurs mens jeg får dagpenger?','Can I take a Norwegian course while I’m on benefit?',['verb|å kunne','verb|å ta','konjunksjoner|mens','verb|å få','samfunn|dagpenger']],
+['a','Ja, men du må avtale det med oss først. Det skal stå i aktivitetsplanen din.','Yes, but you must agree it with us first. It must be in your activity plan.',['uttrykk|ja','verb|å måtte','verb|å avtale','adverb|først','verb|å skulle','verb|å stå','samfunn|aktivitetsplan','pronomen|din']],
+['D','Hva er en aktivitetsplan?','What is an activity plan?',['samfunn|aktivitetsplan']],
+['a','Det er en plan vi lager sammen. Der skriver vi målene dine og hva du skal gjøre for å komme i jobb.','It’s a plan we make together. In it we write your goals and what you’ll do to get into work.',['tanker|plan','verb|å lage','adverb|sammen','adverb|der','verb|å skrive','fritid|mål','pronomen|din','verb|å skulle','verb|å gjøre','preposisjoner|for å','verb|å komme','arbeid|jobb']],
+['D','Det høres fornuftig ut. Når kan vi lage den?','That sounds sensible. When can we make it?',['verb|å høres','adjektiv|fornuftig','adverb|ut / ute','konjunksjoner|når','verb|å kunne','verb|å lage']],
+['a','Vi kan begynne nå. Hva slags jobb ønsker du deg?','We can start now. What kind of job would you like?',['verb|å kunne','verb|å begynne','adverb|nå','pronomen|hva slags','arbeid|jobb','verb|å ønske']],
+['D','Jeg har jobbet med regnskap i mange år, så jeg vil gjerne fortsette med det.','I’ve worked in accounting for many years, so I’d like to carry on with that.',['verb|å jobbe','arbeid|regnskap','adverb|mange','tid|år','verb|å ville','adverb|gjerne','verb|å fortsette']],
+['a','Flott. Da skriver vi det inn som et mål, og så setter vi en frist for de første søknadene.','Great. Then we’ll put that in as a goal, and set a deadline for the first applications.',['adjektiv|flott','verb|å skrive','adverb|inn / inne','fritid|mål','verb|å sette','samfunn|frist','tall|første','arbeid|søknad']]]},
+{id:'visning',t:'Visning av leilighet',en:'Viewing a flat',lv:'A2/B1',p:{a:'Per'},l:[
+['a','Hei, du må være Alex? Velkommen! Jeg heter Per, og jeg eier leiligheten.','Hi, you must be Alex? Welcome! I’m Per, and I own the flat.',['smaord|hei','verb|å måtte','verb|å være','smaord|velkommen','verb|å hete','preposisjoner|per','verb|å eie','hjem|leilighet']],
+['D','Hei, hyggelig å møte deg. Takk for at jeg fikk komme på visning.','Hi, nice to meet you. Thanks for letting me come to the viewing.',['smaord|hei','smaord|hyggelig å møte deg','smaord|takk','konjunksjoner|for at','verb|å få','verb|å komme','hjem|visning']],
+['a','Bare hyggelig. Kom inn! Her er gangen, og til venstre har du badet.','You’re welcome. Come in! This is the hall, and the bathroom is on the left.',['smaord|bare hyggelig','verb|å komme','adverb|inn / inne','adverb|her','hjem|gang','adjektiv|venstre','hjem|bad']],
+['D','Så fint og lyst det er! Hvor stor er leiligheten?','How nice and bright it is! How big is the flat?',['adjektiv|fin','farger|lys','pronomen|hvor stor','hjem|leilighet']],
+['a','Den er på 55 kvadratmeter, med stue, kjøkken, ett soverom og bad.','It’s 55 square metres, with a living room, kitchen, one bedroom and a bathroom.',['hverdag|kvadratmeter','hjem|stue','hjem|kjøkken','tall|en / ett','hjem|soverom','hjem|bad']],
+['D','Hvor mye er husleia?','How much is the rent?',['pronomen|hvor mye','hjem|husleie']],
+['a','Den er 13 500 kroner i måneden.','It’s 13,500 kroner a month.',['samfunn|krone','tid|i måneden']],
+['D','Er strøm og internett inkludert?','Are electricity and internet included?',['hjem|strøm','teknologi|internett']],
+['a','Internett er inkludert, men strømmen betaler du selv.','Internet is included, but you pay the electricity yourself.',['teknologi|internett','hjem|strøm','verb|å betale','pronomen|selv']],
+['D','Ok. Hvor stort er depositumet?','OK. How big is the deposit?',['pronomen|hvor','adjektiv|stor','hjem|depositum']],
+['a','Tre måneders husleie. Det settes inn på en egen depositumskonto i banken.','Three months’ rent. It’s paid into a separate deposit account at the bank.',['tall|tre','hjem|husleie','verb|å sette','adverb|inn / inne','adjektiv|egen','byen|bank']],
+['D','Hvor lang er leiekontrakten?','How long is the lease?',['pronomen|hvor lang','hjem|leiekontrakt']],
+['a','Den er på tre år, med tre måneders oppsigelsestid.','It’s for three years, with three months’ notice.',['tall|tre','tid|år','arbeid|oppsigelsestid']],
+['D','Er det lov å ha husdyr?','Are pets allowed?',['hverdag|lov','verb|å ha']],
+['a','Nei, dessverre ikke. Og det er heller ikke lov å røyke inne.','No, unfortunately not. And smoking indoors isn’t allowed either.',['uttrykk|nei','adverb|dessverre','adverb|heller ikke','hverdag|lov','verb|å røyke','adverb|inn / inne']],
+['D','Det er greit, jeg røyker ikke. Følger det med bod eller kjeller?','That’s fine, I don’t smoke. Does it come with a storage room or a basement?',['uttrykk|det er greit','verb|å røyke','verb|å følge','hjem|bod','hjem|kjeller']],
+['a','Ja, det følger med en bod i kjelleren, og det er sykkelparkering i bakgården.','Yes, there’s a storage room in the basement, and bike parking in the backyard.',['uttrykk|ja','verb|å følge med','hjem|bod','hjem|kjeller','hjem|bakgård']],
+['D','Det høres bra ut. Når er leiligheten ledig?','That sounds good. When is the flat available?',['verb|å høres','adjektiv|bra','adverb|ut / ute','konjunksjoner|når','hjem|leilighet','adjektiv|ledig']],
+['a','Fra første februar. Hvis du er interessert, kan du sende meg en e-post i dag.','From 1 February. If you’re interested, you can send me an email today.',['tall|første','tid|februar','konjunksjoner|hvis','adjektiv|interessert','verb|å kunne','verb|å sende','hverdag|e-post','tid|i dag']],
+['D','Ja, jeg er veldig interessert. Jeg sender deg en e-post i kveld.','Yes, I’m very interested. I’ll send you an email tonight.',['uttrykk|ja','adverb|veldig','adjektiv|interessert','verb|å sende','hverdag|e-post','tid|i kveld']]]},
+{id:'intervju',t:'Jobbintervju',en:'Job interview',lv:'B1',p:{a:'Hanne'},l:[
+['a','Velkommen, Alex. Jeg heter Hanne Moe, og jeg er økonomisjef her. Fant du fram greit?','Welcome, Alex. I’m Hanne Moe, the finance manager here. Did you find your way all right?',['smaord|velkommen','verb|å hete','adverb|her','verb|å finne','adverb|fram / frem','adjektiv|grei']],
+['D','Ja takk, det gikk fint. Jeg tok bussen, og den stopper rett utenfor.','Yes thanks, it went fine. I took the bus, and it stops right outside.',['smaord|ja takk / nei takk','verb|å gå','adjektiv|fin','verb|å ta','transport|buss','verb|å stoppe','verb|å rette','preposisjoner|utenfor']],
+['a','Så bra. Vil du ha en kopp kaffe før vi begynner?','Good. Would you like a cup of coffee before we start?',['adjektiv|bra','verb|å ville','verb|å ha','hjem|kopp','mat|kaffe','konjunksjoner|før','verb|å begynne']],
+['D','Ja takk, gjerne.','Yes please, I’d love one.',['smaord|ja takk / nei takk','adverb|gjerne']],
+['a','Kan du begynne med å fortelle litt om deg selv?','Could you start by telling me a bit about yourself?',['verb|å kunne','verb|å begynne','verb|å fortelle','adverb|litt','pronomen|selv']],
+['D','Ja. Jeg er utdannet økonom, og jeg har jobbet med regnskap i over ti år, de siste fem i Norge.','Yes. I’m a trained economist, and I’ve worked in accounting for over ten years, the last five in Norway.',['uttrykk|ja','verb|å utdanne','yrker|økonom','verb|å jobbe','arbeid|regnskap','preposisjoner|over','tall|ti','tid|år','tall|siste','tall|fem','land|Norge']],
+['a','Hvorfor søkte du på akkurat denne stillingen?','Why did you apply for this particular job?',['pronomen|hvorfor','verb|å søke','adverb|akkurat','pronomen|denne','arbeid|stilling']],
+['D','Jeg liker å jobbe med tall, og firmaet deres har et godt rykte. Dessuten ønsker jeg nye utfordringer.','I like working with numbers, and your company has a good reputation. Besides, I want new challenges.',['verb|å like','verb|å jobbe','tall|tall','arbeid|firma','pronomen|deres','adjektiv|god','tanker|rykte','adverb|dessuten','verb|å ønske','adjektiv|ny','abstrakt|utfordring']],
+['a','Hva vil du si er dine sterkeste sider?','What would you say are your strongest points?',['verb|å ville','verb|å si','pronomen|din','adjektiv|sterk','hverdag|side']],
+['D','Jeg er nøyaktig og strukturert, og jeg samarbeider godt med andre.','I’m accurate and organised, and I work well with others.',['adverb|nøyaktig','verb|å samarbeide','adverb|godt','tall|andre']],
+['a','Og hva med svakheter?','And what about weaknesses?',['pronomen|hva med','arbeid|svakhet']],
+['D','Jeg kan være litt for opptatt av detaljer, men jeg har lært å prioritere bedre.','I can be a bit too focused on details, but I’ve learnt to prioritise better.',['verb|å kunne','verb|å være','adverb|litt','adjektiv|opptatt','tanker|detalj','verb|å lære','verb|å prioritere','adjektiv|bedre']],
+['a','Hvordan er norsken din i jobbsammenheng?','How is your Norwegian in a work setting?',['pronomen|hvordan','pronomen|din']],
+['D','Jeg forstår det meste, og jeg skriver e-poster og rapporter på norsk. Jeg tar også et kurs for å bli enda bedre.','I understand most things, and I write emails and reports in Norwegian. I’m also taking a course to get even better.',['verb|å forstå','verb|å skrive','hverdag|e-post','arbeid|rapport','land|norsk','verb|å ta','adverb|også','skole|kurs','preposisjoner|for å','verb|å bli','adjektiv|bedre']],
+['a','Det er bra. Har du noen spørsmål til oss?','That’s good. Do you have any questions for us?',['adjektiv|bra','hverdag|spørsmål']],
+['D','Ja. Hvordan ser en vanlig arbeidsdag ut, og er det mulig å ha hjemmekontor?','Yes. What does a normal working day look like, and is it possible to work from home?',['uttrykk|ja','pronomen|hvordan','verb|å se','adjektiv|vanlig','tid|arbeidsdag','adverb|ut / ute','adjektiv|mulig','verb|å ha','arbeid|hjemmekontor']],
+['a','Vi jobber mest på kontoret, men du kan ha hjemmekontor én dag i uka.','We mostly work in the office, but you can work from home one day a week.',['arbeid|jobb','adverb|mest','hjem|kontor','verb|å kunne','verb|å ha','arbeid|hjemmekontor','tid|dag','tid|uke']],
+['D','Det høres fint ut. Når kan jeg regne med å høre fra dere?','That sounds good. When can I expect to hear from you?',['verb|å høres','adjektiv|fin','adverb|ut / ute','konjunksjoner|når','verb|å kunne','verb|å regne med','verb|å høre']],
+['a','Vi har flere kandidater, så du får svar innen to uker.','We have several candidates, so you’ll get an answer within two weeks.',['adverb|flere','folk|kandidat','verb|å få','skole|svar','preposisjoner|innen','tall|to','tid|uke']],
+['D','Tusen takk for at jeg fikk komme. Jeg håper vi snakkes snart.','Thank you very much for having me. I hope we’ll speak soon.',['smaord|tusen takk','konjunksjoner|for at','verb|å få','verb|å komme','verb|å håpe','smaord|vi snakkes','tid|snart']]]},
+{id:'forstedag',t:'Første dag på jobben',en:'First day at work',lv:'A2/B1',p:{a:'Tor'},l:[
+['a','God morgen, og velkommen til første arbeidsdag! Jeg heter Tor, og jeg er din nærmeste leder.','Good morning, and welcome to your first working day! I’m Tor, your line manager.',['smaord|god morgen!','smaord|velkommen','tall|første','tid|arbeidsdag','verb|å hete','pronomen|din','adjektiv|nær','arbeid|leder']],
+['D','God morgen! Takk, jeg gleder meg til å begynne.','Good morning! Thanks, I’m looking forward to starting.',['smaord|god morgen!','smaord|takk','uttrykk|jeg gleder meg til …','verb|å begynne']],
+['a','Først skal du få et adgangskort. Det bruker du for å komme inn i bygget.','First you’ll get an access card. You use it to get into the building.',['adverb|først','verb|å skulle','verb|å få','arbeid|adgangskort','verb|å bruke','preposisjoner|for å','verb|å komme','preposisjoner|inn i']],
+['D','Må jeg ha det med meg hele tiden?','Do I have to carry it all the time?',['verb|å måtte','smaord|ha det!','tid|hele tiden']],
+['a','Ja, og du må registrere deg når du kommer og når du går. Vi har fleksitid.','Yes, and you must check in when you arrive and when you leave. We have flexitime.',['uttrykk|ja','verb|å måtte','verb|å registrere','konjunksjoner|når','verb|å komme','verb|å gå','arbeid|fleksitid']],
+['D','Hva betyr det i praksis?','What does that mean in practice?',['uttrykk|hva betyr …?']],
+['a','Du må være her mellom ni og tre, men ellers kan du selv velge når du begynner og slutter.','You must be here between nine and three, but otherwise you choose when you start and finish.',['verb|å måtte','verb|å være','adverb|her','preposisjoner|mellom','tall|ni','tall|tre','adverb|ellers','verb|å kunne','pronomen|selv','verb|å velge','konjunksjoner|når','verb|å begynne','verb|å slutte']],
+['D','Det er praktisk. Når er det lunsj?','That’s practical. When is lunch?',['adjektiv|praktisk','konjunksjoner|når','mat|lunsj']],
+['a','De fleste spiser klokka halv tolv i kantina. Lunsjpausen er en halvtime.','Most people eat at half past eleven in the canteen. The lunch break is half an hour.',['verb|å spise','tid|klokke','tid|halv','tall|tolv','arbeid|kantine','hverdag|halvtime']],
+['D','Fint. Hvem skal jeg spørre hvis jeg lurer på noe?','Good. Who should I ask if I’m wondering about something?',['adjektiv|fin','verb|å skulle','verb|å spørre','konjunksjoner|hvis','verb|å lure']],
+['a','Kari blir fadderen din de første ukene. Hun sitter ved siden av deg.','Kari will be your buddy for the first weeks. She sits next to you.',['verb|å bli','arbeid|fadder','pronomen|din','tall|første','tid|uke','verb|å sitte','preposisjoner|ved siden av']],
+['D','Unnskyld, hva betyr «fadder»?','Sorry, what does “fadder” mean?',['smaord|unnskyld','uttrykk|hva betyr …?','arbeid|fadder']],
+['a','Det er en kollega som hjelper deg i starten og svarer på spørsmål.','It’s a colleague who helps you at the start and answers questions.',['arbeid|kollega','verb|å hjelpe','verb|å svare','hverdag|spørsmål']],
+['D','Å ja, det er en god ordning.','Oh right, that’s a good arrangement.',['uttrykk|ja','adjektiv|god','abstrakt|ordning']],
+['a','Hvis du blir syk, må du gi beskjed til meg før klokka ni samme dag.','If you get ill, you must let me know before nine o’clock that day.',['konjunksjoner|hvis','verb|å bli','adjektiv|syk','verb|å måtte','verb|å gi','hverdag|beskjed','preposisjoner|før','tid|klokke','tall|ni','pronomen|samme','tid|dag']],
+['D','Kan jeg sende en melding, eller må jeg ringe?','Can I send a message, or do I have to call?',['verb|å kunne','verb|å sende','hverdag|melding','verb|å måtte','verb|å ringe']],
+['a','Det holder med en melding. Du kan bruke egenmelding i opptil tre dager. Etter det trenger du sykemelding fra legen.','A message is enough. You can self-certify for up to three days. After that you need a sick note from the doctor.',['verb|å holde','hverdag|melding','verb|å kunne','verb|å bruke','kroppen|egenmelding','tall|tre','tid|dag','preposisjoner|etter','verb|å trenge','kroppen|sykemelding','yrker|lege']],
+['D','Skjønner. Er det noe mer jeg bør vite?','Got it. Is there anything else I should know?',['verb|å skjønne','adverb|mer','verb|å burde','verb|å vite']],
+['a','På fredager spiser vi kake sammen klokka to. Det er en fin anledning til å bli kjent med alle.','On Fridays we have cake together at two. It’s a nice chance to get to know everyone.',['tid|fredag','verb|å spise','mat|kake','adverb|sammen','tid|klokke','tall|to','adjektiv|fin','abstrakt|anledning','verb|å bli','adjektiv|kjent','pronomen|alle']],
+['D','Det høres koselig ut. Tusen takk for en god introduksjon!','That sounds nice. Thank you very much for a good introduction!',['verb|å høres','adjektiv|koselig','adverb|ut / ute','smaord|tusen takk','adjektiv|god']]]},
+{id:'nabo',t:'Hos naboen',en:'Meeting the neighbour',lv:'A2/B1',p:{a:'Liv'},l:[
+['a','Hei! Jeg heter Liv, jeg bor i tredje etasje. Du har nettopp flyttet inn, ikke sant?','Hi! I’m Liv, I live on the third floor. You’ve just moved in, haven’t you?',['smaord|hei','verb|å hete','hverdag|liv','verb|å bo','tall|tredje','hjem|etasje','adverb|nettopp','verb|å flytte inn','uttrykk|ikke sant?']],
+['D','Ja, for to uker siden. Jeg heter Alex. Hyggelig å hilse på deg!','Yes, two weeks ago. I’m Alex. Nice to meet you!',['uttrykk|ja','tall|to','tid|uke','tid|for … siden','verb|å hete','adjektiv|hyggelig','verb|å hilse','verb|å ha på seg']],
+['a','I like måte! Jeg ville bare si fra at vi har dugnad i borettslaget neste lørdag.','Likewise! I just wanted to let you know that we have a community work day in the housing co-op next Saturday.',['smaord|i like måte','verb|å ville','adverb|bare','verb|å si fra','samfunn|dugnad','hjem|borettslag','adjektiv|neste','tid|lørdag']],
+['D','Dugnad? Det har jeg hørt om, men hva skjer egentlig?','Dugnad? I’ve heard of it, but what actually happens?',['samfunn|dugnad','verb|å høre','verb|å skje','adverb|egentlig']],
+['a','Alle beboerne hjelper til med å rydde fellesområdene. Vi raker løv, vasker trappene og maler gjerdet.','All the residents help tidy the shared areas. We rake leaves, wash the stairs and paint the fence.',['pronomen|alle','hjem|beboer','verb|å hjelpe','verb|å rydde','hjem|fellesområde','verb|å rake','natur|løv','verb|å vaske','hjem|trapp','verb|å male','hjem|gjerde']],
+['D','Å ja. Er det obligatorisk?','I see. Is it compulsory?',['uttrykk|ja','adjektiv|obligatorisk']],
+['a','Ikke egentlig, men nesten alle kommer. Det er en fin måte å bli kjent med naboene på.','Not really, but nearly everyone comes. It’s a nice way to get to know the neighbours.',['adverb|egentlig','adverb|nesten','pronomen|alle','verb|å komme','adjektiv|fin','tanker|måte','verb|å bli','adjektiv|kjent','folk|nabo']],
+['D','Det skjønner jeg. Når begynner det?','I can see that. When does it start?',['verb|å skjønne','konjunksjoner|når','verb|å begynne']],
+['a','Klokka ti, og vi holder på til omtrent klokka to. Etterpå griller vi sammen i bakgården.','At ten, and we carry on until about two. Afterwards we have a barbecue together in the backyard.',['tid|klokke','tall|ti','verb|å holde','adverb|omtrent','tall|to','adverb|etterpå','verb|å grille','adverb|sammen','hjem|bakgård']],
+['D','Det høres hyggelig ut! Må jeg ta med noe?','That sounds nice! Do I need to bring anything?',['verb|å høres','adjektiv|hyggelig','adverb|ut / ute','verb|å måtte','verb|å ta med']],
+['a','Ta gjerne med arbeidshansker hvis du har. Styret ordner verktøy og mat.','Bring work gloves if you have some. The board sorts out tools and food.',['verb|å ta','adverb|gjerne','konjunksjoner|hvis','arbeid|styre','verb|å ordne','hjem|verktøy','mat|mat']],
+['D','Jeg har dessverre en avtale klokka tolv. Er det greit om jeg bare er med de første to timene?','Unfortunately I have an appointment at twelve. Is it OK if I only join for the first two hours?',['adverb|dessverre','arbeid|avtale','tid|klokke','tall|tolv','adjektiv|grei','adverb|bare','verb|å være med','tall|første','tall|to','tid|time']],
+['a','Selvfølgelig! All hjelp er velkommen.','Of course! All help is welcome.',['adverb|selvfølgelig','verb|å hjelpe','smaord|velkommen']],
+['D','Fint. Er det noe jeg kan ta ansvar for?','Good. Is there something I can be in charge of?',['adjektiv|fin','verb|å kunne','verb|å ta','tanker|ansvar']],
+['a','Du kan kanskje hjelpe meg med å male gjerdet? Det er hyggeligere å være to.','Maybe you could help me paint the fence? It’s nicer with two.',['verb|å kunne','adverb|kanskje','verb|å hjelpe','verb|å male','hjem|gjerde','adjektiv|hyggelig','verb|å være','tall|to']],
+['D','Gjerne! Jeg er ikke så flink til å male, men jeg kan lære.','Happy to! I’m not very good at painting, but I can learn.',['adverb|gjerne','adjektiv|flink','verb|å male','verb|å kunne','verb|å lære']],
+['a','Det er ikke vanskelig, jeg skal vise deg. Forresten, hvis du trenger noe, er det bare å banke på.','It’s not difficult, I’ll show you. By the way, if you need anything, just knock.',['adjektiv|vanskelig','verb|å skulle','verb|å vise','adverb|forresten','konjunksjoner|hvis','verb|å trenge','adverb|bare','verb|å banke på']],
+['D','Tusen takk, det er veldig snilt av deg. Vi ses på lørdag!','Thank you very much, that’s very kind of you. See you on Saturday!',['smaord|tusen takk','adverb|veldig','adjektiv|snill','smaord|vi ses','tid|lørdag']],
+['a','Vi ses! Ha en fin kveld.','See you! Have a nice evening.',['smaord|vi ses','verb|å ha','adjektiv|fin','tid|kveld']]]},
+{id:'reklamasjon',t:'I butikken – reklamasjon',en:'Returning a faulty product',lv:'A2/B1',p:{a:'Jonas'},l:[
+['a','Hei, kan jeg hjelpe deg?','Hi, can I help you?',['smaord|hei','verb|å kunne','verb|å hjelpe']],
+['D','Hei. Jeg kjøpte denne vannkokeren her for tre uker siden, men den har sluttet å virke.','Hi. I bought this kettle here three weeks ago, but it has stopped working.',['smaord|hei','verb|å kjøpe','pronomen|denne','hjem|vannkoker','adverb|her','tall|tre','tid|uke','tid|for … siden','verb|å slutte','verb|å virke']],
+['a','Så kjedelig. Hva er det som skjer?','What a shame. What happens?',['adjektiv|kjedelig','verb|å skje']],
+['D','Den slår seg av etter noen sekunder, og vannet blir ikke varmt.','It switches itself off after a few seconds, and the water doesn’t get hot.',['verb|å slå seg','preposisjoner|etter','tid|sekund','mat|vann','verb|å bli','adjektiv|varm']],
+['a','Har du kvitteringen?','Do you have the receipt?',['samfunn|kvittering']],
+['D','Ja, her er den. Jeg betalte med kort.','Yes, here it is. I paid by card.',['uttrykk|ja','adverb|her','verb|å betale','klaer|kort']],
+['a','Takk. Ja, den er kjøpt her den fjerde november. Du har reklamasjonsrett i to år.','Thanks. Yes, it was bought here on 4 November. You have the right to complain for two years.',['smaord|takk','uttrykk|ja','verb|å kjøpe','adverb|her','tall|fjerde','tid|november','tall|to','tid|år']],
+['D','Bra. Kan jeg få en ny, eller må den sendes til reparasjon?','Good. Can I get a new one, or does it have to be sent for repair?',['adjektiv|bra','verb|å kunne','verb|å få','adjektiv|ny','verb|å måtte','verb|å sende','byen|reparasjon']],
+['a','Siden det er så kort tid siden du kjøpte den, kan du bytte den med en gang.','Since you bought it so recently, you can exchange it straight away.',['konjunksjoner|siden','adjektiv|kort','tid|tid','verb|å kjøpe','verb|å kunne','verb|å bytte','tid|med en gang']],
+['D','Så fint. Har dere den samme modellen på lager?','Great. Do you have the same model in stock?',['adjektiv|fin','pronomen|samme','klaer|modell','klaer|på lager']],
+['a','La meg sjekke … Nei, dessverre. Den er utsolgt.','Let me check … No, unfortunately not. It’s sold out.',['verb|å legge seg','verb|å sjekke','uttrykk|nei','adverb|dessverre','klaer|utsolgt']],
+['D','Hva gjør vi da?','What do we do then?',['verb|å gjøre']],
+['a','Du kan velge en annen modell, eller du kan få pengene tilbake.','You can choose another model, or you can get your money back.',['verb|å kunne','verb|å velge','pronomen|annen','klaer|modell','verb|å få','samfunn|penger','adverb|tilbake']],
+['D','Hvor mye koster den modellen der borte?','How much does that model over there cost?',['pronomen|hvor mye koster','klaer|modell','adverb|der borte']],
+['a','Den koster 499 kroner, altså hundre kroner mer enn den du hadde.','It costs 499 kroner, so a hundred kroner more than the one you had.',['verb|å koste','samfunn|krone','adverb|altså','tall|hundre','adverb|mer','konjunksjoner|enn']],
+['D','Hmm. Jeg tror jeg heller vil ha pengene tilbake.','Hmm. I think I’d rather have my money back.',['verb|å tro','adverb|heller','verb|å ville','verb|å ha','samfunn|penger','adverb|tilbake']],
+['a','Det går fint. Pengene blir satt inn på kortet ditt i løpet av noen dager.','That’s fine. The money will be put back on your card within a few days.',['verb|å gå','adjektiv|fin','samfunn|penger','verb|å bli','verb|å sette','adverb|inn / inne','klaer|kort','pronomen|din','preposisjoner|i løpet av','tid|dag']],
+['D','Takk. Får jeg en kvittering på det?','Thanks. Do I get a receipt for that?',['smaord|takk','verb|å få','samfunn|kvittering']],
+['a','Ja, selvfølgelig. Her er den. Beklager bryet!','Yes, of course. Here it is. Sorry for the trouble!',['uttrykk|ja','adverb|selvfølgelig','adverb|her','smaord|beklager','tanker|bry']],
+['D','Det går bra. Takk for hjelpen!','That’s all right. Thanks for your help!',['smaord|det går bra','smaord|takk for hjelpen']]]},
+{id:'barnehage',t:'Foreldremøte i barnehagen',en:'Parent meeting at the kindergarten',lv:'B1',p:{a:'Sara'},l:[
+['a','Hei, så fint at du kunne komme. Sett deg ned!','Hi, how nice that you could come. Have a seat!',['smaord|hei','adjektiv|fin','verb|å kunne','verb|å komme','verb|å sette seg','adverb|ned / nede']],
+['D','Takk. Hvordan går det med Noah i barnehagen?','Thanks. How is Noah getting on at the kindergarten?',['smaord|takk','pronomen|hvordan','verb|å gå','byen|barnehage']],
+['a','Det går veldig bra. Han trives, og han har fått flere gode venner.','He’s doing very well. He’s happy here, and he has made several good friends.',['verb|å gå','adverb|veldig','adjektiv|bra','verb|å trives','verb|å få','adverb|flere','adjektiv|god','folk|venn']],
+['D','Så godt å høre! Han var litt sjenert i starten.','So good to hear! He was a bit shy at the start.',['adjektiv|god','verb|å høre','adverb|litt','adjektiv|sjenert']],
+['a','Ja, men nå er han mye tryggere. Han tar ofte initiativ i leken.','Yes, but now he’s much more confident. He often takes the lead when they play.',['uttrykk|ja','adverb|nå','adverb|mye','adjektiv|trygg','verb|å ta','adverb|ofte','tanker|initiativ']],
+['D','Hva liker han best å gjøre?','What does he like doing best?',['verb|å like','adjektiv|best','verb|å gjøre']],
+['a','Han elsker å være ute, særlig i sandkassa. Og han liker å tegne og høre på eventyr.','He loves being outside, especially in the sandpit. And he likes drawing and listening to fairy tales.',['verb|å elske','verb|å være','adverb|ut / ute','adverb|særlig','byen|sandkasse','verb|å like','verb|å tegne','verb|å høre','fritid|eventyr']],
+['D','Hvordan går det med språket? Vi snakker portugisisk hjemme.','How is his language coming along? We speak Portuguese at home.',['pronomen|hvordan','verb|å gå','hverdag|språk','verb|å snakke','land|portugisisk','adverb|hjem / hjemme']],
+['a','Norsken hans utvikler seg fint. Han forstår nesten alt, og han snakker mer og mer.','His Norwegian is developing well. He understands almost everything, and he talks more and more.',['pronomen|hans','verb|å utvikle','adjektiv|fin','verb|å forstå','adverb|nesten','pronomen|alt','verb|å snakke','adverb|mer']],
+['D','Bør vi snakke mer norsk med ham hjemme?','Should we speak more Norwegian with him at home?',['verb|å burde','verb|å snakke','adverb|mer','land|norsk','adverb|hjem / hjemme']],
+['a','Nei, det er viktig at han beholder morsmålet sitt. Det er en styrke for ham.','No, it’s important that he keeps his mother tongue. It’s a strength for him.',['uttrykk|nei','adjektiv|viktig','verb|å beholde','land|morsmål','pronomen|sin','arbeid|styrke']],
+['D','Det er godt å vite. Er det noe dere er bekymret for?','That’s good to know. Is there anything you’re worried about?',['adjektiv|god','verb|å vite','adjektiv|bekymret']],
+['a','Ikke egentlig. Noen ganger blir han lei seg når han må dele leker, men det er helt normalt i hans alder.','Not really. Sometimes he gets upset when he has to share toys, but that’s quite normal at his age.',['adverb|egentlig','adverb|noen ganger','verb|å bli','adjektiv|lei','konjunksjoner|når','verb|å måtte','verb|å dele','verb|å leke','adverb|helt','adjektiv|normal','pronomen|hans','folk|alder','verb|å bli lei seg']],
+['D','Hva kan vi gjøre hjemme for å hjelpe ham med det?','What can we do at home to help him with that?',['verb|å kunne','verb|å gjøre','adverb|hjem / hjemme','preposisjoner|for å','verb|å hjelpe']],
+['a','Dere kan spille spill der man må vente på tur. Det øver på tålmodigheten.','You can play games where you have to wait your turn. That practises patience.',['verb|å kunne','verb|å spille','fritid|spill','adverb|der','pronomen|man','verb|å måtte','verb|å vente','fritid|tur','verb|å øve','abstrakt|tålmodighet']],
+['D','Det er en god idé. Er det noe annet vi bør vite?','That’s a good idea. Is there anything else we should know?',['adjektiv|god','tanker|idé','verb|å burde','verb|å vite']],
+['a','Husk at vi skal på tur til skogen på fredag. Han trenger regntøy og ekstra votter.','Remember we’re going on a trip to the forest on Friday. He needs rain clothes and extra mittens.',['verb|å huske','verb|å skulle','fritid|tur','natur|skog','tid|fredag','verb|å trenge','klaer|regntøy','adjektiv|ekstra','klaer|vott']],
+['D','Det skal vi huske. Tusen takk for en fin samtale!','We’ll remember that. Thank you very much for a nice talk!',['verb|å skulle','verb|å huske','smaord|tusen takk','adjektiv|fin']],
+['a','Takk selv! Bare ta kontakt hvis du lurer på noe.','Thank you! Just get in touch if you’re wondering about anything.',['smaord|takk','pronomen|selv','adverb|bare','verb|å ta kontakt','konjunksjoner|hvis','verb|å lure']]]},
+{id:'hyttetur',t:'Planlegge en hyttetur',en:'Planning a cabin trip',lv:'A2/B1',p:{a:'Ola'},l:[
+['a','Hei! Har du lyst til å bli med på hyttetur i helgen?','Hi! Do you fancy coming on a cabin trip this weekend?',['smaord|hei','verb|å ha lyst til å','verb|å bli med','tid|i helgen']],
+['D','Ja, gjerne! Hvor er hytta?','Yes, I’d love to! Where is the cabin?',['uttrykk|ja','adverb|gjerne','pronomen|hvor','hjem|hytte']],
+['a','Den ligger på fjellet, omtrent tre timer med bil fra Oslo.','It’s in the mountains, about three hours’ drive from Oslo.',['verb|å ligge','natur|fjell','adverb|omtrent','tall|tre','tid|time','transport|bil']],
+['D','Høres fint ut. Hvem andre blir med?','Sounds nice. Who else is coming?',['verb|å høres','adjektiv|fin','adverb|ut / ute','tall|andre','verb|å bli med']],
+['a','Kari og Martin, og kanskje søsteren min. Vi blir fire eller fem.','Kari and Martin, and maybe my sister. There will be four or five of us.',['adverb|kanskje','familie|søster','pronomen|min','verb|å bli','tall|fire','tall|fem']],
+['D','Når tenkte dere å dra?','When were you thinking of leaving?',['pronomen|når','verb|å tenke','verb|å dra']],
+['a','Vi tenkte å kjøre fredag etter jobb, rundt klokka fem.','We were thinking of driving on Friday after work, around five.',['verb|å tenke','verb|å kjøre','tid|fredag','preposisjoner|etter','arbeid|jobb','preposisjoner|rundt','tid|klokke','tall|fem']],
+['D','Jeg slutter ikke før halv fem, men det rekker jeg.','I don’t finish until half past four, but I’ll make it.',['verb|å slutte','preposisjoner|før','tid|halv','tall|fem','verb|å rekke']],
+['a','Perfekt. Hytta har ikke strøm, så vi må ta med hodelykter og fyrstikker.','Perfect. The cabin has no electricity, so we must bring head torches and matches.',['adjektiv|perfekt','hjem|hytte','hjem|strøm','verb|å måtte','verb|å ta med','fritid|hodelykt','fritid|fyrstikk']],
+['D','Ikke strøm? Hvordan lager vi mat da?','No electricity? How do we cook then?',['hjem|strøm','pronomen|hvordan','verb|å lage','mat|mat']],
+['a','Det er en vedovn og en gasskomfyr. Og vann henter vi i bekken.','There’s a wood stove and a gas cooker. And we fetch water from the stream.',['hjem|vedovn','mat|vann','verb|å hente','natur|bekk']],
+['D','Det blir ekte friluftsliv! Hva med mat?','That’s real outdoor life! What about food?',['verb|å bli','adjektiv|ekte','fritid|friluftsliv','pronomen|hva med','mat|mat']],
+['a','Jeg synes vi kan dele på det. Hver person tar med mat til ett måltid.','I think we can share it. Each person brings food for one meal.',['verb|å synes','verb|å kunne','verb|å dele','pronomen|hver','folk|person','verb|å ta med','mat|mat','tall|en / ett','mat|måltid']],
+['D','Godt forslag. Jeg kan lage middag på lørdag. Jeg tenkte på taco.','Good idea. I can make dinner on Saturday. I was thinking of tacos.',['adjektiv|god','tanker|forslag','verb|å kunne','verb|å lage','mat|middag','tid|lørdag','verb|å tenke','mat|taco']],
+['a','Taco på hytta? Det er veldig norsk! Alle kommer til å like det.','Tacos at the cabin? That’s very Norwegian! Everyone will like it.',['mat|taco','hjem|hytte','adverb|veldig','land|norsk','pronomen|alle','verb|å komme til å','verb|å like']],
+['D','Hva skal vi gjøre på lørdag?','What are we going to do on Saturday?',['verb|å skulle','verb|å gjøre','tid|lørdag']],
+['a','Hvis været er fint, går vi en lang tur opp til toppen. Hvis det regner, spiller vi kort inne.','If the weather is nice, we’ll go for a long walk up to the top. If it rains, we’ll play cards inside.',['konjunksjoner|hvis','natur|vær','adjektiv|fin','verb|å gå','adjektiv|lang','fritid|tur','adverb|opp / oppe','natur|topp','verb|å regne','verb|å spille','klaer|kort','adverb|inn / inne']],
+['D','Det er jeg enig i. Men jeg har ikke gode fjellsko.','I agree. But I don’t have good hiking boots.',['adjektiv|enig','adjektiv|god']],
+['a','Ingen fare, jeg kan låne deg et par. Hvilken størrelse bruker du?','No problem, I can lend you a pair. What size do you take?',['pronomen|ingen','verb|å kunne','verb|å låne','tall|par','pronomen|hvilken','klaer|størrelse','verb|å bruke']],
+['D','Jeg bruker størrelse 43. Tusen takk, dette blir gøy!','I take size 43. Thanks a lot, this is going to be fun!',['verb|å bruke','klaer|størrelse','smaord|tusen takk','pronomen|dette','verb|å bli','adjektiv|gøy']]]},
+{id:'bank',t:'Kundeservice i banken',en:'Calling the bank',lv:'B1',p:{a:'Mona'},l:[
+['a','Kundeservice, du snakker med Mona. Hva kan jeg hjelpe deg med?','Customer service, you’re speaking to Mona. How can I help you?',['verb|å snakke','verb|å kunne','verb|å hjelpe']],
+['D','Hei. Kortet mitt ble avvist i butikken i dag, og jeg skjønner ikke hvorfor.','Hi. My card was declined in a shop today, and I don’t understand why.',['smaord|hei','klaer|kort','pronomen|min','verb|å bli','verb|å avvise','byen|butikk','tid|i dag','verb|å skjønne','pronomen|hvorfor']],
+['a','Det skal jeg se på. Kan du logge inn med BankID først, så jeg kan bekrefte hvem du er?','I’ll look into it. Can you log in with BankID first, so I can confirm who you are?',['verb|å skulle','verb|å se på','verb|å kunne','verb|å logge inn','teknologi|BankID','adverb|først','verb|å bekrefte']],
+['D','Ja … Nå har jeg logget inn.','Yes … Now I’ve logged in.',['uttrykk|ja','adverb|nå','verb|å logge inn']],
+['a','Takk. Jeg ser at kortet ditt ble sperret i går kveld, fordi vi oppdaget mistenkelige transaksjoner.','Thanks. I can see your card was blocked last night because we detected suspicious transactions.',['smaord|takk','verb|å se','klaer|kort','pronomen|din','verb|å bli','verb|å sperre','tid|i går','tid|kveld','konjunksjoner|fordi','verb|å oppdage','adjektiv|mistenkelig','samfunn|transaksjon']],
+['D','Mistenkelige transaksjoner? Hva slags?','Suspicious transactions? What kind?',['adjektiv|mistenkelig','samfunn|transaksjon','pronomen|hva slags']],
+['a','Noen prøvde å handle for 8 000 kroner i en nettbutikk i utlandet. Var det deg?','Someone tried to spend 8,000 kroner in an online shop abroad. Was that you?',['verb|å prøve','verb|å handle','samfunn|krone','land|i utlandet']],
+['D','Nei, absolutt ikke! Jeg har ikke handlet noe på nett denne uka.','No, absolutely not! I haven’t bought anything online this week.',['uttrykk|nei','adverb|absolutt','verb|å handle','teknologi|nett','pronomen|denne','tid|uke']],
+['a','Da var det bra at vi stoppet det. Har du fått en melding fra noen som sa at de var fra banken?','Then it’s good that we stopped it. Have you had a message from someone who said they were from the bank?',['adjektiv|bra','verb|å stoppe','verb|å få','hverdag|melding','verb|å si','byen|bank']],
+['D','Ja, faktisk. I går fikk jeg en SMS om at jeg måtte oppdatere kortopplysningene mine. Jeg trykket på lenken.','Yes, actually. Yesterday I got a text saying I had to update my card details. I clicked the link.',['uttrykk|ja','adverb|faktisk','tid|i går','verb|å få','hverdag|SMS','verb|å måtte','verb|å oppdatere','pronomen|min','verb|å trykke','teknologi|lenke']],
+['a','Det var dessverre svindel. Svindlerne utgir seg ofte for å være fra banken. Vi ber aldri om kortnummer eller koder på SMS.','Unfortunately that was a scam. The fraudsters often pretend to be from the bank. We never ask for card numbers or codes by text.',['adverb|dessverre','samfunn|svindel','folk|svindler','adverb|ofte','preposisjoner|for å','verb|å være','byen|bank','verb|å be','adverb|aldri','hverdag|SMS']],
+['D','Å nei. Hva må jeg gjøre nå?','Oh no. What do I have to do now?',['uttrykk|nei','verb|å måtte','verb|å gjøre','adverb|nå']],
+['a','Kortet er allerede sperret, så du får et nytt i posten om fem til sju dager. Du bør også bytte passord.','The card is already blocked, so you’ll get a new one in the post in five to seven days. You should also change your password.',['klaer|kort','adverb|allerede','verb|å sperre','verb|å få','adjektiv|ny','tall|fem','tall|sju','tid|dag','verb|å burde','adverb|også','verb|å bytte','teknologi|passord']],
+['D','Mister jeg pengene?','Do I lose the money?',['verb|å miste','samfunn|penger']],
+['a','Nei, transaksjonene ble stoppet, så du har ikke tapt noe.','No, the transactions were stopped, so you haven’t lost anything.',['uttrykk|nei','samfunn|transaksjon','verb|å bli','verb|å stoppe','verb|å tape']],
+['D','Så godt å høre. Hvordan betaler jeg regninger mens jeg venter på det nye kortet?','So good to hear. How do I pay bills while I wait for the new card?',['adjektiv|god','verb|å høre','pronomen|hvordan','verb|å betale','hjem|regning','konjunksjoner|mens','verb|å vente','adjektiv|ny','klaer|kort']],
+['a','Du kan betale regninger i nettbanken som vanlig. Kortet trenger du ikke til det.','You can pay bills in online banking as usual. You don’t need the card for that.',['verb|å kunne','verb|å betale regninger','samfunn|nettbank','adjektiv|vanlig','klaer|kort','verb|å trenge']],
+['D','Takk. Bør jeg anmelde det til politiet?','Thanks. Should I report it to the police?',['smaord|takk','verb|å burde','verb|å anmelde']],
+['a','Ja, det anbefaler vi. Du kan gjøre det på politiet.no.','Yes, we recommend it. You can do it on politiet.no.',['uttrykk|ja','verb|å anbefale','verb|å kunne','verb|å gjøre']],
+['D','Det skal jeg gjøre. Tusen takk for hjelpen!','I’ll do that. Thank you very much for your help!',['verb|å skulle','verb|å gjøre','tall|tusen','smaord|takk for hjelpen']],
+['a','Bare hyggelig. Og husk: Aldri klikk på lenker i meldinger som ber om koder.','You’re welcome. And remember: never click on links in messages that ask for codes.',['smaord|bare hyggelig','verb|å huske','adverb|aldri','verb|å klikke','teknologi|lenke','hverdag|melding','verb|å be om']]]},
+];
+const DG=DIALOGS.map(d=>({...d,l:d.l.map(([s,nb,en,ids])=>({s,nb,en,lv:'B1',w:ids.map(p=>PID.get(p)).filter(Boolean)}))}));
+let DGR={},DGC=null,dgV={id:null,mode:'read'},dgSlow=false,dgTok=0;
+try{DGR=JSON.parse(localStorage.getItem('kjp-dlg')||'{}')||{}}catch(e){}
+try{DGC=JSON.parse(localStorage.getItem('kjp-dlg-run')||'null')}catch(e){}
+try{dgV=JSON.parse(localStorage.getItem('kjp-dlg-view')||'null')||dgV}catch(e){}
+const dgSave=()=>{try{localStorage.setItem('kjp-dlg',JSON.stringify(DGR));localStorage.setItem('kjp-dlg-run',JSON.stringify(DGC));localStorage.setItem('kjp-dlg-view',JSON.stringify(dgV))}catch(e){}};
+const dgWho=(d,x)=>x.s==='D'?'Du':d.p.a;
+/* two voices when the device has them; otherwise the other person speaks a little higher */
+function dgSay(t,me,onend){try{const nv=noVoices(),sel=$('vSel')&&$('vSel').value,a=nv.find(v=>v.name===sel)||nv[0],b=nv.find(v=>a&&v.name!==a.name);
+  const u=new SpeechSynthesisUtterance(t);u.lang='nb-NO';const v=me?(b||a):a;if(v){u.voice=v;u.lang=v.lang}u.pitch=me&&!b?.8:1;u.rate=dgSlow?.6:.88;
+  if(onend){let done=false;const f=()=>{if(!done){done=true;onend()}};u.onend=f;u.onerror=f}speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+function dgStop(){dgTok++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.dgb.on').forEach(b=>b.classList.remove('on'));const p=$('dgPlay');if(p)p.textContent='▶ Play all'}
+function dgChips(x){return x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:''}
+function dgBubble(d,x,i,o){o=o||{};return `<div class="dgb${x.s==='D'?' me':''}${o.res===0?' miss':''}" data-i="${i}"><div class="dgwho">${esc(dgWho(d,x))}${o.res===1?' <span class="dgok">✓</span>':o.res===0?' <span class="dgno">✗</span>':''}</div>
+  <div class="dgtx"><span>${esc(x.nb)}</span><button class="dgspk" aria-label="Hear this line">${spkSVG}</button></div><div class="dgen">${esc(x.en)}${o.chips?dgChips(x):''}</div></div>`}
+function dgBind(d,root){root.querySelectorAll('.dgb').forEach(b=>{const x=d.l[+b.dataset.i];
+  b.querySelector('.dgspk').onclick=e=>{e.stopPropagation();dgStop();dgSay(x.nb,x.s==='D')};
+  b.onclick=()=>b.classList.toggle('open')})}
+function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTitle').textContent='Dialogues';$('dgSub').textContent='Everyday conversations in Norway: read, listen and play a role';
+  $('dgStage').innerHTML=`<div class="dglist">${DG.map((d,k)=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(d.t)}</b><small>${esc(d.en)}</small></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span>${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
+  $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgOpen(b.dataset.id))}
+function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};dgSave();
+  $('dgTitle').textContent=d.t;$('dgSub').textContent=`${d.en} · ${d.lv} · ${d.l.length} lines`;
+  $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode"><button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button></div></div><div id="dgBody"></div>`;
+  $('dgBack').onclick=dgList;
+  document.querySelectorAll('#dgMode button').forEach(b=>{const on=b.dataset.m===dgV.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>dgOpen(id,b.dataset.m)});
+  dgV.mode==='role'?dgRole(d):dgRead(d);window.scrollTo(0,0)}
+function dgRead(d){const B=$('dgBody');
+  B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay">▶ Play all</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button><span>Tap a line to see the translation</span></div><div class="dgchat">${d.l.map((x,i)=>dgBubble(d,x,i,{chips:1})).join('')}</div>`;
+  dgBind(d,B);
+  $('dgSlowB').onclick=()=>{dgSlow=!dgSlow;$('dgSlowB').classList.toggle('on',dgSlow);$('dgSlowB').setAttribute('aria-pressed',dgSlow)};
+  $('dgPlay').onclick=()=>{if($('dgPlay').textContent.startsWith('■'))return dgStop();dgStop();const tk=dgTok;$('dgPlay').textContent='■ Stop';
+    const bs=[...B.querySelectorAll('.dgb')];const go=i=>{if(tk!==dgTok)return;bs.forEach(b=>b.classList.remove('on'));if(i>=d.l.length){$('dgPlay').textContent='▶ Play all';return}
+      bs[i].classList.add('on');bs[i].scrollIntoView({block:'nearest',behavior:'smooth'});dgSay(d.l[i].nb,d.l[i].s==='D',()=>setTimeout(()=>go(i+1),350))};go(0)}}
+/* Play a role: the other person's lines come by themselves; yours are exercises in Order, Gap or Write */
+function dgMode(x,k){const n=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).length;let m=['order','gap','write'][k%3];if(m==='order'&&n>12)m='gap';if(m==='write'&&n>10)m=n>12?'gap':'order';return m}
+function dgRole(d,restart){if(restart||!DGC||DGC.id!==d.id)DGC={id:d.id,run:Date.now(),i:0,r:{},m:{},g:{}};dgSave();
+  $('dgBody').innerHTML=`<div class="dgchat" id="dgChat">${d.l.slice(0,DGC.i).map((x,i)=>dgBubble(d,x,i,{res:x.s==='D'?DGC.r[i]:undefined})).join('')}</div><div id="dgEx"></div>`;
+  dgBind(d,$('dgChat'));dgStep(d)}
+function dgStep(d){const chat=$('dgChat');let speak=[];
+  while(DGC.i<d.l.length&&d.l[DGC.i].s!=='D'){const i=DGC.i;chat.insertAdjacentHTML('beforeend',dgBubble(d,d.l[i],i));speak.push(d.l[i].nb);DGC.i++}
+  dgBind(d,chat);dgSave();
+  if(speak.length&&!$('vDlg').hidden){dgStop();const tk=dgTok;const go=k=>{if(tk!==dgTok||k>=speak.length)return;dgSay(speak[k],false,()=>setTimeout(()=>go(k+1),250))};go(0)}
+  if(DGC.i>=d.l.length)return dgEnd(d);
+  const i=DGC.i,x=d.l[i],k=Object.keys(DGC.m).length;const m=DGC.m[i]||(DGC.m[i]=dgMode(x,k));dgSave();
+  if(m==='gap'){if(DGC.g[i])x._g=DGC.g[i];else{delete x._g;DGC.g[i]=seGap(x);dgSave()}}
+  const G=m==='gap'?seGap(x):null;
+  $('dgEx').innerHTML=`<div class="dgq"><div class="dgwho">Du · ${{order:'Put the words in order',gap:G&&G.two?'Fill in the two gaps':'Fill in the gap',write:'Write it in Norwegian'}[m]}</div>
+    ${G?gapHTML(x,G):''}<div class="dgprompt">${esc(x.en)}</div><div class="dgst" id="dgSt"><div class="ans"><button class="no" id="dgNo">Didn’t know</button><button class="yes" id="dgYes">Knew it!</button></div></div></div>`;
+  const fin=ok=>{DGC.r[i]=ok?1:0;skRec('Dialogues',true,false,ok);tick();DGC.i++;dgSave();
+    chat.insertAdjacentHTML('beforeend',dgBubble(d,x,i,{res:ok?1:0}));dgBind(d,chat);dgStep(d);
+    const last=chat.lastElementChild;if(last)last.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  $('dgYes').onclick=()=>fin(true);$('dgNo').onclick=()=>fin(false);
+  const keep=wKeep('dlg',[d.id,DGC.run,i,m].join('|'));
+  if(m==='order'){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,j)=>j&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
+    wMount({stage:$('dgSt'),lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep})}
+  else if(m==='gap')wMount({stage:$('dgSt'),lang:'no',...gapAns(G),flip:()=>{},...keep});
+  else wMount({stage:$('dgSt'),lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep});
+  $('dgEx').scrollIntoView({block:'nearest'})}
+function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=mine.filter(([,i])=>DGC.r[i]===1).length,n=mine.length;
+  if(!DGC.done){DGC.done=1;const r=DGR[d.id];DGR[d.id]={b:Math.max(ok,r?r.b:0),n,t:Date.now(),last:ok};dgSave()}
+  const miss=mine.filter(([,i])=>DGC.r[i]!==1);
+  $('dgEx').innerHTML=`<div class="face done dgsum" style="position:static"><h2>Ferdig! ${ok} of ${n} right the first time</h2>
+    ${miss.length?`<h3>Lines to look at again</h3><ul>${miss.map(([x])=>`<li><b>${esc(x.nb)}</b><br><small>${esc(x.en)}</small></li>`).join('')}</ul>`:'<p>Every line right. Bra jobba!</p>'}
+    <div class="ans"><button class="yes" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button><button id="dgAll">All dialogues</button></div></div>`;
+  $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};$('dgRd').onclick=()=>dgOpen(d.id,'read');$('dgAll').onclick=dgList}
+function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
+function resetDlg(){DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* ---- settings: reset one page ---- */
 function rsUI(){const v=$('rsVoc').value||'all';$('rsVoc').innerHTML='<option value="all">All themes</option>'+SECTIONS.flatMap(([,ids])=>ids).filter(x=>THEMES[x]).map(x=>`<option value="${x}">${tn(x)}</option>`).join('');$('rsVoc').value=v}
 rsUI();
 document.querySelectorAll('.rsr button').forEach(b=>{let tm;b.onclick=()=>{
   if(!b.classList.contains('cf')){document.querySelectorAll('.rsr button').forEach(x=>{x.classList.remove('cf','dn');x.textContent='Reset'});b.classList.add('cf');b.textContent='Confirm';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('cf');b.textContent='Reset'},5000);return}
   clearTimeout(tm);const r=b.dataset.r;
-  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='c')resetClock();else resetNumbers('both');
+  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='c')resetClock();else if(r==='d')resetDlg();else resetNumbers('both');
   b.classList.remove('cf');b.classList.add('dn');b.textContent='Done ✓';tm=setTimeout(()=>{b.classList.remove('dn');b.textContent='Reset'},3000)}});
 search();
 route();
