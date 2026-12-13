@@ -1333,6 +1333,7 @@ hjem:{name:'Hjem',desc:'home, by room',key:'kjp-hjem',groups:[
 ['en','stol','chair',''],
 ['en','datamaskin','computer','often just: en PC']]],
 ['Laundry & cleaning · vaskerommet',[
+['en','flekk','stain, spot','pl. flekker · fjerne en flekk = remove a stain'],
 ['et','vaskerom','laundry room',''],
 ['en','vaskemaskin','washing machine',''],
 ['en','tøyvask','laundry (washing clothes)','tøy = clothes, fabric + vask'],
@@ -1614,6 +1615,7 @@ folk:{name:'Folk',desc:'people and roles',key:'kjp-folk',groups:[
 ['en','voksen','adult','pl. voksne; also an adjective: grown-up'],
 ['en','alder','age','Hvor gammel er du? · alderdom = old age'],
 ['en','venn','friend','pl. venner'],
+['en','kamerat','mate, buddy','pl. kamerater · klassekamerat = classmate · ≈ venn'],
 ['ei','venninne','(female) friend',''],
 ['en','nabo','neighbour','']]],
 ['Royalty & rulers · kongelige og herskere',[
@@ -2451,6 +2453,7 @@ samfunn:{name:'Samfunn',desc:'society, public services and money',key:'kjp-samfu
 ['et','vedtak','decision, resolution (official)','pl. vedtak · fatte et vedtak = make a decision · et vedtak fra NAV = a decision from NAV · å vedta = to adopt'],
 ['et','unntak','exception','pl. unntak · med unntak av = except for · unntatt = except']]],
 ['Money & bank · penger og bank',[
+['en','kjøpekraft','purchasing power','kjøpe + kraft · no plural · Kjøpekraften har gått ned.'],
 ['en','transaksjon','transaction','pl. transaksjoner'],
 ['en','bankkonto','bank account',''],
 ['et','bankkort','bank card',''],
@@ -3039,6 +3042,8 @@ pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',
 ]},
 natur:{name:'Natur og vær',desc:'nature and weather',key:'kjp-natur',groups:[
 ['Weather · været',[
+['en','kulde','cold (weather)','no plural · ← kald · 10 kuldegrader = minus 10 · ≠ en forkjølelse (a cold)'],
+['en','varme','heat, warmth; heating','no plural · ← varm · i varmen = in the heat · 20 varmegrader = 20 degrees above zero · ≠ varme (plural of varm)'],
 ['et','vær','weather','Hvordan er været? = What is the weather like?'],
 ['ei','sol','sun','Sola skinner = The sun is shining'],
 ['en','sky','cloud','pl. skyer; skyet = cloudy'],
@@ -5371,7 +5376,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['sjakk','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
