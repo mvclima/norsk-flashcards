@@ -793,6 +793,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 const THEMES={
 klaer:{name:'Klær',desc:'clothes and accessories',key:'kjp6',groups:[
 ['Outerwear · yttertøy',[
+['et','regntøy','rain clothes','no plural'],
 ['pl','klær','clothes','always plural · klesbutikk, klesskap'],
 ['ei','jakke','jacket',''],
 ['en','frakk','overcoat',''],
@@ -875,6 +876,10 @@ klaer:{name:'Klær',desc:'clothes and accessories',key:'kjp6',groups:[
 ['en','koffert','suitcase',''],
 ['en','stokk','walking stick, cane','']]],
 ['Shopping · handle klær',[
+['adj','utsolgt','sold out','utsolgt · utsolgt · utsolgte'],
+['x','på lager','in stock','Har dere den på lager?'],
+['en','modell','model','pl. modeller'],
+['en','reklamasjon','complaint (faulty product)','reklamasjonsrett = right to complain (2–5 years)'],
 ['et','prøverom','fitting room',''],
 ['en','størrelse','size','Hvilken størrelse bruker du?'],
 ['en','kasse','till, checkout','betale i kassa'],
@@ -1208,6 +1213,7 @@ hjem:{name:'Hjem',desc:'home, by room',key:'kjp-hjem',groups:[
 ['en','aluminiumsfolie','aluminium foil, tin foil','usually without article · also just: folie'],
 ['en','plastfolie','cling film, plastic wrap','usually without article']]],
 ['Living room · stua',[
+['en','vedovn','wood stove','ved + ovn'],
 ['ei','stue','living room',''],
 ['en','sofa','sofa',''],
 ['et','bord','table','pl. bord (unchanged)'],
@@ -1312,6 +1318,7 @@ hjem:{name:'Hjem',desc:'home, by room',key:'kjp-hjem',groups:[
 ['en','port','gate','pl. porter'],
 ['en','mur','(stone/brick) wall','pl. murer · vegg = inner wall']]],
 ['Housing & renting · bolig og leie',[
+['et','fellesområde','shared area','felles + område'],
 ['en','bolig','dwelling, home, housing','pl. boliger · boligmarkedet = housing market ← å bo'],
 ['ei','husleie','rent',''],
 ['et','depositum','deposit','usually three months’ rent'],
@@ -1803,6 +1810,7 @@ uttrykk:{name:'Uttrykk',desc:'everyday phrases and expressions',key:'kjp-uttrykk
 ['x','å herregud!','oh my God!','one of the most common reactions · softer: å nei! / jøss!'],
 ['x','æsj!','yuck!','Æsj, så ekkelt! = Yuck, how disgusting!']]],
 ['Useful phrases · nyttige uttrykk',[
+['x','hva gjelder det?','what is it about?','asked on the phone and at counters'],
 ['x','en gang til','once more','Kan du si det en gang til? = Can you say it once more?'],
 ['x','jeg trenger en til','I need one more','en til = one more · et til for et-words'],
 ['x','kunne vi få regningen?','Could we have the bill?','polite; also: Kan jeg få regningen?'],
@@ -1882,6 +1890,8 @@ hverdag:{name:'Hverdag',desc:'everyday nouns',key:'kjp-hverdag',groups:[
 ['en','papp','cardboard','pappeske = cardboard box'],
 ['en','kartong','carton; cardboard','melkekartong = milk carton; juskartong = juice carton']]],
 ['Communication · kommunikasjon',[
+['en','påminnelse','reminder','pl. påminnelser · ← å minne om'],
+['en','SMS','text message','pl. SMS-er · = tekstmelding'],
 ['et','innhold','content, contents','pl. innhold · en innholdsfortegnelse = table of contents'],
 ['et','navn','name','Hva heter du?'],
 ['et','fornavn','first name','etternavn = surname'],
@@ -1920,6 +1930,7 @@ hverdag:{name:'Hverdag',desc:'everyday nouns',key:'kjp-hverdag',groups:[
 ['en','retning','direction',''],
 ['et','uhell','accident, mishap','']]],
 ['Measures & moments · mål og øyeblikk',[
+['en','kvadratmeter','square metre','pl. kvadratmeter · m²'],
 ['en','meter','metre','pl. meter · to meter'],
 ['en','kilometer','kilometre','pl. kilometer'],
 ['en','liter','litre','pl. liter · to liter melk'],
@@ -2122,6 +2133,7 @@ fritid:{name:'Fritid og sport',desc:'free time and outdoor life',key:'kjp-fritid
 ['et','skihopp','ski jump',''],
 ['en','snøscooter','snowmobile','pl. snøscootere']]],
 ['Outdoors · friluftsliv',[
+['ei','hodelykt','head torch','also en · pl. hodelykter'],
 ['et','friluftsliv','outdoor life','a core Norwegian value'],
 ['x','allemannsretten','the right to roam','you may walk and camp almost anywhere'],
 ['en','fjelltur','mountain hike',''],
@@ -2235,6 +2247,10 @@ teknologi:{name:'Teknologi',desc:'technology',key:'kjp-teknologi',groups:[
 ]},
 arbeid:{name:'Arbeid',desc:'work and job hunting',key:'kjp-arbeid',groups:[
 ['Workplace · på jobben',[
+['en','fadder','buddy, mentor; godparent','a colleague who helps you at the start'],
+['ei','kantine','canteen','also en'],
+['et','adgangskort','access card',''],
+['et','hjemmekontor','home office','ha hjemmekontor = work from home'],
 ['et','yrke','profession, occupation','pl. yrker'],
 ['en','jobb','job',''],
 ['en','arbeidsplass','workplace','arbeid = work + plass = place'],
@@ -2262,6 +2278,8 @@ arbeid:{name:'Arbeid',desc:'work and job hunting',key:'kjp-arbeid',groups:[
 ['ei','opplæring','training, instruction','← å lære · få opplæring = get training · norskopplæring'],
 ['en','instruksjon','instruction','pl. instruksjoner · følge instruksjonene = follow the instructions']]],
 ['Work & job hunting · arbeidsliv',[
+['et','regnskap','accounts, accounting','pl. regnskap · en regnskapsfører = accountant'],
+['en','fleksitid','flexitime',''],
 ['en','søknad','application','søke på en jobb = apply for a job'],
 ['et','avslag','rejection, refusal; (price) reduction','pl. avslag · få avslag på søknaden = have one’s application rejected · avslag i prisen = a price reduction · å avslå = to reject'],
 ['en','rekruttering','recruitment','← å rekruttere · rekrutteringsbyrå = recruitment agency'],
@@ -2307,6 +2325,8 @@ arbeid:{name:'Arbeid',desc:'work and job hunting',key:'kjp-arbeid',groups:[
 ]},
 samfunn:{name:'Samfunn',desc:'society, public services and money',key:'kjp-samfunn',groups:[
 ['Public services · offentlige tjenester',[
+['en','aktivitetsplan','activity plan (Nav)','the plan you make with Nav to get into work'],
+['en','saksbehandlingstid','processing time','sak + behandling + tid'],
 ['en','tjeneste','service; favour','pl. tjenester · offentlige tjenester = public services · gjøre noen en tjeneste = do someone a favour'],
 ['x','NAV','NAV (labour and welfare office)',''],
 ['en','kommune','municipality',''],
@@ -2382,6 +2402,7 @@ samfunn:{name:'Samfunn',desc:'society, public services and money',key:'kjp-samfu
 ['et','vedtak','decision, resolution (official)','pl. vedtak · fatte et vedtak = make a decision · et vedtak fra NAV = a decision from NAV · å vedta = to adopt'],
 ['et','unntak','exception','pl. unntak · med unntak av = except for · unntatt = except']]],
 ['Money & bank · penger og bank',[
+['en','transaksjon','transaction','pl. transaksjoner'],
 ['en','bankkonto','bank account',''],
 ['et','bankkort','bank card',''],
 ['en','nettbank','online banking',''],
@@ -2449,6 +2470,9 @@ tanker:{name:'Tanker og følelser',desc:'ideas and feelings',key:'kjp-tanker',gr
 ['en','forventning','expectation',''],
 ['en','fristelse','temptation','pl. fristelser ← å friste']]],
 ['Ideas & concepts · begreper',[
+['et','bry','trouble, bother','Beklager bryet! = Sorry for the trouble · ≠ å bry seg'],
+['et','initiativ','initiative','ta initiativ = take the initiative'],
+['et','rykte','reputation; rumour','pl. rykter · ha et godt rykte'],
 ['en','sjanse','chance','pl. sjanser · Det er stor sjanse for regn. = There is a good chance of rain.'],
 ['en','mulighet','possibility, opportunity',''],
 ['ei','erfaring','experience',''],
@@ -2624,6 +2648,7 @@ kroppen:{name:'Kroppen',desc:'the body',key:'kjp-kroppen',groups:[
 ['et','blod','blood',''],
 ['en','hud','skin','']]],
 ['Symptoms & illness · symptomer og sykdom',[
+['et','symptom','symptom','pl. symptomer'],
 ['x','hva feiler det deg?','What is wrong with you?',''],
 ['x','jeg har vondt i …','My … hurts','vondt i hodet, vondt i magen'],
 ['en','sykdom','illness, disease',''],
@@ -2996,6 +3021,7 @@ natur:{name:'Natur og vær',desc:'nature and weather',key:'kjp-natur',groups:[
 ['et','fyr','lighthouse','pl. fyr · = et fyrtårn · en fyr = guy'],
 ['ei','bukt','bay','pl. bukter · bukta = the bay']]],
 ['Landscape · landskap',[
+['en','bekk','stream, brook','pl. bekker'],
 ['et','fjell','mountain','på fjellet = in the mountains'],
 ['en','dal','valley',''],
 ['en','skog','forest','i skogen'],
@@ -3034,6 +3060,7 @@ natur:{name:'Natur og vær',desc:'nature and weather',key:'kjp-natur',groups:[
 ['en','solnedgang','sunset','sol + nedgang'],
 ['en','soloppgang','sunrise','']]],
 ['Trees & plants · trær og planter',[
+['et','løv','leaves, foliage','collective, no plural · one leaf = et blad'],
 ['et','tre','tree','also the number 3!'],
 ['ei','gran','spruce','the typical Christmas tree'],
 ['ei','furu','pine',''],
@@ -3105,6 +3132,7 @@ byen:{name:'Byen',desc:'the city',key:'kjp-byen',groups:[
 ['et','skilt','sign (any sign, shop sign)','pl. skilt · veiskilt = road sign · å skilte = put up signs'],
 ['et','veiskilt','road sign','pl. veiskilt · skilt = sign']]],
 ['Shops & services · butikker og tjenester',[
+['en','reparasjon','repair','pl. reparasjoner · ← å reparere'],
 ['en','butikk','shop, store',''],
 ['en','matbutikk','grocery store','mat = food + butikk'],
 ['en','klesbutikk','clothes shop','klær + butikk'],
@@ -3140,6 +3168,7 @@ byen:{name:'Byen',desc:'the city',key:'kjp-byen',groups:[
 ['en','brannstasjon','fire station','brann = fire'],
 ['en','kirkegård','cemetery, churchyard','pl. kirkegårder · kirke + gård']]],
 ['Leisure · fritid',[
+['ei','sandkasse','sandpit','also en'],
 ['en','kino','cinema',''],
 ['et','museum','museum','pl. museer'],
 ['et','teater','theatre','pl. teatre'],
@@ -3440,6 +3469,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å kalle','to call (name)','kaller · kalte · har kalt'],
 ['verb','å hete','to be called','heter · het · har hett · Hva heter du?']]],
 ['Language & information · språk og informasjon',[
+['verb','å anmelde','to report (to police); to review','anmelder · anmeldte · har anmeldt · en anmeldelse'],
 ['verb','å høre','to hear, listen','hører · hørte · har hørt'],
 ['verb','å lytte','to listen','lytter · lyttet · har lyttet'],
 ['verb','å lese','to read','leser · leste · har lest'],
@@ -3493,6 +3523,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å spå','to predict','spår · spådde · har spådd · en spådom'],
 ['verb','å telle','to count','teller · talte · har talt']]],
 ['Deciding & choosing · bestemme og velge',[
+['verb','å avvise','to reject, decline','avviser · avviste · har avvist · Kortet ble avvist.'],
 ['verb','å trenge','to need','trenger · trengte · har trengt'],
 ['verb','å prøve','to try','prøver · prøvde · har prøvd'],
 ['verb','å la','to let, allow','lar · lot · har latt'],
@@ -3520,6 +3551,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å unngå','to avoid','unngår · unngikk · har unngått'],
 ['verb','å vurdere','to consider','vurderer · vurderte · har vurdert']]],
 ['Feelings · følelser',[
+['verb','å bli lei seg','to get upset, sad','blir lei seg · ble lei seg · har blitt lei seg'],
 ['verb','å like','to like','liker · likte · har likt'],
 ['verb','å elske','to love','elsker · elsket · har elsket'],
 ['verb','å føle','to feel','føler · følte · har følt'],
@@ -3591,6 +3623,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å stryke','to fail (an exam); iron','stryker · strøk · har strøket · stryke klær = iron clothes'],
 ['verb','å forske','to research','forsker · forsket · har forsket · en forsker = researcher']]],
 ['Work & organising · jobb og organisering',[
+['verb','å registrere','to register','registrerer · registrerte · har registrert · registrere seg som arbeidssøker'],
 ['verb','å opprette','to create, set up, establish','oppretter · opprettet · har opprettet · opprette en konto / bruker = create an account · opprette kontakt med = establish contact with · ≠ lage, skape'],
 ['verb','å sørge for','to make sure, see to','sørger for · sørget for · har sørget for · Sørg for at døra er låst. = Make sure the door is locked. · ≠ sørge = mourn'],
 ['verb','å sikre','to secure, ensure','sikrer · sikret · har sikret · ← sikker (safe, sure)'],
@@ -3624,6 +3657,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å fremstille','to present, depict; produce','fremstiller · fremstilte · har fremstilt · en fremstilling'],
 ['verb','å oppsummere','to summarise','oppsummerer · oppsummerte · har oppsummert · et sammendrag = a summary']]],
 ['Shopping & money · handel og penger',[
+['verb','å sperre','to block','sperrer · sperret · har sperret · sperre kortet'],
 ['verb','å kjøpe','to buy','kjøper · kjøpte · har kjøpt'],
 ['verb','å selge','to sell','selger · solgte · har solgt'],
 ['verb','å handle','to shop; to act; (handle om) to be about','handler · handlet · har handlet · handle mat = buy groceries · Vi må handle nå. = We must act now. · Boka handler om krigen. = The book is about the war. · en handel = trade'],
@@ -3690,6 +3724,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å strikke','to knit','strikker · strikket · har strikket'],
 ['verb','å samle','to collect','samler · samlet · har samlet']]],
 ['Nature & weather · natur og vær',[
+['verb','å rake','to rake','raker · raket · har raket · rake løv'],
 ['verb','å regne','to rain; calculate','regner · regnet · har regnet · Det regner'],
 ['verb','å skinne','to shine','skinner · skinte · har skint'],
 ['verb','å snø','to snow','snør · snødde · har snødd'],
@@ -3773,6 +3808,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å oppholde seg','to stay, to be (somewhere)','oppholder seg · oppholdt seg · har oppholdt seg · Han oppholder seg i Norge. = He is staying in Norway. · et opphold = a stay'],
 ['verb','å klare seg','to manage, to get by','klarer seg · klarte seg · har klart seg · Jeg klarer meg fint. = I’m doing fine. · klare seg uten bil = get by without a car']]],
 ['Particle verbs · partikkelverb',[
+['verb','å banke på','to knock','banker på · banket på · har banket på · Det er bare å banke på.'],
 ['verb','å be om','to ask for, request','ber om · ba om · har bedt om · be om hjelp = ask for help'],
 ['verb','å bli med','to come along, join','blir med · ble med · har blitt med · Blir du med på kino? = Are you coming to the cinema? · bli med i et kor = join a choir · Jeg blir med på det. = Count me in. · bli med = decide to join; være med = take part, be there'],
 ['verb','å være med','to take part, be there, be in on','er med · var med · har vært med · Var du med på festen? = Were you at the party? · Jeg er med i et kor. = I’m in a choir. · Er du med? = Are you with me? / Are you in? · være med = take part; bli med = decide to join'],
@@ -4260,6 +4296,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','tidligere','former, previous; earlier','tidligere · never changes · min tidligere jobb'],
 ['adj','fremtidig','future','fremtidig · fremtidig · fremtidige']]],
 ['Society & law · samfunn og lov',[
+['adj','mistenkelig','suspicious','mistenkelig · mistenkelig · mistenkelige · ← å mistenke'],
 ['adj','fattig','poor','fattig · fattig · fattige'],
 ['adj','rik','rich','rik · rikt · rike'],
 ['adj','blakk','broke','blakk · blakt · blakke · informal'],
@@ -4586,6 +4623,8 @@ abstrakt:{name:'Abstrakte ord',desc:'abstract nouns by ending',key:'kjp-abstrakt
 ['en','mentalitet','mentality',''],
 ['en','prioritet','priority','← å prioritere']]],
 ['-ing · ord på -ing',[
+['en','anledning','occasion, chance','also ei · pl. anledninger · i anledning = on the occasion of'],
+['en','ordning','arrangement, scheme','also ei · pl. ordninger · ← å ordne'],
 ['en','bekymring','worry, concern','also ei · pl. bekymringer · ← å bekymre seg'],
 ['en','utfordring','challenge','also ei · pl. utfordringer · ← å utfordre'],
 ['en','sammenligning','comparison','also ei · pl. sammenligninger · ← å sammenligne'],
@@ -5283,7 +5322,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['sjakk','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['sjakk','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
