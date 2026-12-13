@@ -227,6 +227,15 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .side a.today.on .dp,.side a.today.on b{color:#fff}
 .side a.today.on .dp i{background:#fff;color:var(--red)}
 .side a.today.on .track{background:rgba(255,255,255,.35)}.side a.today.on .track i{background:#fff}
+.ocal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.ocal h2{font:600 18px Rubik,sans-serif;margin:0 0 4px}.ocsum{margin:0 0 12px;color:var(--mut);font-size:14px}.ocsum b{color:var(--ink)}
+.ocwrap{display:flex;gap:6px;max-width:560px}.ocwrap>div:last-child{flex:1;min-width:0}
+.ocdays{display:grid;grid-template-rows:14px repeat(7,1fr);gap:2px;font-size:10px;color:var(--mut);padding-top:0}.ocdays span{line-height:1;display:flex;align-items:center}.ocdays span:first-child{margin-top:16px}
+.ocmon{display:grid;gap:2px;height:14px;font-size:10px;color:var(--mut);margin-bottom:2px}.ocmon span{white-space:nowrap;overflow:visible}
+.ocgrid{display:grid;grid-template-rows:14px repeat(7,auto);gap:2px;max-width:560px}.ocm{font-size:10px;color:var(--mut);white-space:nowrap;align-self:end}.ocd{font-size:10px;line-height:12px;color:var(--mut);padding-right:4px;height:0;align-self:center;overflow:visible;transform:translateY(-6px)}
+.ocgrid i,.ocleg i{display:block;aspect-ratio:1;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
+.ocgrid i.c1,.ocleg i.c1{background:#9fd8b5;border-color:#9fd8b5}.ocgrid i.c2,.ocleg i.c2{background:#2e9e5b;border-color:#2e9e5b}.ocgrid i.cf{visibility:hidden}
+.ocleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--mut)}.ocleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}.ocleg i{width:12px}
 .dglist{display:grid;gap:10px}
 .dgcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
 .dgcard:hover{border-color:var(--red)}
@@ -479,6 +488,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </div></header>
 <main class="band">
 <div class="tiles" id="oTiles"></div>
+<section class="ocal" id="oCal" aria-label="Streak calendar"></section>
 <h2 class="sec">By theme</h2>
 <p style="color:var(--mut);font-size:14px;margin:-4px 0 12px">A word counts as known when you marked it “Knew it!” in Vocabulary. Tap a theme to open it.</p>
 <table class="ov"><tbody id="oList"></tbody></table>
@@ -717,6 +727,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-progress">Progress</h2>
 <ul>
 <li><b>Cards today</b>: answers today, your daily goal and your streak.</li>
+<li><b>Streak calendar</b>: the last 26 weeks, one square per day: light green when you answered some cards, dark green when you reached the daily goal. Above it: your streak now, your best streak, and on how many of the last 30 days you reached the goal. Hold the mouse over a square (or tap it) to see the date and the number of cards.</li>
 <li><b>Words known</b>: words you marked <b>Knew it!</b> in Vocabulary.</li>
 <li><b>Due for review today</b>, with a <b>Review now</b> button. When nothing is due, it shows when the next review is and how many words it has.</li>
 <li><b>Learning / mastered</b>: see <a href="#h-review">Review</a> above.</li>
@@ -6281,6 +6292,7 @@ function oRender(){
       const p=ws.length?n/ws.length*100:0;
       rows.push(`<tr class="row" data-k="${k}" tabindex="0"><td class="nb">${esc(tn(k))}</td><td class="pc"><div class="track"><i style="width:${p}%"></i></div></td><td class="num2">${n} / ${ws.length}</td></tr>`)})});
   $('oList').innerHTML=rows.join('');
+  calRender();
   const pct=ALL.length?tot/ALL.length*100:0;
   $('oTiles').innerHTML=`<div class="tile" id="oDaily"></div><div class="tile" id="oSkills"></div><div class="tile"><div class="big">${tot.toLocaleString('en')}</div><div class="lab">words known of ${ALL.length.toLocaleString('en')} (${Math.round(pct)}%)</div><div class="track"><i style="width:${pct}%"></i></div></div>
   <div class="tile"><div class="big">${due.toLocaleString('en')}</div><div class="lab">due for review today</div>${due?'<button id="oRev" class="yes" style="margin-top:10px;width:100%">Review now</button>':nextRev()}</div>
@@ -6970,6 +6982,24 @@ function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=m
   $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};$('dgRd').onclick=()=>dgOpen(d.id,'read');$('dgAll').onclick=dgList}
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
 function resetDlg(){DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
+/* streak calendar (Progress): the last 26 weeks, one square per day */
+function calRender(){const el=$('oCal');if(!el)return;const W=26,g=DAILY.goal,D=DAILY.days;
+  const now=new Date();now.setHours(12,0,0,0);const dow=(now.getDay()+6)%7;const start=new Date(now);start.setDate(now.getDate()-dow-(W-1)*7);
+  const key=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  let cells='',months='',lastM=-1,hit30=0;
+  for(let w=0;w<W;w++){const wd=new Date(start);wd.setDate(start.getDate()+w*7);
+    const m=wd.getMonth();if(m!==lastM&&wd.getDate()<=7){months+=`<span class="ocm" style="grid-column:${w+2};grid-row:1">${wd.toLocaleString('en',{month:'short'})}</span>`;lastM=m}
+    for(let d=0;d<7;d++){const x=new Date(start);x.setDate(start.getDate()+w*7+d);const k=key(x),n=D[k]||0,fut=x>now;
+      const lv=fut?'f':n>=g?'2':n>0?'1':'0';
+      cells+=`<i class="c${lv}" style="grid-column:${w+2};grid-row:${d+2}" title="${fut?'':`${x.toLocaleDateString('en',{day:'numeric',month:'short'})}: ${n} card${n===1?'':'s'}`}"></i>`}}
+  for(let o=0;o<30;o++)if((D[dayKey(o)]||0)>=g)hit30++;
+  /* best streak over all saved days */
+  const ks=Object.keys(D).filter(k=>D[k]>=g).sort();let best=0,run=0,prev=null;
+  ks.forEach(k=>{const t=Date.parse(k+'T12:00:00Z');run=prev!==null&&Math.round((t-prev)/864e5)===1?run+1:1;prev=t;if(run>best)best=run});
+  const s=streak();
+  el.innerHTML=`<h2>Streak calendar</h2><p class="ocsum"><b>${s}</b> day${s===1?'':'s'} in a row now · best <b>${Math.max(best,s)}</b> · goal reached on <b>${hit30}</b> of the last 30 days</p>
+  <div class="ocgrid" style="grid-template-columns:auto repeat(${W},1fr)">${['Mon','','Wed','','Fri','','Sun'].map((l,d)=>`<span class="ocd" style="grid-column:1;grid-row:${d+2}">${l}</span>`).join('')}${months}${cells}</div>
+  <div class="ocleg"><span><i class="c0"></i> no cards</span><span><i class="c1"></i> some cards</span><span><i class="c2"></i> goal reached (${g})</span></div>`}
 /* ---- settings: reset one page ---- */
 function rsUI(){const v=$('rsVoc').value||'all';$('rsVoc').innerHTML='<option value="all">All themes</option>'+SECTIONS.flatMap(([,ids])=>ids).filter(x=>THEMES[x]).map(x=>`<option value="${x}">${tn(x)}</option>`).join('');$('rsVoc').value=v}
 rsUI();
