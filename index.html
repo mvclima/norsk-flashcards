@@ -7128,8 +7128,8 @@ function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=m
   const miss=mine.filter(([,i])=>DGC.r[i]!==1);
   $('dgEx').innerHTML=`<div class="face done dgsum" style="position:static"><h2>Ferdig! ${ok} of ${n} right the first time</h2>
     ${miss.length?`<h3>Lines to look at again</h3><ul>${miss.map(([x])=>`<li><b>${esc(x.nb)}</b><br><small>${esc(x.en)}</small></li>`).join('')}</ul>`:'<p>Every line right. Bra jobba!</p>'}
-    <div class="ans">${daily?'<button class="yes" id="dgDly">Back to Daily practice</button>':''}<button class="${daily?'':'yes'}" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button><button id="dgAll">All dialogues</button></div></div>`;
-  $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};if(daily)$('dgDly').onclick=()=>{location.hash='#daily'};$('dgRd').onclick=()=>dgOpen(d.id,'read');$('dgAll').onclick=dgList}
+    <div class="ans">${daily?'<button class="yes" id="dgDly">Back to Daily practice</button>':''}<button class="${daily?'':'yes'}" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button>${daily?'':'<button id="dgAll">All dialogues</button>'}</div></div>`;
+  $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};if(daily)$('dgDly').onclick=()=>{location.hash='#daily'};$('dgRd').onclick=()=>dgOpen(d.id,'read');if($('dgAll'))$('dgAll').onclick=dgList}
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
 function resetDlg(){DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* streak calendar (Progress): the last 26 weeks, one square per day */
