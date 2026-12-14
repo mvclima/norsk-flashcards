@@ -2127,15 +2127,15 @@ land:{name:'Land og språk',desc:'countries and languages',key:'kjp-land',groups
 ['en','hovedstad','capital (city)','Oslo er hovedstaden i Norge']]],
 ['Languages · språk',[
 ['x','norsk','Norwegian','bokmål and nynorsk'],
-['x','svensk','Swedish',''],
-['x','dansk','Danish',''],
-['x','engelsk','English',''],
-['x','tysk','German',''],
-['x','fransk','French',''],
-['x','spansk','Spanish',''],
-['x','portugisisk','Portuguese',''],
-['x','arabisk','Arabic',''],
-['x','kinesisk','Chinese',''],
+['x','svensk','Swedish','Sverige · en svenske = a Swede · languages are lowercase'],
+['x','dansk','Danish','Danmark · en danske = a Dane · languages are lowercase'],
+['x','engelsk','English','England · en engelskmann = an Englishman · Storbritannia = Britain'],
+['x','tysk','German','Tyskland · en tysker = a German · languages are lowercase'],
+['x','fransk','French','Frankrike · en franskmann = a Frenchman · languages are lowercase'],
+['x','spansk','Spanish','Spania · en spanjol = a Spaniard · languages are lowercase'],
+['x','portugisisk','Portuguese','Portugal · en portugiser = a Portuguese · languages are lowercase'],
+['x','arabisk','Arabic','en araber = an Arab · arabisktalende = Arabic-speaking'],
+['x','kinesisk','Chinese','Kina · en kineser = a Chinese person · languages are lowercase'],
 ['x','bokmål','Bokmål (written standard)',''],
 ['x','nynorsk','Nynorsk (written standard)','']]],
 ['Where are you from? · hvor kommer du fra?',[
@@ -2775,17 +2775,17 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['ei','helg','weekend','i helga = at the weekend']]],
 ['Months · måneder',[
 ['x','januar','January','months are lowercase; i januar = in January'],
-['x','februar','February',''],
-['x','mars','March',''],
-['x','april','April',''],
+['x','februar','February','months are lowercase; i februar = in February'],
+['x','mars','March','months are lowercase; i mars = in March'],
+['x','april','April','months are lowercase; i april = in April'],
 ['x','mai','May','17. mai = National Day'],
-['x','juni','June',''],
+['x','juni','June','months are lowercase; i juni = in June'],
 ['x','juli','July','fellesferie: much of Norway is on holiday'],
-['x','august','August',''],
-['x','september','September',''],
-['x','oktober','October',''],
-['x','november','November',''],
-['x','desember','December','']]],
+['x','august','August','months are lowercase; i august = in August'],
+['x','september','September','months are lowercase; i september = in September'],
+['x','oktober','October','months are lowercase; i oktober = in October'],
+['x','november','November','months are lowercase; i november = in November'],
+['x','desember','December','months are lowercase; i desember = in December']]],
 ['Seasons · årstider',[
 ['en','sesong','season','høysesong = high season'],
 ['ei','årstid','season','år = year + tid = time'],
@@ -2876,18 +2876,18 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','i morgen tidlig','tomorrow morning',''],
 ['x','i år','this year',''],
 ['x','i fjor','last year',''],
-['x','i helgen','this weekend; at the weekend',''],
+['x','i helgen','this weekend; at the weekend','the coming or the past weekend: the verb tells (i helgen skal jeg… / i helgen var jeg…)'],
 ['x','hele tiden','all the time',''],
 ['x','hele dagen','all day',''],
 ['x','i mellomtiden','in the meantime',''],
 ['x','for øyeblikket','at the moment',''],
 ['x','i tide','in time',''],
-['x','i sted','a moment ago',''],
+['x','i sted','a moment ago','= nettopp · ≠ i stedet (instead)'],
 ['x','i årevis','for years',''],
 ['x','annenhver dag','every other day',''],
 ['x','på morgenen','in the morning',''],
 ['x','om vinteren','in winter (every year)','i vinter = this winter'],
-['x','i vinter','this winter',''],
+['x','i vinter','this winter','this winter, coming or just past: the verb tells (i vinter skal vi… / i vinter var det kaldt)'],
 ['x','i uken','per week','to ganger i uken'],
 ['x','i måneden','per month',''],
 ['x','i året','per year',''],
@@ -2952,7 +2952,7 @@ tall:{name:'Tall',desc:'numbers',key:'kjp-tall',groups:[
 ['x','attende','18th · eighteenth',''],
 ['x','nittende','19th · nineteenth',''],
 ['x','tjuende','20th · twentieth',''],
-['x','siste','last','']]],
+['x','siste','last','den siste uka = the final week · forrige uke = last week (the one before this)']]],
 ['Maths & more · regning og mer',[
 ['et','tall','number','also the name of this theme'],
 ['et','nummer','number (phone, house, ID)','telefonnummer, husnummer'],
@@ -2991,13 +2991,13 @@ tall:{name:'Tall',desc:'numbers',key:'kjp-tall',groups:[
 pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',groups:[
 ['Subject · subjektsform',[
 ['x','jeg','I','sounds like: yai'],
-['x','du','you (one person)',''],
-['x','han','he',''],
-['x','hun','she',''],
+['x','du','you (one person)','object: deg · possessive: din / di / ditt / dine'],
+['x','han','he','object: ham (also han) · possessive: hans'],
+['x','hun','she','object: henne · possessive: hennes'],
 ['x','den','it (en/ei words)','Hvor er boka? Den er her.'],
 ['x','det','it (et words); there','Det regner = It’s raining'],
-['x','vi','we',''],
-['x','dere','you (more than one)',''],
+['x','vi','we','object: oss · possessive: vår / vårt / våre'],
+['x','dere','you (more than one)','object: dere · possessive: deres'],
 ['x','de','they','pronounced: di'],
 ['x','De','you (very formal)','rare today; du is normal']]],
 ['Object & reflexive · objektsform og refleksiv',[
@@ -3028,16 +3028,16 @@ pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',
 ['Indefinite · ubestemte',[
 ['x','noen','someone, anyone; some, any (plural)','people: Er det noen her? = Is anyone here? · + plural: noen epler = some apples · + en/ei word in questions and negatives: Har du noen bil? · ≠ noe'],
 ['x','noe','something, anything; some (uncountable)','things: Vil du ha noe? = Do you want anything? · + uncountable: noe vann = some water · + et word in questions and negatives: Har du noe kart? · ≠ noen'],
-['x','ingen','nobody; no',''],
+['x','ingen','nobody; no','ingen bøker (countable) · ikke noe vann (uncountable) · ingenting = nothing'],
 ['x','ingenting','nothing','also: ikke noe'],
 ['x','alle','everyone, all',''],
-['x','alt','everything',''],
+['x','alt','everything','everything, as one whole ≠ alle (everyone, all of them) · alt er bra'],
 ['x','man','one, you (in general)','Man tar av seg skoene = You take off your shoes'],
 ['x','hver','each, every','hver dag = every day'],
-['x','begge','both',''],
+['x','begge','both','begge to = both of them · begge deler = both things'],
 ['x','annen','other','annen (en) · annet (et) · andre (pl)'],
 ['x','alle sammen','everybody','Hei, alle sammen!'],
-['x','hverandre','each other',''],
+['x','hverandre','each other','each other ≠ seg (oneself): de hjelper hverandre'],
 ['x','samme','same','']]],
 ['Question words · spørreord',[
 ['x','hvem','who','the h is silent in all of these'],
@@ -3047,7 +3047,7 @@ pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',
 ['x','hva med','what about …?','Hva med deg? = And you?'],
 ['x','hvilken','which','hvilken (en) · hvilket (et) · hvilke (pl)'],
 ['x','hvor','where',''],
-['x','når','when',''],
+['x','når','when','når = when (now, the future, every time) · da = when (one time in the past): da jeg var liten'],
 ['x','hva er klokka?','What time is it?','Klokka er tre. = It is three o’clock.'],
 ['x','hvorfor','why',''],
 ['x','hvordan','how','Hvordan går det? = How are you?'],
@@ -5489,10 +5489,11 @@ function vkOpts(){const n=k=>W.filter(w=>vbKind(w)===k).length;if(W.filter(w=>w.
   return [['strong','Only strong verbs (vowel change)'],['weak','Only weak verbs (-et, -te, -de, -dde)'],['modal','Only modal verbs']].map(([k,l])=>n(k)?`<option value="vk:${k}">${l} (${n(k)})</option>`:'').join('')}
 function vForms(w){const n=String(w.note||'');if(w.g!=='verb')return null;const p=n.split(' · ');if(p.length<3||!/^har /.test(p[2]))return null;return{f:[...p.slice(0,3),vbImp(w.nb)||'—'],rest:p.slice(3).join(' · ')}}
 /* ---- noun forms: generated from rules, plural from the note when given ---- */
-const N_IRR={mann:['mannen','menn','mennene'],nordmann:['nordmannen','nordmenn','nordmennene'],sjømann:['sjømannen','sjømenn','sjømennene'],forretningsmann:['forretningsmannen','forretningsmenn','forretningsmennene'],
+const N_IRR={metall:['metallet','metaller','metallene'],uhell:['uhellet','uhell','uhellene'],fortau:['fortauet','fortau','fortauene'],kilo:['kiloet','kilo','kiloene'],forlovede:['den forlovede','forlovede','de forlovede'],
+mann:['mannen','menn','mennene'],nordmann:['nordmannen','nordmenn','nordmennene'],sjømann:['sjømannen','sjømenn','sjømennene'],forretningsmann:['forretningsmannen','forretningsmenn','forretningsmennene'],
 mus:['musa','mus','musene'],natt:['natta','netter','nettene'],tre:['treet','trær','trærne'],juletre:['juletreet','juletrær','juletrærne'],kne:['kneet','knær','knærne'],
 håndkle:['håndkleet','håndklær','håndklærne'],tørkle:['tørkleet','tørkler','tørklene'],program:['programmet','programmer','programmene'],depositum:['depositumet','depositumer','depositumene'],
-sentrum:['sentrumet','sentrum','sentrumene'],kilo:['kiloen','kilo','kiloene'],øl:['ølen','øl','ølene'],voksen:['den voksne','voksne','de voksne'],
+sentrum:['sentrumet','sentrum','sentrumene'],øl:['ølen','øl','ølene'],voksen:['den voksne','voksne','de voksne'],
 jordmor:['jordmora','jordmødre','jordmødrene'],bestemor:['bestemora','bestemødre','bestemødrene'],mormor:['mormora','mormødre','mormødrene'],farmor:['farmora','farmødre','farmødrene'],
 svigermor:['svigermora','svigermødre','svigermødrene'],stemor:['stemora','stemødre','stemødrene'],bestefar:['bestefaren','bestefedre','bestefedrene'],morfar:['morfaren','morfedre','morfedrene'],
 farfar:['farfaren','farfedre','farfedrene'],svigerfar:['svigerfaren','svigerfedre','svigerfedrene'],stefar:['stefaren','stefedre','stefedrene'],halvbror:['halvbroren','halvbrødre','halvbrødrene'],
@@ -5500,7 +5501,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
@@ -5509,10 +5510,13 @@ const N_MONO_EXTRA=['kar','svin','bud','bryn','ledd','skjell','renn','hopp','sø
 const N_VW=/[aeiouyæøå]+/g;
 const nSyl=x=>(x.match(N_VW)||[]).length;
 const N_V='aeiouyæøå';
-const N_SUF={kapittel:['kapitlet','kapitler','kapitlene'],barn:['barnet','barn','barna'],bok:['boka','bøker','bøkene'],rot:['rota','røtter','røttene'],mann:['mannen','menn','mennene'],natt:['natta','netter','nettene'],hånd:['hånda','hender','hendene'],tann:['tannen','tenner','tennene'],fot:['foten','føtter','føttene'],strand:['stranda','strender','strendene']};
+const N_SUF={minister:['ministeren','ministrer','ministrene'],kapittel:['kapitlet','kapitler','kapitlene'],barn:['barnet','barn','barna'],bok:['boka','bøker','bøkene'],rot:['rota','røtter','røttene'],mann:['mannen','menn','mennene'],natt:['natta','netter','nettene'],hånd:['hånda','hender','hendene'],tann:['tannen','tenner','tennene'],fot:['foten','føtter','føttene'],strand:['stranda','strender','strendene']};
 function nounForms(g,nb,note,MONO_NT,IRR,MASS){
   if(/ /.test(nb))return null;
   if(IRR[nb])return IRR[nb];
+  /* abbreviations take a hyphen (en PC → PC-en, PC-er); a final é loses its accent (en idé → ideen, ideer) */
+  if(/^[A-ZÆØÅ]{2,}$/.test(nb))return g==='et'?[nb+'-et',nb,nb+'-ene']:[nb+'-en',nb+'-er',nb+'-ene'];
+  if(/é$/.test(nb)&&g!=='et'){const b=nb.slice(0,-1)+'e';return[b+'en',b+'er',b+'ene']}
   for(const k in N_SUF)if(nb.endsWith(k)){const pre=nb.slice(0,-k.length);return N_SUF[k].map(x=>x==='—'?x:pre+x)}
   if(/het$/.test(nb)&&g==='ei')g='en';
   const n=String(note||'');let pl=null;
