@@ -513,7 +513,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </section>
 <section class="setCard">
 <h2>Daily practice</h2>
-<p>How long the session behind <b>Daily practice</b> in the menu is. The change applies to your next session.</p>
+<p>How long the session behind <b>Daily practice</b> in the menu is. If you haven’t answered any card of today’s session yet, it is made again at the new length; otherwise the change applies to your next session.</p>
 <div class="seg" role="group" aria-label="Daily practice length" id="setDLen">
 <button type="button" data-l="short">Short<span class="dlt">~5 min</span></button><button type="button" data-l="normal">Normal<span class="dlt">~20–25 min</span></button><button type="button" data-l="long">Long<span class="dlt">~30 min</span></button>
 </div>
@@ -597,7 +597,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
 <li>When there are few words to review, the session takes more sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
-<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~20–25 min: about 50–55 cards and a dialogue) or <b>Long</b> (~30 min, with a dialogue too).</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~5 min), <b>Normal</b> (~20–25 min: about 50–55 cards and a dialogue) or <b>Long</b> (~30 min, with a dialogue too). If you change it before answering any card of today’s session, the session is made again at the new length.</li>
 </ul>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -6726,7 +6726,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'&&$('dYes'))$('dYes').click();
   if(e.key==='ArrowLeft'&&$('dNo'))$('dNo').click()});
 function dLenUI(){document.querySelectorAll('#setDLen button').forEach(b=>{const on=b.dataset.l===DSET;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-$('setDLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSET=b.dataset.l;try{localStorage.setItem('kjp-dlen',DSET)}catch(e){}dLenUI()};
+$('setDLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSET=b.dataset.l;try{localStorage.setItem('kjp-dlen',DSET)}catch(e){}dLenUI();
+  /* today's session not started yet (no card answered or checked): drop it, so the next open builds it at the new length */
+  const d=dCur();if(d&&d.i===0&&!Object.keys(d.r||{}).length&&!d.pv&&!d.q.some(it=>it.run)){DS=null;try{localStorage.removeItem('kjp-session')}catch(e){}dailyUI()}};
 dLenUI();
 /* ---- daily goal & streak UI ---- */
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
