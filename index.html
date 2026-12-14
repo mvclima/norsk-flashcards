@@ -64,6 +64,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .lv-A1{background:var(--et)}.lv-A2{background:var(--en)}.lv-B1{background:var(--adj)}
 .swords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;max-width:560px}
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
+#setDLen .dlt::before{content:' · '}@media(max-width:560px){#setDLen button{line-height:1.25;padding-top:8px;padding-bottom:8px}#setDLen .dlt{display:block;font-size:.85em;opacity:.75}#setDLen .dlt::before{content:none}}
 .dlgstep .tag{align-self:center}.dlgstep p{max-width:460px;margin-left:auto;margin-right:auto}
 .wohint{margin-top:12px;max-width:520px;font-size:13.5px;line-height:1.4;color:var(--mut);border:1px dashed var(--line,#ccc);border-radius:10px;padding:6px 12px}.wohint b{color:var(--ink);font-weight:600;margin-right:4px}
 .word .art{font-weight:500;color:var(--mut)}
@@ -514,7 +515,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2>Daily practice</h2>
 <p>How long the session behind <b>Daily practice</b> in the menu is. The change applies to your next session.</p>
 <div class="seg" role="group" aria-label="Daily practice length" id="setDLen">
-<button type="button" data-l="short">Short · ~5 min</button><button type="button" data-l="normal">Normal · ~15–20 min</button><button type="button" data-l="long">Long · ~25 min</button>
+<button type="button" data-l="short">Short<span class="dlt">~5 min</span></button><button type="button" data-l="normal">Normal<span class="dlt">~15–20 min</span></button><button type="button" data-l="long">Long<span class="dlt">~25 min</span></button>
 </div>
 </section>
 <section class="setCard">
