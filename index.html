@@ -5928,7 +5928,7 @@ function show(v){
   if(v==='sentences'&&!seReady){seReady=true;if(!seRestore())seBuild()}
   if(v==='progress')oRender();
   if(v==='daily')dOpen();
-  if(v==='dialogues')dgShow();else if(typeof dgStop==='function')dgStop();
+  if(v==='dialogues'){if(dgGoDaily)dgGoDaily=false;else dgLeaveDaily();dgShow()}else if(typeof dgStop==='function'){dgStop();dgLeaveDaily()}
   if(v==='flash'&&fStale){fStale=false;loadTheme(curK)}
   if(v==='sentences'&&seReady&&sStale){sStale=false;seSkip();seFiltUI();seRender()}
   document.body.classList.remove('nav');window.scrollTo(0,0);
@@ -6680,15 +6680,14 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
 /* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
-function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,on=it.run&&DGC&&DGC.id===d.id&&DGC.run===it.run&&!DGC.done;
+function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=it.run&&r&&r.id===d.id&&r.run===it.run&&!r.done;
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
   <p class="dlgt"><b>${esc(d.t)}</b><br><small>${esc(d.en)} · ${d.l.length} lines</small></p>
   <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here for the summary.</p>
   <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button></div></div>`;
-  $('dDlgGo').onclick=()=>{if(!on){DGC={id:d.id,run:Date.now(),i:0,r:{},m:{},g:{},dly:1};it.run=DGC.run;dSave()}
-    dgV={id:d.id,mode:'role'};dgSave();location.hash='#dialogues'}}
+  $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'}}
 /* called when a role-play ends: if it is today's dialogue step, record it and move the session on */
-function dDlgDone(d,ok,n){const D=dCur(),it=D&&D.q[D.i];if(!(DGC&&DGC.dly&&it&&it.t==='d'&&it.id===d.id&&it.run===DGC.run))return false;
+function dDlgDone(d,ok,n){const D=dCur(),it=D&&D.q[D.i];if(!(dgDaily&&DGC&&DGC.dly&&it&&it.t==='d'&&it.id===d.id&&it.run===DGC.run))return false;
   D.dl={id:d.id,ok,n};D.r[D.i]=ok===n?1:0;D.i++;dSave();dailyUI();return true}
 /* an answer you have checked stays checked: leaving and coming back shows the same result, not a fresh card */
 function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};dSave()},replay:DS.pv&&DS.pv.i===i?DS.pv.v:null}}
@@ -7055,7 +7054,17 @@ let DGR={},DGC=null,dgV={id:null,mode:'read'},dgSlow=false,dgTok=0;
 try{DGR=JSON.parse(localStorage.getItem('kjp-dlg')||'{}')||{}}catch(e){}
 try{DGC=JSON.parse(localStorage.getItem('kjp-dlg-run')||'null')}catch(e){}
 try{dgV=JSON.parse(localStorage.getItem('kjp-dlg-view')||'null')||dgV}catch(e){}
-const dgSave=()=>{try{localStorage.setItem('kjp-dlg',JSON.stringify(DGR));localStorage.setItem('kjp-dlg-run',JSON.stringify(DGC));localStorage.setItem('kjp-dlg-view',JSON.stringify(dgV))}catch(e){}};
+/* the Dialogues page and the Daily practice dialogue keep separate state: while the daily one runs (dgDaily),
+   its run is saved under kjp-dlg-drun and the page's own run and view stay untouched */
+var dgDaily=false,dgGoDaily=false,dgPage=null;
+/* older versions kept the daily dialogue in the page's own slot: move it out, so the page opens on its own */
+if(DGC&&DGC.dly){try{localStorage.setItem('kjp-dlg-drun',JSON.stringify(DGC));localStorage.setItem('kjp-dlg-run','null')}catch(e){}if(dgV&&dgV.id===DGC.id)dgV={id:null,mode:'read'};DGC=null;try{localStorage.setItem('kjp-dlg-view',JSON.stringify(dgV))}catch(e){}}
+const dgSave=()=>{try{localStorage.setItem('kjp-dlg',JSON.stringify(DGR));if(dgDaily)localStorage.setItem('kjp-dlg-drun',JSON.stringify(DGC));else{localStorage.setItem('kjp-dlg-run',JSON.stringify(DGC));localStorage.setItem('kjp-dlg-view',JSON.stringify(dgV))}}catch(e){}};
+const dRun=()=>{try{return JSON.parse(localStorage.getItem('kjp-dlg-drun')||'null')}catch(e){return null}};
+function dgEnterDaily(d,it){if(!dgDaily){dgPage={c:DGC,v:dgV};dgDaily=true}
+  const r=dRun();DGC=r&&r.id===d.id&&it.run&&r.run===it.run&&!r.done?r:{id:d.id,run:Date.now(),i:0,r:{},m:{},g:{},dly:1};it.run=DGC.run;
+  dgV={id:d.id,mode:'role'};dgSave();dgGoDaily=true}
+function dgLeaveDaily(){if(!dgDaily)return;dgSave();dgDaily=false;if(typeof dgStop==='function')dgStop();DGC=dgPage?dgPage.c:null;dgV=dgPage?dgPage.v:{id:null,mode:'read'};dgPage=null}
 const dgWho=(d,x)=>x.s==='D'?'Du':d.p.a;
 /* two voices when the device has them; otherwise the other person speaks a little higher */
 function dgSay(t,me,onend){try{const nv=noVoices(),sel=$('vSel')&&$('vSel').value,a=nv.find(v=>v.name===sel)||nv[0],b=nv.find(v=>a&&v.name!==a.name);
@@ -7132,8 +7141,9 @@ function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=m
     ${miss.length?`<h3>Lines to look at again</h3><ul>${miss.map(([x])=>`<li><b>${esc(x.nb)}</b><br><small>${esc(x.en)}</small></li>`).join('')}</ul>`:'<p>Every line right. Bra jobba!</p>'}
     <div class="ans">${daily?'<button class="yes" id="dgDly">Back to Daily practice</button>':''}<button class="${daily?'':'yes'}" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button>${daily?'':'<button id="dgAll">All dialogues</button>'}</div></div>`;
   $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};if(daily)$('dgDly').onclick=()=>{location.hash='#daily'};$('dgRd').onclick=()=>dgOpen(d.id,'read');if($('dgAll'))$('dgAll').onclick=dgList}
+$('navD').addEventListener('click',()=>{if(dgDaily&&location.hash==='#dialogues'){dgLeaveDaily();dgShow()}});
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
-function resetDlg(){DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
+function resetDlg(){dgLeaveDaily();try{localStorage.removeItem('kjp-dlg-drun')}catch(e){}DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* streak calendar (Progress): the last 26 weeks, one square per day */
 function calRender(){const el=$('oCal');if(!el)return;const W=26,g=DAILY.goal,D=DAILY.days;
   const now=new Date();now.setHours(12,0,0,0);const dow=(now.getDay()+6)%7;const start=new Date(now);start.setDate(now.getDate()-dow-(W-1)*7);
