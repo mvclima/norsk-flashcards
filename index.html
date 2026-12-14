@@ -64,6 +64,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .lv-A1{background:var(--et)}.lv-A2{background:var(--en)}.lv-B1{background:var(--adj)}
 .swords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;max-width:560px}
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
+.wohint{margin-top:12px;max-width:520px;font-size:13.5px;line-height:1.4;color:var(--mut);border:1px dashed var(--line,#ccc);border-radius:10px;padding:6px 12px}.wohint b{color:var(--ink);font-weight:600;margin-right:4px}
 .word .art{font-weight:500;color:var(--mut)}
 .pt{font:700 clamp(28px,7vw,40px)/1.1 Rubik,sans-serif;text-wrap:balance}
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
@@ -636,10 +637,11 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 625 sentences (104 A1 · 232 A2 · 289 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 649 sentences (104 A1 · 244 A2 · 301 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
+<li><b>Only word order</b> in the list shows 24 sentences made to train Norwegian word order: the verb in 2nd place (<i>I morgen <b>reiser jeg</b>…</i>), the verb right after a sub-clause that comes first (<i>Hvis det regner, <b>blir vi</b> hjemme</i>), <i>ikke</i> before the verb in a sub-clause (<i>…fordi jeg <b>ikke har</b> bil</i>) and after it in a main clause, indirect questions without inversion (<i>Vet du <b>hvor hun bor</b>?</i>) and a pronoun before <i>ikke</i> (<i>Jeg kjenner <b>ham ikke</b></i>). Their back shows the rule in one line. They work best with <b>Order</b>.</li>
 <li>The second list chooses how you answer, from easiest to hardest: <b>Tap</b> (say it and flip), <b>Order</b> (see below), <b>Gap</b> or <b>Write</b> (type the whole sentence). In <b>Gap</b> one word of the sentence is missing and you type it, in the right form (<i>Vi spiser ___ klokka sju.</i> → <i>frokost</i>). Long sentences (9 words or more, at any level) have two gaps, numbered 1 and 2, apart from each other and if possible of different word types: type one word in each box (<kbd>Enter</kbd> in box 1 goes to box 2). Both right is <i>Riktig</i>, both wrong is <i>Feil</i>, anything in between is <i>Nesten</i> and you choose. Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>), the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>), reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>), the <i>-en</i> form of <i>ei</i> words (<i>søsteren</i> = <i>søstera</i>) and other accepted plurals (<i>kuer</i> = <i>kyr</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
 <li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). You can also drag a word, with the mouse or your finger, to any place in your sentence, or back down to the others. The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
@@ -5343,6 +5345,30 @@ const SENTS=[
 ['B1','Det var en stor overraskelse at laget vårt vant, men seieren var fortjent.','It was a big surprise that our team won, but the victory was deserved.',['adjektiv|stor','abstrakt|overraskelse','fritid|lag','pronomen|vår','verb|å vinne','konjunksjoner|men','fritid|seier','adjektiv|fortjent']],
 ['B1','Barnet ble lei seg da det ikke fikk være med på leken.','The child got upset when it wasn\'t allowed to join the game.',['familie|barn','verb|å bli lei seg','konjunksjoner|da','adverb|ikke','verb|å få','verb|å være med','fritid|lek']],
 ['B1','Etter en grundig vurdering bestemte de seg for å avvise søknaden.','After a thorough assessment, they decided to reject the application.',['preposisjoner|etter','abstrakt|vurdering','verb|å bestemme','verb|å avvise','arbeid|søknad','adjektiv|grundig']],
+['A2','I morgen reiser jeg til Bergen med toget.','Tomorrow I\'m travelling to Bergen by train.',['tid|i morgen','verb|å reise','transport|tog'],'V2: the verb comes 2nd, after “I morgen”'],
+['A2','Etter frokost går han tur med hunden.','After breakfast he takes the dog for a walk.',['mat|frokost','fritid|tur','dyr|hund'],'V2: the verb comes 2nd, after “Etter frokost”'],
+['A2','Hvis det regner i morgen, blir vi hjemme.','If it rains tomorrow, we\'ll stay at home.',['konjunksjoner|hvis','verb|å regne','adverb|hjem / hjemme'],'Sub-clause first → the main verb comes right after the comma'],
+['A2','Når jeg kommer hjem, lager jeg middag.','When I get home, I make dinner.',['konjunksjoner|når','verb|å lage','mat|middag'],'Sub-clause first → the main verb comes right after the comma'],
+['A2','Hun sa at hun ikke likte fisk.','She said that she didn\'t like fish.',['konjunksjoner|at','adverb|ikke','verb|å like','mat|fisk'],'Sub-clause (at, fordi, om…): ikke goes before the verb'],
+['A2','Jeg tar bussen fordi jeg ikke har bil.','I take the bus because I don\'t have a car.',['konjunksjoner|fordi','adverb|ikke','transport|buss','transport|bil'],'Sub-clause (at, fordi, om…): ikke goes before the verb'],
+['A2','Jeg har ikke sett den nye filmen ennå.','I haven\'t seen the new film yet.',['adverb|ikke','verb|å se','adverb|ennå','fritid|film'],'Main clause: ikke comes after the (first) verb'],
+['A2','Barna liker ikke å stå opp tidlig.','The children don\'t like getting up early.',['familie|barn','adverb|ikke','verb|å stå opp','adverb|tidlig'],'Main clause: ikke comes after the verb'],
+['A2','Vet du hvor hun bor?','Do you know where she lives?',['verb|å vite','pronomen|hvor','verb|å bo'],'Indirect question: no inversion (hvor hun bor, not hvor bor hun)'],
+['A2','Kan du si meg når butikken åpner?','Can you tell me when the shop opens?',['verb|å si','pronomen|meg','byen|butikk','verb|å åpne'],'Indirect question: no inversion (når butikken åpner)'],
+['A2','Jeg kjenner ham ikke så godt.','I don\'t know him very well.',['verb|å kjenne','pronomen|ham','adverb|ikke','adverb|godt'],'A pronoun object goes before ikke (but: Jeg kjenner ikke Per)'],
+['A2','Hun så meg ikke på festen.','She didn\'t see me at the party.',['verb|å se','pronomen|meg','adverb|ikke','fritid|fest'],'A pronoun object goes before ikke'],
+['B1','Heldigvis hadde vi tatt med oss regntøy.','Luckily we had brought rain gear.',['adverb|heldigvis','verb|å ta med','klaer|regntøy'],'V2: the verb comes 2nd, after “Heldigvis”'],
+['B1','Om sommeren bor familien på hytta ved sjøen.','In summer the family lives at the cabin by the sea.',['tid|sommer','hjem|hytte','natur|sjø','familie|familie'],'V2: the verb comes 2nd, after “Om sommeren”'],
+['B1','Selv om han var trøtt, gikk han på jobb.','Even though he was tired, he went to work.',['konjunksjoner|selv om','adjektiv|trøtt','arbeid|jobb'],'Sub-clause first → the main verb comes right after the comma'],
+['B1','Siden bussen var forsinket, kom hun for sent til møtet.','Since the bus was late, she was late for the meeting.',['konjunksjoner|siden','reise|forsinket','adverb|sent','arbeid|møte'],'Sub-clause first → the main verb comes right after the comma'],
+['B1','Kollegene klager på at han alltid avbryter dem på møtene.','His colleagues complain that he always interrupts them in meetings.',['arbeid|kollega','verb|å klage','adverb|alltid','verb|å avbryte','arbeid|møte'],'Sub-clause: alltid goes before the verb, like ikke'],
+['B1','Det er rart at de aldri har vært i Nord-Norge.','It\'s strange that they have never been to Northern Norway.',['adjektiv|rar','adverb|aldri','land|Nord-Norge'],'Sub-clause: aldri goes before the verb, like ikke'],
+['B1','I går kveld kunne jeg ikke sove på grunn av bråket.','Last night I couldn\'t sleep because of the noise.',['tid|i går','tid|kveld','verb|å sove','preposisjoner|på grunn av','fritid|bråk'],'V2 after “I går kveld”, then ikke after the verb'],
+['B1','Hun har aldri smakt brunost før.','She has never tasted brown cheese before.',['adverb|aldri','verb|å smake','mat|brunost'],'Main clause: aldri comes after the (first) verb'],
+['B1','Jeg lurer på hvorfor han ikke svarte på meldingen.','I wonder why he didn\'t answer the message.',['verb|å lure','pronomen|hvorfor','adverb|ikke','verb|å svare','hverdag|melding'],'Indirect question: no inversion, and ikke before the verb'],
+['B1','Politiet spurte hva vi hadde sett den kvelden.','The police asked what we had seen that evening.',['verb|å spørre','pronomen|hva','verb|å se','tid|kveld'],'Indirect question: no inversion (hva vi hadde sett)'],
+['B1','Vi fant den ikke, selv om vi lette overalt.','We didn\'t find it, even though we looked everywhere.',['verb|å finne','adverb|ikke','konjunksjoner|selv om','adverb|overalt'],'A pronoun object goes before ikke'],
+['B1','Læreren forklarte det to ganger, men jeg forsto det ikke.','The teacher explained it twice, but I didn\'t understand it.',['yrker|lærer','verb|å forklare','verb|å forstå','adverb|ikke'],'A pronoun object goes before ikke'],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
@@ -6416,7 +6442,8 @@ document.addEventListener('keydown',e=>{
 });
 /* ---- sentences (#26) ---- */
 const PID=new Map(ALL.map(w=>[w.pid,w]));
-const SE=SENTS.map(([lv,nb,en,ws])=>({id:nb,lv,nb,en,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
+const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
+const woHint=x=>x.wo?`<div class="wohint"><b>Word order</b> ${esc(x.wo)}</div>`:'';
 const LVS=['A1','A2','B1'];
 let seMode='tap',seReady=false,seDeck=[],seI=0,seDir='no',seKnown=new Set(),seMissed=new Set(),seA=ansGet('kjp-sent-ans'),seB=0;
 try{const o=JSON.parse(localStorage.getItem('kjp-sent')||'{}');seKnown=new Set(o.k||[]);seMissed=new Set(o.m||[]);if(o.d==='en'||o.d==='ls')seDir=o.d;if(['write','gap','order'].includes(o.w))seMode=o.w;if((seMode==='gap'||seMode==='order')&&seDir==='no')seDir='en'}catch(e){}
@@ -6429,9 +6456,9 @@ let SSR={};try{SSR=JSON.parse(localStorage.getItem('kjp-srs-sent')||'{}')||{}}ca
 function ssrGrade(id,ok){const c=SSR[id];const b=ok?(c?Math.min(c[0]+1,6):2):1;SSR[id]=[b,today()+IV[b]];try{localStorage.setItem('kjp-srs-sent',JSON.stringify(SSR))}catch(e){}}
 const seDue=()=>{const t=today();return SE.filter(x=>SSR[x.id]&&SSR[x.id][1]<=t)};
 function seNextRev(){const t=today(),fut=SE.map(x=>SSR[x.id]&&SSR[x.id][1]).filter(d=>d>t);if(!fut.length)return'';const d=Math.min(...fut),n=fut.filter(x=>x===d).length,dd=d-t;return `Next review: ${dd===1?'tomorrow':`in ${dd} days`} (${n} sentence${n===1?'':'s'})`}
-const sePick=f=>f==='due'?seDue():SE.filter(x=>f==='all'||(f==='miss'?seMissed.has(x.id):x.lv===f));
+const sePick=f=>f==='due'?seDue():SE.filter(x=>f==='all'||(f==='miss'?seMissed.has(x.id):f==='wo'?!!x.wo:x.lv===f));
 function seFiltUI(){const v=$('seFilt').value||'all';
-  $('seFilt').innerHTML=`<option value="all">All sentences (${SE.length})</option><option value="due">Due for review (${seDue().length})</option>`+LVS.map(l=>`<option value="${l}">Only ${l} (${SE.filter(x=>x.lv===l).length})</option>`).join('')+`<option value="miss">Only the ones I missed (${SE.filter(x=>seMissed.has(x.id)).length})</option>`;
+  $('seFilt').innerHTML=`<option value="all">All sentences (${SE.length})</option><option value="due">Due for review (${seDue().length})</option>`+LVS.map(l=>`<option value="${l}">Only ${l} (${SE.filter(x=>x.lv===l).length})</option>`).join('')+`<option value="wo">Only word order (${SE.filter(x=>x.wo).length})</option><option value="miss">Only the ones I missed (${SE.filter(x=>seMissed.has(x.id)).length})</option>`;
   $('seFilt').value=v}
 function seDirUI(){$('seDirSel').value=seDir}
 /* Order: names keep their capital letter, every other word is shown in lower case */
@@ -6482,7 +6509,7 @@ function seRender(){seSavePos();const st=$('seStage');
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
-  <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${words}</div>
+  <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${woHint(x)}${words}</div>
   </div></div>
   <div class="ans"><button class="no" id="seNoK">Didn’t know</button><button class="yes" id="seYes">Knew it!</button><button id="seBack" ${seI===0?'disabled':''}>← Back</button></div>`;
   const c=$('seCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
@@ -6581,7 +6608,7 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
-  <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${words}</div></div></div>
+  <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${woHint(x)}${words}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
