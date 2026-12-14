@@ -64,6 +64,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .lv-A1{background:var(--et)}.lv-A2{background:var(--en)}.lv-B1{background:var(--adj)}
 .swords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;max-width:560px}
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
+.dlgstep .tag{align-self:center}.dlgstep p{max-width:460px;margin-left:auto;margin-right:auto}
 .wohint{margin-top:12px;max-width:520px;font-size:13.5px;line-height:1.4;color:var(--mut);border:1px dashed var(--line,#ccc);border-radius:10px;padding:6px 12px}.wohint b{color:var(--ink);font-weight:600;margin-right:4px}
 .word .art{font-weight:500;color:var(--mut)}
 .pt{font:700 clamp(28px,7vw,40px)/1.1 Rubik,sans-serif;text-wrap:balance}
@@ -586,7 +587,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
 <li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from. First you meet each word with Tap (Norsk → English); then you write them all once more, English → Norsk with the article, in a new order. Missing a word in the writing round marks it as missed for review; getting it right doesn’t move it on twice.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
-<li><b>Summary</b>: how many you got right the first time in each step, today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
+<li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b>.</li>
+<li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
 <ul>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
@@ -6609,14 +6611,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:8,nw:6,se:9},normal:{rev:15,nw:12,se:18},long:{rev:25,nw:18,se:27}};
+const DLEN={short:{rev:8,nw:6,se:9},normal:{rev:15,nw:12,se:18,dlg:1},long:{rev:25,nw:18,se:27,dlg:1}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
 let fStale=false,sStale=false;
 const dCur=()=>DS&&DS.day===today()&&Array.isArray(DS.q)?DS:null;
 const dSave=()=>{try{localStorage.setItem('kjp-session',JSON.stringify(DS))}catch(e){}};
-const DBL={rev:'Review',new:'New words',sen:'Sentences'};
+const DBL={rev:'Review',new:'New words',sen:'Sentences',dlg:'Dialogue'};
 const dShuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 function dSeen(){const s=new Set(Object.keys(SRS));for(const k in THEMES){let o={};try{o=JSON.parse(localStorage.getItem(THEMES[k].key)||'{}')||{}}catch(e){}[...(o.k||[]),...(o.m||[])].forEach(x=>s.add(k+'|'+x))}return s}
 function dBuild(){const L=DLEN[DSET],seen=dSeen();
@@ -6638,16 +6640,20 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
     ...dShuf(nw.slice()).map(w=>({t:'w',b:'new',id:w.pid,d:'en',m:'write',w2:1})),
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%SM.length]}))];
+  /* 4. Normal and Long: one whole dialogue in Play a role (one you haven't done yet, else the one you did worst, longest ago) */
+  if(L.dlg){const d=dPickDlg();if(d)q.push({t:'d',b:'dlg',id:d.id})}
   DS={day:today(),q,i:0,r:{}};dSave();dailyUI();dRender()}
+function dPickDlg(){const nd=DG.filter(d=>!DGR[d.id]);if(nd.length)return nd[0];
+  return DG.slice().sort((a,b)=>{const x=DGR[a.id],y=DGR[b.id];return x.last/x.n-y.last/y.n||x.t-y.t})[0]||null}
 function dOpen(){if(!dCur())dBuild();else dRender()}
 function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.pv;
-  if(!ok&&!it.rq){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
+  if(!ok&&!it.rq&&it.t!=='d'){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
   DS.i++;dSave();dailyUI();dRender()}
 function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!second||!ok){vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok)}tick();
   const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
 function dGradeS(x,ok,write,listen){skRec('Sentences',write,!!listen,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
-  const bs=['rev','new','sen'].filter(b=>q.some(it=>it.b===b));
+  const bs=['rev','new','sen','dlg'].filter(b=>q.some(it=>it.b===b));
   $('dSteps').innerHTML=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
     return `<span class="${b===cur?'on':done===all?'ok':''}">${k+1}. ${DBL[b]} <b>${done}/${all}</b></span>`}).join('')+(n?`<span class="${i>=n?'on':''}">${bs.length+1}. Summary</span>`:'');
   $('dTxt').textContent=n?(i<n?`Card ${i+1} of ${n}`:'Session complete'):'';
@@ -6655,7 +6661,8 @@ function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?
 function dRender(){const st=$('dStage');dProg();
   if(!DS||!DS.q.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing to practise</h2><p>No words or sentences are due, and you have seen every word. Impressive!</p></div>`;return}
   if(DS.i>=DS.q.length)return dSummary();
-  const it=DS.q[DS.i];if(it.t==='w'){const w=PID.get(it.id);if(!w){DS.i++;return dRender()}return dWord(it,w)}
+  const it=DS.q[DS.i];if(it.t==='d'){const d=DG.find(g=>g.id===it.id);if(!d){DS.i++;return dRender()}return dDlg(it,d)}
+  if(it.t==='w'){const w=PID.get(it.id);if(!w){DS.i++;return dRender()}return dWord(it,w)}
   const x=SE.find(s=>s.id===it.id);if(!x){DS.i++;return dRender()}dSent(it,x)}
 function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   const vk=vbKind(w),tag=`<span class="tag g-${w.g}">${gName[w.g]}${vk?' · '+vk:''}</span>`;
@@ -6671,6 +6678,17 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
+/* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
+function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,on=it.run&&DGC&&DGC.id===d.id&&DGC.run===it.run&&!DGC.done;
+  $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
+  <p class="dlgt"><b>${esc(d.t)}</b><br><small>${esc(d.en)} · ${d.l.length} lines</small></p>
+  <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here for the summary.</p>
+  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button></div></div>`;
+  $('dDlgGo').onclick=()=>{if(!on){DGC={id:d.id,run:Date.now(),i:0,r:{},m:{},g:{},dly:1};it.run=DGC.run;dSave()}
+    dgV={id:d.id,mode:'role'};dgSave();location.hash='#dialogues'}}
+/* called when a role-play ends: if it is today's dialogue step, record it and move the session on */
+function dDlgDone(d,ok,n){const D=dCur(),it=D&&D.q[D.i];if(!(DGC&&DGC.dly&&it&&it.t==='d'&&it.id===d.id&&it.run===DGC.run))return false;
+  D.dl={id:d.id,ok,n};D.r[D.i]=ok===n?1:0;D.i++;dSave();dailyUI();return true}
 /* an answer you have checked stays checked: leaving and coming back shows the same result, not a fresh card */
 function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};dSave()},replay:DS.pv&&DS.pv.i===i?DS.pv.v:null}}
 function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',ls=it.m==='listen'&&('speechSynthesis' in window),wr=it.m==='write'||(it.m==='listen'&&!ls);
@@ -6697,7 +6715,7 @@ function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])
   const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('sen',0,false)}${row('sen',0,true)}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(g.t)}</td><td class="num2">${DS.dl.ok} of ${DS.dl.n} right the first time</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
@@ -7054,6 +7072,7 @@ function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgL
   $('dgTitle').textContent=d.t;$('dgSub').textContent=`${d.en} · ${d.lv} · ${d.l.length} lines`;
   $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode"><button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button></div></div><div id="dgBody"></div>`;
   $('dgBack').onclick=dgList;
+  if(dgV.mode==='role'&&DGC&&DGC.dly&&DGC.id===id&&!DGC.done){$('dgBack').textContent='← Daily practice';$('dgBack').onclick=()=>{location.hash='#daily'}}
   document.querySelectorAll('#dgMode button').forEach(b=>{const on=b.dataset.m===dgV.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>dgOpen(id,b.dataset.m)});
   dgV.mode==='role'?dgRole(d):dgRead(d);window.scrollTo(0,0)}
 function dgRead(d){const B=$('dgBody');
@@ -7104,12 +7123,12 @@ function dgStep(d){const chat=$('dgChat');let speak=[];
   else wMount({stage:$('dgSt'),lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep});
   $('dgEx').scrollIntoView({block:'nearest'})}
 function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=mine.filter(([,i])=>DGC.r[i]===1).length,n=mine.length;
-  if(!DGC.done){DGC.done=1;const r=DGR[d.id];DGR[d.id]={b:Math.max(ok,r?r.b:0),n,t:Date.now(),last:ok};dgSave()}
+  const daily=!!DGC.dly;if(!DGC.done){DGC.done=1;const r=DGR[d.id];DGR[d.id]={b:Math.max(ok,r?r.b:0),n,t:Date.now(),last:ok};dgSave();dDlgDone(d,ok,n)}
   const miss=mine.filter(([,i])=>DGC.r[i]!==1);
   $('dgEx').innerHTML=`<div class="face done dgsum" style="position:static"><h2>Ferdig! ${ok} of ${n} right the first time</h2>
     ${miss.length?`<h3>Lines to look at again</h3><ul>${miss.map(([x])=>`<li><b>${esc(x.nb)}</b><br><small>${esc(x.en)}</small></li>`).join('')}</ul>`:'<p>Every line right. Bra jobba!</p>'}
-    <div class="ans"><button class="yes" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button><button id="dgAll">All dialogues</button></div></div>`;
-  $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};$('dgRd').onclick=()=>dgOpen(d.id,'read');$('dgAll').onclick=dgList}
+    <div class="ans">${daily?'<button class="yes" id="dgDly">Back to Daily practice</button>':''}<button class="${daily?'':'yes'}" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button><button id="dgAll">All dialogues</button></div></div>`;
+  $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};if(daily)$('dgDly').onclick=()=>{location.hash='#daily'};$('dgRd').onclick=()=>dgOpen(d.id,'read');$('dgAll').onclick=dgList}
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
 function resetDlg(){DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* streak calendar (Progress): the last 26 weeks, one square per day */
