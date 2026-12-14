@@ -636,7 +636,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 600 sentences (100 A1 · 223 A2 · 277 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 625 sentences (104 A1 · 232 A2 · 289 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -1379,6 +1379,7 @@ hjem:{name:'Hjem',desc:'home, by room',key:'kjp-hjem',groups:[
 ['en','port','gate','pl. porter'],
 ['en','mur','(stone/brick) wall','pl. murer · vegg = inner wall']]],
 ['Housing & renting · bolig og leie',[
+['en','flytting','move, moving (house)','also ei · pl. flyttinger · ← å flytte'],
 ['et','fellesområde','shared area','felles + område'],
 ['en','bolig','dwelling, home, housing','pl. boliger · boligmarkedet = housing market ← å bo'],
 ['ei','husleie','rent',''],
@@ -2210,6 +2211,7 @@ fritid:{name:'Fritid og sport',desc:'free time and outdoor life',key:'kjp-fritid
 ['en','fyrstikk','match',''],
 ['en','utflukt','excursion, outing','pl. utflukter']]],
 ['Hobbies · hobbyer',[
+['en','lek','play, game (children)','pl. leker · ← å leke · være med på leken = join the game · ≠ et spill (game with rules)'],
 ['en','hobby','hobby',''],
 ['en','fritid','free time','Hva gjør du i fritiden?'],
 ['et','spill','game','pl. spill (unchanged)'],
@@ -3985,6 +3987,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','nær','near, close','nær · nært · nære · nær familie = close family'],
 ['adj','fjern','distant','fjern · fjernt · fjerne']]],
 ['Quality & value · kvalitet og verdi',[
+['adj','grundig','thorough','grundig · grundig · grundige'],
 ['adj','god','good','god · godt · gode · bedre · best'],
 ['adj','dårlig','bad','dårlig · dårlig · dårlige · dårligere · dårligst · also verre · verst = worse/worst (more serious)'],
 ['adj','ille','bad, serious','ille · verre · verst · Det er ikke så ille. = It’s not that bad. · Så ille! = How awful! · i verste fall = in the worst case'],
@@ -4251,6 +4254,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','bitter','bitter','bitter · bittert · bitre'],
 ['adj','krydret','spicy, seasoned','krydret · krydret · krydrede · sterk = hot (chilli)']]],
 ['Positive opinions · positive vurderinger',[
+['adj','fortjent','deserved','fortjent · fortjent · fortjente · ← å fortjene'],
 ['adj','fantastisk','fantastic','fantastisk · fantastisk · fantastiske'],
 ['adj','flott','great, splendid','flott · flott · flotte'],
 ['adj','utmerket','excellent','utmerket · utmerket · utmerkede'],
@@ -4819,6 +4823,10 @@ const SENTS=[
 ['A1','Vil du ha en appelsin eller en klementin?','Would you like an orange or a clementine?',['verb|å ville','mat|appelsin','konjunksjoner|eller','mat|klementin']],
 ['A1','Gutten og jenta leker i parken.','The boy and the girl are playing in the park.',['folk|gutt','folk|jente','verb|å leke','byen|park']],
 ['A1','Jeg har en hamster som heter Pelle.','I have a hamster called Pelle.',['dyr|hamster','verb|å hete']],
+['A1','Jeg liker varme, men ikke kulde.','I like heat, but not cold.',['verb|å like','natur|varme','konjunksjoner|men','adverb|ikke','natur|kulde']],
+['A1','Kameraten min heter Ole.','My mate is called Ole.',['folk|kamerat','pronomen|min','verb|å hete']],
+['A1','Jeg sender deg en SMS i kveld.','I\'ll send you a text tonight.',['verb|å sende','hverdag|SMS','tid|i kveld']],
+['A1','Kan du slå på lyset?','Can you turn on the light?',['verb|å kunne','verb|å slå på','hverdag|lys']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg']],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog']],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -5314,6 +5322,27 @@ const SENTS=[
 ['B1','Det ble en lang taushet etter at han hadde sagt sannheten.','There was a long silence after he had told the truth.',['adjektiv|lang','abstrakt|taushet','konjunksjoner|etter at','verb|å si','abstrakt|sannhet']],
 ['B1','Gaupa og jerven er sjeldne dyr i den norske villmarka.','The lynx and the wolverine are rare animals in the Norwegian wilderness.',['dyr|gaupe','dyr|jerv','adjektiv|sjelden','dyr|dyr','adjektiv|norsk','natur|villmark']],
 ['B1','En god anbefaling fra en tidligere sjef kan gjøre det lettere å få jobb.','A good recommendation from a former boss can make it easier to get a job.',['adjektiv|god','abstrakt|anbefaling','adjektiv|tidligere','arbeid|sjef','verb|å gjøre','adjektiv|lett','verb|å få','arbeid|jobb']],
+['A2','Det er en flekk på skjorta mi.','There\'s a stain on my shirt.',['hjem|flekk','klaer|skjorte','pronomen|min']],
+['A2','Har dere denne jakken på lager?','Do you have this jacket in stock?',['verb|å ha','pronomen|denne','klaer|jakke','klaer|på lager']],
+['A2','Billettene til konserten ble utsolgt på en time.','The concert tickets sold out in an hour.',['transport|billett','fritid|konsert','verb|å bli','klaer|utsolgt','tid|time']],
+['A2','Klart det! Jeg hjelper deg gjerne med flyttingen.','Sure! I\'m happy to help you with the move.',['uttrykk|klart det!','verb|å hjelpe','adverb|gjerne','hjem|flytting']],
+['A2','Vi spiser lunsj i kantina klokka halv tolv.','We have lunch in the canteen at half past eleven.',['verb|å spise','mat|lunsj','arbeid|kantine','tid|klokke','tid|halv','tall|tolv']],
+['A2','Barna leker i sandkassa, og foreldrene sitter på benken.','The children are playing in the sandpit, and the parents are sitting on the bench.',['familie|barn','verb|å leke','byen|sandkasse','familie|forelder','verb|å sitte','byen|benk']],
+['A2','Husk å ta med regntøy og hodelykt på turen.','Remember to bring rain clothes and a head torch on the trip.',['verb|å huske','verb|å ta med','klaer|regntøy','fritid|hodelykt','fritid|tur']],
+['A2','Jeg fikk en påminnelse om timen hos tannlegen.','I got a reminder about the appointment at the dentist.',['verb|å få','hverdag|påminnelse','kroppen|time','preposisjoner|hos','yrker|tannlege']],
+['A2','Kortet mitt ble sperret, så jeg måtte ringe banken.','My card was blocked, so I had to call the bank.',['klaer|kort','pronomen|min','verb|å bli','verb|å sperre','konjunksjoner|så','verb|å måtte','verb|å ringe','byen|bank']],
+['B1','Jeg stoler på deg, men du må sørge for at døra er låst.','I trust you, but you must make sure the door is locked.',['verb|å stole på','konjunksjoner|men','verb|å måtte','verb|å sørge for','hjem|dør','verb|å låse']],
+['B1','Etter hvert blir det lettere å forstå hva folk sier.','Gradually it gets easier to understand what people say.',['adverb|etter hvert','verb|å bli','adjektiv|lett','verb|å forstå','pronomen|hva','verb|å si']],
+['B1','Saksbehandlingstiden hos Nav er dessverre lengre enn vi trodde.','Unfortunately, the processing time at Nav is longer than we thought.',['samfunn|saksbehandlingstid','samfunn|NAV','adverb|dessverre','adjektiv|lengre','konjunksjoner|enn','verb|å tro']],
+['B1','Forurensning er en av de største utfordringene for klimaet.','Pollution is one of the biggest challenges for the climate.',['abstrakt|forurensning','adjektiv|størst','abstrakt|utfordring','natur|klima']],
+['B1','Svindleren utga seg for å være politi og ba om passordet mitt.','The fraudster pretended to be the police and asked for my password.',['folk|svindler','verb|å utgi seg for','yrker|politi','verb|å be om','teknologi|passord','pronomen|min']],
+['B1','Hvis du ser noe mistenkelig, bør du varsle politiet.','If you see something suspicious, you should notify the police.',['konjunksjoner|hvis','verb|å se','pronomen|noe','adjektiv|mistenkelig','verb|å burde','verb|å varsle','yrker|politi']],
+['B1','Vi har fleksitid, så jeg kan ha hjemmekontor på fredager.','We have flexitime, so I can work from home on Fridays.',['arbeid|fleksitid','konjunksjoner|så','verb|å kunne','arbeid|hjemmekontor','tid|fredag']],
+['B1','Kjøpekraften har gått ned fordi prisene har økt mer enn lønnene.','Purchasing power has gone down because prices have risen more than wages.',['samfunn|kjøpekraft','verb|å gå','adverb|ned / nede','konjunksjoner|fordi','samfunn|pris','verb|å øke','adverb|mer','konjunksjoner|enn','samfunn|lønn']],
+['B1','Forhåpentligvis får jeg svar på søknaden før jul.','Hopefully I\'ll get an answer to my application before Christmas.',['adverb|forhåpentligvis','verb|å få','skole|svar','arbeid|søknad','preposisjoner|før','tid|jul']],
+['B1','Det var en stor overraskelse at laget vårt vant, men seieren var fortjent.','It was a big surprise that our team won, but the victory was deserved.',['adjektiv|stor','abstrakt|overraskelse','fritid|lag','pronomen|vår','verb|å vinne','konjunksjoner|men','fritid|seier','adjektiv|fortjent']],
+['B1','Barnet ble lei seg da det ikke fikk være med på leken.','The child got upset when it wasn\'t allowed to join the game.',['familie|barn','verb|å bli lei seg','konjunksjoner|da','adverb|ikke','verb|å få','verb|å være med','fritid|lek']],
+['B1','Etter en grundig vurdering bestemte de seg for å avvise søknaden.','After a thorough assessment, they decided to reject the application.',['preposisjoner|etter','abstrakt|vurdering','verb|å bestemme','verb|å avvise','arbeid|søknad','adjektiv|grundig']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass']],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke']],
