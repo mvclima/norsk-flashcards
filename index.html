@@ -65,6 +65,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .swords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;max-width:560px}
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
 #setDLen .dlt::before{content:' · '}@media(max-width:560px){#setDLen button{line-height:1.25;padding-top:8px;padding-bottom:8px}#setDLen .dlt{display:block;font-size:.85em;opacity:.75}#setDLen .dlt::before{content:none}}
+#today .stk{display:block;margin-top:6px;font-size:.92em;opacity:.85}
 .dlgstep .tag{align-self:center}.dlgstep p{max-width:460px;margin-left:auto;margin-right:auto}
 .wohint{margin-top:12px;max-width:520px;font-size:13.5px;line-height:1.4;color:var(--mut);border:1px dashed var(--line,#ccc);border-radius:10px;padding:6px 12px}.wohint b{color:var(--ink);font-weight:600;margin-right:4px}
 .word .art{font-weight:500;color:var(--mut)}
@@ -6793,7 +6794,7 @@ const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return new Date
 function streak(){let s=0,off=(DAILY.days[dayKey(0)]||0)>=DAILY.goal?0:1;while((DAILY.days[dayKey(off)]||0)>=DAILY.goal){s++;off++}return s}
 function dailyUI(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
   const d=dCur(),ds=!d?'Start':d.i<d.q.length?(d.i?`${d.i}/${d.q.length}`:'Start'):'✓';
-  $('today').innerHTML=`<span class="dp">Daily practice<i>${ds}</i></span>Today <b>${n} / ${g}</b>${st?` · ${st}-day streak`:''}<div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>`;
+  $('today').innerHTML=`<span class="dp">Daily practice<i>${ds}</i></span>Today <b>${n} / ${g}</b><div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>${st?`<span class="stk">🔥 ${st}-day streak</span>`:''}`;
   $('today').setAttribute('aria-label',`Daily practice: ${ds}. Today ${n} of ${g} cards${st?`, ${st}-day streak`:''}`);
   if(!$('vStats').hidden&&$('oDaily'))oDaily()}
 let skSpan='all',skOpen='';
