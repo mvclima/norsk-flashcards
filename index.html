@@ -6159,7 +6159,7 @@ document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.cla
 document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
 document.querySelectorAll('header .top').forEach(t=>t.insertAdjacentHTML('beforeend','<div class="lang" role="group" aria-label="Language of theme and group names"><button type="button" data-l="no" title="Norsk">NO</button><button type="button" data-l="en" title="English">EN</button></div>'));
 function langUI(){document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('tLab').textContent=LANG==='en'?'Theme':'Tema';$('theme').setAttribute('aria-label',LANG==='en'?'Theme':'Tema')}
-function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang',l)}catch(e){}langUI();fillThemes();
+function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('kjp-lang',l)}catch(e){}langUI();fillThemes();langTitles();
   $('tName').textContent=tn(curK);if(VIRT){W.forEach(w=>w.n=tn(w.k));[...$('filt').options].forEach(o=>{if(/^t:/.test(o.value))o.textContent='Only '+tn(o.value.slice(2))});render()}if(!$('vFlash').hidden)document.title='Vocabulary: '+tn(curK);
   [...$('filt').options].forEach(o=>{if(/^c\d+$/.test(o.value))o.textContent='Only '+gn(catList[+o.value.slice(1)])});list();
   sFiltUI();if($('sQ').value.trim()&&!$('sTable').hidden)search();
@@ -6958,7 +6958,7 @@ function dGen(it,x){const st=$('dStage'),w=x.w;
 /* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
 function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=it.run&&r&&r.id===d.id&&r.run===it.run&&!r.done;
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
-  <p class="dlgt"><b>${esc(d.t)}</b><br><small>${esc(d.en)} · ${d.l.length} lines</small></p>
+  <p class="dlgt"><b>${esc(LANG==='en'?d.en:d.t)}</b><br><small>${d.l.length} lines</small></p>
   <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here for the summary.</p>
   <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button></div></div>`;
   $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'}}
@@ -6995,7 +6995,7 @@ function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])
   const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(g.t)}</td><td class="num2">${DS.dl.ok} of ${DS.dl.n} right the first time</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(LANG==='en'?g.en:g.t)}</td><td class="num2">${DS.dl.ok} of ${DS.dl.n} right the first time</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
@@ -7548,11 +7548,14 @@ function dgBubble(d,x,i,o){o=o||{};return `<div class="dgb${x.s==='D'?' me':''}$
 function dgBind(d,root){root.querySelectorAll('.dgb').forEach(b=>{const x=d.l[+b.dataset.i];
   b.querySelector('.dgspk').onclick=e=>{e.stopPropagation();dgStop();dgSay(x.nb,x.s==='D')};
   b.onclick=()=>b.classList.toggle('open')})}
+/* dialogue and grammar titles follow the NO / EN switch */
+function langTitles(){try{if(!$('vDlg').hidden){if(dgV&&dgV.id){const d=DG.find(x=>x.id===dgV.id);if(d)$('dgTitle').textContent=LANG==='en'?d.en:d.t}else dgList()}
+  if(!$('vGram').hidden){if(GRC){const g=GRAM.find(x=>x.id===GRC.id);if(g)$('grTitle').textContent=LANG==='en'?g.t:g.no}else grList()}}catch(e){}}
 function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTitle').textContent='Dialogues';$('dgSub').textContent='Everyday conversations in Norway: read, listen and play a role';
-  $('dgStage').innerHTML=`<div class="dglist">${DG.map((d,k)=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(d.t)}</b><small>${esc(d.en)}</small></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span>${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
+  $('dgStage').innerHTML=`<div class="dglist">${DG.map((d,k)=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span>${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
   $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgOpen(b.dataset.id))}
 function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};dgSave();
-  $('dgTitle').textContent=d.t;$('dgSub').textContent=`${d.en} · ${d.lv} · ${d.l.length} lines`;
+  $('dgTitle').textContent=LANG==='en'?d.en:d.t;$('dgSub').textContent=`${d.lv} · ${d.l.length} lines`;
   $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode"><button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button></div></div><div id="dgBody"></div>`;
   $('dgBack').onclick=dgList;
   if(dgV.mode==='role'&&DGC&&DGC.dly&&DGC.id===id&&!DGC.done){$('dgBack').textContent='← Daily practice';$('dgBack').onclick=()=>{location.hash='#daily'}}
@@ -7868,12 +7871,12 @@ const grEn=s=>{const x=SE.find(e=>e.nb===s);return x?x.en:''};
 function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
   const lv=['A1','A2','B1'];let n=0;
   $('grBody').innerHTML=lv.filter(l=>GRAM.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2><div class="dglist">${GRAM.filter(g=>g.lv===l).map(g=>{n++;const r=GRR[g.id];
-    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(g.t)}</b><small>${esc(g.no)}</small></span><span class="dgmeta"><span class="tag lv-${g.lv}">${g.lv}</span><span>${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
+    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span class="tag lv-${g.lv}">${g.lv}</span><span>${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
     +`<p class="grsoon">More topics (A1, A2 and B1) are on the way.</p>`;
   $('grBody').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>grOpen(b.dataset.id))}
 function grOpen(id,onlyMiss){const g=GRAM.find(x=>x.id===id);if(!g)return grList();const r=GRR[id];
   let idx=g.ex.map((_,k)=>k);if(onlyMiss&&r&&r.miss&&r.miss.length)idx=r.miss.slice();
-  GRC={id,idx,i:0,res:{},only:!!onlyMiss};$('grTitle').textContent=g.t;$('grDesc').textContent=g.no+' · '+g.lv;
+  GRC={id,idx,i:0,res:{},only:!!onlyMiss};$('grTitle').textContent=LANG==='en'?g.t:g.no;$('grDesc').textContent=g.lv+' · '+g.ex.length+' exercises';
   $('grBody').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="grBack">← All topics</button></div>
    <div class="grrule"><b>Rule</b> ${g.rule}</div><div id="grStage"></div>
    <div class="prog"><span id="grTxt"></span><span id="grScore"></span></div><div class="track"><i id="grBar" style="width:0"></i></div>`;
