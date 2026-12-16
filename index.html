@@ -6013,7 +6013,7 @@ function show(v){
   if(v==='sentences'&&!seReady){seReady=true;if(!seRestore())seBuild()}
   if(v==='progress')oRender();
   if(v==='daily')dOpen();
-  if(v==='dialogues'){if(dgGoDaily)dgGoDaily=false;else dgLeaveDaily();dgShow()}else if(typeof dgStop==='function'){dgStop();dgLeaveDaily()}
+  if(v==='dialogues'){if(dgGoDaily)dgGoDaily=false;else dgLeaveDaily();dgShow();dgNavMark()}else if(typeof dgStop==='function'){dgStop();dgLeaveDaily()}
   if(v==='flash'&&fStale){fStale=false;loadTheme(curK)}
   if(v==='sentences'&&seReady&&sStale){sStale=false;seSkip();seFiltUI();seRender()}
   document.body.classList.remove('nav');window.scrollTo(0,0);
@@ -7478,7 +7478,9 @@ function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=m
     ${miss.length?`<h3>Lines to look at again</h3><ul>${miss.map(([x])=>`<li><b>${esc(x.nb)}</b><br><small>${esc(x.en)}</small></li>`).join('')}</ul>`:'<p>Every line right. Bra jobba!</p>'}
     <div class="ans">${daily?'<button class="yes" id="dgDly">Back to Daily practice</button>':''}<button class="${daily?'':'yes'}" id="dgAgain">Play again</button><button id="dgRd">Read & listen</button>${daily?'':'<button id="dgAll">All dialogues</button>'}</div></div>`;
   $('dgAgain').onclick=()=>{DGC=null;dgRole(d,true)};if(daily)$('dgDly').onclick=()=>{location.hash='#daily'};$('dgRd').onclick=()=>dgOpen(d.id,'read');if($('dgAll'))$('dgAll').onclick=dgList}
-$('navD').addEventListener('click',()=>{if(dgDaily&&location.hash==='#dialogues'){dgLeaveDaily();dgShow()}});
+$('navD').addEventListener('click',()=>{if(dgDaily&&location.hash==='#dialogues'){dgLeaveDaily();dgShow();dgNavMark()}});
+/* while the Daily practice dialogue is on screen, the menu keeps Daily practice highlighted, not Dialogues */
+function dgNavMark(){const d=dgDaily;$('navD').classList.toggle('on',!d);$('navD').setAttribute('aria-current',d?'false':'page');$('today').classList.toggle('on',d);$('today').setAttribute('aria-current',d?'page':'false')}
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
 function resetDlg(){dgLeaveDaily();try{localStorage.removeItem('kjp-dlg-drun')}catch(e){}DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* streak calendar (Progress): the last 26 weeks, one square per day */
