@@ -671,6 +671,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-dlg">Dialogues</h2>
 <p>Twenty everyday conversations from life in Norway, at A2–B1 level: calling the GP, at Nav, viewing a flat, a job interview, the first day at work, the neighbour and the <i>dugnad</i>, returning a faulty product, a meeting at the kindergarten, planning a cabin trip, calling the bank about a scam, at the pharmacy, at the post office, signing up for a Norwegian course, calling the landlord about a leak, buying a used bike on Finn, dinner with Norwegian friends, a delayed train, at the garage, a parent–teacher meeting and an annual review with the boss. You are <b>Du</b>; when someone needs your name, you are Alex. Each dialogue shows your best result in the list.</p>
 <ul>
+<li>When you come back to a role-play you had left halfway (from the list or with <b>Continue</b> in Daily practice), the other person’s last line is read aloud again, so you know what to answer.</li>
 <li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>■ Stop</b> ends it and goes back to the first line; <b>↻ Repeat</b> reads the current line again; <b>Next →</b> reads the next line once and stops there (Play then goes on from it); and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
 <li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
 <li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
@@ -7450,8 +7451,10 @@ addEventListener('resize',()=>dgFit());
 function dgMode(x,k){const n=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).length;let m=['order','gap','write'][k%3];if(m==='order'&&n>12)m='gap';if(m==='write'&&n>12)m='gap';return m}
 function dgRole(d,restart){if(restart||!DGC||DGC.id!==d.id)DGC={id:d.id,run:Date.now(),i:0,r:{},m:{},g:{}};dgSave();
   $('dgBody').innerHTML=`<div class="dgchat" id="dgChat">${d.l.slice(0,DGC.i).map((x,i)=>dgBubble(d,x,i,{res:x.s==='D'?DGC.r[i]:undefined})).join('')}</div><div id="dgEx"></div>`;
-  dgBind(d,$('dgChat'));dgStep(d)}
-function dgStep(d){const chat=$('dgChat');let speak=[];
+  /* coming back to a role-play: read again the other person's line(s) just before your turn, so you know what to answer */
+  const pre=[];for(let j=DGC.i-1;j>=0&&d.l[j].s!=='D';j--)pre.unshift(d.l[j].nb);
+  dgBind(d,$('dgChat'));dgStep(d,pre)}
+function dgStep(d,pre){const chat=$('dgChat');let speak=(pre||[]).slice();
   while(DGC.i<d.l.length&&d.l[DGC.i].s!=='D'){const i=DGC.i;chat.insertAdjacentHTML('beforeend',dgBubble(d,d.l[i],i));speak.push(d.l[i].nb);DGC.i++}
   dgBind(d,chat);dgSave();
   if(speak.length&&!$('vDlg').hidden){dgStop();const tk=dgTok;const go=k=>{if(tk!==dgTok||k>=speak.length)return;dgSay(speak[k],false,()=>setTimeout(()=>go(k+1),250))};go(0)}
