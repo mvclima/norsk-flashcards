@@ -197,7 +197,7 @@ body.nav .scrim{display:block}
 .gfb{min-height:52px;margin-top:14px;text-align:center;font-size:16px}
 .gfb b{font-family:Rubik,sans-serif}
 .gfb .ok{color:var(--et);font-weight:700}.gfb .bad{color:var(--red);font-weight:700}
-#gNext,#pNext{width:100%;min-height:52px;font-weight:700;margin-top:6px}
+#gNext,#pNext,#dGNext{width:100%;min-height:52px;font-weight:700;margin-top:6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:24px}
 #oSe{grid-column:1/-1}
 @media(min-width:601px){#oDaily,#oSkills{grid-column:1/-1}}
@@ -384,7 +384,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <header><div class="band">
 <div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
 <h1>Daily practice</h1>
-<p>Today’s session: words to review, new words and sentences</p>
+<p>Today’s session: words to review, new words, verbs, gender and sentences</p>
 </div></header>
 <main class="band">
 <div class="dsteps" id="dSteps"></div>
@@ -516,7 +516,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2>Daily practice</h2>
 <p>How long the session behind <b>Daily practice</b> in the menu is. If you haven’t answered any card of today’s session yet, it is made again at the new length; otherwise the change applies to your next session.</p>
 <div class="seg" role="group" aria-label="Daily practice length" id="setDLen">
-<button type="button" data-l="short">Short<span class="dlt">~7 min</span></button><button type="button" data-l="normal">Normal<span class="dlt">~20–25 min</span></button><button type="button" data-l="long">Long<span class="dlt">~30 min</span></button>
+<button type="button" data-l="short">Short<span class="dlt">~9 min</span></button><button type="button" data-l="normal">Normal<span class="dlt">~25 min</span></button><button type="button" data-l="long">Long<span class="dlt">~35 min</span></button>
 </div>
 </section>
 <section class="setCard">
@@ -584,10 +584,12 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </nav>
 
 <h2 id="h-daily">Daily practice</h2>
-<p>Tap <b>Daily practice</b> at the top of the menu, above the pages, for a ready-made session of about 20 minutes. You don’t choose anything: the app puts it together from your own progress.</p>
+<p>Tap <b>Daily practice</b> at the top of the menu, above the pages, for a ready-made session of about 25 minutes. You don’t choose anything: the app puts it together from your own progress.</p>
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
 <li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from. First you meet each word with Tap (Norsk → English); then you write them all once more, English → Norsk with the article, in a new order. Missing a word in the writing round marks it as missed for review; getting it right doesn’t move it on twice.</li>
+<li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied, strong verbs first.</li>
+<li><b>Gender</b>: a few nouns where you tap <b>en</b>, <b>ei</b> or <b>et</b> (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), as on the <a href="#h-gender">Gender</a> page: first your mistakes there, then nouns you have studied.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
 <li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b>.</li>
 <li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
@@ -595,10 +597,10 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
 <li>Once you have tapped <b>Check</b>, the answer stays: if you leave Daily practice or close the app before going on, you come back to the same result, not to a fresh card.</li>
-<li>Every answer counts as usual: for spaced repetition, the themes, Sentences, the daily goal and the skills. There is no separate progress.</li>
+<li>Every answer counts as usual: for spaced repetition, the themes, Sentences, Verbs, Gender, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
 <li>When there are few words to review, the session takes more sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
-<li>Choose the length in <b>Settings</b>: <b>Short</b> (~7 min), <b>Normal</b> (~20–25 min: about 50–55 cards and a dialogue) or <b>Long</b> (~30 min, with a dialogue too). If you change it before answering any card of today’s session, the session is made again at the new length.</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~9 min: 3 verbs, 5 nouns), <b>Normal</b> (~25 min: about 60–65 cards with 5 verbs and 8 nouns, and a dialogue) or <b>Long</b> (~35 min: 8 verbs, 12 nouns and a dialogue). If you change it before answering any card of today’s session, the session is made again at the new length.</li>
 </ul>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -6524,7 +6526,7 @@ function vbProg(){const n=vbDeck.length;
 /* Verbs · Write: one field per form */
 let vbW='tap',vbLs=false;try{const o=JSON.parse(localStorage.getItem('kjp-verbs-ui')||'{}');if(o.w==='write')vbW='write';vbLs=!!o.ls}catch(e){}
 const vbUISave=()=>{try{localStorage.setItem('kjp-verbs-ui',JSON.stringify({w:vbW,ls:vbLs}))}catch(e){}};
-function vbWrite(st,x,L,flip){const ans=st.querySelector('.ans'),yes=$('vbYes'),no=$('vbNoK')||$('vbNo'),back=$('vbBack');ans.style.display='none';back.classList.add('wback');
+function vbWrite(st,x,L,flip,RF){const ans=st.querySelector('.ans'),yes=RF?RF.yes:$('vbYes'),no=RF?RF.no:($('vbNoK')||$('vbNo')),back=RF?RF.back:$('vbBack');ans.style.display='none';back.classList.add('wback');
   const idx=x.f.map((f,k)=>f!=='—'?k:-1).filter(k=>k>=0);
   const f=document.createElement('form');f.className='wform vbw';f.autocomplete='off';
   f.innerHTML=idx.map(k=>`<label><small>${L[k]}</small><input type="text" data-k="${k}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>`).join('')+`<div class="wk"><button type="button">æ</button><button type="button">ø</button><button type="button">å</button></div><button type="submit" class="wgo">Check</button>`;
@@ -6534,14 +6536,14 @@ function vbWrite(st,x,L,flip){const ans=st.querySelector('.ans'),yes=$('vbYes'),
   f.onsubmit=e=>{e.preventDefault();if(ins.every(i=>!i.value.trim())){ins[0].focus();return}
     const rows=ins.map(inp=>{const k=+inp.dataset.k,exp=x.f[k],alts=exp.split(/\s*\/\s*/);const opt=[...alts];if(k===2)alts.forEach(a=>opt.push(a.replace(/^har /,'')));if(k===3)alts.forEach(a=>opt.push(a+'!'));
       const r=wCheck(inp.value,[{t:exp,opt}])||{r:'no'};return{k,exp,v:inp.value.trim(),r:r.r}});
-    const all=rows.every(r=>r.r==='ok')?'ok':rows.some(r=>r.r==='no')?'no':'near';
+    const all=rows.every(r=>r.r==='ok')?'ok':rows.some(r=>r.r==='no')?'no':'near';if(RF&&RF.onResult)RF.onResult({all,rows});
     flip();f.remove();const box=document.createElement('div');box.className='wres w-'+all;
-    const ic={ok:'✅',near:'🟡',no:'❌'};
-    box.innerHTML=`<h3>${{ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[all]}</h3><table class="vbres">${rows.map(r=>`<tr><td>${ic[r.r]}</td><td><small>${L[r.k]}</small><b>${r.r==='near'?wDiff(r.v,r.exp,false):esc(r.exp)}</b>${r.r!=='ok'?`<small>you wrote: ${esc(r.v)||'—'}</small>`:''}</td></tr>`).join('')}</table>
-      <div class="ans">${all==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${all==='ok'?'yes':'no'}" data-k="${all==='ok'?1:0}">Next →</button>`}</div>`;
-    ans.before(box);box.querySelector('.ans').append(back);
+    vbResBox(box,rows,all,L);ans.before(box);box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());box.querySelector('[data-k]').focus({preventScroll:true})};
   setTimeout(()=>ins[0].focus({preventScroll:true}),0)}
+function vbResBox(box,rows,all,L){const ic={ok:'✅',near:'🟡',no:'❌'};
+    box.innerHTML=`<h3>${{ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[all]}</h3><table class="vbres">${rows.map(r=>`<tr><td>${ic[r.r]}</td><td><small>${L[r.k]}</small><b>${r.r==='near'?wDiff(r.v,r.exp,false):esc(r.exp)}</b>${r.r!=='ok'?`<small>you wrote: ${esc(r.v)||'—'}</small>`:''}</td></tr>`).join('')}</table>
+      <div class="ans">${all==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${all==='ok'?'yes':'no'}" data-k="${all==='ok'?1:0}">Next →</button>`}</div>`}
 function vbRender(){vbSavePos();const st=$('vbStage');
   if(!vbDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('vbFilt').value==='miss'?'You haven’t missed any verbs yet.':'No verbs in this filter.'}</p></div>`;vbProg();return}
   if(vbI>=vbDeck.length){const ok=vbDeck.filter(x=>vbKnown.has(x.id)).length;
@@ -6684,14 +6686,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:8,nw:6,se:9},normal:{rev:15,nw:12,se:18,dlg:1},long:{rev:25,nw:18,se:27,dlg:1}};
+const DLEN={short:{rev:8,nw:6,vb:3,gn:5,se:9},normal:{rev:15,nw:12,vb:5,gn:8,se:18,dlg:1},long:{rev:25,nw:18,vb:8,gn:12,se:27,dlg:1}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
 let fStale=false,sStale=false;
 const dCur=()=>DS&&DS.day===today()&&Array.isArray(DS.q)?DS:null;
 const dSave=()=>{try{localStorage.setItem('kjp-session',JSON.stringify(DS))}catch(e){}};
-const DBL={rev:'Review',new:'New words',sen:'Sentences',dlg:'Dialogue'};
+const DBL={rev:'Review',new:'New words',vb:'Verbs',gn:'Gender',sen:'Sentences',dlg:'Dialogue'};
 const dShuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 function dSeen(){const s=new Set(Object.keys(SRS));for(const k in THEMES){let o={};try{o=JSON.parse(localStorage.getItem(THEMES[k].key)||'{}')||{}}catch(e){}[...(o.k||[]),...(o.m||[])].forEach(x=>s.add(k+'|'+x))}return s}
 function dBuild(){const L=DLEN[DSET],seen=dSeen();
@@ -6709,9 +6711,14 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   const sc=x=>(x.w.some(w=>np.has(w.pid))?3:0)+(x.w.length?x.w.filter(w=>seen.has(w.pid)||np.has(w.pid)).length/x.w.length:0)+Math.random()*.3;
   const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
   const SM=['gap','order','write','listen'];
+  /* verbs and gender: the ones you missed on their pages first, then words you have studied (verbs: strong ones first) */
+  const pick=(arr,n,sc)=>arr.map(x=>[sc(x)+Math.random(),x]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1]);
+  const vbs=pick(VB,L.vb||0,x=>(vbMissed.has(x.id)?20:0)+(seen.has(x.id)?6:0)+(x.kind==='strong'?3:0)+(vbKnown.has(x.id)?-2:0));
+  const gns=pick(GN,L.gn||0,x=>(gWrong.has(x.id)?20:0)+(seen.has(x.id)?6:0));
   const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
     ...dShuf(nw.slice()).map(w=>({t:'w',b:'new',id:w.pid,d:'en',m:'write',w2:1})),
+    ...vbs.map(x=>({t:'v',b:'vb',id:x.id})),...gns.map(x=>({t:'g',b:'gn',id:x.id})),
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%SM.length]}))];
   /* 4. Normal and Long: one whole dialogue in Play a role (one you haven't done yet, else the one you did worst, longest ago) */
   if(L.dlg){const d=dPickDlg();if(d)q.push({t:'d',b:'dlg',id:d.id})}
@@ -6726,7 +6733,7 @@ function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!secon
   const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
 function dGradeS(x,ok,write,listen){skRec('Sentences',write,!!listen,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
-  const bs=['rev','new','sen','dlg'].filter(b=>q.some(it=>it.b===b));
+  const bs=['rev','new','vb','gn','sen','dlg'].filter(b=>q.some(it=>it.b===b));
   $('dSteps').innerHTML=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
     return `<span class="${b===cur?'on':done===all?'ok':''}">${k+1}. ${DBL[b]} <b>${done}/${all}</b></span>`}).join('')+(n?`<span class="${i>=n?'on':''}">${bs.length+1}. Summary</span>`:'');
   $('dTxt').textContent=n?(i<n?`Card ${i+1} of ${n}`:'Session complete'):'';
@@ -6736,6 +6743,8 @@ function dRender(){const st=$('dStage');dProg();
   if(DS.i>=DS.q.length)return dSummary();
   const it=DS.q[DS.i];if(it.t==='d'){const d=DG.find(g=>g.id===it.id);if(!d){DS.i++;return dRender()}return dDlg(it,d)}
   if(it.t==='w'){const w=PID.get(it.id);if(!w){DS.i++;return dRender()}return dWord(it,w)}
+  if(it.t==='v'){const x=VB.find(v=>v.id===it.id);if(!x){DS.i++;return dRender()}return dVerb(it,x)}
+  if(it.t==='g'){const x=GN.find(g=>g.id===it.id);if(!x){DS.i++;return dRender()}return dGen(it,x)}
   const x=SE.find(s=>s.id===it.id);if(!x){DS.i++;return dRender()}dSent(it,x)}
 function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   const vk=vbKind(w),tag=`<span class="tag g-${w.g}">${gName[w.g]}${vk?' · '+vk:''}</span>`;
@@ -6751,6 +6760,36 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
+/* Daily practice · Verbs: type the four forms (like Verbs · Write); a checked answer stays checked */
+function dVerb(it,x){const st=$('dStage'),w=x.w,L=['present','past','perfect','imperative'];
+  st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
+  <div class="face"><span class="num">Verbs · ${esc(gn(w.cat))}</span><button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.kind?' · '+x.kind:''}</span><div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div><span class="hint">Type the four forms below</span></div>
+  <div class="face back"><span class="num">${esc(w.nb)}</span><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
+  </div></div><div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button><button id="dVbBack" hidden></button></div>`;
+  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
+  $('d1').onclick=e=>{e.stopPropagation();say(w.nb)};$('d2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
+  const grade=ok=>{skRec('Verbs',true,false,ok);if(ok){vbKnown.add(x.id);vbMissed.delete(x.id)}else{vbMissed.add(x.id);vbKnown.delete(x.id)}vbSave();tick();vbMark(x.id);dAns(ok)};
+  const yes=$('dYes'),no=$('dNo');yes.onclick=()=>grade(true);no.onclick=()=>grade(false);
+  const K=dKeep();
+  if(K.replay){/* came back after checking: show the result again, no new try */
+    flip();const ans=st.querySelector('.ans');ans.style.display='none';$('dCard').querySelector('.back').classList.add('wback');
+    const box=document.createElement('div');box.className='wres w-'+K.replay.all;vbResBox(box,K.replay.rows,K.replay.all,L);ans.before(box);
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());return}
+  vbWrite(st,x,L,()=>{if(!fl)flip()},{yes,no,back:$('dVbBack'),onResult:K.onResult})}
+/* Daily practice · Gender: tap en, ei or et (like the Gender page) */
+function dGen(it,x){const st=$('dStage'),w=x.w;
+  st.innerHTML=`<div class="gcard"><span class="num">Gender · ${esc(tn(w.k))}</span><button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div></div>
+  <div class="gbtns">${ART.map((a,k)=>`<button class="b-${a}" data-a="${a}" aria-keyshortcuts="${k+1}">${a}</button>`).join('')}</div>
+  <div class="gfb" id="dGfb" aria-live="polite"></div><button id="dGNext" class="dgnext" hidden>Next →</button>`;
+  $('d1').onclick=()=>say(w.nb);
+  const show=a=>{const ok=x.alt.has(a);st.querySelectorAll('.gbtns button').forEach(b=>{b.disabled=true;if(b.dataset.a===w.g)b.classList.add('right');else if(b.dataset.a===a&&!ok)b.classList.add('wrong');else if(b.dataset.a===a&&ok)b.classList.add('right')});
+    const extra=a!==w.g&&ok?` · <i>${a} ${esc(w.nb)}</i> is also correct`:(w.g==='ei'&&a===w.g?' · <i>en</i> is also accepted in Bokmål':'');
+    $('dGfb').innerHTML=(ok?'<span class="ok">Riktig!</span> ':'<span class="bad">Feil.</span> ')+`It’s <b>${w.g} ${esc(w.nb)}</b>${extra}${w.note?`<br><span style="color:var(--mut);font-size:14px">${esc(w.note)}</span>`:''}`;
+    const n=$('dGNext');n.hidden=false;n.onclick=()=>dAns(ok);n.focus({preventScroll:true})};
+  const K=dKeep();if(K.replay){show(K.replay.a);return}
+  st.querySelectorAll('.gbtns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a,ok=x.alt.has(a);
+    skRec('Gender',false,false,ok);gTot.t++;if(ok){gTot.r++;gWrong.delete(x.id)}else gWrong.add(x.id);gA[x.id]=Date.now();ansSet('kjp-gender-ans',gA);gSave();tick();
+    K.onResult({a});show(a)})}
 /* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
 function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=it.run&&r&&r.id===d.id&&r.run===it.run&&!r.done;
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
@@ -6787,7 +6826,7 @@ function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])
   const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(g.t)}</td><td class="num2">${DS.dl.ok} of ${DS.dl.n} right the first time</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(g.t)}</td><td class="num2">${DS.dl.ok} of ${DS.dl.n} right the first time</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
@@ -6795,7 +6834,8 @@ function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])
 document.addEventListener('keydown',e=>{
   if(!$('vDaily')||$('vDaily').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
   if(e.key==='ArrowRight'&&$('dYes'))$('dYes').click();
-  if(e.key==='ArrowLeft'&&$('dNo'))$('dNo').click()});
+  if(e.key==='ArrowLeft'&&$('dNo'))$('dNo').click();
+  if(/^[123]$/.test(e.key)){const b=$('dStage').querySelectorAll('.gbtns button')[+e.key-1];if(b&&!b.disabled)b.click()}});
 function dLenUI(){document.querySelectorAll('#setDLen button').forEach(b=>{const on=b.dataset.l===DSET;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('setDLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSET=b.dataset.l;try{localStorage.setItem('kjp-dlen',DSET)}catch(e){}dLenUI();
   /* today's session not started yet (no card answered or checked): drop it, so the next open builds it at the new length */
