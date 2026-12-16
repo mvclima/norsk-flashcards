@@ -66,6 +66,13 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
 #setDLen .dlt::before{content:' · '}@media(max-width:560px){#setDLen button{line-height:1.25;padding-top:8px;padding-bottom:8px}#setDLen .dlt{display:block;font-size:.85em;opacity:.75}#setDLen .dlt::before{content:none}}
 #today .stk{display:block;margin-top:6px;font-size:.92em;opacity:.85}
+.grlv{font:700 20px Rubik,sans-serif;margin:22px 0 10px}.grsoon{color:var(--mut);font-size:14px;margin-top:18px}
+.grrule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.5}.grrule>b:first-child{display:block;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+.grcard{padding-top:44px}.grq{font:700 26px/1.35 Rubik,sans-serif;margin:8px 0 6px}.grh{font:500 17px Inter,sans-serif;color:var(--mut)}.grctx{font-size:14px;color:var(--mut);font-style:italic;margin-top:6px}
+.grgap{display:inline-block;border-bottom:3px solid var(--red);min-width:3em;line-height:1}.grans{color:var(--et)}.grwhy{color:var(--mut);font-size:15px}.grfull{font:600 18px Rubik,sans-serif;margin:4px 0}
+.grch{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.grch button{flex:1 1 160px;min-height:52px;font:600 18px Inter,sans-serif;border-radius:12px}
+.grch button.right{border-color:var(--et);color:var(--et)}.grch button.wrong{border-color:var(--red);color:var(--red)}
+@media(max-width:560px){.grq{font-size:21px}}
 .dlgstep .tag{align-self:center}.dlgstep p{max-width:460px;margin-left:auto;margin-right:auto}
 .wohint{margin-top:12px;max-width:520px;font-size:13.5px;line-height:1.4;color:var(--mut);border:1px dashed var(--line,#ccc);border-radius:10px;padding:6px 12px}.wohint b{color:var(--ink);font-weight:600;margin-right:4px}
 .word .art{font-weight:500;color:var(--mut)}
@@ -198,7 +205,7 @@ body.nav .scrim{display:block}
 .gfb{min-height:52px;margin-top:14px;text-align:center;font-size:16px}
 .gfb b{font-family:Rubik,sans-serif}
 .gfb .ok{color:var(--et);font-weight:700}.gfb .bad{color:var(--red);font-weight:700}
-#gNext,#pNext,#dGNext{width:100%;min-height:52px;font-weight:700;margin-top:6px}
+#gNext,#pNext,#dGNext,#grNext{width:100%;min-height:52px;font-weight:700;margin-top:6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:24px}
 #oSe{grid-column:1/-1}
 @media(min-width:601px){#oDaily,#oSkills{grid-column:1/-1}}
@@ -338,6 +345,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <a href="#verbs" id="navV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm13-12l4 2-4 2z"/></svg>Verbs</a>
 <a href="#gender" id="navG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v14H3V5zm6.5 0h5v14h-5V5zM16 5h5v14h-5V5zM4.5 6.5v11h2v-11h-2zm6.5 0v11h2v-11h-2zm6.5 0v11h2v-11h-2z"/></svg>Gender</a>
 <a href="#prepositions" id="navP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h11.2l-3.6-3.6L12 6l6 6-6 6-1.4-1.4 3.6-3.6H3v-2zm17-6h2v14h-2V5z"/></svg>Prepositions</a>
+<a href="#grammar" id="navGr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10l6 6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm9 1.5V11h5.5L13 5.5zM6 14h8v2H6v-2zm0 4h11v2H6v-2zm0-8h4v2H6v-2z"/></svg>Grammar</a>
 <a href="#clock" id="navC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 3h2v5.2l3.6 2.1-1 1.7L11 13.4V7z"/></svg>Clock</a>
 <a href="#numbers" id="navN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h2v10H5V9.5L3.6 10.3 3 8.6 5 7zm4.5 0h4.2c1.3 0 2.3 1 2.3 2.3 0 .8-.4 1.4-1 2L11.7 15H16v2H9.5v-1.8l4-4.6c.2-.2.3-.4.3-.6 0-.3-.2-.5-.5-.5H9.5V7zM17 7h4v2h-2.4l-.1 1.6c1.6-.1 2.8 1.1 2.8 2.7 0 2-1.6 3.7-4.3 3.5v-2c1.3.1 2.1-.5 2.1-1.4 0-.8-.7-1.3-1.9-1L17 12V7z"/></svg>Numbers</a>
 <a href="#search" id="navS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Search</a>
@@ -485,6 +493,14 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <div class="track"><i id="prBar" style="width:0"></i></div>
 </main>
 </div>
+<div id="vGram" hidden>
+<header><div class="band">
+<div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
+<h1 id="grTitle">Grammar</h1>
+<p id="grDesc">Short rules and exercises, A1 to B1</p>
+</div></header>
+<main class="band"><div id="grBody"></div></main>
+</div>
 <div id="vStats" hidden>
 <header><div class="band">
 <div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
@@ -522,7 +538,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </section>
 <section class="setCard">
 <h2>Daily goal</h2>
-<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Clock and Numbers counts.</p>
+<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Grammar, Clock and Numbers counts.</p>
 <div class="seg" role="group" aria-label="Daily goal" id="setGoal">
 <button type="button" data-g="10">10</button><button type="button" data-g="20">20</button><button type="button" data-g="30">30</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button>
 </div>
@@ -558,13 +574,14 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <div class="rsr"><b>Verbs</b><span></span><button type="button" data-r="vb">Reset</button></div>
 <div class="rsr"><b>Gender</b><span></span><button type="button" data-r="g">Reset</button></div>
 <div class="rsr"><b>Prepositions</b><span></span><button type="button" data-r="p">Reset</button></div>
+<div class="rsr"><b>Grammar</b><span></span><button type="button" data-r="gr">Reset</button></div>
 <div class="rsr"><b>Clock</b><span></span><button type="button" data-r="c">Reset</button></div>
 <div class="rsr"><b>Numbers</b><span></span><button type="button" data-r="n">Reset</button></div>
 </div>
 </section>
 <section class="setCard">
 <h2>Reset everything</h2>
-<p>Delete everything this app has saved in this browser: progress in every theme, Review, Daily practice, Sentences, Dialogues, Verbs, Gender, Prepositions, Clock, Numbers, skills, daily goal, streak and settings. The app starts again as for a new user.</p>
+<p>Delete everything this app has saved in this browser: progress in every theme, Review, Daily practice, Sentences, Dialogues, Verbs, Gender, Prepositions, Grammar, Clock, Numbers, skills, daily goal, streak and settings. The app starts again as for a new user.</p>
 <button type="button" class="no" id="setReset">Reset progress</button>
 <div id="setAsk" hidden>
 <p role="alert" style="color:var(--ink);margin:0 0 12px"><b>Delete all progress and settings?</b> This can’t be undone.</p>
@@ -581,7 +598,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </div></header>
 <main class="band help">
 <nav class="toc" aria-label="Help topics">
-<a href="#h-daily">Daily practice</a><a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-dlg">Dialogues</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
+<a href="#h-daily">Daily practice</a><a href="#h-flash">Vocabulary</a><a href="#h-mix">All words</a><a href="#h-review">Review</a><a href="#h-sent">Sentences</a><a href="#h-dlg">Dialogues</a><a href="#h-write">Write</a><a href="#h-verbs">Verbs</a><a href="#h-gender">Gender</a><a href="#h-prep">Prepositions</a><a href="#h-gram">Grammar</a><a href="#h-clock">Clock</a><a href="#h-numbers">Numbers</a><a href="#h-search">Search</a><a href="#h-progress">Progress</a><a href="#h-goal">Daily goal</a><a href="#h-lang">NO / EN</a><a href="#h-voice">Pronunciation</a><a href="#h-keys">Keyboard</a><a href="#h-settings">Settings</a><a href="#h-reset">Reset</a><a href="#h-saved">Your progress</a><a href="#h-install">Install</a><a href="#h-about">About</a>
 </nav>
 
 <h2 id="h-daily">Daily practice</h2>
@@ -646,7 +663,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 708 sentences (107 A1 · 267 A2 · 334 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 734 sentences (128 A1 · 272 A2 · 334 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -706,6 +723,16 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>215 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
+<h2 id="h-gram">Grammar</h2>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; for now there are the first A1 topics, and more are coming.</p>
+<ul>
+<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
+<li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
+<li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
+<li>At the end you see your score and the sentences to look at again. <b>Only the ones I missed</b> gives you just those. The list shows your best score for each topic.</li>
+<li>The sentences come from the sentence bank, and the ones made for these exercises are in the bank too, so you also meet them in Sentences and in Daily practice.</li>
+<li>Every answer counts towards today’s goal and shows as <b>Grammar</b> in the skills on the Progress page. To start a topic list again, use <b>Reset one page</b> in <a href="#h-settings">Settings</a>.</li>
+</ul>
 <h2 id="h-clock">Clock</h2>
 <p>Practise telling the time in Norwegian. The card shows a random time; say it out loud, then flip to see how Norwegians say it, for example <i>04:30</i> → <i>Klokka er halv fem.</i></p>
 <ul>
@@ -751,7 +778,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 
 <h2 id="h-goal">Daily goal and streak</h2>
 <ul>
-<li>Every answer in Daily practice, Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Clock and Numbers counts towards today’s goal. It is shown under <b>Daily practice</b> at the top of the menu.</li>
+<li>Every answer in Daily practice, Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Grammar, Clock and Numbers counts towards today’s goal. It is shown under <b>Daily practice</b> at the top of the menu.</li>
 <li>Choose the goal in <b>Settings</b>: 10, 20, 30, 50 or 100 cards a day. It starts at 20.</li>
 <li>Your <b>streak</b> counts the days in a row on which you reached the goal. If you haven’t reached it yet today, yesterday’s streak still counts until the day is over.</li>
 </ul>
@@ -4909,6 +4936,27 @@ const SENTS=[
 ['A1','Jeg har et kart over byen.','I have a map of the city.',['hverdag|kart','byen|by']],
 ['A1','Kaka er veldig god!','The cake is very good!',['mat|kake','adverb|veldig']],
 ['A1','Hun har en ny hettegenser.','She has a new hoodie.',['klaer|hettegenser','adjektiv|ny']],
+['A1','Hun gjør leksene sine nå.','She is doing her homework now.',['skole|lekse','verb|å gjøre','adverb|nå']],
+['A1','Han sier at han er trøtt.','He says that he is tired.',['verb|å si','adjektiv|trøtt']],
+['A1','Kom inn! Døra er åpen.','Come in! The door is open.',['verb|å komme','adverb|inn / inne','hjem|dør','adjektiv|åpen']],
+['A1','Ikke glem nøklene dine!','Don’t forget your keys!',['adverb|ikke','verb|å glemme','hjem|nøkkel']],
+['A1','Sett deg, vær så snill.','Sit down, please.',['verb|å sette seg','smaord|vær så snill']],
+['A1','Ikke vær redd, hunden er snill.','Don’t be afraid, the dog is friendly.',['adverb|ikke','verb|å være','adjektiv|redd','dyr|hund','adjektiv|snill']],
+['A1','Du må ikke røyke her.','You must not smoke here.',['verb|å måtte','adverb|ikke','verb|å røyke','adverb|her']],
+['A1','Jeg vil ha en kopp te.','I want a cup of tea.',['verb|å ville','verb|å ha','hjem|kopp','mat|te']],
+['A1','I morgen må jeg jobbe hele dagen.','Tomorrow I have to work all day.',['tid|i morgen','verb|å måtte','verb|å jobbe','tid|hele dagen'],'V2: the verb comes 2nd, after “I morgen”'],
+['A1','Kan du hjelpe meg med vesken?','Can you help me with the bag?',['verb|å kunne','verb|å hjelpe','klaer|veske']],
+['A1','Jeg har lyst til å gå på kino i kveld.','I feel like going to the cinema tonight.',['verb|å ha lyst til å','verb|å gå','byen|kino','tid|i kveld']],
+['A1','Jeg har lyst på is.','I feel like some ice cream.',['verb|å ha lyst på','mat|is']],
+['A1','Jeg vil gjerne ha en kaffe, takk.','I’d like a coffee, please.',['verb|å ville','adverb|gjerne','verb|å ha','mat|kaffe','smaord|takk']],
+['A1','Har du lyst til å bli med? – Ja, gjerne!','Would you like to come along? – Yes, I’d love to!',['verb|å ha lyst til å','verb|å bli med','uttrykk|ja','adverb|gjerne']],
+['A1','Bilen er ny.','The car is new.',['transport|bil','adjektiv|ny']],
+['A1','Jeg leser boka.','I’m reading the book.',['verb|å lese','skole|bok']],
+['A1','Huset er stort.','The house is big.',['hjem|hus','adjektiv|stor']],
+['A1','Vi har tre barn.','We have three children.',['verb|å ha','tall|tre','familie|barn']],
+['A1','Jeg vil ha to epler.','I want two apples.',['verb|å ville','verb|å ha','tall|to','mat|eple']],
+['A1','Han er lærer.','He is a teacher.',['yrker|lærer']],
+['A1','Barna er på kjøkkenet.','The children are in the kitchen.',['familie|barn','hjem|kjøkken']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg'],'V2: the verb comes 2nd, after “I går”'],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -5505,6 +5553,11 @@ const SENTS=[
 ['B1','Det er vanskelig å få barna til å legge seg tidlig om sommeren.','It’s hard to get the children to go to bed early in summer.',['adjektiv|vanskelig','verb|å få noen til å …','familie|barn','verb|å legge seg','adverb|tidlig','tid|sommer']],
 ['B1','Lukten av nybakt brød får meg til å tenke på barndommen.','The smell of freshly baked bread makes me think of my childhood.',['kroppen|lukt','adjektiv|nybakt','verb|å få noen til å …','mat|brød','verb|å tenke','familie|barndom']],
 ['B1','Det får meg til å tro mer på menneskeheten.','It makes me believe more in humanity.',['verb|å få noen til å …','verb|å tro','abstrakt|menneskehet']],
+['A2','Skjær løken og stek den i olje.','Cut the onion and fry it in oil.',['verb|å skjære','mat|løk','verb|å steke','mat|olje']],
+['A2','Skynd deg, bussen går om to minutter!','Hurry up, the bus leaves in two minutes!',['verb|å skynde seg','transport|buss','verb|å gå','tall|to','tid|minutt']],
+['A2','Du trenger ikke komme i morgen, vi er ferdige.','You don’t need to come tomorrow, we’re done.',['verb|å trenge','adverb|ikke','verb|å komme','tid|i morgen','adjektiv|ferdig']],
+['A2','Du bør hvile når du har feber.','You should rest when you have a fever.',['verb|å burde','verb|å hvile','kroppen|feber']],
+['A2','De har to hus på landet.','They have two houses in the countryside.',['verb|å ha','tall|to','hjem|hus','dyr|på landet']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6004,10 +6057,11 @@ const hi=(s,q)=>{let f='',m=[];[...s].forEach((c,k)=>{const x=fold(c);f+=x;for(l
   return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))};
 function show(v){
   const s=v==='search';
-  [['daily','vDaily','today'],['flash','vFlash','navF'],['sentences','vSent','navE'],['dialogues','vDlg','navD'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
-  document.title={dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
+  [['daily','vDaily','today'],['flash','vFlash','navF'],['sentences','vSent','navE'],['dialogues','vDlg','navD'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['grammar','vGram','navGr'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
+  document.title={dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',grammar:'Grammar',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',grammar:'Grammar',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
   if(v==='prepositions'&&!pReady){pReady=true;if(!pRestore())pBuild()}
+  if(v==='grammar')grShow();
   if(v==='clock'&&!cReady){cReady=true;cStart()}
   if(v==='numbers'&&!nReady){nReady=true;nStart()}
   if(v==='verbs'&&!vbReady){vbReady=true;if(!vbRestore())vbBuild()}
@@ -6020,7 +6074,7 @@ function show(v){
   document.body.classList.remove('nav');window.scrollTo(0,0);
   if(s&&matchMedia('(min-width:900px)').matches)setTimeout(()=>$('sQ').focus(),0);
 }
-const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#dialogues':'dialogues','#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
+const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#dialogues':'dialogues','#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#grammar':'grammar','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
 document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
@@ -7504,13 +7558,137 @@ function calRender(){const el=$('oCal');if(!el)return;const W=26,g=DAILY.goal,D=
   el.innerHTML=`<h2>Streak calendar</h2><p class="ocsum"><b>${s}</b> day${s===1?'':'s'} in a row now · best <b>${Math.max(best,s)}</b> · goal reached on <b>${hit30}</b> of the last 30 days</p>
   <div class="ocgrid" style="grid-template-columns:auto repeat(${W},1fr)">${['Mon','','Wed','','Fri','','Sun'].map((l,d)=>`<span class="ocd" style="grid-column:1;grid-row:${d+2}">${l}</span>`).join('')}${months}${cells}</div>
   <div class="ocleg"><span><i class="c0"></i> no cards</span><span><i class="c1"></i> some cards</span><span><i class="c2"></i> goal reached (${g})</span></div>`}
+/* ---- Grammar: topics from the grammar summary, each with a short rule and ~10 exercises built on sentences from the bank ---- */
+const GRAM=[
+{id:'a1-present',lv:'A1',t:'Present tense',no:'Presens',
+ rule:'Infinitive + <b>-r</b>, the same for every person: <i>jeg, du, han, vi, de snakker</i>. Irregular: <i>er, har, gjør, sier, vet, spør</i>. No “-ing” form: <i>I am eating</i> = <i>Jeg spiser</i>.',
+ w:'Present = the infinitive + -r, the same for every person.',
+ ex:[{k:'f',s:'Vi spiser frokost klokka sju.',a:'spiser',h:'å spise'},
+ {k:'f',s:'Jeg drikker kaffe hver morgen.',a:'drikker',h:'å drikke'},
+ {k:'f',s:'Han kjører bil til jobben.',a:'kjører',h:'å kjøre'},
+ {k:'f',s:'Butikken åpner klokka ni.',a:'åpner',h:'å åpne'},
+ {k:'f',s:'Det koster hundre kroner.',a:'koster',h:'å koste'},
+ {k:'f',s:'Hun gjør leksene sine nå.',a:'gjør',h:'å gjøre',w:'gjøre → gjør (irregular).'},
+ {k:'c',s:'Han sier at han er trøtt.',a:'sier',o:['sir','siger'],w:'si → sier (irregular).'},
+ {k:'c',s:'Jeg snakker litt norsk.',a:'snakker',o:['snakke','er snakker'],w:'No “er” before the verb: Jeg snakker = I speak / I am speaking.'},
+ {k:'f',s:'Vet du hvor nærmeste apotek er?',a:'Vet',h:'å vite',w:'vite → vet (irregular).'},
+ {k:'c',s:'Katten sover på sofaen.',a:'sover',o:['sove','sovver'],w:'sove + -r = sover.'}]},
+{id:'a1-imperative',lv:'A1',t:'Imperative',no:'Imperativ',
+ rule:'The infinitive without the final <b>-e</b>: <i>Snakk! Spis! Skriv!</i> Verbs without -e stay the same: <i>Gå! Se!</i> <b>-mm</b> becomes <b>-m</b>: <i>Kom!</i> Negative: <b>Ikke</b> first: <i>Ikke glem!</i> Reflexive verbs keep the pronoun: <i>Sett deg!</i>',
+ w:'Imperative = the infinitive without the final -e.',
+ ex:[{k:'f',s:'Ring meg når du er ferdig.',a:'Ring',h:'å ringe'},
+ {k:'f',s:'Husk å koble fra laderen før du går.',a:'Husk',h:'å huske'},
+ {k:'f',s:'Ta en tablett tre ganger om dagen etter maten.',a:'Ta',h:'å ta',w:'ta has no -e: the imperative is the same.'},
+ {k:'f',s:'Les kapittel fem til neste uke.',a:'Les',h:'å lese'},
+ {k:'f',s:'Kom inn! Døra er åpen.',a:'Kom',h:'å komme',w:'komme → Kom! (-mm becomes -m).'},
+ {k:'c',s:'Ikke glem nøklene dine!',a:'Ikke glem',o:['Glem ikke','Ikke glemme'],w:'Negative imperative: Ikke comes first, then the imperative.'},
+ {k:'f',s:'Sett deg, vær så snill.',a:'Sett',h:'å sette seg',w:'Reflexive verbs keep the pronoun: Sett deg!'},
+ {k:'c',s:'Skjær løken og stek den i olje.',a:'Skjær',o:['Skjærer','Skjære'],w:'Recipes use the imperative: skjære → Skjær!'},
+ {k:'o',s:'Ikke vær redd, hunden er snill.',w:'Ikke + imperative: Ikke vær redd!'},
+ {k:'f',s:'Skynd deg, bussen går om to minutter!',a:'Skynd',h:'å skynde seg',w:'skynde seg → Skynd deg!'}]},
+{id:'a1-modals',lv:'A1',t:'Modal verbs: kan, må, skal, vil, bør',no:'Modale hjelpeverb',
+ rule:'Modal + the infinitive <b>without å</b>, and that verb never takes -r: <i>Jeg kan snakke norsk.</i> <b>må ikke</b> = must not · <b>trenger ikke</b> = don’t need to · <b>kan ikke</b> = cannot. <b>vil</b> + a thing needs <b>ha</b>: <i>Jeg vil ha kaffe.</i>',
+ w:'After a modal: the infinitive, without å and without -r.',
+ ex:[{k:'c',s:'Jeg er syk og kan ikke komme på jobb i dag.',a:'kan',o:['må','vil'],w:'kan ikke = cannot.'},
+ {k:'f',s:'Vi må vente på neste buss.',a:'vente',h:'å vente'},
+ {k:'c',s:'Jeg må lade telefonen min.',a:'lade',o:['å lade','lader']},
+ {k:'f',s:'Vi skal male stua neste uke.',a:'male',h:'å male'},
+ {k:'c',s:'Du må ikke røyke her.',a:'må',o:['trenger','vil'],c:'It is forbidden.',w:'må ikke = must not (forbidden).'},
+ {k:'c',s:'Du trenger ikke komme i morgen, vi er ferdige.',a:'trenger',o:['må','vil'],w:'trenger ikke = don’t need to.'},
+ {k:'c',s:'Jeg vil ha en kopp te.',a:'ha',o:['–','å ha'],w:'vil + a thing needs ha: Jeg vil ha …'},
+ {k:'o',s:'I morgen må jeg jobbe hele dagen.',w:'V2: after I morgen the modal comes 2nd: må jeg jobbe.'},
+ {k:'f',s:'Du bør hvile når du har feber.',a:'bør',h:'should',w:'bør = should, ought to.'},
+ {k:'o',s:'Kan du hjelpe meg med vesken?',w:'In a question the modal comes first: Kan du …?'}]},
+{id:'a1-liker',lv:'A1',t:'Liker × Har lyst til × Vil gjerne',no:'Liker, har lyst til, vil gjerne',
+ rule:'<b>liker</b> = like in general: <i>liker kaffe · liker å lese</i>. <b>har lyst til å</b> + verb = feel like doing (now); <b>har lyst på</b> + noun. <b>vil gjerne</b> (+ verb) / <b>vil gjerne ha</b> (+ noun) = would like, polite.',
+ w:'liker = in general · har lyst til / på = feel like · vil gjerne = would like (polite).',
+ ex:[{k:'c',s:'Jeg liker å lese bøker.',a:'å lese',o:['lese','leser'],w:'liker å + infinitive.'},
+ {k:'c',s:'Hun liker å gå på ski.',a:'å gå',o:['gå','går'],w:'liker å + infinitive.'},
+ {k:'c',s:'Jeg har lyst til å gå på kino i kveld.',a:'til',o:['på','for'],w:'ha lyst til å + verb.'},
+ {k:'c',s:'Jeg har lyst på is.',a:'på',o:['til','for'],w:'ha lyst på + noun.'},
+ {k:'c',s:'Jeg vil gjerne bestille et bord for to.',a:'bestille',o:['å bestille','bestiller'],w:'vil gjerne + infinitive, without å.'},
+ {k:'c',s:'Jeg vil gjerne ha en kaffe, takk.',a:'vil gjerne ha',o:['vil','liker'],c:'At a café, politely.',w:'Polite: vil gjerne ha + noun.'},
+ {k:'c',s:'Hvilken årstid liker du best?',a:'best',o:['mest','bedre'],w:'liker best = like most.'},
+ {k:'c',s:'Har du lyst til å bli med? – Ja, gjerne!',a:'gjerne',o:['liker','lyst'],w:'Ja, gjerne! = Yes, I’d love to.'},
+ {k:'c',s:'Jeg liker te bedre enn kaffe.',a:'bedre',o:['best','mer'],w:'liker … bedre enn = like … better than.'},
+ {k:'o',s:'Han liker å lage mat til vennene sine.',w:'liker å + infinitive.'}]},
+{id:'a1-nouns',lv:'A1',t:'Nouns: gender and the definite form',no:'Substantiv: kjønn og bøying',
+ rule:'The definite article is an <b>ending</b>: <i>en bil → bilen · ei bok → boka</i> (or <i>boken</i>) · <i>et hus → huset</i>. Plural: <i>biler, bøker, epler</i>; one-syllable et-words have no ending: <i>to hus</i>. No article with professions and uncountable nouns: <i>Han er lærer. Jeg drikker kaffe.</i>',
+ w:'The definite article is an ending on the noun.',
+ ex:[{k:'f',s:'Katten sover på sofaen.',a:'sofaen',h:'en sofa → the sofa'},
+ {k:'f',s:'Bilen er ny.',a:'Bilen',h:'en bil → the car'},
+ {k:'f',s:'Jeg leser boka.',a:'boka',h:'ei bok → the book',alt:['boken'],w:'ei bok → boka (boken is also correct).'},
+ {k:'f',s:'Huset er stort.',a:'Huset',h:'et hus → the house'},
+ {k:'f',s:'Vi har tre barn.',a:'barn',h:'et barn → plural',w:'One-syllable et-words have no plural ending: tre barn.'},
+ {k:'f',s:'Jeg vil ha to epler.',a:'epler',h:'et eple → plural',w:'et eple → epler.'},
+ {k:'c',s:'Han er lærer.',a:'lærer',o:['en lærer','læreren'],w:'No article with professions: Han er lærer.'},
+ {k:'f',s:'Barna er på kjøkkenet.',a:'Barna',h:'barn → the children',w:'barn → barna (irregular definite plural).'},
+ {k:'c',s:'De har to hus på landet.',a:'hus',o:['huser','husene'],w:'et hus → to hus (no plural ending).'},
+ {k:'c',s:'Jeg drikker kaffe hver morgen.',a:'kaffe',o:['en kaffe','kaffen'],w:'No article with uncountable nouns: kaffe.'}]}
+];
+let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
+let GRC=null,grOnlyMiss=false;
+const grSave=()=>{try{localStorage.setItem('kjp-gram',JSON.stringify(GRR))}catch(e){}};
+const grEn=s=>{const x=SE.find(e=>e.nb===s);return x?x.en:''};
+function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
+  const lv=['A1','A2','B1'];let n=0;
+  $('grBody').innerHTML=lv.filter(l=>GRAM.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2><div class="dglist">${GRAM.filter(g=>g.lv===l).map(g=>{n++;const r=GRR[g.id];
+    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(g.t)}</b><small>${esc(g.no)}</small></span><span class="dgmeta"><span class="tag lv-${g.lv}">${g.lv}</span><span>${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
+    +`<p class="grsoon">More topics (A1, A2 and B1) are on the way.</p>`;
+  $('grBody').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>grOpen(b.dataset.id))}
+function grOpen(id,onlyMiss){const g=GRAM.find(x=>x.id===id);if(!g)return grList();const r=GRR[id];
+  let idx=g.ex.map((_,k)=>k);if(onlyMiss&&r&&r.miss&&r.miss.length)idx=r.miss.slice();
+  GRC={id,idx,i:0,res:{},only:!!onlyMiss};$('grTitle').textContent=g.t;$('grDesc').textContent=g.no+' · '+g.lv;
+  $('grBody').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="grBack">← All topics</button></div>
+   <div class="grrule"><b>Rule</b> ${g.rule}</div><div id="grStage"></div>
+   <div class="prog"><span id="grTxt"></span><span id="grScore"></span></div><div class="track"><i id="grBar" style="width:0"></i></div>`;
+  $('grBack').onclick=grList;grStep(g);scrollTo(0,0)}
+function grGap(s,a){const i=s.indexOf(a);return i<0?esc(s):esc(s.slice(0,i))+'<span class="grgap">'+' '.repeat(Math.max(6,Math.min(18,a.length+2)))+'</span>'+esc(s.slice(i+a.length))}
+function grFull(s,a){const i=a?s.indexOf(a):-1;return i<0?esc(s):esc(s.slice(0,i))+'<b class="grans">'+esc(a)+'</b>'+esc(s.slice(i+a.length))}
+function grStep(g){const C=GRC,n=C.idx.length;$('grTxt').textContent=C.i<n?`Exercise ${C.i+1} of ${n}`:'';$('grScore').textContent=`${Object.values(C.res).filter(Boolean).length} right`;$('grBar').style.width=(C.i/n*100)+'%';
+  if(C.i>=n)return grEnd(g);
+  const k=C.idx[C.i],x=g.ex[k],en=grEn(x.s),st=$('grStage');
+  const lab={c:'Choose the right word',f:'Write the missing word',o:'Put the words in the right order'}[x.k];
+  st.innerHTML=`<div class="gcard grcard"><span class="num">${lab}</span>${cpyBtn('grc')}<button class="spk" id="grs" aria-label="Hear the sentence">${spkSVG}</button>
+   ${x.k==='o'?`<div class="grq">${esc(en)}</div>`:`<div class="grq">${grGap(x.s,x.a)}${x.h?` <span class="grh">(${esc(x.h)})</span>`:''}</div><div class="gpt">${esc(en)}</div>`}${x.c?`<div class="grctx">${esc(x.c)}</div>`:''}</div>
+   <div id="grAns"></div><div class="gfb" id="grFb" aria-live="polite"></div><button id="grNext" class="dgnext" hidden>Next →</button>`;
+  $('grs').onclick=()=>say(x.s);cpyWire('grc',x.s);
+  /* speaker and copy would give the answer away: they appear once you have answered */
+  const reveal=()=>['grs','grc'].forEach(id=>{const b=$(id);if(b)b.style.display=''});['grs','grc'].forEach(id=>{const b=$(id);if(b)b.style.display='none'});
+  const why=esc(x.w||g.w),rec=ok=>{C.res[k]=ok?1:0;skRec('Grammar',x.k!=='c',false,ok);tick()},next=()=>{C.i++;grStep(g)};
+  const done=ok=>{rec(ok);
+    $('grFb').innerHTML=`${ok?'<span class="ok">Riktig!</span>':'<span class="bad">Feil.</span>'} ${grFull(x.s,x.k==='o'?'':x.a)}<br><span class="grwhy">${why}</span>`;
+    reveal();const nb=$('grNext');nb.hidden=false;nb.onclick=()=>{C.i++;grStep(g)};nb.focus({preventScroll:true});if(ok)say(x.s)};
+  if(x.k==='c'){const opts=dShuf([x.a,...x.o]);$('grAns').innerHTML=`<div class="grch">${opts.map((o,j)=>`<button type="button" data-o="${esc(o)}" aria-keyshortcuts="${j+1}">${esc(o)}</button>`).join('')}</div>`;
+    $('grAns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===x.a;$('grAns').querySelectorAll('button').forEach(z=>{z.disabled=true;if(z.dataset.o===x.a)z.classList.add('right');else if(z===b)z.classList.add('wrong')});done(ok)})}
+  else{/* write a word, or order the tiles: the shared Write box */
+    $('grAns').innerHTML='<div class="ans"><button class="no" id="grNo">Didn’t know</button><button class="yes" id="grYes">Knew it!</button></div>';
+    /* the Write box shows the result; add the why to it, and its Next goes straight to the next exercise */
+    $('grYes').onclick=()=>{rec(true);next()};$('grNo').onclick=()=>{rec(false);next()};
+    const addWhy=()=>setTimeout(()=>{const b=$('grAns').querySelector('.wres h3');if(b){b.insertAdjacentHTML('afterend',`${x.k==='f'?`<p class="grfull">${grFull(x.s,x.a)}</p>`:''}<p class="grwhy">${why}</p>`);reveal()}},0);
+    if(x.k==='o'){const t=ordToks(x.s);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
+      wMount({stage:$('grAns'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{say(x.s)},onResult:addWhy})}
+    else wMount({stage:$('grAns'),lang:'no',answers:[{t:x.a,opt:[x.a,...(x.alt||[])]}],flip:()=>{},onResult:addWhy})}}
+function grEnd(g){const C=GRC,n=C.idx.length,ok=C.idx.filter(k=>C.res[k]).length,miss=C.idx.filter(k=>!C.res[k]);
+  if(!C.only){const r=GRR[g.id];GRR[g.id]={b:Math.max(ok,r?r.b:0),n,last:ok,t:Date.now(),miss}}else{const r=GRR[g.id]||{b:0,n:g.ex.length,last:0,t:Date.now(),miss:[]};r.miss=miss;r.t=Date.now();GRR[g.id]=r}
+  grSave();$('grBar').style.width='100%';
+  $('grStage').innerHTML=`<div class="face done dgsum" style="position:static"><h2>Ferdig! ${ok} of ${n} right</h2>
+   ${miss.length?`<h3>Look at these again</h3><ul>${miss.map(k=>`<li><b>${grFull(g.ex[k].s,g.ex[k].k==='o'?'':g.ex[k].a)}</b><br><small>${esc(g.ex[k].w||g.w)}</small></li>`).join('')}</ul>`:'<p>All right. Godt jobbet!</p>'}
+   <div class="ans">${miss.length?'<button class="yes" id="grMiss">Only the ones I missed</button>':''}<button class="${miss.length?'':'yes'}" id="grAgain">Do it again</button><button id="grAll">All topics</button></div></div>`;
+  if($('grMiss'))$('grMiss').onclick=()=>grOpen(g.id,true);$('grAgain').onclick=()=>grOpen(g.id);$('grAll').onclick=grList}
+function grShow(){if(!GRC)grList()}
+function resetGram(){GRR={};GRC=null;grSave();grList()}
+document.addEventListener('keydown',e=>{if($('vGram').hidden||e.target.closest('input,textarea,select'))return;
+  if(/^[1-4]$/.test(e.key)){const b=$('grAns')&&$('grAns').querySelectorAll('.grch button')[+e.key-1];if(b&&!b.disabled)b.click()}
+  if(e.key==='Enter'&&$('grNext')&&!$('grNext').hidden){e.preventDefault();$('grNext').click()}});
+
 /* ---- settings: reset one page ---- */
 function rsUI(){const v=$('rsVoc').value||'all';$('rsVoc').innerHTML='<option value="all">All themes</option>'+SECTIONS.flatMap(([,ids])=>ids).filter(x=>THEMES[x]).map(x=>`<option value="${x}">${tn(x)}</option>`).join('');$('rsVoc').value=v}
 rsUI();
 document.querySelectorAll('.rsr button').forEach(b=>{let tm;b.onclick=()=>{
   if(!b.classList.contains('cf')){document.querySelectorAll('.rsr button').forEach(x=>{x.classList.remove('cf','dn');x.textContent='Reset'});b.classList.add('cf');b.textContent='Confirm';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('cf');b.textContent='Reset'},5000);return}
   clearTimeout(tm);const r=b.dataset.r;
-  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='c')resetClock();else if(r==='d')resetDlg();else resetNumbers('both');
+  if(r==='voc')resetVocab($('rsVoc').value);else if(r==='se')resetSent($('rsSe').value);else if(r==='vb')resetVerbs();else if(r==='g')resetGender();else if(r==='p')resetPrep();else if(r==='gr')resetGram();else if(r==='c')resetClock();else if(r==='d')resetDlg();else resetNumbers('both');
   b.classList.remove('cf');b.classList.add('dn');b.textContent='Done ✓';tm=setTimeout(()=>{b.classList.remove('dn');b.textContent='Reset'},3000)}});
 search();
 route();
