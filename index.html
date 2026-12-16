@@ -588,7 +588,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
 <li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from. First you meet each word with Tap (Norsk → English); then you write them all once more, English → Norsk with the article, in a new order. Missing a word in the writing round marks it as missed for review; getting it right doesn’t move it on twice.</li>
-<li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied, strong verbs first.</li>
+<li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied, strong verbs first. A verb you have already answered today (on the Verbs page or in an earlier session) is not picked again, and ones you knew in the last week come after the others; the same goes for Gender.</li>
 <li><b>Gender</b>: a few nouns where you tap <b>en</b>, <b>ei</b> or <b>et</b> (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), as on the <a href="#h-gender">Gender</a> page: first your mistakes there, then nouns you have studied.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
 <li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b>.</li>
@@ -6714,9 +6714,7 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
   const SM=['gap','order','write','listen'];
   /* verbs and gender: the ones you missed on their pages first, then words you have studied (verbs: strong ones first) */
-  const pick=(arr,n,sc)=>arr.map(x=>[sc(x)+Math.random(),x]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1]);
-  const vbs=pick(VB,L.vb||0,x=>(vbMissed.has(x.id)?20:0)+(seen.has(x.id)?6:0)+(x.kind==='strong'?3:0)+(vbKnown.has(x.id)?-2:0));
-  const gns=pick(GN,L.gn||0,x=>(gWrong.has(x.id)?20:0)+(seen.has(x.id)?6:0));
+  const vbs=dPickVb(L.vb||0,seen),gns=dPickGn(L.gn||0,seen);
   const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
     ...dShuf(nw.slice()).map(w=>({t:'w',b:'new',id:w.pid,d:'en',m:'write',w2:1})),
@@ -6724,10 +6722,24 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%SM.length]}))];
   /* 4. Normal and Long: one whole dialogue in Play a role (one you haven't done yet, else the one you did worst, longest ago) */
   if(L.dlg){const d=dPickDlg();if(d)q.push({t:'d',b:'dlg',id:d.id})}
-  DS={day:today(),q,i:0,r:{}};dSave();dailyUI();dRender()}
+  DS={day:today(),t:Date.now(),q,i:0,r:{}};dSave();dailyUI();dRender()}
+/* verbs and gender for Daily practice: never one you answered today (on its page or in an earlier session);
+   your misses from earlier days first, then words you have studied (verbs: strong first); ones you knew in the last week go to the back */
+const dDay0=()=>new Date().setHours(0,0,0,0);
+function dPickBy(arr,n,ans,miss,known,seen,excl,extra){const d0=dDay0(),wk=Date.now()-7*864e5;
+  return arr.filter(x=>!excl.has(x.id)&&(ans[x.id]||0)<d0).map(x=>{const a=ans[x.id]||0;
+    return[(miss.has(x.id)?20:0)+(seen.has(x.id)?6:0)+(extra?extra(x):0)+(a>wk&&!miss.has(x.id)?-15:0)+(known&&known.has(x.id)?-2:0)+Math.random()*2,x]})
+    .sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1])}
+const dPickVb=(n,seen,excl=new Set())=>dPickBy(VB,n,vbA,vbMissed,vbKnown,seen,excl,x=>x.kind==='strong'?3:0);
+const dPickGn=(n,seen,excl=new Set())=>dPickBy(GN,n,gA,gWrong,null,seen,excl);
+/* sessions made before this rule: swap verbs and nouns you have already answered today for fresh ones */
+function dFreshVG(){const D=dCur();if(!D||D.t)return;const d0=dDay0(),seen=dSeen();let ch=false;
+  [['v',vbA,dPickVb],['g',gA,dPickGn]].forEach(([t,ans,pk])=>{const idx=[];D.q.forEach((it,k)=>{if(k>=D.i&&!(D.pv&&D.pv.i===k)&&it.t===t&&!it.rq&&(ans[it.id]||0)>=d0)idx.push(k)});if(!idx.length)return;
+    const excl=new Set(D.q.filter(it=>it.t===t).map(it=>it.id)),nw=pk(idx.length,seen,excl);idx.forEach((k,j)=>{if(nw[j]){D.q[k]={...D.q[k],id:nw[j].id};ch=true}})});
+  D.t=Date.now();dSave()}
 function dPickDlg(){const nd=DG.filter(d=>!DGR[d.id]);if(nd.length)return nd[0];
   return DG.slice().sort((a,b)=>{const x=DGR[a.id],y=DGR[b.id];return x.last/x.n-y.last/y.n||x.t-y.t})[0]||null}
-function dOpen(){if(!dCur())dBuild();else dRender()}
+function dOpen(){if(!dCur())dBuild();else{dFreshVG();dRender()}}
 function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.pv;
   if(!ok&&!it.rq&&it.t!=='d'){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
   DS.i++;dSave();dailyUI();dRender()}
