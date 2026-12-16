@@ -254,7 +254,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dgnum{font:700 18px Rubik,sans-serif;color:var(--red);width:24px;text-align:center;flex:0 0 auto}
 .dgct{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}.dgct b{font:600 17px/1.25 Rubik,sans-serif}.dgct small{color:var(--mut);font-size:14px}
 .dgmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--mut);flex:0 0 auto}
-.dgmeta .tag{margin:0}
+.dgmeta .tag{margin:0}@media(max-width:560px){.dgcnt{display:none}}
 .dgok{color:#2e9e5b;font-weight:600}.dgno{color:var(--red);font-weight:600}
 .dgtop .seg button{white-space:nowrap;flex:0 0 auto;padding:0 14px}
 .dgtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -7553,7 +7553,7 @@ function dgBind(d,root){root.querySelectorAll('.dgb').forEach(b=>{const x=d.l[+b
 function langTitles(){try{if(!$('vDlg').hidden){if(dgV&&dgV.id){const d=DG.find(x=>x.id===dgV.id);if(d)$('dgTitle').textContent=LANG==='en'?d.en:d.t}else dgList()}
   if(!$('vGram').hidden){if(GRC){const g=GRAM.find(x=>x.id===GRC.id);if(g)$('grTitle').textContent=LANG==='en'?g.t:g.no}else grList()}}catch(e){}}
 function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTitle').textContent='Dialogues';$('dgSub').textContent='Everyday conversations in Norway: read, listen and play a role';
-  $('dgStage').innerHTML=`<div class="dglist">${DG.map((d,k)=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span>${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
+  $('dgStage').innerHTML=`<div class="dglist">${DG.map((d,k)=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span class="dgcnt">${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
   $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgOpen(b.dataset.id))}
 function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};dgSave();
   $('dgTitle').textContent=LANG==='en'?d.en:d.t;$('dgSub').textContent=`${d.lv} · ${d.l.length} lines`;
@@ -7872,7 +7872,7 @@ const grEn=s=>{const x=SE.find(e=>e.nb===s);return x?x.en:''};
 function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
   const lv=['A1','A2','B1'];let n=0;
   $('grBody').innerHTML=lv.filter(l=>GRAM.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2><div class="dglist">${GRAM.filter(g=>g.lv===l).map(g=>{n++;const r=GRR[g.id];
-    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span>${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
+    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span class="dgcnt">${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
     +`<p class="grsoon">More topics (A1, A2 and B1) are on the way.</p>`;
   $('grBody').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>grOpen(b.dataset.id))}
 function grOpen(id,onlyMiss){const g=GRAM.find(x=>x.id===id);if(!g)return grList();const r=GRR[id];
