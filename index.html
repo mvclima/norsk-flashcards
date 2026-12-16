@@ -72,6 +72,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .pt{font:700 clamp(28px,7vw,40px)/1.1 Rubik,sans-serif;text-wrap:balance}
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
 .spk{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent}
+.cpy{position:absolute;top:8px;right:52px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mut)}.cpy:hover{color:var(--ink)}.cpy.done{color:var(--et)}
 .spk svg{width:24px;height:24px;fill:var(--mut)}
 .cmini .clk{width:min(150px,40vw);height:auto;margin-bottom:8px}
 .palt{margin-top:6px;font-size:14px;color:var(--mut)}.gap{display:inline-block;border-bottom:3px solid var(--red);margin:0 2px;height:1em;vertical-align:baseline}
@@ -607,6 +608,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-flash">Vocabulary</h2>
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
 <ul>
+<li>The <b>copy</b> button next to the speaker copies the Norwegian word (with its article, like <i>et eple</i>) so you can paste it somewhere else, for example in a dictionary. It shows ✓ when done. It is on the Norwegian side of the card, here and in Daily practice.</li>
 <li>The first list chooses the direction: <b>Norsk → English</b> or <b>English → Norsk</b> decides which side you see first. <b>🔊 Listen → Norsk</b> is the listening mode: you only hear the word (with its article), tap the big speaker to hear it again or <b>🐢 Slower</b>, then say or type it.</li>
 <li>Countable nouns show the English article too (<i>a cheese → en ost</i>, <i>an apple → et eple</i>), to remind you that the Norwegian word needs its article. Words you can’t count stay without it (<i>milk → ei melk</i>).</li>
 <li><b>Knew it!</b> marks the word as known; <b>Didn’t know</b> marks it as missed. Both move to the next card. <b>← Back</b> goes to the previous one.</li>
@@ -5855,6 +5857,13 @@ function wModeUI(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>{c
 
 const nbHTML=w=>(ART.includes(w.g)?`<span class="art">${w.g} </span>`:'')+w.nb;
 const spkSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+/* copy the card's Norwegian word to the clipboard (left of the speaker) */
+const cpySVG='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>';
+const okSVG='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+const cpyBtn=id=>`<button class="cpy" id="${id}" aria-label="Copy the word" title="Copy">${cpySVG}</button>`;
+function cpyText(t){try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>cpyOld(t))}catch(e){}return Promise.resolve(cpyOld(t))}
+function cpyOld(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+function cpyWire(id,text){const b=$(id);if(!b)return;b.onclick=e=>{e.stopPropagation();cpyText(text).then(ok=>{b.innerHTML=ok===false?cpySVG:okSVG;b.classList.toggle('done',ok!==false);b.setAttribute('aria-label',ok===false?'Could not copy':'Copied');setTimeout(()=>{b.innerHTML=cpySVG;b.classList.remove('done');b.setAttribute('aria-label','Copy the word')},1200)})}}
 
 let VOICES=[];
 const isNat=v=>/natural|neural|premium|enhanced|forbedret/i.test(v.name);
@@ -5923,16 +5932,16 @@ function render(){
   const lsFront=noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="fL" aria-label="Play the word">${spkSVG}</button><button class="lsslow" id="fSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}`;
   const front=ls?lsFront:dir==='no'?no:pt, back=dir==='no'?pt+note:ls?no+pt+note:no+note;
   st.innerHTML=`<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${w.n}</span>${dir==='no'?`<button class="spk" id="s1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${ls?(FMODE==='write'?'Listen and type what you hear':'Listen, say it, then tap to flip'):FMODE==='write'?'Type the answer below':'Tap to flip'}</span></div>
-  <div class="face back"><span class="num">${w.n}</span><button class="spk" id="s2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div>
+  <div class="face"><span class="num">${w.n}</span>${dir==='no'?cpyBtn('c1')+`<button class="spk" id="s1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${ls?(FMODE==='write'?'Listen and type what you hear':'Listen, say it, then tap to flip'):FMODE==='write'?'Type the answer below':'Tap to flip'}</span></div>
+  <div class="face back"><span class="num">${w.n}</span>${cpyBtn('c2')}<button class="spk" id="s2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div>
   </div></div>
   <div class="ans"><button class="no" id="bNo">Didn’t know</button><button class="yes" id="bYes">Knew it!</button><button id="bBack" ${i===0?'disabled':''}>← Back</button></div>`;
   const c=$('card');
   const flip=()=>{flipped=!flipped;c.classList.toggle('flip',flipped)};
-  c.onclick=e=>{if(!e.target.closest('.spk,.lsb,a'))flip()};
+  c.onclick=e=>{if(!e.target.closest('.spk,.cpy,.lsb,a'))flip()};
   c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};if(!$('vFlash').hidden)setTimeout(()=>say(full(w)),250)}
-  ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
+  ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});cpyWire('c1',full(w));cpyWire('c2',full(w));
   $('bYes').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',true);known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
   $('bNo').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',false);missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true})}i++;fSkip();render();list()};
   $('bBack').onclick=()=>{if(i>0){i--;render()}};
@@ -6766,13 +6775,13 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   const lab=`<span class="num">${it.b==='new'?'<b class="dnew">New</b> · ':''}${tn(w.k)}${it.w2?' · write it':''}</span>`;
   const front=dir==='no'?no:pt,back=dir==='no'?pt+noteHTML(w):no+noteHTML(w);
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${lab}${dir==='no'?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${wr?'Type the answer below':'Tap to flip'}</span></div>
-  <div class="face back">${lab}<button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div></div></div>
+  <div class="face">${lab}${dir==='no'?cpyBtn('dc1')+`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${wr?'Type the answer below':'Tap to flip'}</span></div>
+  <div class="face back">${lab}${cpyBtn('dc2')}<button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl);if(fl)dUnlock()};
   if(!wr)dLock();
-  c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
-  ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
+  c.onclick=e=>{if(!e.target.closest('.spk,.cpy,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});cpyWire('dc1',full(w));cpyWire('dc2',full(w));
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
 /* Daily practice · Verbs: type the four forms (like Verbs · Write); a checked answer stays checked */
