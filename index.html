@@ -596,6 +596,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ol>
 <ul>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
+<li>On cards you turn (Tap), <b>Didn’t know</b> and <b>Knew it!</b> only work after you have turned the card, so you can’t answer by mistake before checking.</li>
 <li>Once you have tapped <b>Check</b>, the answer stays: if you leave Daily practice or close the app before going on, you come back to the same result, not to a fresh card.</li>
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, Verbs, Gender, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
@@ -6755,7 +6756,8 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   <div class="face">${lab}${dir==='no'?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}${front}<span class="hint">${wr?'Type the answer below':'Tap to flip'}</span></div>
   <div class="face back">${lab}<button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${back}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
-  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
+  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl);if(fl)dUnlock()};
+  if(!wr)dLock();
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
@@ -6801,6 +6803,9 @@ function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=it.ru
 function dDlgDone(d,ok,n){const D=dCur(),it=D&&D.q[D.i];if(!(dgDaily&&DGC&&DGC.dly&&it&&it.t==='d'&&it.id===d.id&&it.run===DGC.run))return false;
   D.dl={id:d.id,ok,n};D.r[D.i]=ok===n?1:0;D.i++;dSave();dailyUI();return true}
 /* an answer you have checked stays checked: leaving and coming back shows the same result, not a fresh card */
+/* Tap cards in Daily practice: Didn’t know / Knew it! work only after the card has been turned */
+const dLock=()=>['dYes','dNo'].forEach(id=>{const b=$(id);if(b){b.disabled=true;b.title='Turn the card first'}});
+const dUnlock=()=>['dYes','dNo'].forEach(id=>{const b=$(id);if(b){b.disabled=false;b.title=''}});
 function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};dSave()},replay:DS.pv&&DS.pv.i===i?DS.pv.v:null}}
 function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',ls=it.m==='listen'&&('speechSynthesis' in window),wr=it.m==='write'||(it.m==='listen'&&!ls);
   if(gp){if(it.g)x._g=it.g;else{delete x._g;it.g=seGap(x);dSave()}}
@@ -6811,7 +6816,8 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
   <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${woHint(x)}${words}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
-  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
+  const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl);if(fl)dUnlock()};
+  if(no)dLock();
   c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});
   if(ls){$('dL').onclick=e=>{e.stopPropagation();say(x.nb)};$('dSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vDaily').hidden&&!(DS.pv&&DS.pv.i===DS.i))setTimeout(()=>say(x.nb),250)}
