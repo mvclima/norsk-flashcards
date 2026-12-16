@@ -6609,6 +6609,13 @@ function seFiltUI(){const v=$('seFilt').value||'all';
 function seDirUI(){$('seDirSel').value=seDir}
 /* Order: names keep their capital letter, every other word is shown in lower case */
 const PROPER=new Set([...ALL.filter(w=>/^\p{Lu}/u.test(w.nb)&&w.g==='x').map(w=>w.nb),'Anna','Oslo']);
+/* Order tiles: a capital letter must not give away which word starts a sentence. Keep it only for names
+   (PROPER, or words that are capitalised in the middle of some sentence or dialogue line); lowercase the rest */
+let ORD_CAPS=null;
+function ordCaps(){if(ORD_CAPS)return ORD_CAPS;ORD_CAPS=new Set(PROPER);const add=t=>{const m=[...String(t).matchAll(/[\p{L}\d’'-]+/gu)];
+  m.forEach((x,k)=>{if(!k||!/^\p{Lu}/u.test(x[0]))return;const before=t.slice(0,x.index).trimEnd();if(/[.!?:–—"«]$/.test(before))return;ORD_CAPS.add(x[0])})};
+  SE.forEach(x=>add(x.nb));try{DIALOGS.forEach(d=>d.l.forEach(l=>add(l[1])))}catch(e){}ORD_CAPS.delete('De');return ORD_CAPS}
+const ordToks=nb=>{const C=ordCaps();return(nb.match(/[\p{L}\d’'-]+/gu)||[]).map(w=>C.has(w)?w:w.toLowerCase())};
 /* Gap: hide one deck word (in any of its forms) that appears in the sentence */
 function seOrd(x){if(x._o)return x._o;const toks=[...x.nb.matchAll(/[\p{L}’'-]+/gu)].map(m=>m[0].toLowerCase());
   const hits=(fs)=>{const r=[];fs.map(f=>f.toLowerCase().replace(/ …$/,'').split(' ')).forEach(fw=>{for(let i=0;i+fw.length<=toks.length;i++)if(fw.every((q,k)=>toks[i+k]===q))r.push(i)});return[...new Set(r)].sort((a,b)=>a-b)};
@@ -6679,7 +6686,7 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seYes').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',true);ssrGrade(x.id,true);seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
   $('seNoK').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',false);ssrGrade(x.id,false);seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
-  if(od&&!noTTS){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
+  if(od&&!noTTS){const t=ordToks(x.nb);let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
   else if(gp&&!noTTS)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
   else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
@@ -6844,7 +6851,7 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});cpyWire('dc1',x.nb);cpyWire('dc2',x.nb);
   if(ls){$('dL').onclick=e=>{e.stopPropagation();say(x.nb)};$('dSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vDaily').hidden&&!(DS.pv&&DS.pv.i===DS.i))setTimeout(()=>say(x.nb),250)}
   $('dYes').onclick=()=>{dGradeS(x,true,!no,ls);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no,ls);dAns(false)};
-  if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
+  if(od){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
   else if(gp)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...dKeep()});
   else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
@@ -7459,7 +7466,7 @@ function dgStep(d){const chat=$('dgChat');let speak=[];
     const last=chat.lastElementChild;if(last)last.scrollIntoView({block:'nearest',behavior:'smooth'})};
   $('dgYes').onclick=()=>fin(true);$('dgNo').onclick=()=>fin(false);
   const keep=wKeep('dlg',[d.id,DGC.run,i,m].join('|'));
-  if(m==='order'){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,j)=>j&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
+  if(m==='order'){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:$('dgSt'),lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep})}
   else if(m==='gap')wMount({stage:$('dgSt'),lang:'no',...gapAns(G),flip:()=>{},...keep});
   else wMount({stage:$('dgSt'),lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep});
