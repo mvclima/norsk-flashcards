@@ -72,7 +72,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .pt{font:700 clamp(28px,7vw,40px)/1.1 Rubik,sans-serif;text-wrap:balance}
 .note{margin-top:10px;color:var(--mut);font-size:15px;max-width:34ch}
 .spk{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent}
-.cpy{position:absolute;top:8px;right:52px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mut)}.cpy:hover{color:var(--ink)}.cpy.done{color:var(--et)}
+.cpy{position:absolute;top:8px;right:52px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mut)}.cpy:hover{color:var(--ink)}.cpy.cpd{color:var(--et)}
 .spk svg{width:24px;height:24px;fill:var(--mut)}
 .cmini .clk{width:min(150px,40vw);height:auto;margin-bottom:8px}
 .palt{margin-top:6px;font-size:14px;color:var(--mut)}.gap{display:inline-block;border-bottom:3px solid var(--red);margin:0 2px;height:1em;vertical-align:baseline}
@@ -608,7 +608,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-flash">Vocabulary</h2>
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
 <ul>
-<li>The <b>copy</b> button next to the speaker copies the Norwegian word (with its article, like <i>et eple</i>) so you can paste it somewhere else, for example in a dictionary. It shows ✓ when done. It is on the Norwegian side of the card, here and in Daily practice.</li>
+<li>The <b>copy</b> button next to the speaker copies the Norwegian word (with its article, like <i>et eple</i>) so you can paste it somewhere else, for example in a dictionary. It shows ✓ when done. It is on the Norwegian side of the card, here and in Daily practice, and also on Sentences (the whole sentence), Verbs (the infinitive) and Gender (the noun, with its article once you have answered).</li>
 <li>The first list chooses the direction: <b>Norsk → English</b> or <b>English → Norsk</b> decides which side you see first. <b>🔊 Listen → Norsk</b> is the listening mode: you only hear the word (with its article), tap the big speaker to hear it again or <b>🐢 Slower</b>, then say or type it.</li>
 <li>Countable nouns show the English article too (<i>a cheese → en ost</i>, <i>an apple → et eple</i>), to remind you that the Norwegian word needs its article. Words you can’t count stay without it (<i>milk → ei melk</i>).</li>
 <li><b>Knew it!</b> marks the word as known; <b>Didn’t know</b> marks it as missed. Both move to the next card. <b>← Back</b> goes to the previous one.</li>
@@ -5863,7 +5863,7 @@ const okSVG='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
 const cpyBtn=id=>`<button class="cpy" id="${id}" aria-label="Copy the word" title="Copy">${cpySVG}</button>`;
 function cpyText(t){try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>cpyOld(t))}catch(e){}return Promise.resolve(cpyOld(t))}
 function cpyOld(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
-function cpyWire(id,text){const b=$(id);if(!b)return;b.onclick=e=>{e.stopPropagation();cpyText(text).then(ok=>{b.innerHTML=ok===false?cpySVG:okSVG;b.classList.toggle('done',ok!==false);b.setAttribute('aria-label',ok===false?'Could not copy':'Copied');setTimeout(()=>{b.innerHTML=cpySVG;b.classList.remove('done');b.setAttribute('aria-label','Copy the word')},1200)})}}
+function cpyWire(id,text){const b=$(id);if(!b)return;b.onclick=e=>{e.stopPropagation();cpyText(typeof text==='function'?text():text).then(ok=>{b.innerHTML=ok===false?cpySVG:okSVG;b.classList.toggle('cpd',ok!==false);b.setAttribute('aria-label',ok===false?'Could not copy':'Copied');setTimeout(()=>{b.innerHTML=cpySVG;b.classList.remove('cpd');b.setAttribute('aria-label','Copy the word')},1200)})}}
 
 let VOICES=[];
 const isNat=v=>/natural|neural|premium|enhanced|forbedret/i.test(v.name);
@@ -5938,7 +5938,7 @@ function render(){
   <div class="ans"><button class="no" id="bNo">Didn’t know</button><button class="yes" id="bYes">Knew it!</button><button id="bBack" ${i===0?'disabled':''}>← Back</button></div>`;
   const c=$('card');
   const flip=()=>{flipped=!flipped;c.classList.toggle('flip',flipped)};
-  c.onclick=e=>{if(!e.target.closest('.spk,.cpy,.lsb,a'))flip()};
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,.lsb,a'))flip()};
   c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};if(!$('vFlash').hidden)setTimeout(()=>say(full(w)),250)}
   ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});cpyWire('c1',full(w));cpyWire('c2',full(w));
@@ -6185,10 +6185,10 @@ function gRender(){gDone=false;gSavePos();const st=$('gStage');
   if(gI>=gDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig!</h2><p>You got ${gOk} of ${gN} right.</p><div class="ans"><button class="yes" id="gAgain">Again</button>${gWrong.size?`<button class="no" id="gMiss">My mistakes (${gWrong.size})</button>`:''}</div></div>`;
     $('gAgain').onclick=gBuild;if($('gMiss'))$('gMiss').onclick=()=>{$('gFilt').value='miss';gBuild()};gProg();return}
   const x=gDeck[gI],w=x.w;
-  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${gLs?'':esc(tn(w.k))}</span>${gLs?`<div class="lsb"><button class="lsplay" id="gL" aria-label="Play the noun">${spkSVG}</button><button class="lsslow" id="gSlow" aria-label="Play slowly">🐢 Slower</button></div><div class="gpt" id="gHid">Listen: en, ei or et?</div>`:`<button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`}</div>
+  st.innerHTML=`<div class="gcard"><span class="num" data-k="${w.k}">${gLs?'':esc(tn(w.k))}</span>${gLs?`<div class="lsb"><button class="lsplay" id="gL" aria-label="Play the noun">${spkSVG}</button><button class="lsslow" id="gSlow" aria-label="Play slowly">🐢 Slower</button></div><div class="gpt" id="gHid">Listen: en, ei or et?</div>`:cpyBtn('gc')+`<button class="spk" id="gs" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div>`}</div>
   <div class="gbtns">${ART.map((a,k)=>`<button class="b-${a}" data-a="${a}" aria-keyshortcuts="${k+1}">${a}</button>`).join('')}</div>
   <div class="gfb" id="gFb" aria-live="polite"></div><button id="gNext" hidden>Next →</button>`;
-  if(gLs){$('gL').onclick=()=>say(w.nb);$('gSlow').onclick=()=>say(w.nb,.55);if(!$('vGender').hidden)setTimeout(()=>say(w.nb),250)}else $('gs').onclick=()=>say(w.nb);
+  if(gLs){$('gL').onclick=()=>say(w.nb);$('gSlow').onclick=()=>say(w.nb,.55);if(!$('vGender').hidden)setTimeout(()=>say(w.nb),250)}else $('gs').onclick=()=>say(w.nb);cpyWire('gc',()=>gDone?w.g+' '+w.nb:w.nb);
   st.querySelectorAll('.gbtns button').forEach(b=>b.onclick=()=>gAnswer(b.dataset.a));
   $('gNext').onclick=()=>{gI++;gSkip();gRender()};gProg()}
 function gAnswer(a){if(gDone)return;gDone=true;const x=gDeck[gI],w=x.w,ok=x.alt.has(a);skRec('Gender',false,gLs,ok);
@@ -6562,14 +6562,14 @@ function vbRender(){vbSavePos();const st=$('vbStage');
     $('vbAgain').onclick=()=>vbBuild(true);$('vbRev').onclick=()=>{$('vbFilt').value='miss';vbBuild(true)};$('vbBack2').onclick=()=>{vbI--;vbRender()};vbProg();return}
   const x=vbDeck[vbI],w=x.w;const L=['present','past','perfect','imperative'];
   st.innerHTML=`<div class="scene"><div class="card" id="vbCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">${vbLs?'':esc(gn(w.cat))}</span><button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.kind?' · '+x.kind:''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
-  <div class="face back"><span class="num">${esc(w.nb)}${vbLs?' · '+esc(w.pt):''}</span><button class="spk" id="vb2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
+  <div class="face"><span class="num">${vbLs?'':esc(gn(w.cat))}</span>${vbLs?'':cpyBtn('vbc1')}<button class="spk" id="vb1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.kind?' · '+x.kind:''}</span>${vbLs?`<div class="lsb"><button class="lsplay" id="vbL" aria-label="Play the verb">${spkSVG}</button><button class="lsslow" id="vbSlow" aria-label="Play slowly">🐢 Slower</button></div>`:`<div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div>`}<span class="hint">${vbW==='write'?(vbLs?'Listen, then type the four forms below':'Type the four forms below'):vbLs?'Listen, say the four forms, then tap to flip':'Say the four forms, then tap to flip'}</span></div>
+  <div class="face back"><span class="num">${esc(w.nb)}${vbLs?' · '+esc(w.pt):''}</span>${cpyBtn('vbc2')}<button class="spk" id="vb2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
   </div></div>
   <div class="ans"><button class="no" id="vbNo">Didn’t know</button><button class="yes" id="vbYes">Knew it!</button><button id="vbBack" ${vbI===0?'disabled':''}>← Back</button></div>`;
   const c=$('vbCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   if(vbLs){$('vbL').onclick=e=>{e.stopPropagation();say(w.nb)};$('vbSlow').onclick=e=>{e.stopPropagation();say(w.nb,.55)};if(!$('vVerbs').hidden)setTimeout(()=>say(w.nb),250)}
-  $('vb1').onclick=e=>{e.stopPropagation();say(w.nb)};$('vb2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
+  $('vb1').onclick=e=>{e.stopPropagation();say(w.nb)};cpyWire('vbc1',w.nb);cpyWire('vbc2',w.nb);$('vb2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
   $('vbYes').onclick=()=>{skRec('Verbs',vbW==='write',vbLs,true);vbKnown.add(x.id);vbMissed.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbRender()};
   $('vbNo').onclick=()=>{skRec('Verbs',vbW==='write',vbLs,false);vbMissed.add(x.id);vbKnown.delete(x.id);vbSave();tick();vbMark(x.id);vbI++;vbSkip();vbFiltUI();vbRender()};
   $('vbBack').onclick=()=>{if(vbI>0){vbI--;vbRender()}};
@@ -6668,13 +6668,13 @@ function seRender(){seSavePos();const st=$('seStage');
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${no?`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
-  <div class="face back"><button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${woHint(x)}${words}</div>
+  <div class="face">${no?cpyBtn('sec1')+`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
+  <div class="face back">${cpyBtn('sec2')}<button class="spk" id="se2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}${no?`<div class="note">${esc(x.nb)}</div>`:`<div class="note">${esc(x.en)}</div>`}${woHint(x)}${words}</div>
   </div></div>
   <div class="ans"><button class="no" id="seNoK">Didn’t know</button><button class="yes" id="seYes">Knew it!</button><button id="seBack" ${seI===0?'disabled':''}>← Back</button></div>`;
   const c=$('seCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk,.lsb,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
-  if($('se1'))$('se1').onclick=e=>{e.stopPropagation();say(x.nb)};
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,.lsb,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  if($('se1'))$('se1').onclick=e=>{e.stopPropagation();say(x.nb)};cpyWire('sec1',x.nb);cpyWire('sec2',x.nb);
   if($('seL')){$('seL').onclick=e=>{e.stopPropagation();say(x.nb)};$('seSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vSent').hidden)setTimeout(()=>say(x.nb),250)}$('se2').onclick=e=>{e.stopPropagation();say(x.nb)};
   $('seYes').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',true);ssrGrade(x.id,true);seKnown.add(x.id);seMissed.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seRender()};
   $('seNoK').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',false);ssrGrade(x.id,false);seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
@@ -6780,18 +6780,18 @@ function dWord(it,w){const st=$('dStage'),dir=it.d,wr=it.m==='write';
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl);if(fl)dUnlock()};
   if(!wr)dLock();
-  c.onclick=e=>{if(!e.target.closest('.spk,.cpy,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});cpyWire('dc1',full(w));cpyWire('dc2',full(w));
   $('dYes').onclick=()=>{dGradeW(w,true,wr,it.w2);dAns(true)};$('dNo').onclick=()=>{dGradeW(w,false,wr,it.w2);dAns(false)};
   if(wr)wMount({stage:st,lang:dir==='no'?'en':'no',answers:dir==='no'?ansEN(enPt(w)):ansNO(w),art:dir!=='no',flip:()=>{if(!fl)flip()},...dKeep()})}
 /* Daily practice · Verbs: type the four forms (like Verbs · Write); a checked answer stays checked */
 function dVerb(it,x){const st=$('dStage'),w=x.w,L=['present','past','perfect','imperative'];
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face"><span class="num">Verbs · ${esc(gn(w.cat))}</span><button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.kind?' · '+x.kind:''}</span><div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div><span class="hint">Type the four forms below</span></div>
-  <div class="face back"><span class="num">${esc(w.nb)}</span><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
+  <div class="face"><span class="num">Verbs · ${esc(gn(w.cat))}</span>${cpyBtn('dc1')}<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button><span class="tag g-verb">verb${x.kind?' · '+x.kind:''}</span><div class="word">${esc(w.nb)}</div><div class="note">${esc(w.pt)}</div><span class="hint">Type the four forms below</span></div>
+  <div class="face back"><span class="num">${esc(w.nb)}</span>${cpyBtn('dc2')}<button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button><div class="forms">${x.f.map((f,k)=>`<div><small>${L[k]}</small><b>${esc(f)}</b></div>`).join('')}</div>${x.rest?`<div class="note">${esc(x.rest)}</div>`:''}</div>
   </div></div><div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button><button id="dVbBack" hidden></button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  $('d1').onclick=e=>{e.stopPropagation();say(w.nb)};$('d2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
+  $('d1').onclick=e=>{e.stopPropagation();say(w.nb)};cpyWire('dc1',w.nb);cpyWire('dc2',w.nb);$('d2').onclick=e=>{e.stopPropagation();say(x.f.filter(f=>f!=='—').join(', '))};
   const grade=ok=>{skRec('Verbs',true,false,ok);if(ok){vbKnown.add(x.id);vbMissed.delete(x.id)}else{vbMissed.add(x.id);vbKnown.delete(x.id)}vbSave();tick();vbMark(x.id);dAns(ok)};
   const yes=$('dYes'),no=$('dNo');yes.onclick=()=>grade(true);no.onclick=()=>grade(false);
   const K=dKeep();
@@ -6802,11 +6802,11 @@ function dVerb(it,x){const st=$('dStage'),w=x.w,L=['present','past','perfect','i
   vbWrite(st,x,L,()=>{if(!fl)flip()},{yes,no,back:$('dVbBack'),onResult:K.onResult})}
 /* Daily practice · Gender: tap en, ei or et (like the Gender page) */
 function dGen(it,x){const st=$('dStage'),w=x.w;
-  st.innerHTML=`<div class="gcard"><span class="num">Gender · ${esc(tn(w.k))}</span><button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div></div>
+  st.innerHTML=`<div class="gcard"><span class="num">Gender · ${esc(tn(w.k))}</span>${cpyBtn('dc1')}<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button><div class="word">${esc(w.nb)}</div><div class="gpt">${esc(enPt(w))}</div></div>
   <div class="gbtns">${ART.map((a,k)=>`<button class="b-${a}" data-a="${a}" aria-keyshortcuts="${k+1}">${a}</button>`).join('')}</div>
   <div class="gfb" id="dGfb" aria-live="polite"></div><button id="dGNext" class="dgnext" hidden>Next →</button>`;
-  $('d1').onclick=()=>say(w.nb);
-  const show=a=>{const ok=x.alt.has(a);st.querySelectorAll('.gbtns button').forEach(b=>{b.disabled=true;if(b.dataset.a===w.g)b.classList.add('right');else if(b.dataset.a===a&&!ok)b.classList.add('wrong');else if(b.dataset.a===a&&ok)b.classList.add('right')});
+  $('d1').onclick=()=>say(w.nb);let ansd=false;cpyWire('dc1',()=>ansd?w.g+' '+w.nb:w.nb);
+  const show=a=>{ansd=true;const ok=x.alt.has(a);st.querySelectorAll('.gbtns button').forEach(b=>{b.disabled=true;if(b.dataset.a===w.g)b.classList.add('right');else if(b.dataset.a===a&&!ok)b.classList.add('wrong');else if(b.dataset.a===a&&ok)b.classList.add('right')});
     const extra=a!==w.g&&ok?` · <i>${a} ${esc(w.nb)}</i> is also correct`:(w.g==='ei'&&a===w.g?' · <i>en</i> is also accepted in Bokmål':'');
     $('dGfb').innerHTML=(ok?'<span class="ok">Riktig!</span> ':'<span class="bad">Feil.</span> ')+`It’s <b>${w.g} ${esc(w.nb)}</b>${extra}${w.note?`<br><span style="color:var(--mut);font-size:14px">${esc(w.note)}</span>`:''}`;
     const n=$('dGNext');n.hidden=false;n.onclick=()=>dAns(ok);n.focus({preventScroll:true})};
@@ -6835,13 +6835,13 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
-  <div class="face">${no?`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
-  <div class="face back"><button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${woHint(x)}${words}</div></div></div>
+  <div class="face">${no?cpyBtn('dc1')+`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
+  <div class="face back">${cpyBtn('dc2')}<button class="spk" id="d2" aria-label="Hear pronunciation">${spkSVG}</button>${G?gapHTML(x,G,1):no?enSide:nbSide}<div class="note">${esc(no?x.nb:x.en)}</div>${woHint(x)}${words}</div></div></div>
   <div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>`;
   const c=$('dCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl);if(fl)dUnlock()};
   if(no)dLock();
-  c.onclick=e=>{if(!e.target.closest('.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
-  ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,a'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  ['d1','d2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(x.nb)}});cpyWire('dc1',x.nb);cpyWire('dc2',x.nb);
   if(ls){$('dL').onclick=e=>{e.stopPropagation();say(x.nb)};$('dSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vDaily').hidden&&!(DS.pv&&DS.pv.i===DS.i))setTimeout(()=>say(x.nb),250)}
   $('dYes').onclick=()=>{dGradeS(x,true,!no,ls);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no,ls);dAns(false)};
   if(od){const t=(x.nb.match(/[\p{L}\d’'-]+/gu)||[]).map((w,k)=>k&&/^\p{Lu}/u.test(w)||PROPER.has(w)?w:w.toLowerCase());let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
@@ -6921,7 +6921,7 @@ function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x
   </div></div>
   <div class="ans"><button class="no" id="cNo">Didn’t know</button><button class="yes" id="cYes">Knew it!</button><button id="cBack" ${cI===0?'disabled':''}>← Back</button></div>`;
   const c=$('cCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   $('cSpk').onclick=e=>{e.stopPropagation();say(ph)};
   if(ls){$('cL').onclick=e=>{e.stopPropagation();say(ph)};$('cSlow').onclick=e=>{e.stopPropagation();say(ph,.55)};if(!$('vClock').hidden)setTimeout(()=>say(ph),250)}
   const ans=ok=>{skRec('Clock',cW==='write',cMode==='listen',ok);if(x.a===null){cN++;if(ok)cOk++;tick()}else if(x.a!==ok){cOk+=ok?1:-1}x.a=ok;cSave();cI++;if(cI>=cHist.length)cHist.push(cNew());if(cHist.length>50){cHist.shift();cI--}cRender()};
@@ -6961,7 +6961,7 @@ function nRender(){const x=nHist[nI],st=$('nStage'),o=x.m==='ord',w=o?nOrd(x.n):
   </div></div>
   <div class="ans"><button class="no" id="nNo">Didn’t know</button><button class="yes" id="nYes">Knew it!</button><button id="nBack" ${nI===0?'disabled':''}>← Back</button></div>`;
   const c=$('nCard');let fl=false;const flip=()=>{fl=!fl;c.classList.toggle('flip',fl)};
-  c.onclick=e=>{if(!e.target.closest('.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+  c.onclick=e=>{if(!e.target.closest('.cpy,.spk,.lsb'))flip()};c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
   $('nSpk').onclick=e=>{e.stopPropagation();say(w)};
   if(nLs){$('nL').onclick=e=>{e.stopPropagation();say(w)};$('nSlow').onclick=e=>{e.stopPropagation();say(w,.55)};if(!$('vNumbers').hidden)setTimeout(()=>say(w),250)}
   const ans=ok=>{skRec('Numbers',nW==='write',nLs,ok);const sc=nSc[x.m];if(x.a===null){sc.n++;if(ok)sc.ok++;tick()}else if(x.a!==ok){sc.ok+=ok?1:-1}x.a=ok;nSave();nI++;if(nI>=nHist.length)nHist.push(nNew());if(nHist.length>50){nHist.shift();nI--}nRender()};
