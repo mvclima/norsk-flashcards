@@ -66,6 +66,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
 #setDLen .dlt::before{content:' · '}@media(max-width:560px){#setDLen button{line-height:1.25;padding-top:8px;padding-bottom:8px}#setDLen .dlt{display:block;font-size:.85em;opacity:.75}#setDLen .dlt::before{content:none}}
 #today .stk{display:block;margin-top:6px;font-size:.92em;opacity:.85}
+.lfbar{margin:4px 0 6px}.lfbar+.grlv{margin-top:10px}
 .grlv{font:700 20px Rubik,sans-serif;margin:22px 0 10px}.grsoon{color:var(--mut);font-size:14px;margin-top:18px}
 .grrule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.5}.grrule>b:first-child{display:block;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:4px}
 .grcard{padding-top:44px}.grq{font:700 26px/1.35 Rubik,sans-serif;margin:8px 0 6px}.grh{font:500 17px Inter,sans-serif;color:var(--mut)}.grctx{font-size:14px;color:var(--mut);font-style:italic;margin-top:6px}
@@ -689,6 +690,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-dlg">Dialogues</h2>
 <p>Twenty everyday conversations from life in Norway, at A2–B1 level: calling the GP, at Nav, viewing a flat, a job interview, the first day at work, the neighbour and the <i>dugnad</i>, returning a faulty product, a meeting at the kindergarten, planning a cabin trip, calling the bank about a scam, at the pharmacy, at the post office, signing up for a Norwegian course, calling the landlord about a leak, buying a used bike on Finn, dinner with Norwegian friends, a delayed train, at the garage, a parent–teacher meeting and an annual review with the boss. You are <b>Du</b>; when someone needs your name, you are Alex. Each dialogue shows your best result in the list.</p>
 <ul>
+<li>The box above the list filters it: <b>All dialogues</b>, <b>Only A2</b>, <b>Only A2/B1</b>, <b>Only B1</b>, <b>Not done yet</b> or <b>Only the ones with mistakes</b> (the last time you played it, not every line was right). The app remembers your choice.</li>
 <li>When you come back to a role-play you had left halfway (from the list or with <b>Continue</b> in Daily practice), the other person’s last line is read aloud again, so you know what to answer.</li>
 <li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>■ Stop</b> ends it and goes back to the first line; <b>↻ Repeat</b> reads the current line again; <b>Next →</b> reads the next line once and stops there (Play then goes on from it); and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
 <li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
@@ -727,6 +729,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-gram">Grammar</h2>
 <p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 27 A1 topics are ready, and A2 and B1 are coming.</p>
 <ul>
+<li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, and later A2 and B1), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
@@ -7614,8 +7617,16 @@ function dgBind(d,root){root.querySelectorAll('.dgb').forEach(b=>{const x=d.l[+b
 /* dialogue and grammar titles follow the NO / EN switch */
 function langTitles(){try{if(!$('vDlg').hidden){if(dgV&&dgV.id){const d=DG.find(x=>x.id===dgV.id);if(d)$('dgTitle').textContent=LANG==='en'?d.en:d.t}else dgList()}
   if(!$('vGram').hidden){if(GRC){const g=GRAM.find(x=>x.id===GRC.id);if(g)$('grTitle').textContent=LANG==='en'?g.t:g.no}else grList()}}catch(e){}}
+/* list filter (Dialogues, Grammar): a combobox above the list, remembered */
+const lfGet=k=>{try{return localStorage.getItem(k)||'all'}catch(e){return'all'}},lfSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function lfBar(id,label,opts,cur){if(!opts.some(o=>o[0]===cur))cur='all';return[`<div class="bar lfbar"><select id="${id}" aria-label="${label}">${opts.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select></div>`,cur]}
 function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTitle').textContent='Dialogues';$('dgSub').textContent='Everyday conversations in Norway: read, listen and play a role';
-  $('dgStage').innerHTML=`<div class="dglist">${DG.map((d,k)=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span class="dgcnt">${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
+  const dgMiss=d=>{const r=DGR[d.id];return r&&(r.last!=null?r.last:r.b)<r.n},LV=[...new Set(DG.map(d=>d.lv))].sort();
+  const F={all:()=>true,new:d=>!DGR[d.id],miss:dgMiss};LV.forEach(l=>F['lv'+l]=d=>d.lv===l);
+  const [bar,cur]=lfBar('dgFilt','Which dialogues',[['all',`All dialogues (${DG.length})`],...LV.map(l=>['lv'+l,`Only ${l} (${DG.filter(d=>d.lv===l).length})`]),['new',`Not done yet (${DG.filter(F.new).length})`],['miss',`Only the ones with mistakes (${DG.filter(dgMiss).length})`]],lfGet('kjp-dgf'));
+  const list=DG.map((d,k)=>[d,k]).filter(([d])=>F[cur](d));
+  $('dgStage').innerHTML=bar+(list.length?'':'<p class="grsoon">Nothing here yet.</p>')+`<div class="dglist">${list.map(([d,k])=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span class="dgcnt">${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
+  $('dgFilt').onchange=e=>{lfSet('kjp-dgf',e.target.value);dgList()};
   $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgOpen(b.dataset.id))}
 function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};dgSave();
   $('dgTitle').textContent=LANG==='en'?d.en:d.t;$('dgSub').textContent=`${d.lv} · ${d.l.length} lines`;
@@ -8066,11 +8077,17 @@ let GRC=null,grOnlyMiss=false;
 const grSave=()=>{try{localStorage.setItem('kjp-gram',JSON.stringify(GRR))}catch(e){}};
 const grEn=s=>{const x=SE.find(e=>e.nb===s);return x?x.en:''};
 function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
-  const lv=['A1','A2','B1'];let n=0;
-  $('grBody').innerHTML=lv.filter(l=>GRAM.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2><div class="dglist">${GRAM.filter(g=>g.lv===l).map(g=>{n++;const r=GRR[g.id];
+  const lv=['A1','A2','B1'].filter(l=>GRAM.some(g=>g.lv===l)),num=new Map(GRAM.map((g,k)=>[g.id,k+1]));
+  const grMiss=g=>{const r=GRR[g.id];return!!(r&&r.miss&&r.miss.length)};
+  const F={all:()=>true,new:g=>!GRR[g.id],miss:grMiss};lv.forEach(l=>F['lv'+l]=g=>g.lv===l);
+  const [bar,cur]=lfBar('grFilt','Which topics',[['all',`All topics (${GRAM.length})`],...lv.map(l=>['lv'+l,`Only ${l} (${GRAM.filter(g=>g.lv===l).length})`]),['new',`Not done yet (${GRAM.filter(F.new).length})`],['miss',`Only the ones with mistakes (${GRAM.filter(grMiss).length})`]],lfGet('kjp-grf'));
+  const show=GRAM.filter(F[cur]);
+  $('grBody').innerHTML=bar+(show.length?'':'<p class="grsoon">Nothing here yet.</p>')+lv.filter(l=>show.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2><div class="dglist">${show.filter(g=>g.lv===l).map(g=>{const n=num.get(g.id),r=GRR[g.id];
     return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span class="dgcnt">${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
-    +`<p class="grsoon">More topics (A1, A2 and B1) are on the way.</p>`;
-  $('grBody').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>grOpen(b.dataset.id))}
+    +(cur==='all'?`<p class="grsoon">More topics (A2 and B1) are on the way.</p>`:'');
+  $('grFilt').onchange=e=>{lfSet('kjp-grf',e.target.value);grList()};
+  /* with the mistakes filter, a topic opens on the exercises you missed */
+  $('grBody').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>grOpen(b.dataset.id,cur==='miss'))}
 function grOpen(id,onlyMiss){const g=GRAM.find(x=>x.id===id);if(!g)return grList();const r=GRR[id];
   let idx=g.ex.map((_,k)=>k);if(onlyMiss&&r&&r.miss&&r.miss.length)idx=r.miss.slice();
   GRC={id,idx,i:0,res:{},only:!!onlyMiss};$('grTitle').textContent=LANG==='en'?g.t:g.no;$('grDesc').textContent=g.lv+' · '+g.ex.length+' exercises';
