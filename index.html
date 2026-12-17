@@ -664,7 +664,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 863 sentences (234 A1 · 295 A2 · 334 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 869 sentences (239 A1 · 296 A2 · 334 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -725,7 +725,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 25 A1 topics are ready, and A2 and B1 are coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 26 A1 topics are ready, and A2 and B1 are coming.</p>
 <ul>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
@@ -5064,6 +5064,11 @@ const SENTS=[
 ['A1','Takk for maten! – Velbekomme!','Thanks for the meal! – You’re welcome!',['smaord|takk for maten!']],
 ['A1','Hei, takk for sist! Hvordan går det?','Hi, nice to see you again! How are you?',['smaord|hei','smaord|takk for sist!','pronomen|Subject · subjektsform|det','pronomen|hvordan','verb|å gå']],
 ['A1','Ha en fin helg! – I like måte!','Have a nice weekend! – The same to you!',['smaord|i like måte','tid|helg','verb|å ha','adjektiv|fin']],
+['A1','Det er kaldt, men sola skinner.','It’s cold, but the sun is shining.',['konjunksjoner|men','pronomen|Subject · subjektsform|det','natur|sol','verb|å være','verb|å skinne','adjektiv|kald']],
+['A1','Jeg lager mat, og hun vasker opp.','I cook, and she does the dishes.',['mat|mat','konjunksjoner|og','pronomen|jeg','pronomen|hun','verb|å lage','verb|å vaske opp']],
+['A1','Jeg bor i Oslo, og nå lærer jeg norsk.','I live in Oslo, and now I’m learning Norwegian.',['konjunksjoner|og','preposisjoner|i','land|norsk','pronomen|jeg','verb|å bo','verb|å lære','adverb|nå']],
+['A1','Vi kan gå, eller vi kan ta bussen.','We can walk, or we can take the bus.',['konjunksjoner|eller','pronomen|vi','transport|buss','verb|å gå','verb|å ta','verb|å kunne']],
+['A1','Jeg prøver å lære norsk.','I’m trying to learn Norwegian.',['land|norsk','pronomen|jeg','verb|å prøve','verb|å lære']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg'],'V2: the verb comes 2nd, after “I går”'],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -5688,6 +5693,7 @@ const SENTS=[
 ['A2','Turen er to komma fem kilometer.','The walk is two point five kilometres.',['hverdag|kilometer','fritid|tur','tall|to','tall|fem','tall|komma','verb|å være']],
 ['A2','Jeg kom til Norge i 2024.','I came to Norway in 2024.',['preposisjoner|i','preposisjoner|til','land|Norge','pronomen|jeg','verb|å komme']],
 ['A2','Kan du hjelpe meg, vær så snill?','Can you help me, please?',['smaord|vær så snill','pronomen|du','pronomen|meg','verb|å kunne','verb|å hjelpe']],
+['A2','Skynd deg, ellers kommer vi for sent.','Hurry up, or we’ll be late.',['pronomen|vi','pronomen|deg','verb|å komme','verb|å skynde seg','adverb|sent','adverb|ellers']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7901,6 +7907,21 @@ const GRAM=[
  {k:'o',s:'Jeg kan ikke komme i morgen heller.',w:'Negative → heller at the end.'},
  {k:'o',s:'Han snakker også litt tysk.',w:'også comes right after the verb.'},
  {k:'c',s:'Jeg har aldri vært i Tromsø. – Ikke jeg heller.',a:'heller',o:['også'],w:'aldri is negative too → heller.'}]},
+{id:'a1-og-men-eller',lv:'A1',t:'Coordinating conjunctions: og, men, eller',no:'Sideordnende konjunksjoner',
+ rule:'<i>og</i> (and), <i>men</i> (but) and <i>eller</i> (or) join two words, two phrases or two main clauses. They take <b>no position</b>: after them the clause keeps its normal word order, subject + verb: <i>…, og hun vasker opp.</i> If an adverb comes right after the conjunction, the clause inverts: <i>…, og nå lærer jeg norsk.</i> The same subject is not repeated: <i>Jeg kom hjem og spiste.</i> Always a comma before <i>men</i>; before <i>og</i> and <i>eller</i> only between two full clauses.',
+ w:'og = and, men = but, eller = or. They don’t change the word order.',
+ ex:[{k:'c',s:'Faren min er snekker, og moren min er frisør.',a:'og',o:['men','eller'],w:'Two facts added together → og.'},
+ {k:'c',s:'Jeg liker varme, men ikke kulde.',a:'men',o:['og','eller'],w:'A contrast → men, always with a comma.'},
+ {k:'c',s:'Vil du ha en appelsin eller en klementin?',a:'eller',o:['og','men'],w:'A choice → eller.'},
+ {k:'c',s:'Jeg heter Anna og bor i Oslo.',a:'og',o:['å','men'],w:'The same subject is not repeated, and there is no comma. og sounds like å, but å is the infinitive marker.'},
+ {k:'c',s:'Først river jeg osten, og så lager jeg pizza.',a:'så lager jeg',o:['så jeg lager'],w:'An adverb (så) right after og takes position 1 → the verb comes before the subject.'},
+ {k:'c',s:'Det er kaldt, men sola skinner.',a:'men',o:['eller'],w:'A contrast → men.'},
+ {k:'c',s:'Jeg lager mat, og hun vasker opp.',a:'hun vasker',o:['vasker hun'],w:'og takes no position: subject + verb, no inversion.'},
+ {k:'c',s:'Jeg bor i Oslo, og nå lærer jeg norsk.',a:'nå lærer jeg',o:['nå jeg lærer'],w:'nå comes right after og → V2: lærer jeg.'},
+ {k:'c',s:'Vi kan gå, eller vi kan ta bussen.',a:'eller',o:['men','og'],w:'Two options → eller.'},
+ {k:'c',s:'Jeg prøver å lære norsk.',a:'å',o:['og'],w:'Before an infinitive (lære) → å, not og.'},
+ {k:'c',s:'Skynd deg, ellers kommer vi for sent.',a:'ellers',o:['eller'],w:'ellers = otherwise, and it takes position 1: ellers kommer vi.'}]},
+
 {id:'a1-v2',lv:'A1',t:'V2 word order: starting with an adverb',no:'Inversjon etter adverbial',
  rule:'In a main clause the <b>verb is always 2nd</b>. If the sentence starts with a time or place expression, the subject comes after the verb: <i>I går jobbet jeg.</i> Only the conjugated verb moves: <i>I morgen skal jeg jobbe.</i> <i>ikke</i> comes after the subject: <i>I dag jobber jeg ikke.</i>',
  w:'V2: the verb comes 2nd, so the subject moves after it.',
