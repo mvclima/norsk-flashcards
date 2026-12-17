@@ -664,7 +664,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 869 sentences (239 A1 · 296 A2 · 334 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 875 sentences (245 A1 · 296 A2 · 334 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -725,7 +725,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 26 A1 topics are ready, and A2 and B1 are coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 27 A1 topics are ready, and A2 and B1 are coming.</p>
 <ul>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
@@ -5069,6 +5069,12 @@ const SENTS=[
 ['A1','Jeg bor i Oslo, og nå lærer jeg norsk.','I live in Oslo, and now I’m learning Norwegian.',['konjunksjoner|og','preposisjoner|i','land|norsk','pronomen|jeg','verb|å bo','verb|å lære','adverb|nå']],
 ['A1','Vi kan gå, eller vi kan ta bussen.','We can walk, or we can take the bus.',['konjunksjoner|eller','pronomen|vi','transport|buss','verb|å gå','verb|å ta','verb|å kunne']],
 ['A1','Jeg prøver å lære norsk.','I’m trying to learn Norwegian.',['land|norsk','pronomen|jeg','verb|å prøve','verb|å lære']],
+['A1','Lampa henger over bordet.','The lamp hangs over the table.',['hjem|bord','hjem|lampe','preposisjoner|over','verb|å henge']],
+['A1','Bilen står foran huset.','The car is in front of the house.',['hjem|hus','preposisjoner|foran','transport|bil','verb|å stå']],
+['A1','Stolen står mellom bordet og vinduet.','The chair is between the table and the window.',['hjem|vindu','hjem|bord','hjem|stol','konjunksjoner|og','preposisjoner|mellom','verb|å stå']],
+['A1','Bor du i nærheten av stasjonen?','Do you live near the station?',['preposisjoner|i nærheten av','pronomen|du','transport|stasjon','verb|å bo']],
+['A1','Han sitter bak meg.','He is sitting behind me.',['preposisjoner|bak','pronomen|han','pronomen|meg','verb|å sitte']],
+['A1','Ta til venstre ved banken.','Turn left at the bank.',['preposisjoner|ved','byen|ta til høyre / venstre','byen|bank','verb|å ta']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg'],'V2: the verb comes 2nd, after “I går”'],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -8000,6 +8006,21 @@ const GRAM=[
  {k:'c',s:'Jeg fikk et brev fra mamma.',a:'fra',o:['av','til'],w:'The sender → fra.'},
  {k:'c',s:'Hun reiser med buss til jobben.',a:'med',o:['på','av'],w:'Transport → med buss.'},
  {k:'c',s:'Denne gaven er til deg.',a:'til',o:['for','fra'],w:'The recipient → til deg.'}]},
+{id:'a1-place',lv:'A1',t:'Prepositions of place',no:'Stedspreposisjoner',
+ rule:'These prepositions say <b>where something is</b>: <i>under, over, foran</i> (in front of), <i>bak</i> (behind), <i>ved siden av</i> (next to), <i>mellom</i> (between), <i>ved</i> (by), <i>i nærheten av</i> (near), <i>utenfor</i> (outside), <i>langs</i> (along). Pronouns after them take the object form: <i>bak meg</i>. Directions: <i>til venstre, til høyre, rett fram</i>.',
+ w:'Learn each preposition with its meaning; most work like English.',
+ ex:[{k:'c',s:'Det står en bil utenfor huset.',a:'utenfor',o:['inne i','mellom'],w:'outside → utenfor.'},
+ {k:'c',s:'Huset er gammelt. Det ligger ved sjøen.',a:'ved',o:['under','mellom'],w:'by, close to → ved.'},
+ {k:'c',s:'Butikken ligger rett ved siden av banken.',a:'ved siden av',o:['ved siden','nær av'],w:'next to → ved siden av (don’t forget av).'},
+ {k:'c',s:'Søppelbøtta står i underskapet under vasken.',a:'under',o:['over'],w:'below → under.'},
+ {k:'c',s:'Vi gikk en tur langs stranda.',a:'langs',o:['gjennom','mellom'],w:'along → langs.'},
+ {k:'c',s:'Lampa henger over bordet.',a:'over',o:['under','foran'],w:'above → over.'},
+ {k:'c',s:'Bilen står foran huset.',a:'foran',o:['bak'],w:'in front of → foran. behind → bak.'},
+ {k:'c',s:'Stolen står mellom bordet og vinduet.',a:'mellom',o:['rundt','bak'],w:'between two things → mellom.'},
+ {k:'c',s:'Bor du i nærheten av stasjonen?',a:'i nærheten av',o:['nær av','i nærheten'],w:'near → i nærheten av, or just nær (without av).'},
+ {k:'c',s:'Han sitter bak meg.',a:'bak meg',o:['bak av meg','bak jeg'],w:'bak takes no av, and the pronoun takes the object form: meg.'},
+ {k:'c',s:'Ta til venstre ved banken.',a:'til venstre',o:['på venstre','i venstre'],w:'Directions: til venstre, til høyre.'}]},
+
 {id:'a1-numbers',lv:'A1',t:'Numbers',no:'Tall',
  rule:'“One” follows the gender: <i>en bil, ei bok, ett hus</i>. From 21, tens come first: <i>tjueen, trettifem</i> (the older <i>enogtjue</i> is also correct). Do not mix <i>sytten</i> (17) and <i>sytti</i> (70). Decimals take a <b>comma</b>: 2,5 = <i>to komma fem</i>. 300 = <i>tre hundre</i>, 1 000 = <i>tusen</i>.',
  w:'Learn the number words, and watch the -ten / -ti endings.',
