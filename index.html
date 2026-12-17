@@ -665,7 +665,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 945 sentences (252 A1 · 338 A2 · 355 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,008 sentences (255 A1 · 376 A2 · 377 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -721,7 +721,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
-<li>The sentences are being moved into the sentence bank, so you also meet them in <b>Sentences</b>: the time and place sentences are there already.</li>
+<li>The sentences are being moved into the sentence bank, so you also meet them in <b>Sentences</b>: the time, place, fixed-expression and verb sentences are there already.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
 <li>215 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
@@ -5086,6 +5086,9 @@ const SENTS=[
 ['A1','Jeg er på jobb nå.','I’m at work now.',['preposisjoner|på','arbeid|jobb','pronomen|jeg','verb|å være','adverb|nå']],
 ['A1','Hun bor i Storgata 5.','She lives at Storgata 5.',['preposisjoner|i','pronomen|hun','verb|å bo']],
 ['A1','Skal vi gå på kafé?','Shall we go to a café?',['preposisjoner|på','pronomen|vi','byen|kafé','verb|å gå','verb|å skulle']],
+['A1','Jeg har lyst til å reise.','I want to travel.',['pronomen|jeg','verb|å ha','verb|å reise','verb|å ha lyst til å']],
+['A1','Vi venter på bussen.','We are waiting for the bus.',['preposisjoner|på','pronomen|vi','transport|buss','verb|å vente']],
+['A1','Hun hører på musikk.','She is listening to music.',['preposisjoner|på','fritid|musikk','pronomen|hun','verb|å høre']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg'],'V2: the verb comes 2nd, after “I går”'],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -5753,6 +5756,44 @@ const SENTS=[
 ['A2','Barna løp rundt huset tre ganger.','The children ran around the house three times.',['hjem|hus','preposisjoner|rundt','familie|barn','tall|tre','verb|å løpe','adverb|gang']],
 ['A2','Vi var på ferie på Island.','We were on holiday in Iceland.',['preposisjoner|på','land|Island','tid|ferie','pronomen|vi','verb|å være']],
 ['A2','Vi skal på besøk til tante Kari.','We’re going to visit Aunt Kari.',['preposisjoner|på','preposisjoner|til','fritid|besøk','familie|tante','pronomen|vi','verb|å skulle']],
+['A2','Jeg er glad i deg.','I love you. / I’m fond of you.',['pronomen|jeg','pronomen|deg','verb|å være','verb|å være glad i']],
+['A2','Jeg er glad for hjelpen.','I’m grateful for the help.',['preposisjoner|for','pronomen|jeg','verb|å være','adjektiv|glad']],
+['A2','Hun er redd for hunder.','She is afraid of dogs.',['dyr|hund','preposisjoner|for','pronomen|hun','verb|å være','adjektiv|redd']],
+['A2','Han er interessert i historie.','He is interested in history.',['preposisjoner|i','pronomen|han','verb|å være','adjektiv|interessert']],
+['A2','Du er flink til å lage mat.','You are good at cooking.',['mat|mat','preposisjoner|til','pronomen|du','verb|å være','verb|å lage','adjektiv|flink']],
+['A2','Hun er flink i matte.','She is good at maths.',['preposisjoner|i','skole|matte','pronomen|hun','verb|å være','adjektiv|flink']],
+['A2','Jeg er lei av regn.','I’m tired of rain.',['preposisjoner|av','pronomen|jeg','natur|regn','verb|å være','adjektiv|lei']],
+['A2','Vi er ferdige med middagen.','We have finished dinner.',['mat|middag','preposisjoner|med','pronomen|vi','verb|å være','adjektiv|ferdig']],
+['A2','Hun er gift med en nordmann.','She is married to a Norwegian.',['preposisjoner|med','land|nordmann','pronomen|hun','verb|å være','adjektiv|gift']],
+['A2','Jeg er sint på ham.','I’m angry with him.',['preposisjoner|på','pronomen|jeg','pronomen|ham','verb|å være','adjektiv|sint']],
+['A2','Han er stolt av datteren sin.','He is proud of his daughter.',['preposisjoner|av','familie|datter','pronomen|han','pronomen|sin','verb|å være','adjektiv|stolt']],
+['A2','Jeg er enig med deg.','I agree with you.',['preposisjoner|med','pronomen|jeg','pronomen|deg','verb|å være','verb|å være enig','adjektiv|enig']],
+['A2','Jeg er enig i det.','I agree with that.',['preposisjoner|i','pronomen|jeg','pronomen|Object & reflexive · objektsform og refleksiv|det','verb|å være','verb|å være enig','adjektiv|enig']],
+['A2','Jeg er sikker på det.','I’m sure of it.',['preposisjoner|på','pronomen|jeg','pronomen|Object & reflexive · objektsform og refleksiv|det','verb|å være','adjektiv|sikker']],
+['A2','Han er forelsket i henne.','He is in love with her.',['preposisjoner|i','pronomen|han','pronomen|henne','verb|å være','adjektiv|forelsket']],
+['A2','Jeg er opptatt med jobben nå.','I’m busy with work now.',['preposisjoner|med','arbeid|jobb','pronomen|jeg','verb|å være','adjektiv|opptatt','adverb|nå']],
+['A2','Er du fornøyd med resultatet?','Are you happy with the result?',['preposisjoner|med','tanker|resultat','pronomen|du','verb|å være','adjektiv|fornøyd']],
+['A2','Det er bra for helsa.','It’s good for your health.',['preposisjoner|for','kroppen|helse','pronomen|Subject · subjektsform|det','verb|å være','adjektiv|bra']],
+['A2','Hun er god til å lage mat.','She is good at cooking.',['mat|mat','preposisjoner|til','pronomen|hun','verb|å være','verb|å lage','adjektiv|god']],
+['A2','Vi er klare til å dra.','We are ready to leave.',['preposisjoner|til','pronomen|vi','verb|å være','verb|å dra','adjektiv|klar']],
+['A2','Jeg tenker ofte på deg.','I often think about you.',['preposisjoner|på','pronomen|jeg','pronomen|deg','verb|å tenke','adverb|ofte']],
+['A2','Hva synes du om filmen?','What do you think of the film?',['preposisjoner|om','uttrykk|hva synes du?','fritid|film']],
+['A2','Vi snakket om været.','We talked about the weather.',['preposisjoner|om','pronomen|vi','natur|vær','verb|å snakke']],
+['A2','Jeg snakket med sjefen i dag.','I talked to the boss today.',['preposisjoner|med','arbeid|sjef','tid|i dag','pronomen|jeg','verb|å snakke']],
+['A2','Han passer på barna i kveld.','He is looking after the children tonight.',['familie|barn','tid|i kveld','pronomen|han','verb|å passe på']],
+['A2','Jeg drømte om deg i natt.','I dreamt about you last night.',['preposisjoner|om','tid|i natt','pronomen|jeg','pronomen|deg','verb|å drømme']],
+['A2','Han ler av vitsen.','He is laughing at the joke.',['preposisjoner|av','pronomen|han','verb|å le']],
+['A2','Jeg tror på deg.','I believe in you.',['preposisjoner|på','pronomen|jeg','pronomen|deg','verb|å tro']],
+['A2','Hun leter etter nøklene sine.','She is looking for her keys.',['hjem|nøkkel','pronomen|hun','pronomen|sin','verb|å lete etter']],
+['A2','Kan jeg spørre deg om noe?','Can I ask you something?',['preposisjoner|om','pronomen|jeg','pronomen|deg','pronomen|noe','verb|å kunne','verb|å spørre']],
+['A2','Vi gleder oss til sommeren.','We are looking forward to the summer.',['tid|sommer','pronomen|vi','verb|å glede seg til']],
+['A2','Det kommer an på været.','It depends on the weather.',['pronomen|Subject · subjektsform|det','natur|vær','verb|å komme an på']],
+['A2','Jeg trenger hjelp med dette.','I need help with this.',['preposisjoner|med','pronomen|jeg','pronomen|dette','verb|å trenge']],
+['A2','Han ringte til meg i går.','He called me yesterday.',['preposisjoner|til','tid|i går','pronomen|han','pronomen|meg','verb|å ringe']],
+['A2','Jeg har glemt å svare på e-posten.','I have forgotten to answer the email.',['preposisjoner|på','hverdag|e-post','pronomen|jeg','verb|å ha','verb|å svare','verb|å glemme']],
+['A2','Jeg ser etter en ny jobb.','I’m looking for a new job.',['arbeid|jobb','pronomen|jeg','verb|å se etter','adjektiv|ny']],
+['A2','Han vil slutte med å røyke.','He wants to stop smoking.',['preposisjoner|med','pronomen|han','verb|å ville','verb|å røyke','verb|å slutte']],
+['A2','Hun deltar på et norskkurs.','She is taking part in a Norwegian course.',['preposisjoner|på','pronomen|hun','verb|å delta']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -5779,6 +5820,28 @@ const SENTS=[
 ['B1','Jeg sitter ved siden av Ola, så vi kan snakke sammen.','I’m sitting next to Ola, so we can talk.',['konjunksjoner|så','preposisjoner|ved siden av','pronomen|jeg','pronomen|vi','verb|å kunne','verb|å sitte','verb|å snakke','adverb|sammen']],
 ['B1','Banken ligger overfor hotellet, på andre siden av gata.','The bank is opposite the hotel, on the other side of the street.',['preposisjoner|på','preposisjoner|overfor','hverdag|side','reise|hotell','tall|andre','byen|gate','byen|bank','verb|å ligge']],
 ['B1','OL ble arrangert på Lillehammer i 1994.','The Olympics were held in Lillehammer in 1994.',['preposisjoner|i','preposisjoner|på','verb|å bli','verb|å arrangere']],
+['B1','Han er avhengig av kaffe.','He is addicted to coffee.',['mat|kaffe','preposisjoner|av','pronomen|han','verb|å være','adjektiv|avhengig']],
+['B1','Det er typisk for ham.','That’s typical of him.',['preposisjoner|for','pronomen|Subject · subjektsform|det','pronomen|ham','verb|å være','adjektiv|typisk']],
+['B1','Jeg er vant til kulda.','I’m used to the cold.',['preposisjoner|til','pronomen|jeg','verb|å være']],
+['B1','Hun er opptatt av miljøet.','She cares a lot about the environment.',['preposisjoner|av','pronomen|hun','natur|miljø','verb|å være','adjektiv|opptatt']],
+['B1','Jeg er bekymret for eksamen.','I’m worried about the exam.',['preposisjoner|for','skole|eksamen','pronomen|jeg','verb|å være','adjektiv|bekymret']],
+['B1','Han er misfornøyd med lønna.','He is unhappy with his pay.',['preposisjoner|med','samfunn|lønn','pronomen|han','verb|å være','adjektiv|misfornøyd']],
+['B1','Hun er nysgjerrig på hva som skjedde.','She is curious about what happened.',['preposisjoner|på','pronomen|hun','pronomen|hva','verb|å være','verb|å skje','adjektiv|nysgjerrig','konjunksjoner|som']],
+['B1','Jeg er skuffet over resultatet.','I’m disappointed with the result.',['preposisjoner|over','tanker|resultat','pronomen|jeg','verb|å være','adjektiv|skuffet']],
+['B1','Han er flau over det han sa.','He is embarrassed about what he said.',['preposisjoner|over','pronomen|han','pronomen|Object & reflexive · objektsform og refleksiv|det','verb|å være','verb|å si','adjektiv|flau']],
+['B1','Byen er kjent for fiskemarkedet.','The city is known for its fish market.',['preposisjoner|for','byen|by','verb|å være','adjektiv|kjent']],
+['B1','Hun ser frem til ferien.','She is looking forward to the holiday.',['preposisjoner|til','tid|ferie','pronomen|hun','verb|å se','adverb|fram / frem']],
+['B1','Vi må ta vare på miljøet.','We must take care of the environment.',['pronomen|vi','natur|miljø','verb|å måtte','verb|å ta vare på']],
+['B1','Han bryr seg ikke om penger.','He doesn’t care about money.',['preposisjoner|om','samfunn|penger','pronomen|han','verb|å bry seg','adverb|ikke']],
+['B1','Vi stemte for forslaget.','We voted for the proposal.',['preposisjoner|for','tanker|forslag','pronomen|vi','verb|å stemme']],
+['B1','Hvem stemte du på?','Who did you vote for?',['preposisjoner|på','pronomen|du','pronomen|hvem','verb|å stemme']],
+['B1','Hun klager alltid på været.','She always complains about the weather.',['preposisjoner|på','pronomen|hun','natur|vær','verb|å klage','adverb|alltid']],
+['B1','Hun ble kjent med mannen sin på jobben.','She got to know her husband at work.',['preposisjoner|på','preposisjoner|med','arbeid|jobb','familie|mann','pronomen|hun','pronomen|sin','verb|å bli','adjektiv|kjent']],
+['B1','Han lurer på hvorfor du ikke kom.','He wonders why you didn’t come.',['preposisjoner|på','pronomen|du','pronomen|han','pronomen|hvorfor','verb|å komme','verb|å lure','adverb|ikke']],
+['B1','Vi må forberede oss til intervjuet.','We must prepare for the interview.',['preposisjoner|til','pronomen|vi','pronomen|oss','verb|å måtte','verb|å forberede']],
+['B1','Jeg har bestemt meg for å flytte.','I have decided to move.',['preposisjoner|for','pronomen|jeg','pronomen|meg','verb|å ha','verb|å flytte','adjektiv|bestemt']],
+['B1','Det minner meg om barndommen.','It reminds me of my childhood.',['preposisjoner|om','familie|barndom','pronomen|Subject · subjektsform|det','pronomen|meg','verb|å minne']],
+['B1','Hun søkte om oppholdstillatelse.','She applied for a residence permit.',['preposisjoner|om','land|oppholdstillatelse','pronomen|hun','verb|å søke']],
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
@@ -6579,7 +6642,7 @@ const PREPS=[
 ['fixed','Han er avhengig __ kaffe.',['av'],['på','til','med'],'He is addicted to coffee.','avhengig av = dependent on, addicted to'],
 ['fixed','Det er typisk __ ham.',['for'],['på','av','med'],'That’s typical of him.','typisk for = typical of'],
 ['fixed','Jeg er sikker __ det.',['på'],['i','om','for'],'I’m sure of it.','sikker på = sure of'],
-['fixed','Jeg har lyst __ kake.',['på'],['til','i','for'],'I feel like some cake.','lyst på + a thing = want, feel like'],
+['fixed','Jeg har lyst __ is.',['på'],['til','i','for'],'I feel like some ice cream.','lyst på + a thing = want, feel like'],
 ['fixed','Jeg har lyst __ å reise.',['til'],['på','i','for'],'I want to travel.','lyst til å + verb = want to'],
 ['fixed','Takk __ maten!',['for'],['til','på','av'],'Thanks for the food!','takk for = thanks for'],
 ['fixed','Han er forelsket __ henne.',['i'],['på','med','til'],'He is in love with her.','forelsket i = in love with'],
@@ -6603,9 +6666,9 @@ const PREPS=[
 ['verb','Vi snakket __ været.',['om'],['på','med','av'],'We talked about the weather.','snakke om = talk about'],
 ['verb','Jeg snakket __ sjefen i dag.',['med'],['av','på','for'],'I talked to the boss today.','snakke med = talk to / with someone',{'til':'I spoke to the boss today.','om':'I talked about the boss today.'}],
 ['verb','Han passer __ barna i kveld.',['på'],['til','etter','med'],'He is looking after the children tonight.','passe på = look after'],
-['verb','Jeg ser __ TV.',['på'],['til','i','om'],'I’m watching TV.','se på = look at, watch'],
+['verb','Jeg ser __ TV om kvelden.',['på'],['til','i','om'],'I watch TV in the evening.','se på = look at, watch'],
 ['verb','Hun ser frem __ ferien.',['til'],['på','mot','for'],'She is looking forward to the holiday.','se frem til = look forward to'],
-['verb','Kan du hjelpe meg __ leksene?',['med'],['til','på','i'],'Can you help me with my homework?','hjelpe med = help with'],
+['verb','Kan du hjelpe meg __ vesken?',['med'],['til','på','i'],'Can you help me with the bag?','hjelpe med = help with'],
 ['verb','Jeg drømte __ deg i natt.',['om'],['på','av','til'],'I dreamt about you last night.','drømme om = dream about'],
 ['verb','Han ler __ vitsen.',['av'],['på','om','til'],'He is laughing at the joke.','le av = laugh at'],
 ['verb','Jeg tror __ deg.',['på'],['i','om','til'],'I believe in you.','tro på = believe in'],
@@ -6627,7 +6690,7 @@ const PREPS=[
 ['verb','Vi må forberede oss __ intervjuet.',['til','på'],['om','av','med'],'We must prepare for the interview.','forberede seg til / på'],
 ['verb','Jeg har bestemt meg __ å flytte.',['for'],['til','på','om'],'I have decided to move.','bestemme seg for'],
 ['verb','Han vil slutte __ å røyke.',['med'],['av','på','til'],'He wants to stop smoking.','slutte med (å) = stop doing'],
-['verb','Barna fikk lov __ å se film.',['til'],['for','på','om'],'The children were allowed to watch a film.','få / ha lov til'],
+['verb','Barna fikk lov __ å se på TV lenge på lørdag.',['til'],['for','på','om'],'The children were allowed to watch TV for a long time on Saturday.','få / ha lov til'],
 ['verb','Det minner meg __ barndommen.',['om'],['av','til','for'],'It reminds me of my childhood.','minne om = remind of'],
 ['verb','Hun deltar __ et norskkurs.',['på','i'],['til','med'],'She is taking part in a Norwegian course.','delta på / i'],
 ['verb','Hun søkte __ oppholdstillatelse.',['om'],['på','til','for'],'She applied for a residence permit.','søke om (a permit, leave) · søke på (a job)'],
