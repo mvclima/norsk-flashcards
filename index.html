@@ -608,7 +608,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ol>
 <li><b>Review</b>: the words that <a href="#h-review">spaced repetition</a> has due today, the most overdue first. They use the Tap or Write setting from Vocabulary, half of them Norsk → English and half English → Norsk.</li>
 <li><b>New words</b>: words you haven’t seen yet, up to 3 from each of the themes you have seen least, in each theme’s own order. The card shows which theme the word comes from. First you meet each word with Tap (Norsk → English); then you write them all once more, English → Norsk with the article, in a new order. Missing a word in the writing round marks it as missed for review; getting it right doesn’t move it on twice.</li>
-<li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied, strong verbs first. A verb you have already answered today (on the Verbs page or in an earlier session) is not picked again, and ones you knew in the last week come after the others; the same goes for Gender.</li>
+<li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied. Half of them (rounded up) are strong verbs and the rest weak or modal ones: Short 2 + 1, Normal 3 + 2, Long 4 + 4. A verb you have already answered today (on the Verbs page or in an earlier session) is not picked again, and ones you knew in the last week come after the others; the same goes for Gender.</li>
 <li><b>Gender</b>: a few nouns where you tap <b>en</b>, <b>ei</b> or <b>et</b> (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), as on the <a href="#h-gender">Gender</a> page: first your mistakes there, then nouns you have studied.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
 <li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b>.</li>
@@ -7128,7 +7128,7 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   const sc=x=>(x.w.some(w=>np.has(w.pid))?3:0)+(x.w.length?x.w.filter(w=>seen.has(w.pid)||np.has(w.pid)).length/x.w.length:0)+Math.random()*.3;
   const sn=SE.filter(x=>!SSR[x.id]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,sN-sd.length).map(a=>a[1]);
   const SM=['gap','order','write','listen'];
-  /* verbs and gender: the ones you missed on their pages first, then words you have studied (verbs: strong ones first) */
+  /* verbs and gender: the ones you missed on their pages first, then words you have studied (verbs: half strong, half weak or modal) */
   const vbs=dPickVb(L.vb||0,seen),gns=dPickGn(L.gn||0,seen);
   const q=[...dShuf(due).map(w=>({t:'w',b:'rev',id:w.pid,d:Math.random()<.5?'no':'en',m:FMODE})),
     ...nw.map(w=>({t:'w',b:'new',id:w.pid,d:'no',m:'tap'})),
@@ -7139,13 +7139,17 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
   if(L.dlg){const d=dPickDlg();if(d)q.push({t:'d',b:'dlg',id:d.id})}
   DS={day:today(),t:Date.now(),q,i:0,r:{}};dSave();dailyUI();dRender()}
 /* verbs and gender for Daily practice: never one you answered today (on its page or in an earlier session);
-   your misses from earlier days first, then words you have studied (verbs: strong first); ones you knew in the last week go to the back */
+   your misses from earlier days first, then words you have studied (verbs: half strong, half weak or modal); ones you knew in the last week go to the back */
 const dDay0=()=>new Date().setHours(0,0,0,0);
 function dPickBy(arr,n,ans,miss,known,seen,excl,extra){const d0=dDay0(),wk=Date.now()-7*864e5;
   return arr.filter(x=>!excl.has(x.id)&&(ans[x.id]||0)<d0).map(x=>{const a=ans[x.id]||0;
     return[(miss.has(x.id)?20:0)+(seen.has(x.id)?6:0)+(extra?extra(x):0)+(a>wk&&!miss.has(x.id)?-15:0)+(known&&known.has(x.id)?-2:0)+Math.random()*2,x]})
     .sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1])}
-const dPickVb=(n,seen,excl=new Set())=>dPickBy(VB,n,vbA,vbMissed,vbKnown,seen,excl,x=>x.kind==='strong'?3:0);
+/* verbs: half the places (rounded up) for strong verbs, the rest for weak and modal ones; if a group runs short, the other fills in */
+function dPickVb(n,seen,excl=new Set()){const st=VB.filter(x=>x.kind==='strong'),ot=VB.filter(x=>x.kind!=='strong');
+  const a=dPickBy(st,Math.ceil(n/2),vbA,vbMissed,vbKnown,seen,excl),b=dPickBy(ot,n-a.length,vbA,vbMissed,vbKnown,seen,excl);
+  if(a.length+b.length<n)a.push(...dPickBy(st,n-a.length-b.length,vbA,vbMissed,vbKnown,seen,new Set([...excl,...a.map(x=>x.id)])));
+  return dShuf([...a,...b])}
 const dPickGn=(n,seen,excl=new Set())=>dPickBy(GN,n,gA,gWrong,null,seen,excl);
 /* sessions made before this rule: swap verbs and nouns you have already answered today for fresh ones */
 function dFreshVG(){const D=dCur();if(!D||D.t)return;const d0=dDay0(),seen=dSeen();let ch=false;
