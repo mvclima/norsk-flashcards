@@ -681,7 +681,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
-<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
+<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 <li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
@@ -6244,7 +6244,8 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     if(o.onResult)o.onResult(inp.value);
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
-    const shown=res.r==='near'?wDiff(inp.value,exp,o.sentence):esc(exp);
+    /* mark what differs: always when almost right, and also when wrong in a sentence (word by word) */
+    const shown=res.r==='near'||(res.r==='no'&&o.sentence)?wDiff(inp.value,exp,o.sentence):esc(exp);
     box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>${o.order?'Your order':'You wrote'}</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
       <div class="ans">${res.r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${res.r==='ok'?'yes':'no'}" data-k="${res.r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
