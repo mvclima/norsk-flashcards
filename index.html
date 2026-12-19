@@ -276,12 +276,19 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dgq{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
 .dgq .word.sent{font-size:20px;text-align:left;margin:6px 0}.dgprompt{font:400 17px Inter,sans-serif;margin:6px 0 10px}
 .dgsum{text-align:left;align-items:stretch}.dgsum h2{text-align:center}.dgsum ul{padding-left:18px}.dgsum li{margin:6px 0}
-.dsteps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.dsteps span{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:14px}
-.dsteps span b{font-weight:600;margin-left:4px}
-.dsteps span.on{border-color:var(--red);color:var(--ink);font-weight:600}
-.dsteps span.ok{color:var(--ink)}.dsteps span.ok::before{content:'✓ ';color:#2e9e5b}
-.dsteps span.skip::before{content:'– ';color:var(--mut)}
+.dsteps{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.dsteps .dcur{padding:7px 13px;border-radius:99px;border:1px solid var(--red);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dsteps .dcur b{margin-left:4px}.dsteps .dcur .sm{display:none}
+@media(max-width:520px){.dsteps .dcur .lg{display:none}.dsteps .dcur .sm{display:inline}}
+.dall{position:relative;flex:none}
+.dall summary{list-style:none;cursor:pointer;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;user-select:none}
+.dall summary::-webkit-details-marker{display:none}
+.dall ol{position:absolute;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);min-width:240px}
+.dall li{display:flex;justify-content:space-between;gap:16px;padding:7px 10px;border-radius:8px;font-size:14px;color:var(--mut);border:1px solid transparent}
+.dall li b{font-weight:600}
+.dall li.ok{color:var(--ink)}.dall li.ok span::before{content:'✓ ';color:#2e9e5b}
+.dall li.skip span::before{content:'– '}
+.dall li.on{border-color:var(--red);color:var(--ink);font-weight:600}
 .ans button.skipb{background:var(--card);color:var(--mut);border:1px solid var(--line)}
 .num .dnew{color:var(--red)}
 .dsum{text-align:left;align-items:stretch}.dsum h2,.dsum>p{text-align:center}
@@ -619,6 +626,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
 <ul>
+<li>The line at the top shows the step you are in and how far you are (<i>Step 3 of 9 · Gender 1/8</i>). <b>All steps</b> opens the whole session in order, with ✓ on the steps you have done; it is only for looking, the order stays the same.</li>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
 <li>On cards you turn (Tap), <b>Didn’t know</b> and <b>Knew it!</b> only work after you have turned the card, so you can’t answer by mistake before checking.</li>
 <li>Once you have tapped <b>Check</b>, the answer stays: if you leave Daily practice or close the app before going on, you come back to the same result, not to a fresh card.</li>
@@ -7177,9 +7185,14 @@ function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!secon
 function dGradeS(x,ok,write,listen){skRec('Sentences',write,!!listen,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
   const bs=['rev','new','vb','gn','pr','gr','sen','dlg'].filter(b=>q.some(it=>it.b===b));
-  $('dSteps').innerHTML=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
+  /* one line: the current step, and an All steps list with every step and how far you are in it (just to look at; the order stays fixed) */
+  const rows=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
     const sk=b==='dlg'&&q.some((it,k)=>it.b==='dlg'&&k<i&&DS.r[k]==='s');
-    return `<span class="${b===cur?'on':sk?'skip':done===all?'ok':''}">${k+1}. ${DBL[b]} <b>${sk?'skipped':done+'/'+all}</b></span>`}).join('')+(n?`<span class="${i>=n?'on':''}">${bs.length+1}. Summary</span>`:'');
+    return{c:b===cur?'on':sk?'skip':done===all?'ok':'',t:`${k+1}. ${DBL[b]}`,v:sk?'skipped':done+'/'+all}});
+  if(n)rows.push({c:i>=n?'on':'',t:`${bs.length+1}. Summary`,v:''});
+  const ci=Math.max(0,rows.findIndex(r=>r.c==='on')),cr=rows[ci],N=rows.length,op=$('dAll')&&$('dAll').open;
+  $('dSteps').innerHTML=n?`<span class="dcur"><span class="lg">Step ${ci+1} of ${N} · </span><span class="sm">${ci+1}/${N} · </span>${cr.t.replace(/^\d+\. /,'')}${cr.v?` <b>${cr.v}</b>`:''}</span>
+   <details class="dall" id="dAll"${op?' open':''}><summary>All steps ▾</summary><ol>${rows.map(r=>`<li class="${r.c}"><span>${r.t}</span><b>${r.v}</b></li>`).join('')}</ol></details>`:'';
   $('dTxt').textContent=n?(i<n?`Card ${i+1} of ${n}`:'Session complete'):'';
   $('dBar').style.width=(n?i/n*100:0)+'%'}
 function dRender(){const st=$('dStage');dProg();
@@ -7345,6 +7358,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'&&$('dYes'))$('dYes').click();
   if(e.key==='ArrowLeft'&&$('dNo'))$('dNo').click();
   if(/^[1-4]$/.test(e.key)){const b=$('dStage').querySelectorAll('.gbtns button,.grch button')[+e.key-1];if(b&&!b.disabled)b.click()}});
+document.addEventListener('click',e=>{const d=$('dAll');if(d&&d.open&&!e.target.closest('#dAll'))d.open=false});
 function dLenUI(){document.querySelectorAll('#setDLen button').forEach(b=>{const on=b.dataset.l===DSET;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('setDLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSET=b.dataset.l;try{localStorage.setItem('kjp-dlen',DSET)}catch(e){}dLenUI();
   /* today's session not started yet (no card answered or checked): drop it, so the next open builds it at the new length */
