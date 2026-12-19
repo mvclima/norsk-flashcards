@@ -281,6 +281,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dsteps span b{font-weight:600;margin-left:4px}
 .dsteps span.on{border-color:var(--red);color:var(--ink);font-weight:600}
 .dsteps span.ok{color:var(--ink)}.dsteps span.ok::before{content:'✓ ';color:#2e9e5b}
+.dsteps span.skip::before{content:'– ';color:var(--mut)}
+.ans button.skipb{background:var(--card);color:var(--mut);border:1px solid var(--line)}
 .num .dnew{color:var(--red)}
 .dsum{text-align:left;align-items:stretch}.dsum h2,.dsum>p{text-align:center}
 .dsum h3{font:600 16px Rubik,sans-serif;margin:16px 0 6px}
@@ -611,7 +613,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied. Half of them (rounded up) are strong verbs and the rest weak or modal ones: Short 2 + 1, Normal 3 + 2, Long 4 + 4. A verb you have already answered today (on the Verbs page or in an earlier session) is not picked again, and ones you knew in the last week come after the others; the same goes for Gender.</li>
 <li><b>Gender</b>: a few nouns where you tap <b>en</b>, <b>ei</b> or <b>et</b> (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), as on the <a href="#h-gender">Gender</a> page: first your mistakes there, then nouns you have studied.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
-<li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b>, and the other person’s last line is read again. This dialogue keeps its own place and answers, apart from the Dialogues page, and while you do it the menu stays on Daily practice.</li>
+<li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b> (also in the next session), and the other person’s last line is read again. <b>Skip</b> goes straight to the summary: it counts as neither right nor wrong, and the dialogue comes back next time. This dialogue keeps its own place and answers, apart from the Dialogues page, and while you do it the menu stays on Daily practice.</li>
 <li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
 <ul>
@@ -7173,7 +7175,8 @@ function dGradeS(x,ok,write,listen){skRec('Sentences',write,!!listen,ok);ssrGrad
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
   const bs=['rev','new','vb','gn','sen','dlg'].filter(b=>q.some(it=>it.b===b));
   $('dSteps').innerHTML=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
-    return `<span class="${b===cur?'on':done===all?'ok':''}">${k+1}. ${DBL[b]} <b>${done}/${all}</b></span>`}).join('')+(n?`<span class="${i>=n?'on':''}">${bs.length+1}. Summary</span>`:'');
+    const sk=b==='dlg'&&q.some((it,k)=>it.b==='dlg'&&k<i&&DS.r[k]==='s');
+    return `<span class="${b===cur?'on':sk?'skip':done===all?'ok':''}">${k+1}. ${DBL[b]} <b>${sk?'skipped':done+'/'+all}</b></span>`}).join('')+(n?`<span class="${i>=n?'on':''}">${bs.length+1}. Summary</span>`:'');
   $('dTxt').textContent=n?(i<n?`Card ${i+1} of ${n}`:'Session complete'):'';
   $('dBar').style.width=(n?i/n*100:0)+'%'}
 function dRender(){const st=$('dStage');dProg();
@@ -7230,12 +7233,14 @@ function dGen(it,x){const st=$('dStage'),w=x.w;
     skRec('Gender',false,false,ok);gTot.t++;if(ok){gTot.r++;gWrong.delete(x.id)}else gWrong.add(x.id);gA[x.id]=Date.now();ansSet('kjp-gender-ans',gA);gSave();tick();
     K.onResult({a});show(a)})}
 /* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
-function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=it.run&&r&&r.id===d.id&&r.run===it.run&&!r.done;
+function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=r&&r.id===d.id&&!r.done&&Object.keys(r.r||{}).length>0;
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
   <p class="dlgt"><b>${esc(LANG==='en'?d.en:d.t)}</b><br><small>${d.l.length} lines</small></p>
   <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here for the summary.</p>
-  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button></div></div>`;
-  $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'}}
+  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button><button class="skipb" id="dDlgSkip">Skip</button></div></div>`;
+  $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'};
+  /* Skip: no right or wrong; the dialogue stays not done, so it comes back next session (where you left it, if you started) */
+  $('dDlgSkip').onclick=()=>{DS.dl={id:d.id,skip:1};DS.r[DS.i]='s';delete DS.pv;DS.i++;dSave();dRender()}}
 /* called when a role-play ends: if it is today's dialogue step, record it and move the session on */
 function dDlgDone(d,ok,n){const D=dCur(),it=D&&D.q[D.i];if(!(dgDaily&&DGC&&DGC.dly&&it&&it.t==='d'&&it.id===d.id&&it.run===DGC.run))return false;
   D.dl={id:d.id,ok,n};D.r[D.i]=ok===n?1:0;D.i++;dSave();dailyUI();return true}
@@ -7269,7 +7274,7 @@ function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])
   const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(LANG==='en'?g.en:g.t)}</td><td class="num2">${DS.dl.ok} of ${DS.dl.n} right the first time</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(LANG==='en'?g.en:g.t)}</td><td class="num2">${DS.dl.skip?'skipped':`${DS.dl.ok} of ${DS.dl.n} right the first time`}</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
@@ -7807,7 +7812,7 @@ if(DGC&&DGC.dly){try{localStorage.setItem('kjp-dlg-drun',JSON.stringify(DGC));lo
 const dgSave=()=>{try{localStorage.setItem('kjp-dlg',JSON.stringify(DGR));if(dgDaily)localStorage.setItem('kjp-dlg-drun',JSON.stringify(DGC));else{localStorage.setItem('kjp-dlg-run',JSON.stringify(DGC));localStorage.setItem('kjp-dlg-view',JSON.stringify(dgV))}}catch(e){}};
 const dRun=()=>{try{return JSON.parse(localStorage.getItem('kjp-dlg-drun')||'null')}catch(e){return null}};
 function dgEnterDaily(d,it){if(!dgDaily){dgPage={c:DGC,v:dgV};dgDaily=true}
-  const r=dRun();DGC=r&&r.id===d.id&&it.run&&r.run===it.run&&!r.done?r:{id:d.id,run:Date.now(),i:0,r:{},m:{},g:{},dly:1};it.run=DGC.run;
+  const r=dRun();DGC=r&&r.id===d.id&&!r.done?r:{id:d.id,run:Date.now(),i:0,r:{},m:{},g:{},dly:1};it.run=DGC.run;
   dgV={id:d.id,mode:'role'};dgSave();dgGoDaily=true}
 function dgLeaveDaily(){if(!dgDaily)return;dgSave();dgDaily=false;if(typeof dgStop==='function')dgStop();DGC=dgPage?dgPage.c:null;dgV=dgPage?dgPage.v:{id:null,mode:'read'};dgPage=null}
 const dgWho=(d,x)=>x.s==='D'?'Du':d.p.a;
