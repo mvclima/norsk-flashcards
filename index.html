@@ -613,7 +613,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Verbs</b>: a few verbs whose four forms you type, as in <a href="#h-verbs">Verbs</a> · Write: first the ones you missed on the Verbs page, then verbs you have studied. Half of them (rounded up) are strong verbs and the rest weak or modal ones: Short 2 + 1, Normal 3 + 2, Long 4 + 4. A verb you have already answered today (on the Verbs page or in an earlier session) is not picked again, and ones you knew in the last week come after the others; the same goes for Gender.</li>
 <li><b>Gender</b>: a few nouns where you tap <b>en</b>, <b>ei</b> or <b>et</b> (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), as on the <a href="#h-gender">Gender</a> page: first your mistakes there, then nouns you have studied.</li>
 <li><b>Prepositions</b>: a few sentences where you pick the right preposition out of four (or press <kbd>1</kbd> to <kbd>4</kbd>), as on the <a href="#h-prep">Prepositions</a> page: first your mistakes there, then sentences you have never answered, and none you answered today. A miss goes into <b>Only my mistakes</b>, a right answer takes it out.</li>
-<li><b>Grammar</b>: a few exercises from the topics you have done on the <a href="#h-gram">Grammar</a> page (none until you have done one), at most two from one topic: first the ones you missed, then others. A miss goes into the topic’s <b>Only the ones I missed</b>, a right answer takes it out; the topic’s best score doesn’t change.</li>
+<li><b>Grammar</b>: one topic of the <a href="#h-gram">Grammar</a> page at a time, with its rule above the exercises: the topic you are in the middle of, else the first one you haven’t done, else the one you did worst, longest ago. Normal and Long take all the exercises left in it; Short takes 3, and the next session goes on from there. When every exercise has an answer, the topic counts as done on the Grammar page, with its score and <b>Only the ones I missed</b>.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
 <li><b>Dialogue</b> (Normal and Long only): one whole dialogue in <a href="#h-dlg">Play a role</a>, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b> (also in the next session), and the other person’s last line is read again. <b>Skip</b> goes straight to the summary: it counts as neither right nor wrong, and the dialogue comes back next time. This dialogue keeps its own place and answers, apart from the Dialogues page, and while you do it the menu stays on Daily practice.</li>
 <li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
@@ -625,7 +625,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>Every answer counts as usual: for spaced repetition, the themes, Sentences, Verbs, Gender, the daily goal and the skills. There is no separate progress.</li>
 <li>Your place is saved, so you can stop at any time and go on later the same day. The label on the button shows where you are: <b>Start</b>, how far you have come (for example <b>14/41</b>), or <b>✓</b> when you are done. A new session is made the next day.</li>
 <li>When there are few words to review, the session takes more sentences instead. After the summary, <b>Another round</b> makes a new session straight away.</li>
-<li>Choose the length in <b>Settings</b>: <b>Short</b> (~15 min: 3 verbs, 5 nouns, 3 prepositions, 3 grammar exercises), <b>Normal</b> (~30 min: about 70 cards with 5 verbs, 8 nouns, 5 prepositions, 5 grammar exercises and a dialogue) or <b>Long</b> (~45 min: 8 verbs, 12 nouns, 8 prepositions, 8 grammar exercises and a dialogue). If you change it before answering any card of today’s session, the session is made again at the new length.</li>
+<li>Choose the length in <b>Settings</b>: <b>Short</b> (~15 min: 3 verbs, 5 nouns, 3 prepositions, 3 exercises of the grammar topic), <b>Normal</b> (~30 min: about 75 cards with 5 verbs, 8 nouns, 5 prepositions, a grammar topic and a dialogue) or <b>Long</b> (~45 min: 8 verbs, 12 nouns, 8 prepositions, a grammar topic and a dialogue). If you change it before answering any card of today’s session, the session is made again at the new length.</li>
 </ul>
 
 <h2 id="h-flash">Vocabulary</h2>
@@ -7112,7 +7112,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:8,nw:6,vb:3,gn:5,pr:3,gr:3,se:9},normal:{rev:15,nw:12,vb:5,gn:8,pr:5,gr:5,se:18,dlg:1},long:{rev:25,nw:18,vb:8,gn:12,pr:8,gr:8,se:27,dlg:1}};
+const DLEN={short:{rev:8,nw:6,vb:3,gn:5,pr:3,gr:3,se:9},normal:{rev:15,nw:12,vb:5,gn:8,pr:5,gr:99,se:18,dlg:1},long:{rev:25,nw:18,vb:8,gn:12,pr:8,gr:99,se:27,dlg:1}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
@@ -7170,7 +7170,7 @@ function dPickDlg(){const nd=DG.filter(d=>!DGR[d.id]);if(nd.length)return nd[0];
   return DG.slice().sort((a,b)=>{const x=DGR[a.id],y=DGR[b.id];return x.last/x.n-y.last/y.n||x.t-y.t})[0]||null}
 function dOpen(){if(!dCur())dBuild();else{dFreshVG();dRender()}}
 function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.pv;
-  if(!ok&&!it.rq&&it.t!=='d'){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
+  if(!ok&&!it.rq&&it.t!=='d'&&it.t!=='gr'){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
   DS.i++;dSave();dailyUI();dRender()}
 function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!second||!ok){vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok)}tick();
   const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
@@ -7241,14 +7241,19 @@ function dGen(it,x){const st=$('dStage'),w=x.w;
 /* prepositions: your misses on the Prepositions page first, then sentences you have never answered, never one answered today */
 function dPickPr(n){const pa=ansGet('kjp-prep-ans'),d0=dDay0();
   return PR.filter(x=>(pa[x.id]||0)<d0).map(x=>[(pWrong.has(x.id)?20:0)+(pa[x.id]?0:6)+Math.random()*2,x]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1])}
-/* grammar: only topics you have done on the Grammar page; the exercises you missed first, then others, at most 2 from one topic */
-function dPickGr(n){const ga=ansGet('kjp-gram-ans'),d0=dDay0(),c=[];
-  Object.keys(GRR).forEach(id=>{const g=GRAM.find(t=>t.id===id);if(!g)return;const ms=new Set(GRR[id].miss||[]);
-    g.ex.forEach((x,k)=>{if((ga[id+'#'+k]||0)<d0)c.push([(ms.has(k)?20:0)+Math.random()*2,{id,k,m:ms.has(k)}])})});
-  c.sort((a,b)=>b[0]-a[0]);const out=[],per={};
-  for(const [,o] of c){if(out.length>=n)break;if(o.m||(per[o.id]||0)<2){out.push(o);per[o.id]=(per[o.id]||0)+1}}
-  for(const [,o] of c){if(out.length>=n)break;if(!out.includes(o))out.push(o)}
-  return out.map(o=>o.id+'#'+o.k)}
+/* grammar: one topic at a time, like the dialogue. The topic you are in the middle of, else the first one you haven't done, else the one you did worst, longest ago.
+   Normal and Long take all the exercises left in it; Short takes 3 and the next session goes on. When every exercise has an answer, the topic counts as done on the Grammar page. */
+let GDR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram-drun')||'null')}catch(e){return null}})();/* {id,res:{k:0|1},t} */
+const gdrSave=()=>{try{GDR?localStorage.setItem('kjp-gram-drun',JSON.stringify(GDR)):localStorage.removeItem('kjp-gram-drun')}catch(e){}};
+function dPickTopic(){if(GDR&&GRAM.some(g=>g.id===GDR.id))return GRAM.find(g=>g.id===GDR.id);
+  const nd=GRAM.find(g=>!GRR[g.id]);if(nd)return nd;
+  return GRAM.slice().sort((a,b)=>{const x=GRR[a.id],y=GRR[b.id];return x.last/x.n-y.last/y.n||x.t-y.t})[0]||null}
+function dPickGr(n){if(!n)return[];const g=dPickTopic();if(!g)return[];const res=GDR&&GDR.id===g.id?GDR.res:{};
+  return g.ex.map((_,k)=>k).filter(k=>!(k in res)).slice(0,n).map(k=>g.id+'#'+k)}
+function gdrRec(g,k,ok){if(!GDR||GDR.id!==g.id)GDR={id:g.id,res:{},t:Date.now()};if(!(k in GDR.res))GDR.res[k]=ok?1:0;
+  if(Object.keys(GDR.res).length>=g.ex.length){const ks=g.ex.map((_,j)=>j),okN=ks.filter(j=>GDR.res[j]).length,miss=ks.filter(j=>!GDR.res[j]),r=GRR[g.id];
+    GRR[g.id]={b:Math.max(okN,r?r.b:0),n:g.ex.length,last:okN,t:Date.now(),miss};grSave();GDR=null}
+  gdrSave()}
 function dPrep(it,x){const st=$('dStage'),opts=dShuf([...x.ok,...x.bad]);
   st.innerHTML=`<div class="gcard"><span class="num">Prepositions · ${esc(PCATS[x.c]||'')}</span><div class="word sent">${esc(x.t).split('__').join('<span class="gap" style="min-width:3ch"></span>')}</div></div>
   <div class="gbtns pbtns">${opts.map((a,k)=>`<button data-a="${esc(a)}" aria-keyshortcuts="${k+1}">${esc(a)}</button>`).join('')}</div>
@@ -7264,17 +7269,16 @@ function dPrep(it,x){const st=$('dStage'),opts=dShuf([...x.ok,...x.bad]);
   st.querySelectorAll('.pbtns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a,ok=x.ok.includes(a);
     skRec('Prepositions',false,false,ok);pTot.t++;if(ok){pTot.r++;pWrong.delete(x.id)}else pWrong.add(x.id);pSave();
     const pa=ansGet('kjp-prep-ans');pa[x.id]=Date.now();ansSet('kjp-prep-ans',pa);tick();K.onResult({a});show(a)})}
-/* a grammar exercise in Daily practice: same kinds as the Grammar page; a miss goes into the topic's “Only the ones I missed”, a right answer takes it out */
+/* a grammar exercise in Daily practice: same kinds as the Grammar page, with the topic's rule above it */
 function dGram(it){const [id,ks]=it.id.split('#'),g=GRAM.find(t=>t.id===id),k=+ks,x=g&&g.ex[k];if(!x){DS.i++;return dRender()}
   const st=$('dStage'),en=grEn(x.s),why=esc(x.w||g.w);
   const lab={c:'Choose the right word',f:'Write the missing word',o:'Put the words in the right order'}[x.k];
-  st.innerHTML=`<div class="gcard grcard"><span class="num">Grammar · ${esc(LANG==='en'?g.t:g.no)} · ${lab}</span>${cpyBtn('dgc')}<button class="spk" id="dgs" aria-label="Hear the sentence">${spkSVG}</button>
+  st.innerHTML=`<div class="grrule"><b>${esc(LANG==='en'?g.t:g.no)} · Rule</b> ${g.rule}</div><div class="gcard grcard"><span class="num">Grammar · exercise ${k+1} of ${g.ex.length} · ${lab}</span>${cpyBtn('dgc')}<button class="spk" id="dgs" aria-label="Hear the sentence">${spkSVG}</button>
    ${x.k==='o'?`<div class="grq">${esc(en)}</div>`:`<div class="grq">${grGap(x.s,x.a)}${x.h?` <span class="grh">(${esc(x.h)})</span>`:''}</div><div class="gpt">${esc(en)}</div>`}${x.c?`<div class="grctx">${esc(x.c)}</div>`:''}</div>
    <div id="dGrA"></div><div class="gfb" id="dGrFb" aria-live="polite"></div><button id="dGrNext" class="dgnext" hidden>Next →</button>`;
   $('dgs').onclick=()=>say(x.s);cpyWire('dgc',x.s);
   const hid=v=>['dgs','dgc'].forEach(i=>{const b=$(i);if(b)b.style.display=v?'none':''});hid(true);
-  const rec=ok=>{skRec('Grammar',x.k!=='c',false,ok);tick();const ga=ansGet('kjp-gram-ans');ga[it.id]=Date.now();ansSet('kjp-gram-ans',ga);
-    const r=GRR[id];if(r){const ms=new Set(r.miss||[]);if(ok)ms.delete(k);else ms.add(k);r.miss=[...ms].sort((a,b)=>a-b);grSave()}};
+  const rec=ok=>{skRec('Grammar',x.k!=='c',false,ok);tick();gdrRec(g,k,ok)};
   const K=dKeep();
   if(x.k==='c'){const opts=dShuf([x.a,...x.o]);$('dGrA').innerHTML=`<div class="grch">${opts.map((o,j)=>`<button type="button" data-o="${esc(o)}" aria-keyshortcuts="${j+1}">${esc(o)}</button>`).join('')}</div>`;
     const show=o=>{const ok=o===x.a;$('dGrA').querySelectorAll('button').forEach(z=>{z.disabled=true;if(z.dataset.o===x.a)z.classList.add('right');else if(z.dataset.o===o)z.classList.add('wrong')});
@@ -8401,7 +8405,7 @@ function grEnd(g){const C=GRC,n=C.idx.length,ok=C.idx.filter(k=>C.res[k]).length
    <div class="ans">${miss.length?'<button class="yes" id="grMiss">Only the ones I missed</button>':''}<button class="${miss.length?'':'yes'}" id="grAgain">Do it again</button><button id="grAll">All topics</button></div></div>`;
   if($('grMiss'))$('grMiss').onclick=()=>grOpen(g.id,true);$('grAgain').onclick=()=>grOpen(g.id);$('grAll').onclick=grList}
 function grShow(){if(!GRC)grList()}
-function resetGram(){GRR={};try{localStorage.removeItem('kjp-gram-ans')}catch(e){}GRC=null;grSave();grList()}
+function resetGram(){GRR={};GDR=null;gdrSave();try{localStorage.removeItem('kjp-gram-ans')}catch(e){}GRC=null;grSave();grList()}
 document.addEventListener('keydown',e=>{if($('vGram').hidden||e.target.closest('input,textarea,select'))return;
   if(/^[1-4]$/.test(e.key)){const b=$('grAns')&&$('grAns').querySelectorAll('.grch button')[+e.key-1];if(b&&!b.disabled)b.click()}
   if(e.key==='Enter'&&$('grNext')&&!$('grNext').hidden){e.preventDefault();$('grNext').click()}});
