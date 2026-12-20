@@ -73,6 +73,12 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .grgap{display:inline-block;border-bottom:3px solid var(--red);min-width:3em;line-height:1}.grans{color:var(--et)}.grwhy{color:var(--mut);font-size:15px}.grfull{font:600 18px Rubik,sans-serif;margin:4px 0}
 .grch{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.grch button{flex:1 1 160px;min-height:52px;font:600 18px Inter,sans-serif;border-radius:12px}
 .grch button.right{border-color:var(--et);color:var(--et)}.grch button.wrong{border-color:var(--red);color:var(--red)}
+.lqnow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 4px;font-size:16px;text-align:center}
+.lqh{margin:18px 0 6px}.lqlist{padding-left:22px;margin:0}.lq{margin:0 0 18px}.lqq{font-weight:600;margin:0 0 4px}
+.lqch{margin-top:6px;gap:8px}.lqch button{flex:1 1 100%;min-height:44px;font:500 16px Inter,sans-serif;text-align:left;padding:8px 14px}
+.lqch button:disabled{opacity:1;color:var(--mut);cursor:default}.lqch button.right:disabled{color:var(--et);font-weight:700}.lqch button.wrong:disabled{color:var(--red);font-weight:700}
+.lqfb{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}.lqfb.ok b{color:var(--et)}.lqfb.no b{color:var(--red)}.lqline{color:var(--mut)}
+.lqscore{font-size:18px;margin:8px 0}#lqTx{margin-top:12px}
 @media(max-width:560px){.grq{font-size:21px}}
 .dlgstep .tag{align-self:center}.dlgstep p{max-width:460px;margin-left:auto;margin-right:auto}
 .wohint{margin-top:12px;max-width:520px;font-size:13.5px;line-height:1.4;color:var(--mut);border:1px dashed var(--line,#ccc);border-radius:10px;padding:6px 12px}.wohint b{color:var(--ink);font-weight:600;margin-right:4px}
@@ -723,6 +729,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>The box above the list filters it: <b>All dialogues</b>, <b>Only A2</b>, <b>Only A2/B1</b>, <b>Only B1</b>, <b>Not done yet</b> or <b>Only the ones with mistakes</b> (the last time you played it, not every line was right). The app remembers your choice.</li>
 <li>When you come back to a role-play you had left halfway (from the list or with <b>Continue</b> in Daily practice), the other person’s last line is read aloud again, so you know what to answer.</li>
 <li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>■ Stop</b> ends it and goes back to the first line; <b>↻ Repeat</b> reads the current line again; <b>Next →</b> reads the next line once and stops there (Play then goes on from it); and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
+<li><b>Listen</b> (for now only in <i>Ringe fastlegen</i>): the app reads the whole conversation with no text on screen; only the line number and who is speaking are shown. <b>▶ Play</b> / <b>❚❚ Pause</b>, <b>■ Stop</b>, <b>↻ Repeat</b> and <b>🐢 Slower</b> work as in Read &amp; listen, and you can listen as many times as you like. Below are comprehension questions in Norwegian, each with 4 options. After you answer, the line with the answer is shown, with 🔊. When all are answered you see your score and <b>Show transcript</b> shows the whole text; <b>Try again</b> clears your answers. Answers count for the daily goal and for Listening in <b>Progress</b>, and your answers are reset with Dialogues in <b>Settings</b>.</li>
 <li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
 <li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
 <li>Dialogues can be reset on their own in <b>Settings</b>.</li>
@@ -7549,7 +7556,13 @@ const DIALOGS=[
 ['D','Det skal jeg huske. Må jeg ta med noe?','I’ll remember that. Do I need to bring anything?',['verb|å skulle','verb|å huske','verb|å måtte','verb|å ta med']],
 ['a','Ta med legitimasjon. Og hvis du blir verre før torsdag, kan du ringe legevakten på 116 117.','Bring ID. And if you get worse before Thursday, you can call the out-of-hours clinic on 116 117.',['verb|å ta med','samfunn|legitimasjon','konjunksjoner|hvis','verb|å bli','adjektiv|verre','preposisjoner|før','tid|torsdag','verb|å kunne','verb|å ringe','kroppen|legevakt']],
 ['D','Takk for hjelpen!','Thanks for your help!',['smaord|takk for hjelpen']],
-['a','Bare hyggelig. Ha en fin dag!','You’re welcome. Have a nice day!',['smaord|bare hyggelig','smaord|ha en fin dag!']]]},
+['a','Bare hyggelig. Ha en fin dag!','You’re welcome. Have a nice day!',['smaord|bare hyggelig','smaord|ha en fin dag!']]],
+/* Listen mode: comprehension questions [question, [4 options], right option, line with the answer] */
+q:[['Hvorfor ringer Alex legekontoret?',['Han vil avbestille en time.','Han vil bestille time hos fastlegen.','Han trenger en ny resept.','Han vil bytte fastlege.'],1,1],
+['Hvor lenge har Alex hatt vondt i ryggen?',['I litt over en uke.','I en måned.','I over to uker.','I tre dager.'],2,7],
+['Når får Alex time?',['Torsdag klokka kvart over to.','Torsdag klokka halv ni.','Fredag klokka 14.15.','Torsdag klokka kvart på to.'],0,12],
+['Hva må Alex ta med?',['Fødselsnummeret sitt.','En bekreftelse på SMS.','Ingenting.','Legitimasjon.'],3,16],
+['Hva kan Alex gjøre hvis han blir verre før torsdag?',['Komme rett til legekontoret.','Ringe legevakten.','Sende en SMS til doktor Berg.','Avbestille timen.'],1,16]]},
 {id:'nav',t:'På Nav-kontoret',en:'At the Nav office',lv:'B1',p:{a:'Ingrid'},l:[
 ['a','Hei, velkommen til Nav. Jeg heter Ingrid, og jeg er veilederen din. Hva kan jeg hjelpe deg med i dag?','Hi, welcome to Nav. I’m Ingrid, your adviser. What can I help you with today?',['smaord|hei','smaord|velkommen','samfunn|NAV','verb|å hete','arbeid|veileder','pronomen|din','verb|å kunne','verb|å hjelpe','tid|i dag']],
 ['D','Hei. Jeg mistet jobben for en måned siden, og jeg har søkt om dagpenger.','Hi. I lost my job a month ago, and I’ve applied for unemployment benefit.',['smaord|hei','verb|å miste','arbeid|jobb','tid|måned','tid|for … siden','verb|å søke','samfunn|dagpenger']],
@@ -7970,13 +7983,13 @@ function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTit
   $('dgStage').innerHTML=bar+(list.length?'':'<p class="grsoon">Nothing here yet.</p>')+`<div class="dglist">${list.map(([d,k])=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span class="dgcnt">${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
   $('dgFilt').onchange=e=>{lfSet('kjp-dgf',e.target.value);dgList()};
   $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgOpen(b.dataset.id))}
-function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};dgSave();
+function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};if(dgV.mode==='listen'&&!d.q)dgV.mode='read';dgSave();
   $('dgTitle').textContent=LANG==='en'?d.en:d.t;$('dgSub').textContent=`${d.lv} · ${d.l.length} lines`;
-  $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode"><button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button></div></div><div id="dgBody"></div>`;
+  $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode"><button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button>${d.q?'<button type="button" data-m="listen">Listen</button>':''}</div></div><div id="dgBody"></div>`;
   $('dgBack').onclick=dgList;
   if(dgV.mode==='role'&&DGC&&DGC.dly&&DGC.id===id&&!DGC.done){$('dgBack').textContent='← Daily practice';$('dgBack').onclick=()=>{location.hash='#daily'}}
   document.querySelectorAll('#dgMode button').forEach(b=>{const on=b.dataset.m===dgV.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>dgOpen(id,b.dataset.m)});
-  dgV.mode==='role'?dgRole(d):dgRead(d);window.scrollTo(0,0)}
+  dgV.mode==='role'?dgRole(d):dgV.mode==='listen'?dgListen(d):dgRead(d);window.scrollTo(0,0)}
 function dgRead(d){const B=$('dgBody');
   B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay" aria-label="Play">▶ Play</button><button type="button" id="dgStopB" aria-label="Stop">■ Stop</button><button type="button" id="dgRep">↻ Repeat</button><button type="button" id="dgNext" aria-label="Next line">Next →</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button></div><p class="dghint">Tap a line to see the translation</p><div class="dgchat dgscroll" id="dgRChat">${d.l.map((x,i)=>dgBubble(d,x,i,{chips:1})).join('')}</div>`;
   dgBind(d,B);const bs=[...B.querySelectorAll('.dgb')];let cur=0;
@@ -7996,6 +8009,39 @@ function dgRead(d){const B=$('dgBody');
     dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false);cur=i;mark(i);dgSay(d.l[i].nb,d.l[i].s==='D')};
   $('dgSlowB').onclick=()=>{dgSlow=!dgSlow;$('dgSlowB').classList.toggle('on',dgSlow);$('dgSlowB').setAttribute('aria-pressed',dgSlow)};
   dgFit()}
+/* Listen: the dialogue is read with no text on screen, then comprehension questions (4 options each).
+   Answers are kept per dialogue in kjp-dlg-lq {id:{a:[chosen option or null],b:best,last,n,t}} */
+let DLQ={};try{DLQ=JSON.parse(localStorage.getItem('kjp-dlg-lq')||'{}')||{}}catch(e){}
+const dlqSave=()=>{try{localStorage.setItem('kjp-dlg-lq',JSON.stringify(DLQ))}catch(e){}};
+function dgListen(d){const B=$('dgBody'),Q=d.q,st=DLQ[d.id]||(DLQ[d.id]={a:[]});if(!st.a)st.a=[];
+  const prev=st.last!=null?`<p class="dghint">Last time: ${st.last} of ${Q.length} right${st.b!=null&&st.b!==st.last?` · best ${st.b}`:''}</p>`:'';
+  B.innerHTML=`<div class="dgbar"><button type="button" id="dgPlay" aria-label="Play">▶ Play</button><button type="button" id="dgStopB" aria-label="Stop">■ Stop</button><button type="button" id="dgRep">↻ Repeat</button><button type="button" id="dgSlowB" aria-pressed="${dgSlow}" class="${dgSlow?'on':''}">🐢 Slower</button></div>
+  <div class="lqnow" id="lqNow" aria-live="polite">Listen to the conversation, then answer the questions. ${d.l.length} lines.</div>${prev}
+  <h3 class="lqh">Questions</h3><ol class="lqlist" id="lqList"></ol><div id="lqEnd"></div>`;
+  let cur=0;const now=$('lqNow'),btn=$('dgPlay'),lbl=on=>{btn.textContent=on?'❚❚ Pause':'▶ Play';btn.setAttribute('aria-label',on?'Pause':'Play')};
+  const show=i=>{now.innerHTML=`Line <b>${i+1}</b> of ${d.l.length} · ${esc(dgWho(d,d.l[i]))}`};
+  const play=from=>{dgStop();const tk=dgTok;lbl(true);const go=i=>{if(tk!==dgTok)return;if(i>=d.l.length){cur=0;lbl(false);now.textContent='End of the conversation. Play again, or answer the questions.';return}
+    cur=i;show(i);dgSay(d.l[i].nb,d.l[i].s==='D',()=>setTimeout(()=>go(i+1),350))};go(from)};
+  btn.onclick=()=>{if(btn.textContent.startsWith('❚❚')){dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false)}else play(cur)};
+  $('dgStopB').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false);cur=0;now.textContent=`Stopped. ▶ Play starts from the first line.`};
+  $('dgRep').onclick=()=>{dgTok++;try{speechSynthesis.cancel()}catch(e){}lbl(false);show(cur);dgSay(d.l[cur].nb,d.l[cur].s==='D')};
+  $('dgSlowB').onclick=()=>{dgSlow=!dgSlow;$('dgSlowB').classList.toggle('on',dgSlow);$('dgSlowB').setAttribute('aria-pressed',dgSlow)};
+  const L=$('lqList');
+  const draw=()=>{L.innerHTML=Q.map(([q,o,r,li],k)=>{const a=st.a[k];const done=a!=null;
+    return `<li class="lq"><p class="lqq">${esc(q)}</p><div class="grch lqch">${o.map((t,j)=>`<button type="button" data-k="${k}" data-j="${j}"${done?' disabled':''} class="${done&&j===r?'right':done&&j===a?'wrong':''}">${esc(t)}</button>`).join('')}</div>
+    ${done?`<div class="lqfb ${a===r?'ok':'no'}"><b>${a===r?'Riktig!':'Feil.'}</b> <span class="lqline">${esc(dgWho(d,d.l[li]))}: «${esc(d.l[li].nb)}»</span> <button type="button" class="dgspk" data-li="${li}" aria-label="Hear this line">${spkSVG}</button></div>`:''}</li>`}).join('');
+    L.querySelectorAll('.lqch button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;if(st.a[k]!=null)return;st.a[k]=j;const ok=j===Q[k][2];
+      skRec('Dialogues',false,true,ok);tick();
+      if(Q.every((_,i)=>st.a[i]!=null)){const n=Q.filter((x,i)=>st.a[i]===x[2]).length;st.last=n;st.b=Math.max(st.b||0,n);st.n=Q.length;st.t=Date.now()}
+      dlqSave();draw()});
+    L.querySelectorAll('.lqfb .dgspk').forEach(b=>b.onclick=()=>{dgStop();const x=d.l[+b.dataset.li];dgSay(x.nb,x.s==='D')});
+    const all=Q.every((_,i)=>st.a[i]!=null),E2=$('lqEnd');
+    if(!all){E2.innerHTML='';return}
+    const n=Q.filter((x,i)=>st.a[i]===x[2]).length;
+    E2.innerHTML=`<p class="lqscore"><b>${n} of ${Q.length}</b> right</p><div class="ans"><button type="button" class="yes" id="lqTr">Show transcript</button><button type="button" id="lqAgain">Try again</button></div><div class="dgchat" id="lqTx" hidden></div>`;
+    $('lqTr').onclick=()=>{const t=$('lqTx');t.hidden=!t.hidden;$('lqTr').textContent=t.hidden?'Show transcript':'Hide transcript';if(!t.hidden&&!t.innerHTML){t.innerHTML=d.l.map((x,i)=>dgBubble(d,x,i)).join('');dgBind(d,t)}};
+    $('lqAgain').onclick=()=>{st.a=[];dlqSave();dgListen(d);window.scrollTo(0,0)}};
+  draw()}
 /* in Read & listen only the bubbles scroll: the list fills the screen below the buttons */
 function dgFit(){const c=$('dgRChat');if(!c||$('vDlg').hidden)return;c.style.maxHeight='';const top=c.getBoundingClientRect().top+window.scrollY;c.style.maxHeight=Math.max(240,window.innerHeight-top+window.scrollY-24)+'px'}
 addEventListener('resize',()=>dgFit());
@@ -8037,7 +8083,7 @@ $('navD').addEventListener('click',()=>{if(dgDaily&&location.hash==='#dialogues'
 /* while the Daily practice dialogue is on screen, the menu keeps Daily practice highlighted, not Dialogues */
 function dgNavMark(){const d=dgDaily;$('navD').classList.toggle('on',!d);$('navD').setAttribute('aria-current',d?'false':'page');$('today').classList.toggle('on',d);$('today').setAttribute('aria-current',d?'page':'false')}
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
-function resetDlg(){dgLeaveDaily();try{localStorage.removeItem('kjp-dlg-drun')}catch(e){}DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
+function resetDlg(){dgLeaveDaily();try{localStorage.removeItem('kjp-dlg-drun');localStorage.removeItem('kjp-dlg-lq')}catch(e){}DLQ={};DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* streak calendar (Progress): the last 26 weeks, one square per day */
 function calRender(){const el=$('oCal');if(!el)return;const W=26,g=DAILY.goal,D=DAILY.days;
   const now=new Date();now.setHours(12,0,0,0);const dow=(now.getDay()+6)%7;const start=new Date(now);start.setDate(now.getDate()-dow-(W-1)*7);
