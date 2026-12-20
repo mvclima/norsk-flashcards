@@ -6940,7 +6940,7 @@ function oRender(){
   $('oList').innerHTML=rows.join('');$('oThN').textContent=nTh;
   /* Today: goal and streak, the last 4 weeks (the full calendar opens below), and what is due for review */
   const sd=seDue().length,nr=nextRev().replace(/<[^>]+>/g,'').replace(/^Next review: /,'');
-  const strip=Array.from({length:28},(_,k)=>{const n=DAILY.days[dayKey(27-k)]||0;return `<i class="${n>=DAILY.goal?'c2':n>0?'c1':''}"></i>`}).join('');
+  const strip=Array.from({length:28},(_,k)=>{const dk=dayKey(27-k),n=DAILY.days[dk]||0;return `<i class="${n>=DAILY.goal?'c2':n>0?'c1':''}" title="${new Date(dk+'T12:00:00').toLocaleDateString('en',{day:'numeric',month:'short'})}: ${n} card${n===1?'':'s'}"></i>`}).join('');
   const cOpen=$('oCalX')&&$('oCalX').open;
   $('oToday').innerHTML=`<h2 class="opgh">Today</h2><div id="oDaily"></div>
    <div class="ostrip" aria-hidden="true">${strip}</div>
