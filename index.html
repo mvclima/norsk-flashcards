@@ -7298,13 +7298,13 @@ function dGram(it){const [id,ks]=it.id.split('#'),g=GRAM.find(t=>t.id===id),k=+k
       $('dGrFb').innerHTML=`${ok?'<span class="ok">Riktig!</span>':'<span class="bad">Feil.</span>'} ${grFull(x.s,x.a)}<br><span class="grwhy">${why}</span>`;hid(false);
       const nb=$('dGrNext');nb.hidden=false;nb.onclick=()=>dAns(ok);nb.focus({preventScroll:true})};
     if(K.replay){show(K.replay.o);return}
-    $('dGrA').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.dataset.o;rec(o===x.a);K.onResult({o});show(o);if(o===x.a)say(x.s)})}
+    $('dGrA').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.dataset.o;rec(o===x.a);K.onResult({o});show(o)})}
   else{/* write a word, or order the tiles: the shared Write box; the result is recorded when you choose Next */
     $('dGrA').innerHTML='<div class="ans"><button class="no" id="dNo">Didn’t know</button><button class="yes" id="dYes">Knew it!</button></div>';
     $('dYes').onclick=()=>{rec(true);dAns(true)};$('dNo').onclick=()=>{rec(false);dAns(false)};
     const addWhy=v=>{K.onResult(v);setTimeout(()=>{const b=$('dGrA').querySelector('.wres h3');if(b){b.insertAdjacentHTML('afterend',`${x.k==='f'?`<p class="grfull">${grFull(x.s,x.a)}</p>`:''}<p class="grwhy">${why}</p>`);hid(false)}},0)};
     if(x.k==='o'){const t=ordToks(x.s);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
-      wMount({stage:$('dGrA'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{say(x.s)},onResult:addWhy,replay:K.replay})}
+      wMount({stage:$('dGrA'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{},onResult:addWhy,replay:K.replay})}
     else wMount({stage:$('dGrA'),lang:'no',answers:[{t:x.a,opt:[x.a,...(x.alt||[])]}],flip:()=>{},onResult:addWhy,replay:K.replay})}}
 /* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
 function dDlg(it,d){const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=r&&r.id===d.id&&!r.done&&Object.keys(r.r||{}).length>0;
@@ -8400,7 +8400,7 @@ function grStep(g){const C=GRC,n=C.idx.length;$('grTxt').textContent=C.i<n?`Exer
   const why=esc(x.w||g.w),rec=ok=>{C.res[k]=ok?1:0;skRec('Grammar',x.k!=='c',false,ok);tick();const ga=ansGet('kjp-gram-ans');ga[g.id+'#'+k]=Date.now();ansSet('kjp-gram-ans',ga)},next=()=>{C.i++;grStep(g)};
   const done=ok=>{rec(ok);
     $('grFb').innerHTML=`${ok?'<span class="ok">Riktig!</span>':'<span class="bad">Feil.</span>'} ${grFull(x.s,x.k==='o'?'':x.a)}<br><span class="grwhy">${why}</span>`;
-    reveal();const nb=$('grNext');nb.hidden=false;nb.onclick=()=>{C.i++;grStep(g)};nb.focus({preventScroll:true});if(ok)say(x.s)};
+    reveal();const nb=$('grNext');nb.hidden=false;nb.onclick=()=>{C.i++;grStep(g)};nb.focus({preventScroll:true})};
   if(x.k==='c'){const opts=dShuf([x.a,...x.o]);$('grAns').innerHTML=`<div class="grch">${opts.map((o,j)=>`<button type="button" data-o="${esc(o)}" aria-keyshortcuts="${j+1}">${esc(o)}</button>`).join('')}</div>`;
     $('grAns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===x.a;$('grAns').querySelectorAll('button').forEach(z=>{z.disabled=true;if(z.dataset.o===x.a)z.classList.add('right');else if(z===b)z.classList.add('wrong')});done(ok)})}
   else{/* write a word, or order the tiles: the shared Write box */
@@ -8409,7 +8409,7 @@ function grStep(g){const C=GRC,n=C.idx.length;$('grTxt').textContent=C.i<n?`Exer
     $('grYes').onclick=()=>{rec(true);next()};$('grNo').onclick=()=>{rec(false);next()};
     const addWhy=()=>setTimeout(()=>{const b=$('grAns').querySelector('.wres h3');if(b){b.insertAdjacentHTML('afterend',`${x.k==='f'?`<p class="grfull">${grFull(x.s,x.a)}</p>`:''}<p class="grwhy">${why}</p>`);reveal()}},0);
     if(x.k==='o'){const t=ordToks(x.s);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
-      wMount({stage:$('grAns'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{say(x.s)},onResult:addWhy})}
+      wMount({stage:$('grAns'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{},onResult:addWhy})}
     else wMount({stage:$('grAns'),lang:'no',answers:[{t:x.a,opt:[x.a,...(x.alt||[])]}],flip:()=>{},onResult:addWhy})}}
 function grEnd(g){const C=GRC,n=C.idx.length,ok=C.idx.filter(k=>C.res[k]).length,miss=C.idx.filter(k=>!C.res[k]);
   if(!C.only){const r=GRR[g.id];GRR[g.id]={b:Math.max(ok,r?r.b:0),n,last:ok,t:Date.now(),miss}}else{const r=GRR[g.id]||{b:0,n:g.ex.length,last:0,t:Date.now(),miss:[]};r.miss=miss;r.t=Date.now();GRR[g.id]=r}
