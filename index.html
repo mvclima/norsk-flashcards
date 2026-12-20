@@ -6621,7 +6621,8 @@ function gRestore(f){try{gFiltUI();const P=posGet('kjp-gender-pos');f=f||P.cur;c
 function gProg(){const n=gDeck.length;
   $('gTxt').textContent=n?(gI<n?`Word ${Math.min(gDeck.filter(x=>(gA[x.id]||0)>gB).length+(gDone?0:1),n).toLocaleString('en')} of ${n.toLocaleString('en')}`:'Done'):'';
   $('gScore').textContent=gN?`Right ${gOk} of ${gN}`+(gStreak>2?` · streak ${gStreak}`:''):(gTot.t?`All time: ${Math.round(gTot.r/gTot.t*100)}% right`:'');
-  $('gBar').style.width=(n?Math.min(gI,n)/n*100:0)+'%'}
+  /* the bar follows the count above (cards answered in this round, also in Daily practice), not the place in the shuffled deck */
+  $('gBar').style.width=(n?Math.min(gDeck.filter(x=>(gA[x.id]||0)>gB).length,n)/n*100:0)+'%'}
 function gRender(){gDone=false;gSavePos();const st=$('gStage');
   if(!gDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('gFilt').value==='miss'?'No mistakes saved. Great!':'No nouns in this filter.'}</p></div>`;gProg();return}
   if(gI>=gDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Ferdig!</h2><p>You got ${gOk} of ${gN} right.</p><div class="ans"><button class="yes" id="gAgain">Again</button>${gWrong.size?`<button class="no" id="gMiss">My mistakes (${gWrong.size})</button>`:''}</div></div>`;
@@ -6885,7 +6886,7 @@ function pRestore(f){try{pFiltUI();const P=posGet('kjp-prep-pos');f=f||P.cur;con
   const by=new Map(PR.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;const i0=Math.max(0,Math.min(+s.i||0,d.length));if(f!=='miss')addNew(d,pPick(f),i0,x=>x.id);
   $('pFilt').value=f;pDeck=d;pB=+s.b||0;pI=i0;pSkip();pOk=+s.ok||0;pN=+s.n||0;pRender();return true}catch(e){return false}}
 const pSavePos=()=>posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI,ok:pOk,n:pN,b:pB});
-function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${Math.min(pDeck.filter(pAns).length+(pDone?0:1),n)} of ${n}`:'Round complete'):'';$('prScore').textContent=pN?`Right ${pOk} of ${pN}`:(pTot.t?`All time: ${Math.round(pTot.r/pTot.t*100)}% right`:'');$('prBar').style.width=(n?Math.min(pI,n)/n*100:0)+'%'}
+function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${Math.min(pDeck.filter(pAns).length+(pDone?0:1),n)} of ${n}`:'Round complete'):'';$('prScore').textContent=pN?`Right ${pOk} of ${pN}`:(pTot.t?`All time: ${Math.round(pTot.r/pTot.t*100)}% right`:'');$('prBar').style.width=(n?Math.min(pDeck.filter(pAns).length,n)/n*100:0)+'%'}
 const pParts=x=>x.t.split('__');
 const pFull=(x,a)=>{const ps=pParts(x),as=a.split(' / ');return ps.map((p,k)=>k<ps.length-1?p+(as[k]||as[0]):p).join('')};
 function pSay(x,rate){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const ps=pParts(x).map(p=>p.trim()).filter(Boolean);ps.forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='nb-NO';const v=VOICES.find(isNo);if(v)u.voice=v;u.rate=rate||.85;speechSynthesis.speak(u)})}catch(e){}}
@@ -7131,7 +7132,7 @@ function seProg(){const n=seDeck.length;
   $('seTxt').textContent=n?(seI<n?`Sentence ${Math.min(seDeck.filter(x=>(seA[x.id]||0)>seB).length+1,n)} of ${n}`:'Round complete'):'';
   {const k=SE.filter(x=>seKnown.has(x.id)).length,m=SE.filter(x=>seMissed.has(x.id)&&!seKnown.has(x.id)).length,pc=v=>Math.round(SE.length?v/SE.length*100:0);
    $('seKnown').textContent=`Known ${k} (${pc(k)}%) · Didn’t know ${m} (${pc(m)}%)`}
-  $('seBar').style.width=(n?Math.min(seI,n)/n*100:0)+'%'}
+  $('seBar').style.width=(n?Math.min(seDeck.filter(x=>(seA[x.id]||0)>seB).length,n)/n*100:0)+'%'}
 function seRender(){seSavePos();const st=$('seStage');
   if(!seDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('seFilt').value==='due'?('No sentences are due for review today.'+(seNextRev()?' '+seNextRev()+'.':' Answer some sentences to start your reviews.')):$('seFilt').value==='miss'?'You haven’t missed any sentences yet.':'No sentences in this filter.'}</p></div>`;seProg();return}
   if(seI>=seDeck.length){const ok=seDeck.filter(x=>seKnown.has(x.id)).length;
