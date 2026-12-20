@@ -677,7 +677,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,073 sentences (266 A1 · 411 A2 · 396 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,077 sentences (268 A1 · 413 A2 · 396 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -740,7 +740,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 27 A1 topics are ready, and A2 and B1 are coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 28 A1 topics are ready, and A2 and B1 are coming.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, and later A2 and B1), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
@@ -5116,6 +5116,8 @@ const SENTS=[
 ['A1','Barna leker ute i hagen.','The children are playing outside in the garden.',['hjem|hage','preposisjoner|i','familie|barn','verb|å leke','adverb|ut / ute']],
 ['A1','Kom ned fra stolen!','Get down from the chair!',['hjem|stol','preposisjoner|fra','verb|å komme','adverb|ned / nede']],
 ['A1','Hun gikk inn i huset.','She went into the house.',['hjem|hus','preposisjoner|inn i','pronomen|hun','verb|å gå']],
+['A1','Hun er brasilianer.','She is Brazilian.',['pronomen|Subject · subjektsform|hun','verb|å være']],
+['A1','Ta på deg jakka! Det er kaldt ute.','Put your jacket on! It’s cold outside.',['verb|å ta på seg','klaer|jakke','pronomen|Subject · subjektsform|det','verb|å være','adjektiv|kald','adverb|ut / ute']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg'],'V2: the verb comes 2nd, after “I går”'],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -5856,6 +5858,8 @@ const SENTS=[
 ['A2','Mange av studentene bor i Oslo.','Many of the students live in Oslo.',['yrker|student','preposisjoner|i','preposisjoner|av','verb|å bo','adverb|mange']],
 ['A2','Jeg fikk en fin gave av bestemora mi.','I got a nice present from my grandmother.',['preposisjoner|av','hverdag|gave','familie|bestemor','pronomen|jeg','pronomen|min','verb|å få','adjektiv|fin']],
 ['A2','Hun ble syk av maten.','She got sick from the food.',['mat|mat','preposisjoner|av','pronomen|hun','verb|å bli','adjektiv|syk']],
+['A2','Han er en flink lege.','He is a skilled doctor.',['pronomen|Subject · subjektsform|han','verb|å være','adjektiv|flink','yrker|lege']],
+['A2','Han brakk armen i fjor.','He broke his arm last year.',['pronomen|Subject · subjektsform|han','verb|å brekke','kroppen|arm','tid|i fjor']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -8077,6 +8081,21 @@ const GRAM=[
  {k:'f',s:'Barna er på kjøkkenet.',a:'Barna',h:'barn → the children',w:'barn → barna (irregular definite plural).'},
  {k:'c',s:'De har to hus på landet.',a:'hus',o:['huser','husene'],w:'et hus → to hus (no plural ending).'},
  {k:'c',s:'Jeg drikker kaffe hver morgen.',a:'kaffe',o:['en kaffe','kaffen'],w:'No article with uncountable nouns: kaffe.'}]},
+{id:'a1-bare-nouns',lv:'A1',t:'Nouns without article or possessive',no:'Substantiv uten artikkel',
+ rule:'<b>No article</b> with a profession or nationality after <i>være / bli</i> (<i>Jeg er lege</i>), with uncountable nouns, with things you typically have or use (<i>Har du bil? Jeg tar buss</i>) and in fixed expressions (<i>bo på hotell, ha feber</i>). With an adjective the article comes back: <i>en flink lege</i>. Body parts and clothes take the <b>definite form, not a possessive</b>: <i>Jeg har vondt i ryggen.</i>',
+ w:'No article for professions and typical things; the definite form for body parts and clothes.',
+ ex:[{k:'c',s:'Han er lærer.',a:'lærer',o:['en lærer','læreren'],w:'A profession after være takes no article.'},
+ {k:'c',s:'Moren min er lege. Hun jobber på et sykehus.',a:'lege',o:['en lege','legen'],w:'A profession after være takes no article: er lege.'},
+ {k:'c',s:'Har du ikke bil? – Nei, jeg har ikke bil.',a:'bil',o:['en bil','bilen'],w:'Something you typically have: no article (har bil).'},
+ {k:'c',s:'Du bør hvile når du har feber.',a:'feber',o:['en feber','din feber'],w:'Fixed expression: ha feber, no article.'},
+ {k:'c',s:'Jeg har vondt i magen.',a:'magen',o:['min mage','mage'],w:'Body parts take the definite form, not a possessive: vondt i magen.'},
+ {k:'c',s:'Du må vaske hendene før du spiser.',a:'hendene',o:['dine hender','hender'],w:'Body parts: the definite form (hendene), not dine hender.'},
+ {k:'c',s:'I Norge er det vanlig å ta av seg skoene når man kommer inn.',a:'skoene',o:['sine sko','sko'],w:'Clothes you wear: the definite form (skoene), not a possessive.'},
+ {k:'c',s:'Hun er brasilianer.',a:'brasilianer',o:['en brasilianer','brasilianeren'],w:'A nationality after være takes no article.'},
+ {k:'c',s:'Han er en flink lege.',a:'en flink lege',o:['flink lege','den flinke lege'],w:'With an adjective the article comes back: en flink lege.'},
+ {k:'c',s:'Han brakk armen i fjor.',a:'armen',o:['sin arm','arm'],w:'Body parts: the definite form (armen), not sin arm.'},
+ {k:'c',s:'Ta på deg jakka! Det er kaldt ute.',a:'jakka',o:['din jakke','jakke'],w:'Clothes: the definite form (jakka), not din jakke.'}]},
+
 {id:'a1-adjectives',lv:'A1',t:'Adjectives: agreement',no:'Adjektiv: samsvarsbøying',
  rule:'<b>+t</b> for et-words (<i>et stort hus</i>), <b>+e</b> in the plural and the definite form (<i>store biler · den store bilen</i>). No -t after <b>-ig, -lig, -sk</b> (<i>et viktig møte</i>). <b>-e</b> never changes (<i>moderne</i>). <i>liten → lite, små, lille</i> · <i>god → godt</i> · <i>ny → nytt</i>.',
  w:'The adjective agrees with the noun: +t for et-words, +e in the plural and the definite form.',
