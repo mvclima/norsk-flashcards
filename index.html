@@ -6885,7 +6885,7 @@ function pRestore(f){try{pFiltUI();const P=posGet('kjp-prep-pos');f=f||P.cur;con
   const by=new Map(PR.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;const i0=Math.max(0,Math.min(+s.i||0,d.length));if(f!=='miss')addNew(d,pPick(f),i0,x=>x.id);
   $('pFilt').value=f;pDeck=d;pB=+s.b||0;pI=i0;pSkip();pOk=+s.ok||0;pN=+s.n||0;pRender();return true}catch(e){return false}}
 const pSavePos=()=>posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI,ok:pOk,n:pN,b:pB});
-function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${Math.min(pDeck.filter(pAns).length+(pDone?0:1),n)} of ${n}`:'Round complete'):'';$('prScore').textContent=pTot.t?`Right ${Math.round(pTot.r/pTot.t*100)}% · ${pTot.t} answered`:'';$('prBar').style.width=(n?Math.min(pI,n)/n*100:0)+'%'}
+function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${Math.min(pDeck.filter(pAns).length+(pDone?0:1),n)} of ${n}`:'Round complete'):'';$('prScore').textContent=pN?`Right ${pOk} of ${pN}`:(pTot.t?`All time: ${Math.round(pTot.r/pTot.t*100)}% right`:'');$('prBar').style.width=(n?Math.min(pI,n)/n*100:0)+'%'}
 const pParts=x=>x.t.split('__');
 const pFull=(x,a)=>{const ps=pParts(x),as=a.split(' / ');return ps.map((p,k)=>k<ps.length-1?p+(as[k]||as[0]):p).join('')};
 function pSay(x,rate){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const ps=pParts(x).map(p=>p.trim()).filter(Boolean);ps.forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='nb-NO';const v=VOICES.find(isNo);if(v)u.voice=v;u.rate=rate||.85;speechSynthesis.speak(u)})}catch(e){}}
