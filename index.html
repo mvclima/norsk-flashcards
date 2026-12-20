@@ -693,7 +693,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –).</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
-<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
+<li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and in <i>You wrote</i> the words that are extra or different are marked too. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 <li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
@@ -6186,11 +6186,19 @@ const wNorm=t=>String(t).toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?,;:
 function lev(a,b,eq=(x,y)=>x===y){const m=a.length,n=b.length,d=[...Array(m+1)].map((_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d}
 /* mark the parts of the expected text (b) that the typed text (a) got wrong */
-function wDiff(typed,exp,words){const A=words?wNorm(typed).split(' '):[...wNorm(typed)];const B=words?exp.split(' '):[...exp];const Bn=words?B.map(wNorm):[...wNorm(exp)];
+function wDiff(typed,exp,words){const A=words?wNorm(typed).split(' ').filter(Boolean):[...wNorm(typed)];const B=words?exp.split(' '):[...exp];const Bn=words?B.map(wNorm):[...wNorm(exp)];
   if(!words&&Bn.length!==B.length)return esc(exp);
-  const d=lev(A,Bn);let i=A.length,j=B.length;const bad=new Set();
-  while(i>0||j>0){if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+(A[i-1]===Bn[j-1]?0:1)){if(A[i-1]!==Bn[j-1])bad.add(j-1);i--;j--}else if(j>0&&d[i][j]===d[i][j-1]+1){bad.add(j-1);j--}else i--}
+  /* words: a token that is only punctuation (a dash) is left out of the comparison and never marked */
+  const ix=Bn.map((x,k)=>x?k:-1).filter(k=>k>=0),Bf=ix.map(k=>Bn[k]);
+  const d=lev(A,Bf);let i=A.length,j=Bf.length;const bad=new Set();
+  while(i>0||j>0){if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+(A[i-1]===Bf[j-1]?0:1)){if(A[i-1]!==Bf[j-1])bad.add(ix[j-1]);i--;j--}else if(j>0&&d[i][j]===d[i][j-1]+1){bad.add(ix[j-1]);j--}else i--}
   return B.map((x,k)=>bad.has(k)?`<mark>${esc(x)}</mark>`:esc(x)).join(words?' ':'')}
+/* the other side: in what you typed, mark the words that are extra or different (word by word, punctuation ignored) */
+function wDiffT(typed,exp){const A=String(typed).trim().split(/\s+/),An=A.map(wNorm),Bn=exp.split(' ').map(wNorm).filter(Boolean);
+  const ix=An.map((x,k)=>x?k:-1).filter(k=>k>=0),Af=ix.map(k=>An[k]);
+  const d=lev(Af,Bn);let i=Af.length,j=Bn.length;const bad=new Set();
+  while(i>0||j>0){if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+(Af[i-1]===Bn[j-1]?0:1)){if(Af[i-1]!==Bn[j-1])bad.add(ix[i-1]);i--;j--}else if(j>0&&d[i][j]===d[i][j-1]+1)j--;else{bad.add(ix[i-1]);i--}}
+  return A.map((x,k)=>bad.has(k)?`<mark>${esc(x)}</mark>`:esc(x)).join(' ')}
 /* answers: [{t:'text shown', opt:[accepted variants]}]; extra rules give 'near' */
 function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let best=null;
   if(o.en)t=t.replace(/^(to|a|an|the) /,'');
@@ -6260,7 +6268,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
     /* mark what differs: always when almost right, and also when wrong in a sentence (word by word) */
     const shown=res.r==='near'||(res.r==='no'&&o.sentence)?wDiff(inp.value,exp,o.sentence):esc(exp);
-    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>${o.order?'Your order':'You wrote'}</small>${esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
+    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>${o.order?'Your order':'You wrote'}</small>${o.sentence?wDiffT(inp.value,exp):esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
       <div class="ans">${res.r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${res.r==='ok'?'yes':'no'}" data-k="${res.r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
