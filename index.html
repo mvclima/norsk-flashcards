@@ -663,7 +663,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Knew it!</b> marks the word as known; <b>Didn’t know</b> marks it as missed. Both move to the next card. <b>← Back</b> goes to the previous one.</li>
 <li>The list next to the buttons filters the cards: all, only the ones you missed, one group of the theme, or one kind of word (en, ei, et, verbs…). <b>Shuffle</b> mixes the order.</li>
 <li>The coloured label shows the kind of word: <b>en</b> masculine, <b>ei</b> feminine, <b>et</b> neuter, plural, adjective, verb or expression. The note under the translation gives plurals, examples and tips. On verb cards the four forms (present · past · perfect · imperative) are shown in boxes, on adjective cards the three forms (en/ei · et · plural and definite, e.g. <i>stor · stort · store</i>), on noun cards the four forms (<i>en bil · bilen · biler · bilene</i>), and on possessive cards the four forms (en · ei · et · plural, e.g. <i>min · mi · mitt · mine</i>). Long nouns are shown in rows instead of boxes. Words with no plural, like <i>melk</i>, show — in the plural. Feminine words use the <i>-a</i> form (<i>jenta</i>); <i>jenten</i> is also correct.</li>
-<li>The app remembers the card you stopped at in each theme and in each filter. Cards you already answered under another filter count as done and are skipped, so you don’t see them twice in the same round. The same works in Verbs and Gender.</li>
+<li>The app remembers the card you stopped at in each theme and in each filter. Cards you already answered under another filter, or in Daily practice, count as done and are skipped, so you don’t see them twice in the same round. The same works in Verbs, Gender, Sentences and Prepositions.</li>
 <li>The <b>Full list</b> at the bottom shows every word in the theme. In the Verb theme the dot shows the kind of verb: ● weak, ○ strong, ■ modal; the filter list can also show only one kind, and the card label says it too (<i>verb · strong</i>).</li>
 </ul>
 
@@ -6447,7 +6447,7 @@ function show(v){
   [['daily','vDaily','today'],['flash','vFlash','navF'],['sentences','vSent','navE'],['dialogues','vDlg','navD'],['verbs','vVerbs','navV'],['gender','vGender','navG'],['prepositions','vPrep','navP'],['grammar','vGram','navGr'],['clock','vClock','navC'],['numbers','vNumbers','navN'],['search','vSearch','navS'],['progress','vStats','navO'],['settings','vSettings','navT'],['help','vHelp','navH']].forEach(([n,vi,na])=>{$(vi).hidden=n!==v;$(na).classList.toggle('on',n===v);$(na).setAttribute('aria-current',n===v?'page':'false')});
   document.title={dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',grammar:'Grammar',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]?({dialogues:'Dialogues',daily:'Daily practice',search:'Search',sentences:'Sentences',verbs:'Verbs',gender:'Gender',prepositions:'Prepositions',grammar:'Grammar',clock:'Clock',numbers:'Numbers',progress:'Progress',settings:'Settings',help:'Help'}[v]+' · Norsk Flashcards'):'Vocabulary: '+tn($('theme').value);
   if(v==='gender'&&!gReady){gReady=true;if(!gRestore())gBuild()}
-  if(v==='prepositions'&&!pReady){pReady=true;if(!pRestore())pBuild()}
+  if(v==='prepositions'){if(!pReady){pReady=true;if(!pRestore())pBuild()}else if(!pDone&&pI<pDeck.length&&pAns(pDeck[pI])){pSkip();pRender()}}
   if(v==='grammar')grShow();
   if(v==='clock'&&!cReady){cReady=true;cStart()}
   if(v==='numbers'&&!nReady){nReady=true;nStart()}
@@ -6878,12 +6878,14 @@ try{const o=JSON.parse(localStorage.getItem('kjp-prep')||'{}');pWrong=new Set(o.
 const pSave=()=>{try{localStorage.setItem('kjp-prep',JSON.stringify({wr:[...pWrong],tot:pTot,w:pW,ls:pLs}))}catch(e){}};
 const pPick=f=>PR.filter(x=>f==='all'||(f==='miss'?pWrong.has(x.id):x.c===f));
 function pFiltUI(){const v=$('pFilt').value||'all';$('pFilt').innerHTML=`<option value="all">All sentences (${PR.length})</option>`+Object.keys(PCATS).filter(c=>PR.some(x=>x.c===c)).map(c=>`<option value="${c}">Only ${PCATS[c].toLowerCase()} (${PR.filter(x=>x.c===c).length})</option>`).join('')+`<option value="miss">Only my mistakes (${pWrong.size})</option>`;$('pFilt').value=v}
-function pBuild(){pFiltUI();pDeck=pPick($('pFilt').value);for(let k=pDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pDeck[k],pDeck[j]]=[pDeck[j],pDeck[k]]}pI=0;pOk=0;pN=0;pRender()}
+/* like Gender and Sentences: a sentence answered anywhere (also in Daily practice) after the round began counts as done in it */
+let pB=0;const pAns=x=>(ansGet('kjp-prep-ans')[x.id]||0)>pB,pSkip=()=>{while(pI<pDeck.length&&pAns(pDeck[pI]))pI++};
+function pBuild(){pFiltUI();pDeck=pPick($('pFilt').value);for(let k=pDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pDeck[k],pDeck[j]]=[pDeck[j],pDeck[k]]}pI=0;pOk=0;pN=0;pB=Date.now();pRender()}
 function pRestore(f){try{pFiltUI();const P=posGet('kjp-prep-pos');f=f||P.cur;const s=f&&P.by[f];if(!s||!Array.isArray(s.d))return false;if(![...$('pFilt').options].some(o=>o.value===f))return false;
   const by=new Map(PR.map(x=>[x.id,x])),d=s.d.map(x=>by.get(x)).filter(Boolean);if(!d.length)return false;const i0=Math.max(0,Math.min(+s.i||0,d.length));if(f!=='miss')addNew(d,pPick(f),i0,x=>x.id);
-  $('pFilt').value=f;pDeck=d;pI=i0;pOk=+s.ok||0;pN=+s.n||0;pRender();return true}catch(e){return false}}
-const pSavePos=()=>posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI,ok:pOk,n:pN});
-function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${pI+1} of ${n}`:'Round complete'):'';$('prScore').textContent=pTot.t?`Right ${Math.round(pTot.r/pTot.t*100)}% · ${pTot.t} answered`:'';$('prBar').style.width=(n?Math.min(pI,n)/n*100:0)+'%'}
+  $('pFilt').value=f;pDeck=d;pB=+s.b||0;pI=i0;pSkip();pOk=+s.ok||0;pN=+s.n||0;pRender();return true}catch(e){return false}}
+const pSavePos=()=>posPut('kjp-prep-pos',$('pFilt').value,{d:pDeck.map(x=>x.id),i:pI,ok:pOk,n:pN,b:pB});
+function pProg(){const n=pDeck.length;$('prTxt').textContent=n?(pI<n?`Sentence ${Math.min(pDeck.filter(pAns).length+(pDone?0:1),n)} of ${n}`:'Round complete'):'';$('prScore').textContent=pTot.t?`Right ${Math.round(pTot.r/pTot.t*100)}% · ${pTot.t} answered`:'';$('prBar').style.width=(n?Math.min(pI,n)/n*100:0)+'%'}
 const pParts=x=>x.t.split('__');
 const pFull=(x,a)=>{const ps=pParts(x),as=a.split(' / ');return ps.map((p,k)=>k<ps.length-1?p+(as[k]||as[0]):p).join('')};
 function pSay(x,rate){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const ps=pParts(x).map(p=>p.trim()).filter(Boolean);ps.forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='nb-NO';const v=VOICES.find(isNo);if(v)u.voice=v;u.rate=rate||.85;speechSynthesis.speak(u)})}catch(e){}}
@@ -6900,7 +6902,7 @@ function pRender(){pDone=false;pSavePos();const st=$('pStage');
   st.querySelectorAll('.pbtns button').forEach(b=>b.onclick=()=>pAnswer(b.dataset.a));
   if($('pForm')){const f=$('pForm'),inp=f.querySelector('input');f.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{inp.value+=b.textContent;inp.focus()});
     f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return}pAnswer(v)};setTimeout(()=>inp.focus({preventScroll:true}),0)}
-  $('pNext').onclick=()=>{pI++;pRender()};pProg()}
+  $('pNext').onclick=()=>{pI++;pSkip();pRender()};pProg()}
 function pAnswer(a){if(pDone)return;pDone=true;const x=pDeck[pI];const norm=v=>wNorm(v).replace(/\s*\/\s*/g,' ');const ak=x.ok.some(r=>norm(r)===norm(a))?null:Object.keys(x.alt).find(k=>norm(k)===norm(a));const ok=!!ak||x.ok.some(r=>norm(r)===norm(a));
   skRec('Prepositions',pW==='write',pLs,ok);pN++;pTot.t++;tick();if(ok){pOk++;pTot.r++;pWrong.delete(x.id)}else pWrong.add(x.id);pSave();{const pa=ansGet('kjp-prep-ans');pa[x.id]=Date.now();ansSet('kjp-prep-ans',pa)}pFiltUI();
   $('pStage').querySelectorAll('.pbtns button').forEach(b=>{b.disabled=true;if(x.ok.includes(b.dataset.a))b.classList.add('right');else if(b.dataset.a===a)b.classList.add('wrong')});
