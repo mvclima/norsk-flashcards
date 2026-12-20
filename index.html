@@ -208,6 +208,23 @@ body.nav .scrim{display:block}
 .gfb .ok{color:var(--et);font-weight:700}.gfb .bad{color:var(--red);font-weight:700}
 #gNext,#pNext,#dGNext,#dPNext,#dGrNext,#grNext{width:100%;min-height:52px;font-weight:700;margin-top:6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:24px}
+/* Progress: Today, By page, Skills, By theme */
+.opb{margin-bottom:12px}.opgh{font:700 16px Rubik,sans-serif;margin:0 0 6px}
+.otrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:14px;color:var(--mut)}
+.otrow b{color:var(--ink)}
+.ostrip{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin-top:12px;max-width:520px}
+.ostrip i{aspect-ratio:1;border-radius:3px;background:var(--line)}.ostrip i.c1{background:#9fd9bb}.ostrip i.c2{background:#2e9e5b}
+.ocalx summary{cursor:pointer;font-size:14px;color:var(--mut);margin-top:8px;list-style:none}.ocalx summary::-webkit-details-marker{display:none}
+.ocalx .ocal{border:0;padding:0;margin:8px 0 0;background:none}
+.prow{border-top:1px solid var(--line)}.prow:first-child{border-top:0}
+.prow summary{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 10.5em 14px;align-items:center;gap:12px;padding:10px 0;cursor:pointer;list-style:none;font-size:15px}
+.prow summary::-webkit-details-marker{display:none}
+.prow summary .track{margin:0}.prow .pn{text-align:right;white-space:nowrap;color:var(--mut);font-size:14px}.prow .pn b{color:var(--ink)}
+.prow summary::after{content:'▾';color:var(--mut);font-size:12px}.prow[open] summary::after{content:'▴'}
+.prow .pd{padding:0 0 12px;font-size:14px;color:var(--mut)}.prow .pd b{color:var(--ink)}.prow .pd button{margin-top:8px}
+.oth summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}.oth summary::-webkit-details-marker{display:none}.oth summary .opgh{margin:0}
+.oth[open] summary .q{visibility:hidden}
+@media(max-width:520px){.prow summary{grid-template-columns:minmax(0,6.6em) minmax(0,1fr) 5.6em 12px;gap:8px}.prow .pu{display:none}}
 #oSe{grid-column:1/-1}
 @media(min-width:601px){#oDaily,#oSkills{grid-column:1/-1}}
 #oSkills .skh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}#oSkills .skh b{font:700 18px Rubik,sans-serif}
@@ -519,11 +536,12 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <p>What you know, what is due for review, and how each theme is going</p>
 </div></header>
 <main class="band">
-<div class="tiles" id="oTiles"></div>
-<section class="ocal" id="oCal" aria-label="Streak calendar"></section>
-<h2 class="sec">By theme</h2>
-<p style="color:var(--mut);font-size:14px;margin:-4px 0 12px">A word counts as known when you marked it “Knew it!” in Vocabulary. Tap a theme to open it.</p>
-<table class="ov"><tbody id="oList"></tbody></table>
+<section class="tile opb" id="oToday" aria-label="Today"></section>
+<section class="tile opb" aria-label="By page"><h2 class="opgh">By page</h2><div id="oPages"></div></section>
+<div class="tile opb" id="oSkills"></div>
+<details class="tile opb oth" id="oThemes"><summary><h2 class="opgh">By theme</h2><span class="q">Show <span id="oThN">all</span> themes ▾</span></summary>
+<p style="color:var(--mut);font-size:14px;margin:8px 0 12px">A word counts as known when you marked it “Knew it!” in Vocabulary. Tap a theme to open it.</p>
+<table class="ov"><tbody id="oList"></tbody></table></details>
 </main>
 </div>
 <div id="vSettings" hidden>
@@ -781,16 +799,12 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-progress">Progress</h2>
+<p>Four blocks, from what you look at most to what you look at least.</p>
 <ul>
-<li><b>Cards today</b>: answers today, your daily goal and your streak.</li>
-<li><b>Streak calendar</b>: the last 26 weeks, one square per day: light green when you answered some cards, dark green when you reached the daily goal. Above it: your streak now, your best streak, and on how many of the last 30 days you reached the goal. Hold the mouse over a square (or tap it) to see the date and the number of cards.</li>
-<li><b>Words known</b>: words you marked <b>Knew it!</b> in Vocabulary.</li>
-<li><b>Due for review today</b>, with a <b>Review now</b> button. When nothing is due, it shows when the next review is and how many words it has.</li>
-<li><b>Learning / mastered</b>: see <a href="#h-review">Review</a> above.</li>
-<li><b>Sentences known</b>, with how many you know at each level (A1 · A2 · B1), and a <b>Review</b> button when sentences are due (otherwise when the next review is).</li>
-<li><b>Verb forms known</b>, <b>right in Gender</b> and <b>right in Prepositions</b>.</li>
+<li><b>Today</b>: cards today, your daily goal and your streak, the last 4 weeks as small squares (light green: some cards, dark green: goal reached), and what is due for review, with <b>Review</b> buttons for words and sentences (when nothing is due, when the next review is). <b>Learning / mastered</b> is here too: see <a href="#h-review">Review</a> above. <b>Streak calendar</b> opens the last 26 weeks, one square per day, with your streak now, your best streak, and on how many of the last 30 days you reached the goal; hold the mouse over a square (or tap it) to see the date and the number of cards.</li>
+<li><b>By page</b>: one line per page with a bar: words known in <b>Vocabulary</b>, sentences known, dialogues done, verb forms known, % right in <b>Gender</b> and <b>Prepositions</b>, and grammar topics done. Tap a line for more: sentences per level, your results in dialogues and grammar, and how many are waiting in your mistakes, with a link that opens Dialogues or Grammar on <b>Only the ones with mistakes</b>.</li>
 <li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order, and your lines in Dialogues). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between <b>All time</b> and the last <b>7 days</b>, and tap a skill to see it per page. Counting started with this version, so older answers are not included.</li>
-<li><b>By theme</b>: progress in each theme. Tap a theme to open it.</li>
+<li><b>By theme</b>: closed at first; open it to see your progress in each theme, and tap a theme to open it.</li>
 </ul>
 
 <h2 id="h-goal">Daily goal and streak</h2>
@@ -6915,25 +6929,47 @@ function nextRev(){const t=today(),fut=Object.values(SRS).map(c=>c[1]).filter(d=
 function oRender(){
   const t=today(),v=Object.values(SRS),due=v.filter(c=>c[1]<=t).length,mast=v.filter(c=>c[0]>=5).length,learn=v.length-mast;
   const byK={};ALL.forEach(w=>{(byK[w.k]=byK[w.k]||[]).push(w)});
-  let tot=0;const rows=[];
+  let tot=0,nTh=0;const rows=[];
   SECTIONS.forEach(([lab,ids])=>{rows.push(`<tr class="sec"><td colspan="3">${esc(sn(lab))}</td></tr>`);
-    ids.filter(k=>THEMES[k]).forEach(k=>{const fk=themeKnown(k),ws=byK[k]||[];const n=ws.filter(w=>fk.has(w.pid)).length;tot+=n;
+    ids.filter(k=>THEMES[k]).forEach(k=>{const fk=themeKnown(k),ws=byK[k]||[];const n=ws.filter(w=>fk.has(w.pid)).length;tot+=n;nTh++;
       const p=ws.length?n/ws.length*100:0;
       rows.push(`<tr class="row" data-k="${k}" tabindex="0"><td class="nb">${esc(tn(k))}</td><td class="pc"><div class="track"><i style="width:${p}%"></i></div></td><td class="num2">${n} / ${ws.length}</td></tr>`)})});
-  $('oList').innerHTML=rows.join('');
-  calRender();
-  const pct=ALL.length?tot/ALL.length*100:0;
-  $('oTiles').innerHTML=`<div class="tile" id="oDaily"></div><div class="tile" id="oSkills"></div><div class="tile"><div class="big">${tot.toLocaleString('en')}</div><div class="lab">words known of ${ALL.length.toLocaleString('en')} (${Math.round(pct)}%)</div><div class="track"><i style="width:${pct}%"></i></div></div>
-  <div class="tile"><div class="big">${due.toLocaleString('en')}</div><div class="lab">due for review today</div>${due?'<button id="oRev" class="yes" style="margin-top:10px;width:100%">Review now</button>':nextRev()}</div>
-  <div class="tile"><div class="big">${learn.toLocaleString('en')} <span style="font-size:20px;color:var(--mut)">/ ${mast.toLocaleString('en')}</span></div><div class="lab">learning / mastered</div><a class="q" href="#h-review">What’s the difference?</a></div>
-  <div class="tile" id="oGen"><div class="big">${gTot.t?Math.round(gTot.r/gTot.t*100)+'%':'–'}</div><div class="lab">right in Gender${gTot.t?` (${gTot.t.toLocaleString('en')} answers)`:''}</div></div><div class="tile" id="oPrep"><div class="big">${pTot.t?Math.round(pTot.r/pTot.t*100)+'%':'–'}</div><div class="lab">right in Prepositions${pTot.t?` (${pTot.t.toLocaleString('en')} answers)`:''}</div></div>`;
-  oDaily();
-  {const k=VB.filter(x=>vbKnown.has(x.id)).length;$('oTiles').insertAdjacentHTML('beforeend',`<div class="tile" id="oVb"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${VB.length}</span></div><div class="lab">verb forms known</div><div class="track"><i style="width:${k/VB.length*100}%"></i></div></div>`)}
-  {const k=SE.filter(x=>seKnown.has(x.id)).length,lv=LVS.map(l=>{const a=SE.filter(x=>x.lv===l);return `${l} ${a.filter(x=>seKnown.has(x.id)).length}/${a.length}`}).join(' · ');
-   $('oTiles').insertAdjacentHTML('beforeend',`<div class="tile" id="oSe"><div class="big">${k} <span style="font-size:20px;color:var(--mut)">/ ${SE.length}</span></div><div class="lab">sentences known</div><div class="track"><i style="width:${SE.length?k/SE.length*100:0}%"></i></div><div class="lab" style="margin-top:8px">${lv}</div>${(()=>{const n=seDue().length;return n?`<button id="oSeRev" class="yes" style="margin-top:10px;width:100%">Review ${n} sentence${n===1?'':'s'}</button>`:`<div class="lab" style="margin-top:6px">${seNextRev()||'No sentences due for review.'}</div>`})()}<a class="q" href="#sentences">Practise sentences</a></div>`);
-   if($('oSeRev'))$('oSeRev').onclick=()=>{seReady=true;location.hash='sentences';seFiltUI();$('seFilt').value='due';seBuild(true)}}
-  oSkills();$('oTiles').append($('oSe'),$('oVb'),$('oGen'),$('oPrep'));
+  $('oList').innerHTML=rows.join('');$('oThN').textContent=nTh;
+  /* Today: goal and streak, the last 4 weeks (the full calendar opens below), and what is due for review */
+  const sd=seDue().length,nr=nextRev().replace(/<[^>]+>/g,'').replace(/^Next review: /,'');
+  const strip=Array.from({length:28},(_,k)=>{const n=DAILY.days[dayKey(27-k)]||0;return `<i class="${n>=DAILY.goal?'c2':n>0?'c1':''}"></i>`}).join('');
+  const cOpen=$('oCalX')&&$('oCalX').open;
+  $('oToday').innerHTML=`<h2 class="opgh">Today</h2><div id="oDaily"></div>
+   <div class="ostrip" aria-hidden="true">${strip}</div>
+   <details class="ocalx" id="oCalX"${cOpen?' open':''}><summary>Streak calendar, 26 weeks ▾</summary><section class="ocal" id="oCal" aria-label="Streak calendar"></section></details>
+   <div class="otrow">${due?`<button id="oRev" class="yes">Review ${due} word${due===1?'':'s'}</button>`:''}${sd?`<button id="oSeRev" class="yes">Review ${sd} sentence${sd===1?'':'s'}</button>`:''}
+    <span><b>${due}</b> word${due===1?'':'s'} due today${due?'':` · next review: ${esc(nr)}`}</span>
+    <span><b>${learn.toLocaleString('en')}</b> learning / <b>${mast.toLocaleString('en')}</b> mastered · <a class="q" href="#h-review">What’s the difference?</a></span></div>`;
+  oDaily();calRender();
   if($('oRev'))$('oRev').onclick=()=>{$('theme').value='due';loadTheme('due');location.hash='vocabulary'};
+  if($('oSeRev'))$('oSeRev').onclick=()=>{seReady=true;location.hash='sentences';seFiltUI();$('seFilt').value='due';seBuild(true)};
+  /* By page: one row per page, the same shape; tap a row for details */
+  const op=new Set([...document.querySelectorAll('#oPages details[open]')].map(d=>d.dataset.p));
+  const pct=(a,b)=>b?Math.round(a/b*100):0,row=(id,name,w,num,det)=>`<details class="prow" data-p="${id}"${op.has(id)?' open':''}><summary><span>${name}</span><span class="track"><i style="width:${w}%"></i></span><span class="pn">${num}</span></summary><div class="pd">${det}</div></details>`;
+  const sk=SE.filter(x=>seKnown.has(x.id)).length,lv=LVS.map(l=>{const a=SE.filter(x=>x.lv===l);return `${l} <b>${a.filter(x=>seKnown.has(x.id)).length}</b>/${a.length}`}).join(' · ');
+  const vk=VB.filter(x=>vbKnown.has(x.id)).length;
+  let dl='',gr='';
+  try{const dn=DG.filter(d=>DGR[d.id]),dm=dn.filter(d=>{const r=DGR[d.id];return(r.last!=null?r.last:r.b)<r.n}).length,av=dn.length?pct(dn.reduce((a,d)=>a+DGR[d.id].b,0),dn.reduce((a,d)=>a+DGR[d.id].n,0)):0;
+    dl=row('dlg','Dialogues',pct(dn.length,DG.length),`<b>${dn.length}</b> / ${DG.length}<span class="pu"> done</span>`,dn.length?`Best results: <b>${av}%</b> of your lines right · <b>${dm}</b> with mistakes the last time. <a class="q" href="#dialogues" data-f="dlg">Open the ones with mistakes</a>`:'No dialogue done yet. <a class="q" href="#dialogues">Open Dialogues</a>')}catch(e){}
+  try{const gd=GRAM.filter(g=>GRR[g.id]),gm=gd.filter(g=>(GRR[g.id].miss||[]).length).length,av=gd.length?pct(gd.reduce((a,g)=>a+GRR[g.id].last,0),gd.reduce((a,g)=>a+GRR[g.id].n,0)):0;
+    gr=row('gram','Grammar',pct(gd.length,GRAM.length),`<b>${gd.length}</b> / ${GRAM.length}<span class="pu"> topics</span>`,gd.length?`Last results: <b>${av}%</b> right · <b>${gm}</b> topic${gm===1?'':'s'} with exercises to redo. <a class="q" href="#grammar" data-f="gram">Open the ones with mistakes</a>`:'No topic done yet. <a class="q" href="#grammar">Open Grammar</a>')}catch(e){}
+  $('oPages').innerHTML=
+    row('voc','Vocabulary',ALL.length?tot/ALL.length*100:0,`<b>${tot.toLocaleString('en')}</b> / ${ALL.length.toLocaleString('en')}<span class="pu"> words</span>`,`A word counts as known when you marked it “Knew it!”. Per theme: <a class="q" href="#" data-f="th">By theme</a> below.`)+
+    row('sen','Sentences',SE.length?sk/SE.length*100:0,`<b>${sk}</b> / ${SE.length.toLocaleString('en')}`,`${lv}<br>${sd?`<b>${sd}</b> due for review`:esc(seNextRev()||'No sentences due for review.')} · <a class="q" href="#sentences">Practise sentences</a>`)+
+    dl+
+    row('vb','Verbs',VB.length?vk/VB.length*100:0,`<b>${vk}</b> / ${VB.length}<span class="pu"> forms</span>`,`Verbs whose four forms you knew · <b>${vbMissed.size}</b> in “Only the ones I missed”.`)+
+    row('gn','Gender',gTot.t?pct(gTot.r,gTot.t):0,gTot.t?`<b>${pct(gTot.r,gTot.t)}%</b> right`:'–',`${gTot.t.toLocaleString('en')} answer${gTot.t===1?'':'s'} · <b>${gWrong.size}</b> noun${gWrong.size===1?'':'s'} in your mistakes.`)+
+    row('pr','Prepositions',pTot.t?pct(pTot.r,pTot.t):0,pTot.t?`<b>${pct(pTot.r,pTot.t)}%</b> right`:'–',`${pTot.t.toLocaleString('en')} answer${pTot.t===1?'':'s'} · <b>${pWrong.size}</b> sentence${pWrong.size===1?'':'s'} in “Only my mistakes”.`)+
+    gr;
+  $('oPages').querySelectorAll('a[data-f]').forEach(a=>a.onclick=e=>{const f=a.dataset.f;
+    if(f==='th'){e.preventDefault();$('oThemes').open=true;$('oThemes').scrollIntoView({behavior:'smooth'});return}
+    try{localStorage.setItem(f==='dlg'?'kjp-dgf':'kjp-grf','miss')}catch(_){}});
+  oSkills();
 }
 $('oList').onclick=e=>{const r=e.target.closest('tr.row');if(!r)return;$('theme').value=r.dataset.k;loadTheme(r.dataset.k);location.hash='vocabulary'};
 $('oList').onkeydown=e=>{if(e.key==='Enter'){const r=e.target.closest('tr.row');if(r)r.click()}};
