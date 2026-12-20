@@ -7129,7 +7129,8 @@ function seRestore(f){try{seFiltUI();const P=posGet('kjp-sent-pos');f=f||P.cur;c
   $('seFilt').value=f;seDeck=d;seB=+s.b||0;seI=i0;seSkip();seRender();return true}catch(e){return false}}
 function seProg(){const n=seDeck.length;
   $('seTxt').textContent=n?(seI<n?`Sentence ${Math.min(seDeck.filter(x=>(seA[x.id]||0)>seB).length+1,n)} of ${n}`:'Round complete'):'';
-  $('seKnown').textContent=`Known ${SE.filter(x=>seKnown.has(x.id)).length} of ${SE.length}`;
+  {const k=SE.filter(x=>seKnown.has(x.id)).length,m=SE.filter(x=>seMissed.has(x.id)&&!seKnown.has(x.id)).length,pc=v=>Math.round(SE.length?v/SE.length*100:0);
+   $('seKnown').textContent=`Known ${k} (${pc(k)}%) · Didn’t know ${m} (${pc(m)}%)`}
   $('seBar').style.width=(n?Math.min(seI,n)/n*100:0)+'%'}
 function seRender(){seSavePos();const st=$('seStage');
   if(!seDeck.length){st.innerHTML=`<div class="face done" style="position:static"><h2>Nothing here</h2><p>${$('seFilt').value==='due'?('No sentences are due for review today.'+(seNextRev()?' '+seNextRev()+'.':' Answer some sentences to start your reviews.')):$('seFilt').value==='miss'?'You haven’t missed any sentences yet.':'No sentences in this filter.'}</p></div>`;seProg();return}
