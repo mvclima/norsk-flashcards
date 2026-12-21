@@ -8035,7 +8035,7 @@ function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTit
   $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgPick(b.dataset.id))}
 /* tapping a dialogue in the list asks how to open it first, so Listen starts without the text having been on screen */
 function dgPick(id){const d=DG.find(x=>x.id===id);if(!d)return;let m=$('dgPickM');if(m)m.remove();
-  const going=DGC&&DGC.id===id&&!DGC.done&&DGC.i>0;
+  const going=DGC&&DGC.id===id&&!DGC.done&&Object.keys(DGC.r||{}).length>0;
   m=document.createElement('dialog');m.id='dgPickM';m.className='dgpick';m.setAttribute('aria-label','Open the dialogue');
   m.innerHTML=`<h3>${esc(LANG==='en'?d.en:d.t)}</h3><p class="dgpsub">${d.lv} · ${d.l.length} lines</p><div class="dgpbtns">
   ${d.q?`<button type="button" data-m="listen"><b>Listen</b><small>Hear it with no text, then answer questions</small></button>`:''}
