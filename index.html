@@ -73,6 +73,10 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .grgap{display:inline-block;border-bottom:3px solid var(--red);min-width:3em;line-height:1}.grans{color:var(--et)}.grwhy{color:var(--mut);font-size:15px}.grfull{font:600 18px Rubik,sans-serif;margin:4px 0}
 .grch{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.grch button{flex:1 1 160px;min-height:52px;font:600 18px Inter,sans-serif;border-radius:12px}
 .grch button.right{border-color:var(--et);color:var(--et)}.grch button.wrong{border-color:var(--red);color:var(--red)}
+.dgpick{border:0;border-radius:16px;padding:20px;width:min(420px,calc(100vw - 32px));background:var(--card);color:inherit;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.dgpick::backdrop{background:rgba(0,0,0,.45)}.dgpick h3{margin:0}.dgpsub{margin:2px 0 14px;color:var(--mut);font-size:14px}
+.dgpbtns{display:grid;gap:10px}.dgpbtns button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:56px;border-radius:12px;font-size:16px}
+.dgpbtns small{font-weight:400;color:var(--mut);font-size:13px}.dgpx{margin-top:12px;width:100%;background:none;border:0;color:var(--mut);min-height:40px}
 .lqnow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 4px;font-size:16px;text-align:center}
 .lqh{margin:18px 0 6px}.lqlist{padding-left:22px;margin:0}.lq{margin:0 0 18px}.lqq{font-weight:600;margin:0 0 4px}
 .lqch{margin-top:6px;gap:8px}.lqch button{flex:1 1 100%;min-height:44px;font:500 16px Inter,sans-serif;text-align:left;padding:8px 14px}
@@ -729,6 +733,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>The box above the list filters it: <b>All dialogues</b>, <b>Only A2</b>, <b>Only A2/B1</b>, <b>Only B1</b>, <b>Not done yet</b> or <b>Only the ones with mistakes</b> (the last time you played it, not every line was right). The app remembers your choice.</li>
 <li>When you come back to a role-play you had left halfway (from the list or with <b>Continue</b> in Daily practice), the other person’s last line is read aloud again, so you know what to answer.</li>
 <li><b>Read &amp; listen</b>: the conversation as chat bubbles, the other person on the left and you on the right. Tap a line to see the English and the deck words in it; 🔊 reads one line. <b>▶ Play</b> reads the dialogue line by line; while it runs the same button is <b>❚❚ Pause</b>, and <b>▶ Play</b> then goes on from the same line; <b>■ Stop</b> ends it and goes back to the first line; <b>↻ Repeat</b> reads the current line again; <b>Next →</b> reads the next line once and stops there (Play then goes on from it); and <b>🐢 Slower</b> slows it down. Only the bubbles scroll; the buttons stay in view. If your device has two Norwegian voices, each person gets one; otherwise you speak a little lower.</li>
+<li>Tapping a dialogue in the list opens a small window where you choose how to open it: <b>Listen</b> (where available), <b>Read &amp; listen</b> or <b>Play a role</b>, so you can start Listen without seeing the text first. Inside a dialogue, the buttons at the top switch between them.</li>
 <li><b>Listen</b> (for now only in <i>Ringe fastlegen</i>): the app reads the whole conversation with no text on screen; only the line number and who is speaking are shown. <b>▶ Play</b> / <b>❚❚ Pause</b>, <b>■ Stop</b>, <b>↻ Repeat</b> and <b>🐢 Slower</b> work as in Read &amp; listen, and you can listen as many times as you like. Below are comprehension questions in Norwegian, each with 4 options. After you answer, the line with the answer is shown, with 🔊. When all are answered you see your score and <b>Show transcript</b> shows the whole text; <b>Try again</b> clears your answers. Answers count for the daily goal and for Listening in <b>Progress</b>, and your answers are reset with Dialogues in <b>Settings</b>.</li>
 <li><b>Play a role</b>: the other person’s lines come by themselves and are read aloud; each of your lines is an exercise, with the English as a hint. They take turns between <b>Order</b>, <b>Gap</b> and <b>Write</b> (lines of more than 12 words go to Gap instead of Order or Write). After <b>Check</b> the line joins the conversation, marked ✓ or ✗. At the end you see how many you got right the first time and the lines to look at again; <b>Play again</b> starts over.</li>
 <li>Your place in a role is saved, and an answer you have checked stays checked, as in the other pages. Answers count for the daily goal and for Writing in <b>Progress</b>.</li>
@@ -7982,10 +7987,26 @@ function dgList(){dgStop();dgV={id:null,mode:dgV.mode||'read'};dgSave();$('dgTit
   const list=DG.map((d,k)=>[d,k]).filter(([d])=>F[cur](d));
   $('dgStage').innerHTML=bar+(list.length?'':'<p class="grsoon">Nothing here yet.</p>')+`<div class="dglist">${list.map(([d,k])=>{const r=DGR[d.id];return `<button class="dgcard" data-id="${d.id}"><span class="dgnum">${k+1}</span><span class="dgct"><b>${esc(LANG==='en'?d.en:d.t)}</b></span><span class="dgmeta"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><span class="dgcnt">${d.l.length} lines</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`;
   $('dgFilt').onchange=e=>{lfSet('kjp-dgf',e.target.value);dgList()};
-  $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgOpen(b.dataset.id))}
+  $('dgStage').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>dgPick(b.dataset.id))}
+/* tapping a dialogue in the list asks how to open it first, so Listen starts without the text having been on screen */
+function dgPick(id){const d=DG.find(x=>x.id===id);if(!d)return;let m=$('dgPickM');if(m)m.remove();
+  const going=DGC&&DGC.id===id&&!DGC.done&&DGC.i>0;
+  m=document.createElement('dialog');m.id='dgPickM';m.className='dgpick';m.setAttribute('aria-label','Open the dialogue');
+  m.innerHTML=`<h3>${esc(LANG==='en'?d.en:d.t)}</h3><p class="dgpsub">${d.lv} · ${d.l.length} lines</p><div class="dgpbtns">
+  ${d.q?`<button type="button" data-m="listen"><b>Listen</b><small>Hear it with no text, then answer questions</small></button>`:''}
+  <button type="button" data-m="read"><b>Read &amp; listen</b><small>The text as chat bubbles, read aloud</small></button>
+  <button type="button" data-m="role"><b>${going?'Play a role (continue)':'Play a role'}</b><small>Your lines are exercises</small></button></div>
+  <button type="button" class="dgpx" id="dgPickX">Cancel</button>`;
+  document.body.appendChild(m);
+  const close=()=>{try{m.close()}catch(e){}m.remove()};
+  m.querySelectorAll('.dgpbtns button').forEach(b=>b.onclick=()=>{close();dgOpen(id,b.dataset.m)});
+  $('dgPickX').onclick=close;m.addEventListener('cancel',e=>{e.preventDefault();close()});
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  try{m.showModal()}catch(e){m.setAttribute('open','')}
+  const f=m.querySelector('.dgpbtns button');if(f)f.focus()}
 function dgOpen(id,mode){dgStop();const d=DG.find(x=>x.id===id);if(!d)return dgList();dgV={id,mode:mode||dgV.mode||'read'};if(dgV.mode==='listen'&&!d.q)dgV.mode='read';dgSave();
   $('dgTitle').textContent=LANG==='en'?d.en:d.t;$('dgSub').textContent=`${d.lv} · ${d.l.length} lines`;
-  $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode"><button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button>${d.q?'<button type="button" data-m="listen">Listen</button>':''}</div></div><div id="dgBody"></div>`;
+  $('dgStage').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="dgBack">← All dialogues</button><div class="seg" id="dgMode" role="group" aria-label="Mode">${d.q?'<button type="button" data-m="listen">Listen</button>':''}<button type="button" data-m="read">Read & listen</button><button type="button" data-m="role">Play a role</button></div></div><div id="dgBody"></div>`;
   $('dgBack').onclick=dgList;
   if(dgV.mode==='role'&&DGC&&DGC.dly&&DGC.id===id&&!DGC.done){$('dgBack').textContent='← Daily practice';$('dgBack').onclick=()=>{location.hash='#daily'}}
   document.querySelectorAll('#dgMode button').forEach(b=>{const on=b.dataset.m===dgV.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>dgOpen(id,b.dataset.m)});
