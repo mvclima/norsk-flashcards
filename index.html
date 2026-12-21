@@ -719,7 +719,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-write">Write</h2>
 <p>In <b>Vocabulary</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Prepositions</b>, <b>Clock</b> and <b>Numbers</b> (and in the writing steps of Daily practice, Play a role and Grammar), switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
-<li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –).</li>
+<li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –). In Norwegian sentences, a number can be written in digits or in words: <i>60</i> and <i>seksti</i>, <i>12 000</i> and <i>tolv tusen</i>, <i>1990</i> and <i>nitten nitti</i> all count the same (not in Clock, where the time is practised in words).</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and extra words you wrote, with nothing to match in the answer, are marked in <i>You wrote</i>. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
@@ -6231,11 +6231,33 @@ function wDiffT(typed,exp){const A=String(typed).trim().split(/\s+/),An=A.map(wN
   const d=lev(Af,Bn);let i=Af.length,j=Bn.length;const bad=new Set();
   while(i>0||j>0){if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+(Af[i-1]===Bn[j-1]?0:1)){i--;j--}else if(j>0&&d[i][j]===d[i][j-1]+1)j--;else{bad.add(ix[i-1]);i--}}
   return A.map((x,k)=>bad.has(k)?`<mark>${esc(x)}</mark>`:esc(x)).join(' ')}
+/* numbers in Norwegian sentences: written in words or in digits count the same (seksti = 60, tolv tusen = 12 000, nitten nitti = 1990).
+   Both the answer and what you typed are brought to digits before comparing. en/ett/ei alone stay words (they are usually articles). */
+const NUMO=o=>Object.assign(Object.create(null),o),NUMW=NUMO({null:0,'én':1,to:2,tre:3,fire:4,fem:5,seks:6,sju:7,syv:7,'åtte':8,ni:9,ti:10,elleve:11,tolv:12,tretten:13,fjorten:14,femten:15,seksten:16,sytten:17,atten:18,nitten:19}),
+  NUMT=NUMO({tjue:20,tyve:20,tretti:30,'førti':40,femti:50,seksti:60,sytti:70,'åtti':80,nitti:90}),NUMM=NUMO({hundre:100,tusen:1000,million:1e6,millioner:1e6});
+/* one word that is a whole number below 1000: seksti, sekstito, tohundre, hundreogfemti, tjueen */
+function numTok(w){if(w in NUMW)return NUMW[w];
+  const m=w.match(/^(?:(\D+?)?hundre(?:og)?)?(\D*)$/);
+  const below=x=>{if(!x)return 0;if(x in NUMW)return NUMW[x];for(const t in NUMT)if(x.startsWith(t)){const r=x.slice(t.length);if(!r)return NUMT[t];const u=r==='en'||r==='ett'?1:NUMW[r];return u>0&&u<10?NUMT[t]+u:null}return null};
+  if(m&&/hundre/.test(w)){const h=m[1]?(m[1]==='en'||m[1]==='ett'?1:NUMW[m[1]]):1;const r=below(m[2]);return h>0&&h<10&&r!=null?h*100+r:null}
+  return below(w)}
+function numNorm(t){t=t.replace(/(\d) (?=\d{3}\b)/g,'$1');const w=t.split(' '),out=[];
+  const isN=(k)=>{const x=w[k];if(x==null)return false;if(x==='en'||x==='ett'||x==='ei')return /^(hundre|tusen|million|millioner)$/.test(w[k+1]||'');return x in NUMM||numTok(x)!=null};
+  for(let i=0;i<w.length;){if(!isN(i)){out.push(w[i]);i++;continue}
+    let tot=0,cur=0,lastNum=false;
+    while(i<w.length){const x=w[i];
+      if(x==='og'&&cur+tot>0&&isN(i+1)){i++;lastNum=false;continue}
+      if(!isN(i))break;
+      if(x in NUMM){const m=NUMM[x];if(m===100)cur=(cur||1)*100;else{tot+=(cur||1)*m;cur=0}lastNum=false}
+      else{const n=x==='en'||x==='ett'||x==='ei'?1:numTok(x);if(lastNum&&cur>=11&&cur<=99&&n>=10&&n<=99)cur=cur*100+n;else cur+=n;lastNum=true}
+      i++}
+    out.push(String(tot+cur))}
+  return out.join(' ')}
 /* answers: [{t:'text shown', opt:[accepted variants]}]; extra rules give 'near' */
-function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let best=null;
+function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let best=null;const nn=o.num?numNorm:x=>x;t=nn(t);
   if(o.en)t=t.replace(/^(to|a|an|the) /,'');
   const tol=n=>n<=4?1:n<=10?2:Math.max(2,Math.round(n*.08));
-  for(const a of answers)for(const v of a.opt){const vn=wNorm(v);
+  for(const a of answers)for(const v of a.opt){const vn=nn(wNorm(v));
     if(t===vn)return{r:'ok',a};
     if(o.sentence){const tw=t.split(' '),vw=vn.split(' '),D=lev(tw,vw,(x,y)=>fold(x)===fold(y))[tw.length][vw.length];if(D<=(o.order?2:vw.length<=8?1:2)&&!best){best={r:'near',a};continue}}
     let r=null;if(fold(t)===fold(vn))r='near';
@@ -6294,7 +6316,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
       <div class="ans">${r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${r==='ok'?'yes':'no'}" data-k="${r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());box.querySelector('[data-k]').focus({preventScroll:true})};
-  else f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence,order:!!o.order});if(!res){inp.focus();return}
+  else f.onsubmit=e=>{e.preventDefault();const res=wCheck(inp.value,o.answers,{art:o.art,en:o.lang==='en',sentence:o.sentence,order:!!o.order,num:o.sentence&&o.lang==='no'&&!o.noNum});if(!res){inp.focus();return}
     if(o.onResult)o.onResult(inp.value);
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
@@ -7506,7 +7528,7 @@ function cRender(){const x=cHist[cI],st=$('cStage'),ph=cSay(x.h,x.m),dig=`${c2(x
   const ans=ok=>{skRec('Clock',cW==='write',cMode==='listen',ok);if(x.a===null){cN++;if(ok)cOk++;tick()}else if(x.a!==ok){cOk+=ok?1:-1}x.a=ok;cSave();cI++;if(cI>=cHist.length)cHist.push(cNew());if(cHist.length>50){cHist.shift();cI--}cRender()};
   $('cYes').onclick=()=>ans(true);$('cNo').onclick=()=>ans(false);
   $('cBack').onclick=()=>{if(cI>0){cI--;cRender()}};
-  if(cW==='write'){const core=ph.replace(/^Klokka er /,'').replace(/\.$/,'');wMount({stage:st,lang:'no',sentence:true,answers:[{t:ph.replace(/\.$/,''),opt:[ph,core,'klokken er '+core,'klokka er '+core]}],flip:()=>{if(!fl)flip()}})}
+  if(cW==='write'){const core=ph.replace(/^Klokka er /,'').replace(/\.$/,'');wMount({stage:st,lang:'no',sentence:true,noNum:true,answers:[{t:ph.replace(/\.$/,''),opt:[ph,core,'klokken er '+core,'klokka er '+core]}],flip:()=>{if(!fl)flip()}})}
   cProg()}
 $('cMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===cMode)return;cMode=b.dataset.m;cSave();cModeUI();if(cReady)cRender()};
 function resetClock(){cOk=0;cN=0;cSave();if(cReady)cStart()}
