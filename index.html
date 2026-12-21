@@ -6977,7 +6977,7 @@ function oRender(){
     gr=row('gram','Grammar',pct(gd.length,GRAM.length),`<b>${gd.length}</b> / ${GRAM.length}<span class="pu"> topics</span>`,gd.length?`Last results: <b>${av}%</b> right · <b>${gm}</b> topic${gm===1?'':'s'} with exercises to redo. <a class="q" href="#grammar" data-f="gram">Open the ones with mistakes</a>`:'No topic done yet. <a class="q" href="#grammar">Open Grammar</a>')}catch(e){}
   $('oPages').innerHTML=
     row('voc','Vocabulary',ALL.length?tot/ALL.length*100:0,`<b>${tot.toLocaleString('en')}</b> / ${ALL.length.toLocaleString('en')}<span class="pu"> words</span>`,`A word counts as known when you marked it “Knew it!”. Per theme: <a class="q" href="#" data-f="th">By theme</a> below.`)+
-    row('sen','Sentences',SE.length?sk/SE.length*100:0,`<b>${sk}</b> / ${SE.length.toLocaleString('en')}`,`${lv}<br>${sd?`<b>${sd}</b> due for review`:esc(seNextRev()||'No sentences due for review.')} · <a class="q" href="#sentences">Practise sentences</a>`)+
+    row('sen','Sentences',SE.length?sk/SE.length*100:0,`<b>${sk}</b> / ${SE.length.toLocaleString('en')}<span class="pu"> known</span>`,`${lv}<br>${sd?`<b>${sd}</b> due for review`:esc(seNextRev()||'No sentences due for review.')} · <a class="q" href="#sentences">Practise sentences</a>`)+
     dl+
     row('vb','Verbs',VB.length?vk/VB.length*100:0,`<b>${vk}</b> / ${VB.length}<span class="pu"> forms</span>`,`Verbs whose four forms you knew · <b>${vbMissed.size}</b> in “Only the ones I missed”.`)+
     /* Gender and Prepositions: the bar shows how many nouns / sentences you have practised; the % right is in the details */
