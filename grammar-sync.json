@@ -40,10 +40,10 @@
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "revisionSeen": 107,
-   "inApp": "partly",
-   "topics": 38,
-   "topicsInApp": [
+   "syncedRevision": 107,
+   "syncedOn": "2026-12-23",
+   "inApp": true,
+   "topics": [
     "Weak verbs and strong verbs",
     "Past tense",
     "Present perfect",
@@ -72,9 +72,17 @@
     "Adverbs from adjectives: -t",
     "Reflexive possessive: sin / si / sitt / sine",
     "Genitive -s × Possession with Til",
-    "Compound words"
-   ],
-   "topicsInAppFromRevision": 107
+    "Compound words",
+    "Både … og / Enten … eller / Verken … eller",
+    "For × Så (sentence connectors)",
+    "For × Fordi",
+    "Fordi × Derfor",
+    "Subordinating conjunctions: mens, før, etter at, siden, selv om, til",
+    "V2 word order: sentences starting with a subordinate clause",
+    "Position of ikke / aldri in subordinate clauses",
+    "Indirect speech: At × Om",
+    "Relative clauses with Som"
+   ]
   },
   "B1": {
    "tab": "76d7143c-25e1",

@@ -712,7 +712,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,180 sentences (268 A1 · 513 A2 · 399 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,228 sentences (268 A1 · 561 A2 · 399 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -777,7 +777,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 28 A1 topics and the first 29 of A2 are ready; the rest of A2 and B1 are coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; all 28 A1 topics and all 38 A2 topics are ready; B1 is coming.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, and later B1), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
@@ -6002,6 +6002,54 @@ const SENTS=[
 ['A2','Det var en lang arbeidsdag.','It was a long working day.',['adjektiv|lang','tid|arbeidsdag']],
 ['A2','Har du et bykart?','Do you have a city map?',['verb|å ha','reise|bykart']],
 ['A2','Husk å kjøpe tannkrem.','Remember to buy toothpaste.',['verb|å huske','verb|å kjøpe','hjem|tannkrem']],
+['A2','Jeg drikker verken kaffe eller te.','I drink neither coffee nor tea.',['verb|å drikke','konjunksjoner|verken … eller','mat|kaffe','mat|te']],
+['A2','Vi kan enten spise ute eller lage mat hjemme.','We can either eat out or cook at home.',['verb|å kunne','konjunksjoner|enten … eller','verb|å spise','verb|å lage','mat|mat','adverb|hjem / hjemme']],
+['A2','Både mora og faren min er leger.','Both my mother and my father are doctors.',['konjunksjoner|både … og','familie|mor','familie|far','yrker|lege']],
+['A2','Møtet er enten i dag eller i morgen.','The meeting is either today or tomorrow.',['arbeid|møte','konjunksjoner|enten … eller','tid|i dag','tid|i morgen']],
+['A2','Han har verken bil eller sykkel.','He has neither a car nor a bike.',['verb|å ha','konjunksjoner|verken … eller','transport|bil','transport|sykkel']],
+['A2','Hun spiser verken kjøtt eller fisk.','She eats neither meat nor fish.',['verb|å spise','konjunksjoner|verken … eller','mat|kjøtt','mat|fisk']],
+['A2','Du kan betale enten med kort eller med mobilen.','You can pay either by card or with your phone.',['verb|å kunne','verb|å betale','konjunksjoner|enten … eller','samfunn|bankkort','teknologi|mobil']],
+['A2','Enten kommer han i dag, eller så kommer han i morgen.','Either he comes today, or he comes tomorrow.',['konjunksjoner|enten … eller','verb|å komme','tid|i dag','tid|i morgen']],
+['A2','Vi har verken tid eller penger.','We have neither time nor money.',['verb|å ha','konjunksjoner|verken … eller','tid|tid','samfunn|penger']],
+['A2','Jeg ble hjemme, for jeg var syk.','I stayed at home, because I was ill.',['verb|å bli','adverb|hjem / hjemme','konjunksjoner|for','adjektiv|syk']],
+['A2','Vi tok taxi, for det var sent.','We took a taxi, because it was late.',['verb|å ta','transport|taxi','konjunksjoner|for','adverb|sent']],
+['A2','Jeg kan ikke komme, for jeg har ikke tid.','I can’t come, because I don’t have time.',['verb|å kunne','adverb|ikke','verb|å komme','konjunksjoner|for','tid|tid']],
+['A2','Først spiste vi, så gikk vi en tur.','First we ate, then we went for a walk.',['adverb|først','verb|å spise','adverb|så','verb|å gå','fritid|tur']],
+['A2','Hun gikk tidlig hjem, for hun var sliten.','She went home early, because she was tired.',['verb|å gå','adverb|tidlig','adverb|hjem / hjemme','konjunksjoner|for','adjektiv|sliten']],
+['A2','Fordi jeg var syk, ble jeg hjemme.','Because I was ill, I stayed at home.',['konjunksjoner|fordi','adjektiv|syk','verb|å bli','adverb|hjem / hjemme']],
+['A2','Hun ringte ikke, for hun hadde ikke mobilen med seg.','She didn’t call, because she didn’t have her phone with her.',['verb|å ringe','adverb|ikke','konjunksjoner|for','verb|å ha','teknologi|mobil']],
+['A2','Jeg kunne ikke ringe fordi jeg ikke hadde mobilen med meg.','I couldn’t call because I didn’t have my phone with me.',['verb|å kunne','verb|å ringe','konjunksjoner|fordi','adverb|ikke','verb|å ha','teknologi|mobil']],
+['A2','Hvorfor kom du ikke? – Fordi jeg var syk.','Why didn’t you come? – Because I was ill.',['pronomen|hvorfor','verb|å komme','adverb|ikke','konjunksjoner|fordi','adjektiv|syk']],
+['A2','Han er trøtt, for han jobber alltid om natta.','He is tired, because he always works at night.',['adjektiv|trøtt','konjunksjoner|for','verb|å jobbe','adverb|alltid','tid|natt']],
+['A2','Jeg var syk. Derfor ble jeg hjemme.','I was ill. That’s why I stayed at home.',['adjektiv|syk','adverb|derfor','verb|å bli','adverb|hjem / hjemme']],
+['A2','Bussen kom ikke. Derfor måtte vi gå.','The bus didn’t come. That’s why we had to walk.',['transport|buss','verb|å komme','adverb|derfor','verb|å måtte','verb|å gå']],
+['A2','Han har eksamen i morgen. Derfor leser han hele kvelden.','He has an exam tomorrow. That’s why he is studying all evening.',['skole|eksamen','tid|i morgen','adverb|derfor','verb|å lese','adjektiv|hel','tid|kveld']],
+['A2','Kona mi er norsk. Det er derfor jeg lærer norsk.','My wife is Norwegian. That’s why I’m learning Norwegian.',['familie|kone','adjektiv|norsk','adverb|derfor','verb|å lære']],
+['A2','Jeg var trøtt, og derfor la jeg meg tidlig.','I was tired, and that’s why I went to bed early.',['adjektiv|trøtt','adverb|derfor','verb|å legge seg','adverb|tidlig']],
+['A2','Jeg jobber på lørdag. Derfor kan jeg ikke komme på festen.','I’m working on Saturday. That’s why I can’t come to the party.',['verb|å jobbe','tid|lørdag','adverb|derfor','verb|å kunne','verb|å komme','fritid|fest']],
+['A2','Det regnet, og derfor tok vi bussen.','It was raining, and that’s why we took the bus.',['verb|å regne','adverb|derfor','verb|å ta','transport|buss']],
+['A2','Vent her til jeg kommer.','Wait here until I come.',['verb|å vente','adverb|her','konjunksjoner|til','verb|å komme']],
+['A2','Ring meg så snart du er framme.','Call me as soon as you get there.',['verb|å ringe','pronomen|meg','konjunksjoner|så snart']],
+['A2','Etter jobben går jeg på trening.','After work I go to training.',['preposisjoner|etter','arbeid|jobb','verb|å gå','fritid|trening']],
+['A2','Jeg hører på musikk mens jeg lager mat.','I listen to music while I cook.',['verb|å høre','fritid|musikk','konjunksjoner|mens','verb|å lage','mat|mat']],
+['A2','Da jeg var barn, spilte jeg fotball hver dag.','When I was a child, I played football every day.',['konjunksjoner|da','familie|barn','verb|å spille','fritid|fotball','pronomen|hver','tid|dag']],
+['A2','Når jeg er syk, blir jeg hjemme.','When I’m ill, I stay at home.',['konjunksjoner|når','adjektiv|syk','verb|å bli','adverb|hjem / hjemme']],
+['A2','Fordi jeg ikke hadde tid, kunne jeg ikke komme.','Because I didn’t have time, I couldn’t come.',['konjunksjoner|fordi','adverb|ikke','tid|tid','verb|å kunne','verb|å komme']],
+['A2','Jeg spiser middag når jeg kommer hjem.','I eat dinner when I get home.',['verb|å spise','mat|middag','konjunksjoner|når','verb|å komme','adverb|hjem / hjemme']],
+['A2','Hvis du ikke har tid, kan vi møtes i morgen.','If you don’t have time, we can meet tomorrow.',['konjunksjoner|hvis','adverb|ikke','tid|tid','verb|å kunne','verb|å møtes','tid|i morgen']],
+['A2','Det er synd at du ikke kan komme.','It’s a pity that you can’t come.',['uttrykk|så synd!','konjunksjoner|at','adverb|ikke','verb|å kunne','verb|å komme']],
+['A2','Hun spør hvor jeg bor.','She asks where I live.',['verb|å spørre','pronomen|hvor','verb|å bo']],
+['A2','Kari sier at hun ikke liker kaffe.','Kari says that she doesn’t like coffee.',['verb|å si','konjunksjoner|at','adverb|ikke','verb|å like','mat|kaffe']],
+['A2','Han spurte om jeg hadde tid.','He asked if I had time.',['verb|å spørre','konjunksjoner|om','verb|å ha','tid|tid']],
+['A2','Kari spurte om jeg kunne hjelpe henne.','Kari asked if I could help her.',['verb|å spørre','konjunksjoner|om','verb|å kunne','verb|å hjelpe','pronomen|henne']],
+['A2','Han spurte hvor jeg kom fra.','He asked where I came from.',['verb|å spørre','pronomen|hvor','verb|å komme','preposisjoner|fra']],
+['A2','Jeg har en venn som bor i Bergen.','I have a friend who lives in Bergen.',['verb|å ha','folk|venn','konjunksjoner|som','verb|å bo']],
+['A2','Huset som jeg bor i, er gammelt.','The house that I live in is old.',['hjem|hus','konjunksjoner|som','verb|å bo','adjektiv|gammel']],
+['A2','Jeg har en kollega som ikke snakker engelsk.','I have a colleague who doesn’t speak English.',['arbeid|kollega','konjunksjoner|som','adverb|ikke','verb|å snakke','land|engelsk']],
+['A2','Boka som ligger på bordet, er min.','The book that is on the table is mine.',['skole|bok','konjunksjoner|som','verb|å ligge','hjem|bord','pronomen|min']],
+['A2','Filmen vi så i går, var bra.','The film we saw yesterday was good.',['fritid|film','verb|å se','tid|i går','adjektiv|bra']],
+['A2','Byen der jeg bor, er liten.','The town where I live is small.',['byen|by','verb|å bo','adjektiv|liten']],
+['A2','Det som skjedde, var trist.','What happened was sad.',['konjunksjoner|som','verb|å skje','adjektiv|trist']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7212,6 +7260,11 @@ document.addEventListener('keydown',e=>{
 const PID=new Map(ALL.map(w=>[w.pid,w]));
 /* Write: other right ways to say a sentence. trenger ikke takes the infinitive with or without å. Not used in dictation, where you type what you hear */
 const SEALT={'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.'],'Du trenger ikke å ta med mat.':['Du trenger ikke ta med mat.']};
+/* other right answers when the sentence is put in order from tiles */
+const ORDALT={'Vi har verken tid eller penger.':['Vi har verken penger eller tid.'],
+ 'Det regnet, og derfor tok vi bussen.':['Det regnet, og vi tok derfor bussen.'],
+ 'Jeg hører på musikk mens jeg lager mat.':['Jeg lager mat mens jeg hører på musikk.']};
+const ordOpt=t=>[t,...ORDALT[t]||[]];
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const woHint=x=>x.wo?`<div class="wohint"><b>Word order</b> ${esc(x.wo)}</div>`:'';
@@ -7313,7 +7366,7 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seNoK').onclick=()=>{skRec('Sentences',seMode!=='tap',seDir==='ls',false);ssrGrade(x.id,false);seMissed.add(x.id);seKnown.delete(x.id);seSave();tick();seMark(x.id);seI++;seSkip();seFiltUI();seRender()};
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
   if(od&&!noTTS){const t=ordToks(x.nb);let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
-    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
+    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:ordOpt(x.nb)}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
   else if(gp&&!noTTS)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
   else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:no?[x.en]:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
   seProg()}
@@ -7519,7 +7572,7 @@ function dGram(it){const [id,ks]=it.id.split('#'),g=GRAM.find(t=>t.id===id),k=+k
     $('dYes').onclick=()=>{rec(true);dAns(true)};$('dNo').onclick=()=>{rec(false);dAns(false)};
     const addWhy=v=>{K.onResult(v);setTimeout(()=>{const b=$('dGrA').querySelector('.wres h3');if(b){b.insertAdjacentHTML('afterend',`${x.k==='f'?`<p class="grfull">${grFull(x.s,x.a)}</p>`:''}<p class="grwhy">${why}</p>`);hid(false)}},0)};
     if(x.k==='o'){const t=ordToks(x.s);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
-      wMount({stage:$('dGrA'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{},onResult:addWhy,replay:K.replay})}
+      wMount({stage:$('dGrA'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:ordOpt(x.s)}],flip:()=>{},onResult:addWhy,replay:K.replay})}
     else wMount({stage:$('dGrA'),lang:'no',answers:[{t:x.a,opt:[x.a,...(x.alt||[])]}],flip:()=>{},onResult:addWhy,replay:K.replay})}}
 /* the dialogue step: the role-play runs on the Dialogues page and comes back here when it ends */
 function dDlg(it,d){if(it.p==='listen')return dDlgL(it,d);const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=r&&r.id===d.id&&!r.done&&Object.keys(r.r||{}).length>0;
@@ -7565,7 +7618,7 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   if(ls){$('dL').onclick=e=>{e.stopPropagation();say(x.nb)};$('dSlow').onclick=e=>{e.stopPropagation();say(x.nb,.55)};if(!$('vDaily').hidden&&!(DS.pv&&DS.pv.i===DS.i))setTimeout(()=>say(x.nb),250)}
   $('dYes').onclick=()=>{dGradeS(x,true,!no,ls);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no,ls);dAns(false)};
   if(od){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
-    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
+    wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:ordOpt(x.nb)}],flip:()=>{if(!fl)flip()},...dKeep()})}
   else if(gp)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...dKeep()});
   else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
@@ -9141,7 +9194,124 @@ const GRAM=[
  {k:'c',s:'Babyen sover i barnevogna.',a:'barnevogna',o:['barnvogna','barne vogna'],w:'barn + -e- + vogn.'},
  {k:'c',s:'Vi spiser middag ved spisebordet hver kveld.',a:'spisebordet',o:['spise bordet','spisbordet'],w:'spise + bord, one word.'},
  {k:'f',s:'Har du et bykart?',a:'bykart',h:'by + kart',w:'by + kart, no link. et kart → et bykart.'},
- {k:'f',s:'Husk å kjøpe tannkrem.',a:'tannkrem',h:'tann + krem',w:'tann + krem, one word.'}]}
+ {k:'f',s:'Husk å kjøpe tannkrem.',a:'tannkrem',h:'tann + krem',w:'tann + krem, one word.'}]},
+{id:'a2-bade-enten-verken',lv:'A2',t:'Både … og / Enten … eller / Verken … eller',no:'Sammensatte konjunksjoner',
+ rule:'Pairs that link two words, phrases or clauses: <b>både … og</b> = both … and, <b>enten … eller</b> = either … or, <b>verken … eller</b> = neither … nor. <i>Verken</i> is already negative, so never add <i>ikke</i>: <i>Jeg drikker verken kaffe eller te.</i> With two whole clauses: <i>Enten kommer han i dag, eller så kommer han i morgen.</i>',
+ w:'både goes with og; enten and verken go with eller.',
+ ex:[{k:'c',s:'Som barnehagelærer må man være både kreativ og tålmodig.',a:'både',o:['enten','verken'],w:'The second part is og → både.'},
+ {k:'c',s:'Jeg drikker verken kaffe eller te.',a:'verken',o:['ikke verken','både'],w:'verken is already negative: no ikke.'},
+ {k:'c',s:'Vi kan enten spise ute eller lage mat hjemme.',a:'enten',o:['både','begge'],w:'either … or = enten … eller.'},
+ {k:'c',s:'Både mora og faren min er leger.',a:'og',o:['eller','men'],w:'both … and = både … og.'},
+ {k:'c',s:'Møtet er enten i dag eller i morgen.',a:'eller',o:['og','men'],w:'either … or = enten … eller.'},
+ {k:'f',s:'Han har verken bil eller sykkel.',a:'eller',h:'og / eller',w:'neither … nor = verken … eller.'},
+ {k:'f',s:'Hun spiser verken kjøtt eller fisk.',a:'verken',h:'neither',w:'neither … nor = verken … eller, with no ikke.'},
+ {k:'f',s:'Du kan betale enten med kort eller med mobilen.',a:'enten',h:'either',w:'either … or = enten … eller.'},
+ {k:'c',s:'Enten kommer han i dag, eller så kommer han i morgen.',a:'eller så kommer han',o:['eller så han kommer','og så kommer han'],w:'Two whole clauses: enten …, eller så + verb + subject.'},
+ {k:'o',s:'Vi har verken tid eller penger.',w:'neither … nor = verken … eller.'}]},
+{id:'a2-for-sa',lv:'A2',t:'For × Så (sentence connectors)',no:'Sideordnende konjunksjoner: for, så',
+ rule:'Both join two main clauses, with a comma before them and normal word order after them. <b>for</b> gives the reason: <i>Jeg ble hjemme, for jeg var syk.</i> <b>så</b> gives the result: <i>Jeg var syk, så jeg ble hjemme.</i> But <b>så</b> = then takes position 1, so the verb comes next: <i>Først spiste vi, så gikk vi en tur.</i>',
+ w:'for + reason, så + result, then subject + verb. så = then → verb first.',
+ ex:[{k:'c',s:'Bussen var forsinket, så jeg kom for sent til jobben.',a:'så',o:['for','fordi'],w:'The result comes after → så.'},
+ {k:'c',s:'Jeg ble hjemme, for jeg var syk.',a:'for',o:['så','derfor'],w:'The reason comes after → for.'},
+ {k:'f',s:'Jeg glemte passordet, så jeg kunne ikke logge inn på kontoen min.',a:'så',h:'for / så',w:'The result comes after → så.'},
+ {k:'c',s:'Toget ble avlyst, så vi måtte ta bussen i stedet.',a:'vi måtte',o:['måtte vi','vi må'],c:'so',w:'så = so: subject + verb, no inversion.'},
+ {k:'f',s:'Vi tok taxi, for det var sent.',a:'for',h:'for / så',w:'The reason comes after → for.'},
+ {k:'c',s:'Jeg kan ikke komme, for jeg har ikke tid.',a:'har ikke',o:['ikke har','ikke ha'],w:'After for: main clause order, so ikke comes after the verb.'},
+ {k:'c',s:'Først spiste vi, så gikk vi en tur.',a:'gikk vi',o:['vi gikk','vi går'],c:'then',w:'så = then takes position 1 → verb + subject.'},
+ {k:'c',s:'Vaskemaskinen er ødelagt, så jeg må ringe utleieren.',a:'så',o:['for','fordi'],w:'The result comes after → så.'},
+ {k:'c',s:'Hun gikk tidlig hjem, for hun var sliten.',a:'for hun var',o:['for var hun','så hun var'],w:'The reason comes after → for, then subject + verb.'},
+ {k:'o',s:'Det var en solrik dag, så vi spiste ute.',w:'så = so: subject + verb.'}]},
+{id:'a2-for-fordi',lv:'A2',t:'For × Fordi',no:'Sideordnende og underordnende konjunksjoner',
+ rule:'Both mean because. <b>fordi</b> starts a subordinate clause: it can come first in the sentence, and <i>ikke</i> and <i>alltid</i> stand <b>before</b> the verb (<i>fordi jeg ikke hadde tid</i>). <b>for</b> joins two main clauses: never first, always a comma before it, and <i>ikke</i> stands <b>after</b> the verb (<i>, for jeg hadde ikke tid</i>). The answer to <i>Hvorfor?</i> starts with <i>Fordi</i>.',
+ w:'fordi + ikke + verb; for + verb + ikke. First in the sentence → only fordi.',
+ ex:[{k:'c',s:'Hun er glad fordi hun bestod eksamen.',a:'fordi',o:['for','derfor'],w:'No comma before it → fordi. for always has a comma.'},
+ {k:'c',s:'Fordi jeg var syk, ble jeg hjemme.',a:'Fordi',o:['For','Derfor'],w:'First in the sentence → only fordi.'},
+ {k:'c',s:'Hun ringte ikke, for hun hadde ikke mobilen med seg.',a:'hadde ikke',o:['ikke hadde','ikke ha'],w:'After for: main clause order, verb + ikke.'},
+ {k:'c',s:'Jeg kunne ikke ringe fordi jeg ikke hadde mobilen med meg.',a:'ikke hadde',o:['hadde ikke','ikke ha'],w:'After fordi: subordinate clause, ikke + verb.'},
+ {k:'c',s:'Jeg er sulten fordi jeg ikke spiste frokost i dag.',a:'ikke spiste',o:['spiste ikke','ikke spise'],w:'After fordi: ikke + verb.'},
+ {k:'f',s:'Vi kom for sent fordi vi tok feil buss.',a:'fordi',h:'for / fordi',w:'No comma before it → fordi.'},
+ {k:'c',s:'Hvorfor kom du ikke? – Fordi jeg var syk.',a:'Fordi',o:['For','Derfor'],w:'The answer to Hvorfor? → Fordi.'},
+ {k:'c',s:'Han er trøtt, for han jobber alltid om natta.',a:'jobber alltid',o:['alltid jobber','alltid jobbe'],w:'After for: main clause order, verb + alltid.'},
+ {k:'c',s:'Jeg tar bussen fordi jeg ikke har bil.',a:'fordi jeg ikke har',o:['fordi jeg har ikke','for jeg ikke har'],w:'After fordi: ikke + verb.'},
+ {k:'o',s:'Vi bestilte pizza fordi vi var for slitne til å lage mat.',w:'fordi + subject + verb.'}]},
+{id:'a2-fordi-derfor',lv:'A2',t:'Fordi × Derfor',no:'Fordi × derfor',
+ rule:'<b>fordi</b> (because) introduces the <b>cause</b>: <i>Jeg ble hjemme fordi jeg var syk.</i> <b>derfor</b> (that’s why) introduces the <b>result</b>. It is an adverb in position 1, so the verb comes next: <i>Jeg var syk. Derfor ble jeg hjemme.</i> The same after <i>og</i>: <i>og derfor ble jeg hjemme</i>. <i>Det er derfor jeg …</i> = that is why I …',
+ w:'fordi + cause; derfor + result, with the verb right after derfor.',
+ ex:[{k:'c',s:'Jeg var syk. Derfor ble jeg hjemme.',a:'Derfor',o:['Fordi','For'],w:'Staying at home is the result → Derfor.'},
+ {k:'c',s:'Møtet ble utsatt fordi sjefen var syk.',a:'fordi',o:['derfor','så'],w:'The boss being ill is the cause → fordi.'},
+ {k:'c',s:'Bussen kom ikke. Derfor måtte vi gå.',a:'måtte vi',o:['vi måtte','vi må'],w:'derfor takes position 1 → verb + subject.'},
+ {k:'f',s:'Hun sa nei til jobben fordi lønna var for lav.',a:'fordi',h:'fordi / derfor',w:'The low pay is the cause → fordi.'},
+ {k:'f',s:'Han har eksamen i morgen. Derfor leser han hele kvelden.',a:'Derfor',h:'fordi / derfor',w:'Reading all evening is the result → Derfor.'},
+ {k:'c',s:'Kona mi er norsk. Det er derfor jeg lærer norsk.',a:'derfor',o:['hvorfor','for'],w:'That is why = Det er derfor.'},
+ {k:'c',s:'Jeg var trøtt, og derfor la jeg meg tidlig.',a:'la jeg',o:['jeg la','jeg lå'],w:'After og derfor: verb + subject. å legge seg → la.'},
+ {k:'c',s:'Jeg jobber på lørdag. Derfor kan jeg ikke komme på festen.',a:'kan jeg ikke',o:['jeg kan ikke','jeg ikke kan'],w:'derfor + verb + subject + ikke.'},
+ {k:'c',s:'Han måtte betale ei bot fordi han kjørte for fort.',a:'fordi han kjørte',o:['fordi kjørte han','derfor kjørte han'],w:'The cause → fordi + subject + verb.'},
+ {k:'o',s:'Det regnet, og derfor tok vi bussen.',w:'og derfor + verb + subject.'}]},
+{id:'a2-subordinating',lv:'A2',t:'Subordinating conjunctions: mens, før, etter at, siden, selv om, til',no:'Underordnende konjunksjoner',
+ rule:'They start a subordinate clause: <b>mens</b> while, <b>før</b> before, <b>etter at</b> after, <b>til</b> until, <b>så snart</b> as soon as, <b>siden</b> since (time or reason), <b>selv om</b> even though. Before a clause <i>etter</i> needs <b>at</b>: <i>etter at vi har spist</i>; before a noun it stands alone: <i>etter jobben</i>. If the clause comes first, the main clause starts with the verb: <i>Selv om det er kaldt, går vi tur.</i>',
+ w:'Before a clause: etter at. Before a noun: etter.',
+ ex:[{k:'c',s:'Tyven ble tatt mens han stjal en lommebok.',a:'mens',o:['til','etter at'],c:'while',w:'Two things at the same time → mens.'},
+ {k:'c',s:'Etter at hun flyttet til Norge, begynte hun å lære norsk.',a:'Etter at',o:['Etter','Til'],w:'Before a clause: etter at, not etter.'},
+ {k:'f',s:'Jeg bodde i Brasil før jeg flyttet til Norge.',a:'før',h:'before',w:'before + clause = før.'},
+ {k:'c',s:'Vent her til jeg kommer.',a:'til',o:['etter at','så'],c:'until',w:'until = til.'},
+ {k:'f',s:'Ring meg så snart du er framme.',a:'så snart',h:'as soon as',w:'as soon as = så snart.'},
+ {k:'c',s:'Vi har bodd her siden vi giftet oss.',a:'siden',o:['før','til'],w:'since (time) = siden.'},
+ {k:'c',s:'Siden bussen var forsinket, kom hun for sent til møtet.',a:'Siden',o:['Selv om','Til'],w:'since, as (reason) = siden.'},
+ {k:'c',s:'Selv om han er rik, bor han i en liten leilighet.',a:'Selv om',o:['Siden','Etter at'],w:'even though = selv om.'},
+ {k:'c',s:'Etter jobben går jeg på trening.',a:'Etter',o:['Etter at','Mens'],w:'Before a noun: etter, without at.'},
+ {k:'o',s:'Jeg hører på musikk mens jeg lager mat.',w:'mens joins two things that happen at the same time.'}]},
+{id:'a2-v2-sub',lv:'A2',t:'V2 word order: sentences starting with a subordinate clause',no:'Inversjon etter leddsetning',
+ rule:'A subordinate clause at the start takes <b>position 1</b>. The main clause then starts with the <b>verb</b>, followed by the subject: <i>Når jeg kommer hjem, <b>spiser jeg</b> middag.</i> With the main clause first, the order is normal: <i>Jeg spiser middag når jeg kommer hjem.</i> No inversion after <i>og, men, eller, for, så</i> (so).',
+ w:'Subordinate clause first + comma → verb + subject.',
+ ex:[{k:'c',s:'Da jeg var barn, spilte jeg fotball hver dag.',a:'spilte jeg',o:['jeg spilte','jeg spiller'],w:'The clause takes position 1 → verb + subject.'},
+ {k:'c',s:'Hvis det er fint vær i morgen, går vi en tur i skogen.',a:'går vi',o:['vi går','gå vi'],w:'The clause takes position 1 → verb + subject.'},
+ {k:'c',s:'Mens vi ventet på bussen, begynte det å regne.',a:'begynte det',o:['det begynte','det begynner'],w:'The clause takes position 1 → verb + subject.'},
+ {k:'f',s:'Når jeg er syk, blir jeg hjemme.',a:'blir jeg',h:'jeg + blir',w:'The clause takes position 1 → verb + subject.'},
+ {k:'f',s:'Hvis du blir syk, må du gi beskjed til arbeidsgiveren din.',a:'må du',h:'du + må',w:'The clause takes position 1 → verb + subject.'},
+ {k:'c',s:'Fordi jeg ikke hadde tid, kunne jeg ikke komme.',a:'kunne jeg ikke',o:['jeg kunne ikke','jeg ikke kunne'],w:'Verb + subject, and then ikke.'},
+ {k:'c',s:'Selv om han var trøtt, gikk han på jobb.',a:'gikk han',o:['han gikk','han går'],w:'The clause takes position 1 → verb + subject.'},
+ {k:'c',s:'Jeg spiser middag når jeg kommer hjem.',a:'jeg kommer',o:['kommer jeg','jeg komme'],w:'Inside the subordinate clause: subject + verb.'},
+ {k:'c',s:'Det er dyrt å spise på restaurant i Norge, så vi lager ofte mat hjemme.',a:'vi lager',o:['lager vi','vi lage'],c:'so',w:'så = so joins two main clauses: no inversion.'},
+ {k:'o',s:'Hvis du ser noe mistenkelig, bør du varsle politiet.',w:'After the comma: verb + subject.'}]},
+{id:'a2-ikke-sub',lv:'A2',t:'Position of ikke / aldri in subordinate clauses',no:'Plassering av setningsadverbial i leddsetninger',
+ rule:'In a main clause <i>ikke</i> and <i>aldri</i> come <b>after</b> the verb: <i>Han kunne ikke komme.</i> In a subordinate clause (after <i>at, om, fordi, hvis, når, selv om, som …</i>) they come <b>before</b> it: <i>fordi han <b>ikke kunne</b> komme</i>. The same goes for <i>alltid, ofte, også, bare, kanskje, sjelden</i>. After <i>som</i> as the subject, <i>ikke</i> comes right away: <i>en venn som ikke bor i Oslo</i>.',
+ w:'Main clause: verb + ikke. Subordinate clause: ikke + verb.',
+ ex:[{k:'c',s:'Det er vanskelig å finne en leilighet som ikke er for dyr.',a:'ikke er',o:['er ikke','ikke være'],w:'After som: ikke + verb.'},
+ {k:'c',s:'Hvis du ikke har tid, kan vi møtes i morgen.',a:'ikke har',o:['har ikke','ikke ha'],w:'After hvis: ikke + verb.'},
+ {k:'f',s:'Hun sa at hun ikke kunne komme på festen.',a:'ikke kunne',h:'kunne + ikke',w:'After at: ikke + verb.'},
+ {k:'c',s:'Hun sa at hun aldri hadde vært i Tromsø.',a:'aldri hadde',o:['hadde aldri','aldri ha'],w:'After at: aldri + verb.'},
+ {k:'c',s:'Kollegene klager på at han alltid avbryter dem på møtene.',a:'alltid avbryter',o:['avbryter alltid','alltid avbryte'],w:'After at: alltid + verb.'},
+ {k:'f',s:'Det er rart at de aldri har vært i Nord-Norge.',a:'aldri har',h:'har + aldri',w:'After at: aldri + verb.'},
+ {k:'c',s:'Jeg har aldri vært så sliten som i dag.',a:'har aldri',o:['aldri har','aldri hadde'],w:'A main clause: verb + aldri.'},
+ {k:'c',s:'Han angrer på at han ikke lærte norsk tidligere.',a:'ikke lærte',o:['lærte ikke','ikke lære'],w:'After at: ikke + verb.'},
+ {k:'c',s:'Han har haugevis av klær som han aldri bruker.',a:'aldri bruker',o:['bruker aldri','aldri bruke'],w:'After som: aldri + verb.'},
+ {k:'o',s:'Det er synd at du ikke kan komme.',w:'After at: subject + ikke + verb.'}]},
+{id:'a2-at-om',lv:'A2',t:'Indirect speech: At × Om',no:'Indirekte tale',
+ rule:'To report what someone says, use <b>at</b>; for a yes/no question <b>om</b> (never <i>hvis</i>); for other questions the <b>question word</b>. The reported part is a subordinate clause: <b>no inversion</b>, and <i>ikke</i> before the verb. «Kommer du?» → <i>Kari spør om jeg kommer.</i> «Hvor bor du?» → <i>Kari spør hvor jeg bor.</i> The pronouns change, and after a past verb the tense usually moves back: <i>Hun sa at hun var sliten.</i>',
+ w:'Statement → at; yes/no question → om; then subject + verb.',
+ ex:[{k:'c',s:'Han spurte om jeg kunne hjelpe ham å flytte.',a:'om',o:['at','hvis'],w:'A yes/no question → om, not hvis.'},
+ {k:'c',s:'Han ringte sjefen og sa at han var syk.',a:'at',o:['om','hvis'],w:'A statement → at.'},
+ {k:'c',s:'Hun spør hvor jeg bor.',a:'hvor jeg bor',o:['hvor bor jeg','om hvor jeg bor'],w:'Question word + subject + verb.'},
+ {k:'c',s:'Kari sier at hun ikke liker kaffe.',a:'ikke liker',o:['liker ikke','ikke like'],w:'After at: ikke + verb.'},
+ {k:'f',s:'Jeg lurer på om vi rekker å spise før filmen begynner.',a:'om',h:'at / om',w:'A yes/no question → om.'},
+ {k:'f',s:'De fortalte at de skulle flytte til Bergen.',a:'at',h:'at / om',w:'A statement → at.'},
+ {k:'c',s:'Han spurte om jeg hadde tid.',a:'om jeg hadde',o:['om hadde jeg','hvis jeg hadde'],w:'om + subject + verb.'},
+ {k:'c',s:'Kari spurte om jeg kunne hjelpe henne.',a:'henne',o:['meg','hun'],c:'Kari: «Kan du hjelpe meg?»',w:'The pronoun changes: Kari’s meg → henne.'},
+ {k:'c',s:'Kan du si meg når butikken åpner?',a:'når butikken åpner',o:['når åpner butikken','om når butikken åpner'],w:'Question word + subject + verb.'},
+ {k:'o',s:'Han spurte hvor jeg kom fra.',w:'Question word + subject + verb.'}]},
+{id:'a2-som',lv:'A2',t:'Relative clauses with Som',no:'Relativsetninger med som',
+ rule:'<b>som</b> = who, which, that, for people and things. As the <b>subject</b> it must stay: <i>en venn som bor i Bergen</i>. As the <b>object</b> it can go: <i>Filmen (som) vi så, var bra.</i> A preposition goes to the end: <i>huset som jeg bor i</i>. <i>ikke</i> comes before the verb. For places also <b>der / hvor</b>: <i>byen der jeg bor</i>. <i>Det som</i> = what, <i>alt som</i> = everything that.',
+ w:'som + verb: keep som. som + subject + verb: som can go.',
+ ex:[{k:'c',s:'Mannen som bor ved siden av oss, er lege.',a:'som bor',o:['som han bor','hvem bor'],w:'som is the subject: no han after it.'},
+ {k:'c',s:'Jeg har en venn som bor i Bergen.',a:'som',o:['hvem','at'],w:'som for people and things.'},
+ {k:'f',s:'Vi må finne en løsning som passer for alle.',a:'som',h:'that',w:'som for people and things.'},
+ {k:'c',s:'Huset som jeg bor i, er gammelt.',a:'bor i',o:['i bor','bor'],w:'The preposition goes to the end: bor i.'},
+ {k:'c',s:'Jeg har en kollega som ikke snakker engelsk.',a:'ikke snakker',o:['snakker ikke','ikke snakke'],w:'After som: ikke + verb.'},
+ {k:'c',s:'Boka som ligger på bordet, er min.',a:'som ligger',o:['ligger','som den ligger'],w:'som is the subject, so it can’t be left out.'},
+ {k:'c',s:'Filmen vi så i går, var bra.',a:'vi så',o:['så vi','som så'],w:'som is the object, so it can be left out: Filmen (som) vi så.'},
+ {k:'c',s:'Byen der jeg bor, er liten.',a:'der',o:['som','hva'],w:'A place → der or hvor. With som: byen som jeg bor i.'},
+ {k:'c',s:'Det som skjedde, var trist.',a:'som',o:['hva','at'],w:'what happened = det som skjedde.'},
+ {k:'o',s:'Jeg synes synd på naboen som er syk.',w:'som er syk describes naboen.'}]}
 ];
 let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
 let GRC=null,grOnlyMiss=false;
@@ -9192,7 +9362,7 @@ function grStep(g){const C=GRC,n=C.idx.length;$('grTxt').textContent=C.i<n?`Exer
     $('grYes').onclick=()=>{rec(true);next()};$('grNo').onclick=()=>{rec(false);next()};
     const addWhy=()=>setTimeout(()=>{const b=$('grAns').querySelector('.wres h3');if(b){b.insertAdjacentHTML('afterend',`${x.k==='f'?`<p class="grfull">${grFull(x.s,x.a)}</p>`:''}<p class="grwhy">${why}</p>`);reveal()}},0);
     if(x.k==='o'){const t=ordToks(x.s);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
-      wMount({stage:$('grAns'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:[x.s]}],flip:()=>{},onResult:addWhy})}
+      wMount({stage:$('grAns'),lang:'no',sentence:true,order:sh,answers:[{t:x.s,opt:ordOpt(x.s)}],flip:()=>{},onResult:addWhy})}
     else wMount({stage:$('grAns'),lang:'no',answers:[{t:x.a,opt:[x.a,...(x.alt||[])]}],flip:()=>{},onResult:addWhy})}}
 function grEnd(g){const C=GRC,n=C.idx.length,ok=C.idx.filter(k=>C.res[k]).length,miss=C.idx.filter(k=>!C.res[k]);
   if(!C.only){const r=GRR[g.id];GRR[g.id]={b:Math.max(ok,r?r.b:0),n,last:ok,t:Date.now(),miss}}else{const r=GRR[g.id]||{b:0,n:g.ex.length,last:0,t:Date.now(),miss:[]};r.miss=miss;r.t=Date.now();GRR[g.id]=r}
