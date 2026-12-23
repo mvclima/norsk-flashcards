@@ -712,7 +712,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,271 sentences (268 A1 · 561 A2 · 442 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,307 sentences (268 A1 · 561 A2 · 478 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -777,7 +777,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; all 28 A1 topics, all 38 A2 topics and the first 7 of B1 are ready; the rest of B1 is coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; all 28 A1 topics, all 38 A2 topics and the first 14 of B1 are ready; the rest of B1 is coming.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
@@ -3024,6 +3024,8 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','i måneden','per month',''],
 ['x','i året','per year',''],
 ['x','inntil','until',''],
+['x','fram til','until, up to','Jeg jobber her fram til jul. = I’m working here until Christmas.'],
+['x','fra og med','from … (inclusive)','short: f.o.m. · Butikken er stengt fra og med mandag. = The shop is closed from Monday. · ≠ til og med'],
 ['x','for … siden','… ago','for to år siden = two years ago']]]
 ]},
 tall:{name:'Tall',desc:'numbers',key:'kjp-tall',groups:[
@@ -4086,6 +4088,8 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å være nødt til','to have to','er nødt til · var nødt til · har vært nødt til'],
 ['verb','å ha lov til','to be allowed to','har lov til · hadde lov til · har hatt lov til'],
 ['verb','å komme til å','to be going to','kommer til å · kom til å · har kommet til å'],
+['verb','å holde på å','to be in the middle of; almost','holder på å · holdt på å · har holdt på å · Jeg holder på å lage middag. = I’m making dinner. · Jeg holdt på å falle. = I almost fell.'],
+['verb','å skulle til å','to be just about to','skal til å · skulle til å · har skullet til å · Jeg skulle akkurat til å ringe deg. = I was just about to call you.'],
 ['verb','å komme an på','to depend on','kommer an på · kom an på · har kommet an på · Det kommer an på = It depends'],
 ['verb','å komme for sent','to be late, to arrive late','kommer for sent · kom for sent · har kommet for sent · komme for sent til jobben / på jobb = be late for work'],
 ['verb','å være sent ute','to be running late','er sent ute · var sent ute · har vært sent ute · Jeg er sent ute! = I’m running late!'],
@@ -4721,7 +4725,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','omtrent','about, approximately','Det tar omtrent en time. = It takes about an hour.'],
 ['x','til sammen','in total','Det blir 200 kroner til sammen. = That’s 200 kroner in total.'],
 ['x','til salgs','for sale','Huset er til salgs. = The house is for sale.'],
-['x','til og med','even','Til og med barna likte det. = Even the children liked it.'],
+['x','til og med','even; up to and including','Til og med barna likte det. = Even the children liked it. · Kurset varer til og med fredag. = The course runs up to and including Friday. · short: t.o.m.'],
 ['x','ikke engang','not even','Han sa ikke engang hei. = He didn’t even say hi.'],
 ['x','særlig','especially','Jeg er ikke særlig glad i fisk. = I’m not especially fond of fish.'],
 ['x','hovedsakelig','mainly','Vi snakker hovedsakelig norsk. = We mainly speak Norwegian.'],
@@ -6170,7 +6174,43 @@ const SENTS=[
 ['B1','Det regner, men vi går tur uansett.','It’s raining, but we’re going for a walk anyway.',['verb|å regne','konjunksjoner|men','verb|å gå','fritid|tur','adverb|uansett']],
 ['B1','Uansett hvor mye det koster, kjøper jeg det.','No matter how much it costs, I’ll buy it.',['adverb|uansett','verb|å koste','verb|å kjøpe']],
 ['B1','Ta hvilken som helst buss, alle går til sentrum.','Take any bus, they all go to the centre.',['verb|å ta','adverb|hvilken som helst','transport|buss','pronomen|alle','byen|sentrum']],
-['B1','Uansett hva du sier, gjør jeg det.','No matter what you say, I’ll do it.',['adverb|uansett','verb|å si','verb|å gjøre']]
+['B1','Uansett hva du sier, gjør jeg det.','No matter what you say, I’ll do it.',['adverb|uansett','verb|å si','verb|å gjøre']],
+['B1','Butikken er stengt fra og med mandag.','The shop is closed from Monday.',['byen|butikk','adjektiv|stengt','tid|fra og med','tid|mandag']],
+['B1','Kurset varer til og med fredag.','The course runs up to and including Friday.',['skole|kurs','verb|å vare','adverb|til og med','tid|fredag']],
+['B1','Mobilen må være av under møtet.','Phones must be switched off during the meeting.',['teknologi|mobil','verb|å måtte','verb|å være','preposisjoner|under','arbeid|møte']],
+['B1','Jeg var syk i to uker.','I was ill for two weeks.',['verb|å være','adjektiv|syk','preposisjoner|i','tid|uke']],
+['B1','Jeg jobber her fram til jul.','I’m working here until Christmas.',['verb|å jobbe','adverb|her','tid|fram til','tid|jul']],
+['B1','Da jeg kom hjem, hadde de allerede spist.','When I got home, they had already eaten.',['konjunksjoner|da','verb|å komme','adverb|hjem / hjemme','adverb|allerede','verb|å spise']],
+['B1','Hadde du sett filmen før?','Had you seen the film before?',['verb|å se','fritid|film','preposisjoner|før']],
+['B1','Han var sulten fordi han ikke hadde spist.','He was hungry because he hadn’t eaten.',['adjektiv|sulten','konjunksjoner|fordi','adverb|ikke','verb|å spise']],
+['B1','Da vi kom til stasjonen, hadde toget gått.','When we got to the station, the train had left.',['konjunksjoner|da','verb|å komme','transport|stasjon','transport|tog','verb|å gå']],
+['B1','Innen fredag skal jeg ha lest boka.','By Friday I will have read the book.',['preposisjoner|innen','tid|fredag','verb|å skulle','verb|å lese','skole|bok']],
+['B1','Når du kommer hjem, har jeg laget middag.','When you get home, I will have made dinner.',['konjunksjoner|når','verb|å komme','adverb|hjem / hjemme','verb|å lage','mat|middag']],
+['B1','Ring meg når du har spist.','Call me when you have eaten.',['verb|å ringe','pronomen|meg','konjunksjoner|når','verb|å spise']],
+['B1','Om et år vil jeg ha bodd i Norge i fem år.','In a year I will have lived in Norway for five years.',['preposisjoner|om','tid|år','verb|å ville','verb|å bo','land|Norge']],
+['B1','Neste sommer kommer jeg til å ha jobbet her i ti år.','Next summer I will have worked here for ten years.',['tid|sommer','verb|å komme til å','verb|å jobbe','adverb|her','tid|år']],
+['B1','Før jul skal vi ha malt hele huset.','Before Christmas we will have painted the whole house.',['preposisjoner|før','tid|jul','verb|å skulle','verb|å male','adjektiv|hel','hjem|hus']],
+['B1','Om ti år vil de ha bygget en ny bru her.','In ten years they will have built a new bridge here.',['preposisjoner|om','tid|år','verb|å ville','verb|å bygge','adjektiv|ny','byen|bro','adverb|her']],
+['B1','Vi kan dra når du har pakket.','We can leave when you have packed.',['verb|å kunne','verb|å dra','konjunksjoner|når','verb|å pakke']],
+['B1','Innen mandag skal jeg ha skrevet rapporten.','By Monday I will have written the report.',['preposisjoner|innen','tid|mandag','verb|å skulle','verb|å skrive','arbeid|rapport']],
+['B1','Du får svar når sjefen har lest søknaden.','You’ll get an answer when the boss has read the application.',['verb|å få','skole|svar','konjunksjoner|når','arbeid|sjef','verb|å lese','arbeid|søknad']],
+['B1','Jeg kunne ikke komme i går.','I couldn’t come yesterday.',['verb|å kunne','adverb|ikke','verb|å komme','tid|i går']],
+['B1','Du burde ha sagt det før.','You should have said it before.',['verb|å burde','verb|å si','preposisjoner|før']],
+['B1','Hadde jeg visst det, ville jeg kommet.','Had I known that, I would have come.',['verb|å vite','verb|å ville','verb|å komme']],
+['B1','Hvis du hadde ringt, ville jeg kommet.','If you had called, I would have come.',['konjunksjoner|hvis','verb|å ringe','verb|å ville','verb|å komme']],
+['B1','Hvis jeg hadde mer tid, ville jeg lært mer norsk.','If I had more time, I would learn more Norwegian.',['konjunksjoner|hvis','verb|å ha','adverb|mer','tid|tid','verb|å ville','verb|å lære','adjektiv|norsk']],
+['B1','Vi går tur, med mindre det regner.','We’re going for a walk, unless it rains.',['verb|å gå','fritid|tur','konjunksjoner|med mindre','verb|å regne']],
+['B1','Dersom du har spørsmål, kan du ringe meg.','If you have any questions, you can call me.',['konjunksjoner|dersom','verb|å ha','hverdag|spørsmål','verb|å kunne','verb|å ringe','pronomen|meg']],
+['B1','Boka har blitt oversatt til norsk.','The book has been translated into Norwegian.',['skole|bok','verb|å bli','verb|å oversette','adjektiv|norsk']],
+['B1','Jeg holder på å lage middag.','I’m making dinner.',['verb|å holde på å','verb|å lage','mat|middag']],
+['B1','Han satt og leste avisen.','He was sitting reading the newspaper.',['verb|å sitte','verb|å lese','hverdag|avis']],
+['B1','Da jeg var liten, pleide vi å reise på hytta.','When I was little, we used to go to the cabin.',['konjunksjoner|da','adjektiv|liten','verb|å pleie','verb|å reise','hjem|hytte']],
+['B1','Toget er i ferd med å gå.','The train is about to leave.',['transport|tog','uttrykk|i ferd med å','verb|å gå']],
+['B1','Jeg holdt på å falle på isen.','I almost fell on the ice.',['verb|å holde på å','verb|å falle']],
+['B1','Vi står og venter på bussen.','We’re standing waiting for the bus.',['verb|å stå','verb|å vente','transport|buss']],
+['B1','Hun lot meg vente i en time.','She made me wait for an hour.',['verb|å la','pronomen|meg','verb|å vente','tid|time']],
+['B1','Jeg lar barna leke ute.','I let the children play outside.',['verb|å la','familie|barn','verb|å leke']],
+['B1','Jeg skulle akkurat til å ringe deg.','I was just about to call you.',['verb|å skulle til å','adverb|akkurat','verb|å ringe','pronomen|deg']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
@@ -6214,7 +6254,7 @@ const addNew=(d,full,from,id)=>{const have=new Set(d.map(id));for(const x of ful
 const posPut=(k,f,o)=>{try{const s=posGet(k);s.cur=f;s.by[f]=o;localStorage.setItem(k,JSON.stringify(s))}catch(e){}};
 const posDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 /* imperative from the infinitive: drop the unstressed -e (spise → spis), keep it after hard clusters (sykle, åpne) */
-const IMP_NONE=new Set(['å ha råd til','å kunne','å skulle','å ville','å måtte','å burde','å skje','å hende','å komme til å','å komme an på','å stå på spill','å gå i stykker','å ha lov til','å være nødt til','å gå tom for','å se ut','å avhenge av','å tilsvare','å inneholde','å gjelde']);
+const IMP_NONE=new Set(['å ha råd til','å kunne','å skulle','å ville','å måtte','å burde','å skje','å hende','å komme til å','å holde på å','å skulle til å','å komme an på','å stå på spill','å gå i stykker','å ha lov til','å være nødt til','å gå tom for','å se ut','å avhenge av','å tilsvare','å inneholde','å gjelde']);
 const IMP_FIX={'å spørre':'spør','å eie':'ei'};
 function vbImp(nb){if(IMP_NONE.has(nb))return'';if(IMP_FIX[nb])return IMP_FIX[nb];
   const ws=nb.replace(/^å /,'').split(' '),v=ws[0],rest=ws.slice(1).map(x=>x==='seg'?'deg':x);
@@ -7317,7 +7357,12 @@ const ORDALT={'Vi har verken tid eller penger.':['Vi har verken penger eller tid
  'Jeg hører på musikk mens jeg lager mat.':['Jeg lager mat mens jeg hører på musikk.'],
  'Vi reiste til Spania forrige sommer.':['Forrige sommer reiste vi til Spania.'],
  'Jo mer du snakker, desto bedre blir du.':['Jo bedre du blir, desto mer snakker du.'],
- 'Uansett hva du sier, gjør jeg det.':['Jeg gjør det uansett hva du sier.']};
+ 'Uansett hva du sier, gjør jeg det.':['Jeg gjør det uansett hva du sier.'],
+ 'Jeg jobber her fram til jul.':['Fram til jul jobber jeg her.'],
+ 'Da vi kom til stasjonen, hadde toget gått.':['Toget hadde gått da vi kom til stasjonen.'],
+ 'Du får svar når sjefen har lest søknaden.':['Når sjefen har lest søknaden, får du svar.'],
+ 'Dersom du har spørsmål, kan du ringe meg.':['Du kan ringe meg dersom du har spørsmål.'],
+ 'Leiligheten må vaskes før vi flytter ut.':['Før vi flytter ut, må leiligheten vaskes.']};
 const ordOpt=t=>[t,...ORDALT[t]||[]];
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
@@ -9456,7 +9501,98 @@ const GRAM=[
  {k:'c',s:'Det regner, men vi går tur uansett.',a:'uansett',o:['som helst','hva som helst'],w:'anyway = uansett.'},
  {k:'c',s:'Uansett hvor mye det koster, kjøper jeg det.',a:'kjøper jeg',o:['jeg kjøper','jeg kjøpe'],w:'The uansett clause takes position 1 → verb + subject.'},
  {k:'c',s:'Ta hvilken som helst buss, alle går til sentrum.',a:'hvilken som helst',o:['hvilket som helst','hvem som helst'],w:'en buss → hvilken som helst.'},
- {k:'o',s:'Uansett hva du sier, gjør jeg det.',w:'The uansett clause takes position 1 → verb + subject.'}]}
+ {k:'o',s:'Uansett hva du sier, gjør jeg det.',w:'The uansett clause takes position 1 → verb + subject.'}]},
+{id:'b1-time-prep',lv:'B1',t:'Time prepositions: innen, i løpet av, fra og med',no:'Tidspreposisjoner',
+ rule:'<b>innen</b> = by, a deadline: <i>Svar innen fredag.</i> <b>i løpet av</b> = at some point within: <i>i løpet av dagen</i>. <b>fra og med</b> (f.o.m.) = from … inclusive; <b>til og med</b> (t.o.m.) = up to and including. <b>fram til, inntil</b> = until: <i>fram til jul, inntil videre</i>. <b>under</b> = during an event: <i>under møtet</i>, but for a length of time <b>i</b>: <i>i to timer</i>. <b>siden</b> + a point in time: <i>siden 2022</i>.',
+ w:'Deadline → innen. Some time within → i løpet av. Event → under. Length of time → i.',
+ ex:[{k:'c',s:'Søknaden må sendes innen fredag.',a:'innen',o:['under','siden'],w:'A deadline → innen.'},
+ {k:'f',s:'Sjefen ba oss om å skrive en rapport innen fredag.',a:'innen',h:'by: a deadline',w:'A deadline → innen.'},
+ {k:'c',s:'Vi tar kontakt med deg i løpet av neste uke.',a:'i løpet av',o:['under','siden'],w:'At some point within the week → i løpet av.'},
+ {k:'c',s:'Under oppholdet i Bergen bodde vi på hotell.',a:'Under',o:['Innen','Siden'],w:'During an event or a stay → under.'},
+ {k:'f',s:'Butikken er stengt fra og med mandag.',a:'fra og med',h:'from … (inclusive)',w:'from Monday, Monday included → fra og med.'},
+ {k:'f',s:'Kurset varer til og med fredag.',a:'til og med',h:'up to and including',w:'up to Friday, Friday included → til og med.'},
+ {k:'c',s:'Du kan bo her inntil videre.',a:'inntil',o:['innen','under'],w:'until further notice = inntil videre.'},
+ {k:'c',s:'Mobilen må være av under møtet.',a:'under',o:['i','siden'],w:'During an event → under.'},
+ {k:'c',s:'Jeg var syk i to uker.',a:'i',o:['under','siden'],w:'A length of time → i, not under.'},
+ {k:'o',s:'Jeg jobber her fram til jul.',w:'until Christmas → fram til jul.'}]},
+{id:'b1-past-perfect',lv:'B1',t:'Past perfect (hadde + participle)',no:'Pluskvamperfektum',
+ rule:'<b>hadde + participle</b> = had done: something that happened before another moment in the past: <i>Da jeg kom hjem, hadde de allerede spist.</i> Common after <i>etter at</i> and in reported speech: <i>Han sa at han hadde vært syk.</i> Only <i>hadde</i> moves: <i>Hadde du sett filmen før?</i> In a subordinate clause <i>ikke</i> comes before <i>hadde</i>: <i>fordi jeg ikke hadde spist</i>.',
+ w:'hadde + participle: the earlier of two moments in the past.',
+ ex:[{k:'c',s:'Da jeg kom hjem, hadde de allerede spist.',a:'hadde de',o:['de hadde','har de'],w:'They ate before I came → hadde spist. After the clause: verb + subject.'},
+ {k:'f',s:'Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.',a:'levert',h:'å levere',w:'å levere – leverte – har levert.'},
+ {k:'c',s:'Han hadde dårlig samvittighet fordi han hadde glemt bursdagen til søsteren sin.',a:'hadde glemt',o:['har glemt','hadde glemte'],w:'He forgot it before → hadde + participle.'},
+ {k:'c',s:'Jeg hadde aldri smakt pinnekjøtt før jeg kom til Norge.',a:'hadde aldri',o:['aldri hadde','har aldri'],w:'Main clause: hadde + aldri.'},
+ {k:'f',s:'Politiet spurte hva vi hadde sett den kvelden.',a:'hadde sett',h:'å se → past perfect',w:'They saw it before the question → hadde sett.'},
+ {k:'c',s:'Selv om hun hadde jobbet hele natta, klarte hun seg fint på eksamen.',a:'hadde jobbet',o:['har jobbet','hadde jobbe'],w:'hadde + participle: jobbet.'},
+ {k:'f',s:'Han ble sint fordi ingen hadde sagt noe om endringen.',a:'sagt',h:'å si',w:'å si – sa – har sagt.'},
+ {k:'c',s:'Hadde du sett filmen før?',a:'Hadde du sett',o:['Du hadde sett','Hadde du så'],w:'A yes/no question: hadde first, then the subject.'},
+ {k:'c',s:'Han var sulten fordi han ikke hadde spist.',a:'ikke hadde',o:['hadde ikke','ikke har'],w:'Subordinate clause: ikke + hadde.'},
+ {k:'o',s:'Da vi kom til stasjonen, hadde toget gått.',w:'After the comma: hadde + subject + participle.'}]},
+{id:'b1-future-perfect',lv:'B1',t:'Future perfect',no:'Futurum perfektum',
+ rule:'Something that will be finished at a point in the future: <b>skal ha</b> + participle (a plan), <b>vil ha</b> + participle (a prediction), <b>kommer til å ha</b> + participle (a prediction, common in speech). <i>Innen fredag skal jeg ha lest boka.</i> When <i>når</i> already shows the future, use the plain perfect: <i>Ring meg når du <b>har spist</b>.</i>',
+ w:'skal / vil / kommer til å + ha + participle. After når: only har + participle.',
+ ex:[{k:'c',s:'Innen fredag skal jeg ha lest boka.',a:'ha lest',o:['har lest','ha leser'],w:'skal + ha + participle.'},
+ {k:'c',s:'Når du kommer hjem, har jeg laget middag.',a:'har jeg laget',o:['jeg har laget','har jeg lage'],w:'The plain perfect is enough; after the clause: verb + subject.'},
+ {k:'c',s:'Ring meg når du har spist.',a:'har spist',o:['vil ha spist','skal ha spise'],w:'After når: har + participle, not vil ha.'},
+ {k:'f',s:'Om et år vil jeg ha bodd i Norge i fem år.',a:'bodd',h:'å bo',w:'å bo – bodde – har bodd.'},
+ {k:'f',s:'Neste sommer kommer jeg til å ha jobbet her i ti år.',a:'jobbet',h:'å jobbe',w:'å jobbe – jobbet – har jobbet.'},
+ {k:'c',s:'Før jul skal vi ha malt hele huset.',a:'ha malt',o:['har malt','ha male'],w:'skal + ha + participle.'},
+ {k:'c',s:'Om ti år vil de ha bygget en ny bru her.',a:'vil de ha',o:['de vil ha','vil de har'],w:'Om ti år takes position 1 → vil + subject + ha.'},
+ {k:'f',s:'Vi kan dra når du har pakket.',a:'pakket',h:'å pakke',w:'å pakke – pakket – har pakket. After når: har + participle.'},
+ {k:'c',s:'Innen mandag skal jeg ha skrevet rapporten.',a:'skal jeg ha',o:['jeg skal ha','skal jeg har'],w:'Innen mandag takes position 1 → skal + subject + ha.'},
+ {k:'o',s:'Du får svar når sjefen har lest søknaden.',w:'After når: har + participle.'}]},
+{id:'b1-modals-past',lv:'B1',t:'Modal verbs in the past',no:'Modale hjelpeverb i preteritum',
+ rule:'<b>kunne, måtte, skulle, ville, burde</b> + infinitive without <i>å</i>. Real past: <i>Jeg måtte jobbe i går.</i> Polite: <i>Kunne du hjelpe meg?</i> Advice: <i>Du burde hvile.</i> Future seen from the past: <i>Han sa at han skulle komme.</i> A wish: <i>Jeg skulle ønske …</i> <b>Modal + ha + participle</b> = it did not happen: <i>Du burde ha sagt det.</i>',
+ w:'Modal + infinitive without å. It didn’t happen → modal + ha + participle.',
+ ex:[{k:'c',s:'Vedlegget var for stort, så jeg måtte sende filen på nytt.',a:'måtte',o:['måtte å','måttet'],w:'måtte + infinitive without å.'},
+ {k:'c',s:'I går kveld kunne jeg ikke sove på grunn av bråket.',a:'kunne jeg',o:['jeg kunne','kan jeg'],w:'I går kveld takes position 1 → verb + subject.'},
+ {k:'c',s:'Legen sa at jeg burde hvile i noen dager.',a:'burde',o:['burdet','burde å'],w:'burde + infinitive without å.'},
+ {k:'f',s:'Det gikk et rykte om at sjefen skulle slutte.',a:'skulle',h:'skal → past',w:'skal → skulle: the future seen from the past.'},
+ {k:'c',s:'Vi burde ha dratt tidligere.',a:'ha dratt',o:['ha dra','har dratt'],w:'It didn’t happen → burde + ha + participle.'},
+ {k:'f',s:'Du skulle ha sett ansiktet hans!',a:'sett',h:'å se',w:'It didn’t happen → skulle + ha + participle.'},
+ {k:'c',s:'Kunne vi få regningen, takk?',a:'Kunne vi',o:['Vi kunne','Kunnet vi'],w:'A polite question: kunne first, then the subject.'},
+ {k:'c',s:'Jeg skulle ønske at jeg hadde mer tid.',a:'skulle ønske',o:['skal ønske','skulle å ønske'],w:'I wish = jeg skulle ønske.'},
+ {k:'c',s:'Jeg kunne ikke komme i går.',a:'komme',o:['kom','kommer'],w:'kunne + infinitive.'},
+ {k:'o',s:'Du burde ha sagt det før.',w:'burde + ha + participle: you didn’t say it.'}]},
+{id:'b1-conditional',lv:'B1',t:'Conditional sentences (hvis)',no:'Hvis-setninger (betingelsessetninger)',
+ rule:'<b>1. Possible:</b> <i>Hvis det regner, blir vi hjemme.</i> <b>2. Unreal now:</b> <i>Hvis jeg hadde tid, ville jeg reist mer.</i> <b>3. Unreal past:</b> <i>Hvis jeg hadde hatt tid, ville jeg ha reist mer.</i> With <i>hvis</i> first, the main clause starts with the verb. Without <i>hvis</i>: <i>Hadde jeg visst det, ville jeg kommet.</i> <b>dersom</b> = hvis, more formal; <b>med mindre</b> = unless; <b>i tilfelle</b> = in case.',
+ w:'Hvis + past → ville + (ha) + participle. After the hvis clause: verb + subject.',
+ ex:[{k:'c',s:'Hvis det fortsetter å snø, blir veiene stengt.',a:'blir veiene',o:['veiene blir','bli veiene'],w:'Possible → the present; after the hvis clause: verb + subject.'},
+ {k:'c',s:'Hvis jeg hadde hatt mer tid, ville jeg ha reist mer.',a:'ville jeg',o:['jeg ville','vil jeg'],w:'After the hvis clause: verb + subject.'},
+ {k:'f',s:'Hvis jeg hadde vunnet i lotto, ville jeg ha kjøpt et hus.',a:'hadde',h:'har → past',w:'Unreal past → hadde + participle.'},
+ {k:'c',s:'Hvis jeg var deg, ville jeg ringt legen.',a:'var',o:['er','vil være'],w:'Unreal now → the past: var.'},
+ {k:'f',s:'Hvis du blir bitt av en flått, bør du følge med på huden i noen uker.',a:'bør du',h:'du + bør',w:'After the hvis clause: verb + subject.'},
+ {k:'c',s:'Hadde jeg visst det, ville jeg kommet.',a:'Hadde jeg',o:['Jeg hadde','Har jeg'],w:'Without hvis the verb comes first: Hadde jeg …'},
+ {k:'c',s:'Hvis du hadde ringt, ville jeg kommet.',a:'ville jeg kommet',o:['jeg ville kommet','vil jeg kommet'],w:'After the hvis clause: verb + subject.'},
+ {k:'f',s:'Hvis jeg hadde mer tid, ville jeg lært mer norsk.',a:'hadde',h:'å ha',w:'Unreal now → the past: hadde.'},
+ {k:'c',s:'Vi går tur, med mindre det regner.',a:'med mindre',o:['i tilfelle','uten'],c:'unless',w:'unless = med mindre.'},
+ {k:'o',s:'Dersom du har spørsmål, kan du ringe meg.',w:'dersom = hvis; after the clause: verb + subject.'}]},
+{id:'b1-passive',lv:'B1',t:'Passive voice: S-passive × Bli-passive',no:'Passiv: s-passiv og bli-passiv',
+ rule:'<b>s-passive</b>: infinitive + <b>-s</b>, for rules, habits and after modal verbs: <i>Norsk snakkes i Norge. Døra må lukkes.</i> <b>bli-passive</b>: <b>bli + participle</b>, for one event, above all in the past: <i>Huset ble solgt i fjor. Boka har blitt oversatt.</i> The person who does it: <b>av</b>. A state: <i>Butikken er stengt.</i> Not passive: <i>synes, finnes, trives, møtes, ses</i>.',
+ w:'General or after a modal → -s. One event in the past → ble + participle.',
+ ex:[{k:'c',s:'Norsk snakkes i hele landet.',a:'snakkes',o:['snakker','snakket'],w:'A general statement → snakkes.'},
+ {k:'f',s:'Billetter kan kjøpes på nettet.',a:'kjøpes',h:'å kjøpe',w:'After a modal: infinitive + -s.'},
+ {k:'c',s:'Skjemaet må fylles ut på norsk.',a:'fylles',o:['fyller','bli fylles'],w:'After a modal: infinitive + -s.'},
+ {k:'c',s:'Kjøkkenet ble pusset opp i fjor.',a:'ble pusset',o:['ble pusses','blir pusset'],w:'One event in the past → ble + participle.'},
+ {k:'f',s:'Boka ble skrevet av Knut Hamsun.',a:'skrevet',h:'å skrive',w:'å skrive – skrev – har skrevet: ble skrevet.'},
+ {k:'c',s:'Han ble bitt av en hund.',a:'av',o:['fra','med'],w:'by = av.'},
+ {k:'c',s:'Huset ble bygget på 1800-tallet.',a:'ble bygget',o:['bygges','ble bygges'],w:'One event in the past → ble + participle.'},
+ {k:'c',s:'Boka har blitt oversatt til norsk.',a:'har blitt',o:['har ble','har bli'],w:'The perfect: har blitt + participle.'},
+ {k:'c',s:'Vi ses i morgen!',a:'ses',o:['ser','blir sett'],w:'å ses = see each other: ends in -s, but is not passive.'},
+ {k:'o',s:'Leiligheten må vaskes før vi flytter ut.',w:'After a modal: vaskes.'}]},
+{id:'b1-aspect',lv:'B1',t:'Aspect: holde på å, pleie å, være i ferd med å',no:'Aspektuttrykk',
+ rule:'Norwegian has no I am doing. <b>holde på å</b> = be in the middle of; in the past also almost: <i>Jeg holdt på å falle.</i> <b>sitte / stå / ligge og</b> + verb, both in the same tense: <i>Han satt og leste.</i> <b>pleie å</b> = usually do, used to. <b>være i ferd med å</b> = be about to. <b>skulle til å</b> = be just about to. <b>la</b> (la – lot – har latt) + infinitive without <i>å</i> = let.',
+ w:'holder på å = now; pleier å = usually; i ferd med å = about to.',
+ ex:[{k:'c',s:'Jeg holder på å lage middag.',a:'holder på',o:['er på','står på'],w:'In the middle of it → holder på å.'},
+ {k:'c',s:'Vi pleier å handle mat på lørdager.',a:'å handle',o:['handle','handler'],w:'pleie + å + infinitive.'},
+ {k:'f',s:'Han satt og leste avisen.',a:'leste',h:'å lese',w:'satt og leste: both verbs in the past.'},
+ {k:'f',s:'Da jeg var liten, pleide vi å reise på hytta.',a:'pleide',h:'å pleie',w:'å pleie – pleide: used to.'},
+ {k:'c',s:'Toget er i ferd med å gå.',a:'i ferd med',o:['i ferd','på vei med'],w:'about to = i ferd med å.'},
+ {k:'c',s:'Jeg holdt på å falle på isen.',a:'holdt på å',o:['pleide å','lot'],c:'almost',w:'almost, about an accident → holdt på å.'},
+ {k:'c',s:'Vi står og venter på bussen.',a:'venter',o:['vente','ventende'],w:'står og venter: both verbs in the present.'},
+ {k:'c',s:'Hun lot meg vente i en time.',a:'lot',o:['la','latt'],w:'å la – lot – har latt.'},
+ {k:'c',s:'Jeg lar barna leke ute.',a:'leke',o:['å leke','leker'],w:'la + infinitive without å.'},
+ {k:'o',s:'Jeg skulle akkurat til å ringe deg.',w:'just about to = skulle akkurat til å.'}]}
 ];
 let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
 let GRC=null,grOnlyMiss=false;
