@@ -603,9 +603,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <textarea id="bkOut" readonly hidden aria-label="Backup code" rows="3"></textarea>
 <p id="bkMsg" class="bkmsg" role="status"></p>
 <h3 class="bkh">Load progress</h3>
-<div class="bkrow"><label class="bkpick"><input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden>Choose file</label></div>
+<div class="bkrow"><label class="bkpick"><input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden>Choose file</label><button type="button" id="bkLoad">Load copy</button></div>
 <textarea id="bkPaste" rows="3" placeholder="…or paste a backup code here" aria-label="Paste backup code"></textarea>
-<div class="bkrow"><button type="button" id="bkLoad">Load</button></div>
 <div id="bkAsk" hidden>
 <p role="alert" style="color:var(--ink);margin:8px 0 12px" id="bkAskTxt"></p>
 <div class="seg"><button type="button" class="no" id="bkYes">Yes, replace</button><button type="button" id="bkNo">Cancel</button></div>
@@ -873,7 +872,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
 <li><b>Daily reminder</b> (GitHub version): a notification at the time you choose if the goal isn’t reached, see <a href="#h-goal">Daily goal and streak</a>. It belongs to this device and isn’t part of the backup.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
-<li><b>Back up and move progress</b>: <b>Download file</b> or <b>Copy code</b> saves all your progress and settings (not the voice). On another device or browser, open Settings, <b>Choose file</b> or paste the code, tap <b>Load</b> and confirm. It replaces the progress there. Good for a new phone, a second computer, or between the GitHub and Claude versions of the app.</li>
+<li><b>Back up and move progress</b>: <b>Download file</b> or <b>Copy code</b> saves all your progress and settings (not the voice). On another device or browser, open Settings and tap <b>Choose file</b>, or paste the code in the box and tap <b>Load copy</b>, and confirm. It replaces the progress there. Good for a new phone, a second computer, or between the GitHub and Claude versions of the app.</li>
 <li><b>Reset one page</b> (Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Grammar, Clock, Numbers) and <b>Reset everything</b>, see <a href="#h-reset">Reset progress</a>.</li>
 </ul>
 
@@ -6552,7 +6551,7 @@ $('setNo').onclick=()=>{$('setAsk').hidden=true;$('setReset').hidden=false;$('se
   const read=t=>{t=String(t||'').trim();if(!t)throw 0;let j;if(/^NFK1:/.test(t))j=JSON.parse(unb64(t.slice(5).replace(/\s+/g,'')));else j=JSON.parse(t);if(!j||j.app!=='norsk-flashcards'||typeof j.data!=='object')throw 0;return j};
   const ask=j=>{pend=j;const n=Object.keys(j.data).length,d=(j.date||'').slice(0,10);$('bkAskTxt').innerHTML=`<b>Replace the progress on this device</b> with the backup from ${d||'?'} (${n} items)? What is saved here now will be lost.`;$('bkAsk').hidden=false;msg('')};
   $('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{ask(read(r.result))}catch(x){msg('This file is not a Norsk Flashcards backup.','bad')}};r.readAsText(f);e.target.value=''};
-  $('bkLoad').onclick=()=>{try{ask(read($('bkPaste').value))}catch(x){msg('This code is not a Norsk Flashcards backup. Copy the whole code, starting with NFK1:','bad')}};
+  $('bkLoad').onclick=()=>{if(!$('bkPaste').value.trim()){msg('Paste a backup code in the box first, then tap Load copy.','bad');$('bkPaste').focus();return}try{ask(read($('bkPaste').value))}catch(x){msg('This code is not a Norsk Flashcards backup. Copy the whole code, starting with NFK1:','bad')}};
   $('bkNo').onclick=()=>{pend=null;$('bkAsk').hidden=true};
   $('bkYes').onclick=()=>{if(!pend)return;try{Object.keys(localStorage).filter(KEEP).forEach(k=>localStorage.removeItem(k));Object.entries(pend.data).forEach(([k,v])=>{if(KEEP(k)&&typeof v==='string')localStorage.setItem(k,v)})}catch(e){msg('Could not save in this browser.','bad');return}msg('Progress loaded. Restarting…','ok');setTimeout(topReload,600)};
 })();
