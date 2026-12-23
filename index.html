@@ -712,7 +712,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,228 sentences (268 A1 · 561 A2 · 399 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,271 sentences (268 A1 · 561 A2 · 442 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -777,9 +777,9 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; all 28 A1 topics and all 38 A2 topics are ready; B1 is coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; all 28 A1 topics, all 38 A2 topics and the first 7 of B1 are ready; the rest of B1 is coming.</p>
 <ul>
-<li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, and later B1), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
+<li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
@@ -2073,6 +2073,7 @@ hverdag:{name:'Hverdag',desc:'everyday nouns',key:'kjp-hverdag',groups:[
 ['et','alfabet','alphabet','29 letters: … x y z æ ø å'],
 ['et','brev','letter (mail)','pl. brev'],
 ['et','språk','language','pl. språk (unchanged)'],
+['en','dialekt','dialect','Hvilken dialekt snakker du? = Which dialect do you speak?'],
 ['et','spørsmål','question',''],
 ['en','beskjed','message','gi beskjed = let someone know'],
 ['en','kontakt','contact','pl. kontakter · å kontakte = to contact'],
@@ -2507,6 +2508,7 @@ arbeid:{name:'Arbeid',desc:'work and job hunting',key:'kjp-arbeid',groups:[
 ['et','oppdrag','assignment, job, task','pl. oppdrag · oppdragsgiver = client'],
 ['en','rapport','report',''],
 ['en','kontrakt','contract',''],
+['en','fabrikk','factory',''],
 ['et','firma','company',''],
 ['en','avtale','appointment; agreement','']]]
 ]},
@@ -3168,6 +3170,7 @@ pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',
 ['x','annen','other','annen (en) · annet (et) · andre (pl)'],
 ['x','alle sammen','everybody','Hei, alle sammen!'],
 ['x','hverandre','each other','each other ≠ seg (oneself): de hjelper hverandre'],
+['x','seg selv','himself, herself, themselves','meg selv · deg selv · oss selv · dere selv · Han tenker bare på seg selv. = He only thinks of himself.'],
 ['x','samme','same','']]],
 ['Question words · spørreord',[
 ['x','hvem','who','the h is silent in all of these'],
@@ -3724,6 +3727,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å tro','to believe, think','tror · trodde · har trodd'],
 ['verb','å bevise','to prove','beviser · beviste · har bevist · et bevis = proof'],
 ['verb','å forstå','to understand','forstår · forsto · har forstått'],
+['verb','å forstyrre','to disturb','forstyrrer · forstyrret · har forstyrret · Unnskyld at jeg forstyrrer. = Sorry to disturb you.'],
 ['verb','å huske','to remember','husker · husket · har husket'],
 ['verb','å glemme','to forget','glemmer · glemte · har glemt'],
 ['verb','å mene','to mean, think','mener · mente · har ment'],
@@ -4271,6 +4275,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','uenig','in disagreement','uenig · uenig · uenige · Jeg er uenig'],
 ['adj','skuffet','disappointed','skuffet · skuffet · skuffede'],
 ['adj','overrasket','surprised','overrasket · overrasket · overraskede'],
+['adj','overraskende','surprising, surprisingly','overraskende · overraskende · overraskende · never changes'],
 ['adj','bekymret','worried','bekymret · bekymret · bekymrede · bekymret for = worried about'],
 ['adj','irritert','irritated, annoyed','irritert · irritert · irriterte'],
 ['adj','stresset','stressed','stresset · stresset · stressede'],
@@ -4497,6 +4502,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','troverdig','credible','troverdig · troverdig · troverdige'],
 ['adj','nøytral','neutral','nøytral · nøytralt · nøytrale'],
 ['adj','tilstrekkelig','sufficient','tilstrekkelig · tilstrekkelig · tilstrekkelige'],
+['adj','arbeidsløs','unemployed','arbeidsløs · arbeidsløst · arbeidsløse · arbeid + -løs = without · = arbeidsledig'],
 ['adj','forståelig','understandable','forståelig · forståelig · forståelige'],
 ['adj','rimelig','reasonable; inexpensive','rimelig · rimelig · rimelige'],
 ['adj','nyttig','useful','nyttig · nyttig · nyttige'],
@@ -4714,6 +4720,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','cirka','about, approximately','short: ca.'],
 ['x','omtrent','about, approximately','Det tar omtrent en time. = It takes about an hour.'],
 ['x','til sammen','in total','Det blir 200 kroner til sammen. = That’s 200 kroner in total.'],
+['x','til salgs','for sale','Huset er til salgs. = The house is for sale.'],
 ['x','til og med','even','Til og med barna likte det. = Even the children liked it.'],
 ['x','ikke engang','not even','Han sa ikke engang hei. = He didn’t even say hi.'],
 ['x','særlig','especially','Jeg er ikke særlig glad i fisk. = I’m not especially fond of fish.'],
@@ -4778,7 +4785,8 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','hva som helst','anything','Du kan spørre om hva som helst. = You can ask about anything.'],
 ['x','hvem som helst','anyone','Hvem som helst kan lære norsk. = Anyone can learn Norwegian.'],
 ['x','hvor som helst','anywhere','Vi kan møtes hvor som helst. = We can meet anywhere.'],
-['x','når som helst','any time','Ring meg når som helst. = Call me any time.']]]
+['x','når som helst','any time','Ring meg når som helst. = Call me any time.'],
+['x','hvilken som helst','any (one)','hvilken (en) · hvilket (et) · hvilke (pl) som helst · Ta hvilken som helst buss. = Take any bus.']]]
 ]},
 abstrakt:{name:'Abstrakte ord',desc:'abstract nouns by ending',key:'kjp-abstrakt',groups:[
 ['-het · ord på -het',[
@@ -6120,6 +6128,49 @@ const SENTS=[
 ['B1','Det gjenstår bare to uker før eksamen, så jeg må lese hver dag.','Only two weeks remain before the exam, so I have to study every day.',['verb|å gjenstå','adverb|bare','tall|to','tid|uke','preposisjoner|før','skole|eksamen','konjunksjoner|så','pronomen|jeg','verb|å måtte','verb|å lese','pronomen|hver','tid|dag']],
 ['B1','Kunden forlangte å få pengene tilbake fordi varen var ødelagt.','The customer demanded to get the money back because the item was broken.',['samfunn|kunde','verb|å forlange','verb|å få','samfunn|penger','adverb|tilbake','konjunksjoner|fordi','byen|vare','verb|å være','adjektiv|ødelagt']],
 ['B1','Kjernen i problemet er at vi har for lite tid.','The core of the problem is that we have too little time.',['tanker|kjerne','preposisjoner|i','tanker|problem','verb|å være','konjunksjoner|at','pronomen|vi','verb|å ha','adverb|lite','tid|tid']],
+['B1','Mange ble arbeidsløse da fabrikken stengte.','Many people lost their jobs when the factory closed.',['adjektiv|arbeidsløs','arbeid|fabrikk','konjunksjoner|da','verb|å stenge']],
+['B1','Teksten er så liten at den ikke er lesbar.','The text is so small that it can’t be read.',['hverdag|tekst','adverb|så','adjektiv|liten','adverb|ikke']],
+['B1','Vanligvis spiser vi middag klokka fem.','We usually have dinner at five o’clock.',['adverb|vanligvis','verb|å spise','mat|middag']],
+['B1','Vi har sett mange spennende filmer i år.','We have seen many exciting films this year.',['verb|å se','adjektiv|spennende','fritid|film','tid|i år']],
+['B1','Ikke forstyrr henne, hun leser.','Don’t disturb her, she is reading.',['adverb|ikke','verb|å forstyrre','pronomen|henne','verb|å lese']],
+['B1','Han kom løpende for å rekke bussen.','He came running to catch the bus.',['verb|å komme','verb|å løpe','preposisjoner|for å','verb|å rekke','transport|buss']],
+['B1','Etter middagen ble vi sittende og snakke i flere timer.','After dinner we sat talking for several hours.',['preposisjoner|etter','mat|middag','verb|å bli','verb|å sitte','verb|å snakke','tid|time']],
+['B1','Jeg liker å lese før jeg sover.','I like to read before I go to sleep.',['verb|å like','verb|å lese','konjunksjoner|før','verb|å sove']],
+['B1','Å svømme er god trening.','Swimming is good exercise.',['verb|å svømme','adjektiv|god','fritid|trening']],
+['B1','Det var overraskende kaldt i går.','It was surprisingly cold yesterday.',['adjektiv|overraskende','adjektiv|kald','tid|i går']],
+['B1','Ikke vekk det sovende barnet.','Don’t wake the sleeping child.',['adverb|ikke','verb|å vekke','verb|å sove','familie|barn']],
+['B1','Jeg kjøpte et brukt kjøkkenbord på Finn.','I bought a second-hand kitchen table on Finn.',['verb|å kjøpe','adjektiv|brukt','hjem|kjøkkenbord']],
+['B1','Politiet fant den stjålne sykkelen.','The police found the stolen bike.',['yrker|politi','verb|å finne','verb|å stjele','transport|sykkel']],
+['B1','Vi spiste stekt fisk med poteter.','We ate fried fish with potatoes.',['verb|å spise','verb|å steke','mat|fisk','mat|potet']],
+['B1','De vaskede klærne ligger i skapet.','The washed clothes are in the wardrobe.',['verb|å vaske','klaer|klær','verb|å ligge','hjem|skap']],
+['B1','De har vært gift i tretti år.','They have been married for thirty years.',['verb|å være','adjektiv|gift','tid|år']],
+['B1','Har du sett min nye bil?','Have you seen my new car?',['verb|å se','pronomen|min','adjektiv|ny','transport|bil']],
+['B1','Karis gamle hus er til salgs.','Kari’s old house is for sale.',['adjektiv|gammel','hjem|hus','adverb|til salgs']],
+['B1','Det er min første dag på jobben.','It’s my first day at work.',['pronomen|min','tall|første','tid|dag','arbeid|jobb']],
+['B1','Lille Mia sover.','Little Mia is sleeping.',['adjektiv|liten','verb|å sove']],
+['B1','Vi reiste til Spania forrige sommer.','We went to Spain last summer.',['verb|å reise','land|Spania','tid|sommer']],
+['B1','Jo lenger vi bor her, desto bedre forstår vi dialekten.','The longer we live here, the better we understand the dialect.',['konjunksjoner|jo … desto','adverb|lenger','verb|å bo','adjektiv|god','verb|å forstå','hverdag|dialekt']],
+['B1','Jo flere, jo bedre.','The more, the merrier.',['konjunksjoner|jo … desto','adverb|flere','adjektiv|god']],
+['B1','Jo før, jo heller.','The sooner, the better.',['konjunksjoner|jo … desto','adverb|heller']],
+['B1','Jo kaldere det er, jo mer strøm bruker vi.','The colder it is, the more electricity we use.',['konjunksjoner|jo … desto','adjektiv|kald','hjem|strøm','verb|å bruke']],
+['B1','Jo fortere du kjører, desto farligere er det.','The faster you drive, the more dangerous it is.',['konjunksjoner|jo … desto','adverb|fort','verb|å kjøre','adjektiv|farlig']],
+['B1','Jo mindre jeg sover, jo dårligere jobber jeg.','The less I sleep, the worse I work.',['konjunksjoner|jo … desto','verb|å sove','adjektiv|dårlig','verb|å jobbe']],
+['B1','Jo mer du snakker, desto bedre blir du.','The more you speak, the better you get.',['konjunksjoner|jo … desto','verb|å snakke','adjektiv|god','verb|å bli']],
+['B1','De hjelper alltid hverandre.','They always help each other.',['verb|å hjelpe','adverb|alltid','pronomen|hverandre']],
+['B1','Han tenker bare på seg selv.','He only thinks of himself.',['verb|å tenke','adverb|bare','pronomen|seg selv']],
+['B1','Hun setter seg ved vinduet.','She sits down by the window.',['verb|å sette seg','preposisjoner|ved','hjem|vindu']],
+['B1','Selv barna forsto filmen.','Even the children understood the film.',['pronomen|selv','familie|barn','verb|å forstå','fritid|film']],
+['B1','Jeg laget middagen selv.','I made dinner myself.',['verb|å lage','mat|middag','pronomen|selv']],
+['B1','Vi kjenner hverandre fra norskkurset.','We know each other from the Norwegian course.',['verb|å kjenne','pronomen|hverandre','adjektiv|norsk','skole|kurs']],
+['B1','Hvem som helst kan lære norsk.','Anyone can learn Norwegian.',['adverb|hvem som helst','verb|å kunne','verb|å lære','adjektiv|norsk']],
+['B1','Du kan ringe meg når som helst.','You can call me any time.',['verb|å kunne','verb|å ringe','pronomen|meg','adverb|når som helst']],
+['B1','Du kan sitte hvor som helst.','You can sit anywhere.',['verb|å kunne','verb|å sitte','adverb|hvor som helst']],
+['B1','Har du noen spørsmål?','Do you have any questions?',['verb|å ha','pronomen|noen','hverdag|spørsmål']],
+['B1','Hunden vår spiser hva som helst.','Our dog eats anything.',['dyr|hund','pronomen|vår','verb|å spise','adverb|hva som helst']],
+['B1','Det regner, men vi går tur uansett.','It’s raining, but we’re going for a walk anyway.',['verb|å regne','konjunksjoner|men','verb|å gå','fritid|tur','adverb|uansett']],
+['B1','Uansett hvor mye det koster, kjøper jeg det.','No matter how much it costs, I’ll buy it.',['adverb|uansett','verb|å koste','verb|å kjøpe']],
+['B1','Ta hvilken som helst buss, alle går til sentrum.','Take any bus, they all go to the centre.',['verb|å ta','adverb|hvilken som helst','transport|buss','pronomen|alle','byen|sentrum']],
+['B1','Uansett hva du sier, gjør jeg det.','No matter what you say, I’ll do it.',['adverb|uansett','verb|å si','verb|å gjøre']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
@@ -7263,7 +7314,10 @@ const SEALT={'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke 
 /* other right answers when the sentence is put in order from tiles */
 const ORDALT={'Vi har verken tid eller penger.':['Vi har verken penger eller tid.'],
  'Det regnet, og derfor tok vi bussen.':['Det regnet, og vi tok derfor bussen.'],
- 'Jeg hører på musikk mens jeg lager mat.':['Jeg lager mat mens jeg hører på musikk.']};
+ 'Jeg hører på musikk mens jeg lager mat.':['Jeg lager mat mens jeg hører på musikk.'],
+ 'Vi reiste til Spania forrige sommer.':['Forrige sommer reiste vi til Spania.'],
+ 'Jo mer du snakker, desto bedre blir du.':['Jo bedre du blir, desto mer snakker du.'],
+ 'Uansett hva du sier, gjør jeg det.':['Jeg gjør det uansett hva du sier.']};
 const ordOpt=t=>[t,...ORDALT[t]||[]];
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
@@ -9311,7 +9365,98 @@ const GRAM=[
  {k:'c',s:'Filmen vi så i går, var bra.',a:'vi så',o:['så vi','som så'],w:'som is the object, so it can be left out: Filmen (som) vi så.'},
  {k:'c',s:'Byen der jeg bor, er liten.',a:'der',o:['som','hva'],w:'A place → der or hvor. With som: byen som jeg bor i.'},
  {k:'c',s:'Det som skjedde, var trist.',a:'som',o:['hva','at'],w:'what happened = det som skjedde.'},
- {k:'o',s:'Jeg synes synd på naboen som er syk.',w:'som er syk describes naboen.'}]}
+ {k:'o',s:'Jeg synes synd på naboen som er syk.',w:'som er syk describes naboen.'}]},
+{id:'b1-endings',lv:'B1',t:'Word endings: nouns, adjectives and adverbs',no:'Orddannelse med suffikser (avledning)',
+ rule:'The ending of a noun usually tells you its gender: <b>-ing, -het</b> (en/ei), <b>-sjon, -else, -tet, -dom</b> (en), <b>-skap</b> (et: <i>et vennskap</i>, but <i>en kunnskap</i>). Adjectives: <b>-som</b> tending to, <b>-bar</b> can be done (<i>vaskbar</i>), <b>-løs</b> without (<i>hjemløs</i>), <b>-full</b> full of (<i>verdifull</i>). Adverbs: <b>-vis</b> (<i>heldigvis, vanligvis</i>).',
+ w:'-skap → et; -het, -else, -dom, -sjon, -tet → en. -løs = without, -bar = can be done.',
+ ex:[{k:'c',s:'Ærlighet er viktig i et vennskap, selv om sannheten noen ganger gjør vondt.',a:'et vennskap',o:['en vennskap','ei vennskap'],w:'-skap → et: et vennskap.'},
+ {k:'f',s:'Det var en fantastisk opplevelse å se en ørn så nær.',a:'opplevelse',h:'å oppleve → noun',w:'å oppleve + -else → en opplevelse.'},
+ {k:'f',s:'Butikken er stengt på grunn av sykdom.',a:'sykdom',h:'syk → noun',w:'syk + -dom → en sykdom.'},
+ {k:'c',s:'Høflighet koster ingenting, men betyr mye.',a:'Høflighet',o:['Høfligdom','Høfligskap'],w:'høflig + -het → høflighet.'},
+ {k:'c',s:'Lukten av nybakt brød får meg til å tenke på barndommen.',a:'barndommen',o:['barnheten','barnskapet'],w:'barn + -dom → en barndom.'},
+ {k:'c',s:'Mange ble arbeidsløse da fabrikken stengte.',a:'arbeidsløse',o:['arbeidsfulle','arbeidsbare'],w:'-løs = without: arbeidsløs, without work.'},
+ {k:'c',s:'Teksten er så liten at den ikke er lesbar.',a:'lesbar',o:['lesfull','lesløs'],w:'-bar = can be done: lesbar, can be read.'},
+ {k:'c',s:'Heldigvis hadde vi tatt med oss regntøy.',a:'Heldigvis',o:['Heldig','Heldighet'],w:'-vis makes a sentence adverb: heldigvis = luckily.'},
+ {k:'f',s:'Vanligvis spiser vi middag klokka fem.',a:'Vanligvis',h:'vanlig → usually',w:'vanlig + -vis → vanligvis.'},
+ {k:'o',s:'Kommunen har ansvar for sikkerheten på skoleveien.',w:'sikker + -het → en sikkerhet, sikkerheten.'}]},
+{id:'b1-ende',lv:'B1',t:'Present participle (-ende)',no:'Presens partisipp',
+ rule:'Verb + <b>-nde</b> (<i>spise → spisende</i>) or <b>-ende</b> after another vowel (<i>gå → gående</i>). It never changes: <i>en spennende film, spennende filmer</i>. Use it as an adjective, as an adverb (<i>overraskende kaldt</i>), after <b>komme</b> (<i>Han kom løpende</i>) and after <b>bli</b> (<i>Vi ble sittende</i>). <b>Never</b> for what is going on now: <i>Jeg spiser</i>, not <i>er spisende</i>. Swimming is fun = <i>Å svømme er gøy</i>.',
+ w:'-ende describes; it never makes a tense. I am reading = jeg leser.',
+ ex:[{k:'c',s:'Boka jeg leser nå, er veldig spennende.',a:'spennende',o:['spent','spennet'],w:'An exciting book → spennende.'},
+ {k:'c',s:'Vi har sett mange spennende filmer i år.',a:'spennende',o:['spennender','spennendene'],w:'The -ende form never changes.'},
+ {k:'c',s:'Ikke forstyrr henne, hun leser.',a:'leser',o:['er lesende','er lese'],w:'What is going on now → the present: leser.'},
+ {k:'f',s:'Han kom løpende for å rekke bussen.',a:'løpende',h:'å løpe',w:'komme + -ende tells how someone arrives.'},
+ {k:'f',s:'Vi hadde strålende vær hele påsken.',a:'strålende',h:'å stråle',w:'å stråle → strålende, used as an adjective.'},
+ {k:'c',s:'Etter middagen ble vi sittende og snakke i flere timer.',a:'sittende',o:['sitte','sittet'],w:'bli + -ende = stay in that position.'},
+ {k:'c',s:'Jeg liker å lese før jeg sover.',a:'å lese',o:['lesende','å lesende'],w:'å like + infinitive with å.'},
+ {k:'c',s:'Å svømme er god trening.',a:'Å svømme',o:['Svømmende','Å svømmende'],w:'Swimming as an activity → å svømme.'},
+ {k:'c',s:'Det var overraskende kaldt i går.',a:'overraskende',o:['overrasket','overraske'],w:'As an adverb: surprisingly cold → overraskende kaldt.'},
+ {k:'o',s:'Ikke vekk det sovende barnet.',w:'å sove → sovende, before the noun.'}]},
+{id:'b1-participle-adj',lv:'B1',t:'Past participle as adjective',no:'Perfektum partisipp som adjektiv',
+ rule:'The form after <i>har</i> also works as an adjective: <i>en stekt fisk</i>. For <b>en, ei and et</b> it stays the same: <i>en vasket bil, et vasket gulv</i>. <b>Plural and definite</b>: -et → <b>-ede</b> (or -ete): <i>den vaskede bilen</i>; -t, -d → <b>-e</b>: <i>stekte fisker</i>; strong verbs in -et → <b>-ne</b>: <i>skrevne tekster, stjålne sykler</i>. After <i>være</i> and <i>bli</i> it shows a state: <i>Døra er låst.</i>',
+ w:'en / et: the participle as it is. Plural and definite: -ede, -te, -ne.',
+ ex:[{k:'c',s:'Jeg kjøpte et brukt kjøkkenbord på Finn.',a:'brukt',o:['brukte','bruket'],w:'et kjøkkenbord → brukt, no ending.'},
+ {k:'c',s:'Politiet fant den stjålne sykkelen.',a:'stjålne',o:['stjålet','stjålede'],w:'Definite + strong verb: stjålet → stjålne.'},
+ {k:'f',s:'Vi spiste stekt fisk med poteter.',a:'stekt',h:'å steke',w:'å steke – stekte – har stekt → stekt fisk.'},
+ {k:'c',s:'De vaskede klærne ligger i skapet.',a:'vaskede',o:['vasket','vaskte'],w:'Definite plural of vasket → vaskede (or vaskete).'},
+ {k:'f',s:'Jeg stoler på deg, men du må sørge for at døra er låst.',a:'låst',h:'å låse',w:'å låse – låste – har låst. After er: a state.'},
+ {k:'f',s:'Kunden forlangte å få pengene tilbake fordi varen var ødelagt.',a:'ødelagt',h:'å ødelegge',w:'å ødelegge – ødela – har ødelagt.'},
+ {k:'c',s:'Det er forbudt å kjøre snøscooter utenfor merkede løyper.',a:'merkede',o:['merket','merkte'],w:'Plural of merket → merkede (or merkete).'},
+ {k:'c',s:'I høytiden er mange butikker stengt.',a:'stengt',o:['stenget','stengende'],w:'å stenge – stengte – har stengt. After er: a state.'},
+ {k:'c',s:'Byen er kjent for fiskemarkedet.',a:'kjent',o:['kjente','kjennet'],w:'byen, singular → kjent.'},
+ {k:'o',s:'De har vært gift i tretti år.',w:'gift = married, from å gifte seg.'}]},
+{id:'b1-no-double',lv:'B1',t:'Adjectives without double definiteness',no:'Unntak fra dobbel bestemmelse',
+ rule:'The usual pattern has two markers: <i><b>den</b> store bil<b>en</b></i>. Not here: after a <b>possessive or genitive</b> the noun has no ending (<i>min nye bil, Karis gamle hus</i>); <b>neste, forrige, samme</b> have no article and no ending (<i>neste uke, samme dag</i>); often the same with <b>første, siste, andre</b> (<i>første gang</i>); <b>hele, halve</b>: no article, but the definite noun (<i>hele dagen</i>). Before a name: <i>Lille Mia</i>.',
+ w:'min nye bil · neste uke · samme dag · andre etasje, but hele dagen.',
+ ex:[{k:'c',s:'Har du sett min nye bil?',a:'bil',o:['bilen','biler'],w:'After a possessive before the noun: no ending.'},
+ {k:'c',s:'Neste uke skal vi på ferie til Spania.',a:'Neste uke',o:['Neste uka','Nest uke'],w:'neste + noun without article or ending.'},
+ {k:'c',s:'Tvillingene har bursdag samme dag som meg.',a:'samme dag',o:['sammen dag','samme dager'],w:'samme + noun without article or ending.'},
+ {k:'c',s:'Hun gikk opp trappa til andre etasje.',a:'andre etasje',o:['andre etasjen','den andre etasje'],w:'andre + noun without article or ending.'},
+ {k:'c',s:'Prisene på mat har økt mye det siste året.',a:'det siste året',o:['det siste år','den siste året'],w:'The normal pattern: article + adjective + definite noun.'},
+ {k:'c',s:'Han snakker norsk som om han hadde bodd her hele livet.',a:'hele livet',o:['hele liv','det hele livet'],w:'hele + definite noun, no article.'},
+ {k:'c',s:'Karis gamle hus er til salgs.',a:'gamle hus',o:['gamle huset','gammelt hus'],w:'After a genitive: adjective in -e + noun without ending.'},
+ {k:'f',s:'Det er min første dag på jobben.',a:'dag',h:'en dag',w:'After a possessive before the noun: no ending.'},
+ {k:'c',s:'Lille Mia sover.',a:'Lille Mia',o:['Liten Mia','Små Mia'],w:'Before a name: lille, with no article.'},
+ {k:'o',s:'Vi reiste til Spania forrige sommer.',w:'forrige + noun without article or ending.'}]},
+{id:'b1-jo-desto',lv:'B1',t:'Jo … jo / jo … desto',no:'Jo … jo / jo … desto',
+ rule:'The more … the more: <b>jo</b> + comparative, then <b>jo</b> or <b>desto</b> + comparative. Part 1 is like a subordinate clause: <b>subject + verb</b>. Part 2 is a main clause: <b>verb + subject</b>. <i>Jo eldre man blir, desto mer setter man pris på familien.</i> Without verbs: <i>Jo før, jo heller. Jo flere, jo bedre.</i>',
+ w:'Part 1: jo + comparative + subject + verb. Part 2: jo / desto + comparative + verb + subject.',
+ ex:[{k:'c',s:'Jo eldre man blir, desto mer setter man pris på familien.',a:'man blir',o:['blir man','man bli'],w:'Part 1: subject + verb, no inversion.'},
+ {k:'c',s:'Jo mer jeg øver, desto bedre blir uttalen min.',a:'blir uttalen',o:['uttalen blir','uttalen er'],w:'Part 2: verb + subject.'},
+ {k:'f',s:'Jo tidligere du begynner, desto lettere blir det.',a:'lettere',h:'lett',w:'lett → lettere.'},
+ {k:'c',s:'Jo lenger vi bor her, desto bedre forstår vi dialekten.',a:'forstår vi',o:['vi forstår','forstå vi'],w:'Part 2: verb + subject.'},
+ {k:'c',s:'Jo flere, jo bedre.',a:'flere',o:['mange','flest'],w:'mange – flere – flest: a comparative after jo.'},
+ {k:'c',s:'Jo før, jo heller.',a:'heller',o:['helst','gjerne'],w:'A fixed expression: the sooner, the better.'},
+ {k:'f',s:'Jo kaldere det er, jo mer strøm bruker vi.',a:'kaldere',h:'kald',w:'kald → kaldere.'},
+ {k:'c',s:'Jo fortere du kjører, desto farligere er det.',a:'Jo',o:['Desto','Mer'],w:'Part 1 always starts with jo.'},
+ {k:'f',s:'Jo mindre jeg sover, jo dårligere jobber jeg.',a:'dårligere',h:'dårlig',w:'dårlig → dårligere.'},
+ {k:'o',s:'Jo mer du snakker, desto bedre blir du.',w:'Part 1: subject + verb. Part 2: verb + subject.'}]},
+{id:'b1-selv',lv:'B1',t:'Selv × Seg selv × Hverandre',no:'Selv × seg selv × hverandre',
+ rule:'<b>selv</b> = without help, personally: <i>Jeg laget middagen selv.</i> <b>meg / deg / seg / oss / dere selv</b> is an object with emphasis, often after a preposition: <i>Han tenker bare på seg selv.</i> <b>hverandre</b> = each other: <i>De hjelper hverandre.</i> Reflexive verbs take only <b>seg</b>: <i>Hun setter seg.</i> <b>selv</b> + noun = even: <i>Selv barna forsto det.</i>',
+ w:'Did it alone → selv. -self as an object → seg selv. Each other → hverandre.',
+ ex:[{k:'c',s:'Det er lett å synes synd på seg selv når det går dårlig.',a:'seg selv',o:['selv','selv seg'],w:'An object after på, with emphasis → seg selv.'},
+ {k:'f',s:'Kan du fortelle litt om deg selv?',a:'deg selv',h:'yourself',w:'du → deg selv, after om.'},
+ {k:'c',s:'Det er lenge siden vi har sett hverandre.',a:'hverandre',o:['oss selv','oss'],w:'We have seen each other → hverandre.'},
+ {k:'c',s:'Husleia er 12 000 kroner i måneden, men strøm må du betale selv.',a:'selv',o:['deg selv','seg selv'],w:'You pay, nobody else → selv.'},
+ {k:'c',s:'De hjelper alltid hverandre.',a:'hverandre',o:['seg','selv'],c:'each other',w:'Each helps the other → hverandre.'},
+ {k:'c',s:'Han tenker bare på seg selv.',a:'seg selv',o:['seg','selv'],w:'An object after på, with emphasis → seg selv.'},
+ {k:'c',s:'Hun setter seg ved vinduet.',a:'seg',o:['seg selv','selv'],w:'å sette seg is reflexive: only seg.'},
+ {k:'c',s:'Selv barna forsto filmen.',a:'Selv',o:['Seg selv','Hverandre'],w:'selv + noun = even.'},
+ {k:'f',s:'Jeg laget middagen selv.',a:'selv',h:'myself',w:'Without help → selv, not meg selv.'},
+ {k:'o',s:'Vi kjenner hverandre fra norskkurset.',w:'hverandre = each other.'}]},
+{id:'b1-som-helst',lv:'B1',t:'Hvem / hva / når som helst × Uansett',no:'Hvem / hva / når som helst × uansett',
+ rule:'Question word + <b>som helst</b> = any … at all: <i>hvem som helst</i> (anyone), <i>hva som helst</i> (anything), <i>når som helst, hvor som helst, hvilken som helst</i>. In ordinary questions and negatives use <b>noen / noe</b>: <i>Har du noen spørsmål?</i> <b>uansett</b> = anyway: <i>Vi går uansett.</i> <b>uansett</b> + question word = no matter: <i>Uansett hva du sier, gjør jeg det</i>, with the verb first in the main clause.',
+ w:'It doesn’t matter which → som helst. No matter what → uansett hva …, verb + subject.',
+ ex:[{k:'c',s:'Uansett hva som skjer, skal jeg støtte deg.',a:'skal jeg',o:['jeg skal','jeg skulle'],w:'The uansett clause takes position 1 → verb + subject.'},
+ {k:'c',s:'Hvem som helst kan lære norsk.',a:'Hvem som helst',o:['Hva som helst','Når som helst'],w:'anyone = hvem som helst.'},
+ {k:'f',s:'Du kan ringe meg når som helst.',a:'når som helst',h:'any time',w:'any time = når som helst.'},
+ {k:'c',s:'Du kan sitte hvor som helst.',a:'hvor som helst',o:['hva som helst','hvem som helst'],w:'anywhere = hvor som helst.'},
+ {k:'c',s:'Har du noen spørsmål?',a:'noen',o:['hva som helst','noe som helst'],w:'any in an ordinary question → noen.'},
+ {k:'f',s:'Hunden vår spiser hva som helst.',a:'hva som helst',h:'anything',w:'anything = hva som helst.'},
+ {k:'c',s:'Det regner, men vi går tur uansett.',a:'uansett',o:['som helst','hva som helst'],w:'anyway = uansett.'},
+ {k:'c',s:'Uansett hvor mye det koster, kjøper jeg det.',a:'kjøper jeg',o:['jeg kjøper','jeg kjøpe'],w:'The uansett clause takes position 1 → verb + subject.'},
+ {k:'c',s:'Ta hvilken som helst buss, alle går til sentrum.',a:'hvilken som helst',o:['hvilket som helst','hvem som helst'],w:'en buss → hvilken som helst.'},
+ {k:'o',s:'Uansett hva du sier, gjør jeg det.',w:'The uansett clause takes position 1 → verb + subject.'}]}
 ];
 let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
 let GRC=null,grOnlyMiss=false;

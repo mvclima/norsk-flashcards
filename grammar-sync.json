@@ -87,8 +87,18 @@
   "B1": {
    "tab": "76d7143c-25e1",
    "revisionSeen": 64,
-   "inApp": false,
-   "topics": 20
+   "inApp": "partly",
+   "topics": 20,
+   "topicsInApp": [
+    "Word endings: nouns, adjectives and adverbs",
+    "Present participle (-ende)",
+    "Past participle as adjective",
+    "Adjectives without double definiteness",
+    "Jo … jo / jo … desto",
+    "Selv × Seg selv × Hverandre",
+    "Hvem / hva / når som helst × Uansett"
+   ],
+   "topicsInAppFromRevision": 64
   }
  }
 }
