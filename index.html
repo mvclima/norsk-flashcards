@@ -712,7 +712,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,080 sentences (268 A1 · 413 A2 · 399 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,088 sentences (268 A1 · 421 A2 · 399 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -777,9 +777,9 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 28 A1 topics are ready, and A2 and B1 are coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; the 28 A1 topics and the first 7 of A2 are ready; the rest of A2 and B1 are coming.</p>
 <ul>
-<li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, and later A2 and B1), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
+<li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, and later B1), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
@@ -5899,6 +5899,14 @@ const SENTS=[
 ['A2','Hun ble syk av maten.','She got sick from the food.',['mat|mat','preposisjoner|av','pronomen|hun','verb|å bli','adjektiv|syk']],
 ['A2','Han er en flink lege.','He is a skilled doctor.',['pronomen|Subject · subjektsform|han','verb|å være','adjektiv|flink','yrker|lege']],
 ['A2','Han brakk armen i fjor.','He broke his arm last year.',['pronomen|Subject · subjektsform|han','verb|å brekke','kroppen|arm','tid|i fjor']],
+['A2','Vi prøvde den nye restauranten i går.','We tried the new restaurant yesterday.',['verb|å prøve','adjektiv|ny','byen|restaurant','tid|i går']],
+['A2','Når kom du til Norge?','When did you come to Norway?',['pronomen|når','verb|å komme','preposisjoner|til','land|Norge']],
+['A2','Det kommer til å regne i morgen.','It’s going to rain tomorrow.',['verb|å komme til å','verb|å regne','tid|i morgen']],
+['A2','Du kommer til å like filmen.','You’re going to like the film.',['verb|å komme til å','verb|å like','fritid|film']],
+['A2','Jeg blir hjemme i dag.','I’m staying at home today.',['pronomen|jeg','verb|å bli','adverb|hjem / hjemme','tid|i dag']],
+['A2','Hva vil du bli når du blir stor?','What do you want to be when you grow up?',['pronomen|hva','verb|å ville','verb|å bli','konjunksjoner|når','adjektiv|stor']],
+['A2','Du trenger ikke å ta med mat.','You don’t need to bring food.',['verb|å trenge','adverb|ikke','verb|å ta med','mat|mat']],
+['A2','La meg hjelpe deg med koffertene.','Let me help you with the suitcases.',['verb|å la','pronomen|meg','verb|å hjelpe','pronomen|deg','preposisjoner|med','klaer|koffert']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7108,7 +7116,7 @@ document.addEventListener('keydown',e=>{
 /* ---- sentences (#26) ---- */
 const PID=new Map(ALL.map(w=>[w.pid,w]));
 /* Write: other right ways to say a sentence. trenger ikke takes the infinitive with or without å. Not used in dictation, where you type what you hear */
-const SEALT={'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.']};
+const SEALT={'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.'],'Du trenger ikke å ta med mat.':['Du trenger ikke ta med mat.']};
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const woHint=x=>x.wo?`<div class="wohint"><b>Word order</b> ${esc(x.wo)}</div>`:'';
@@ -8657,7 +8665,99 @@ const GRAM=[
  {k:'c',s:'Takk for maten! – Velbekomme!',a:'Velbekomme',o:['Bare hyggelig','Takk for sist'],w:'The host replies to Takk for maten with Velbekomme.'},
  {k:'c',s:'Hei, takk for sist! Hvordan går det?',a:'takk for sist',o:['takk for maten','velbekomme'],c:'Meeting someone again',w:'Meeting someone again → Takk for sist!'},
  {k:'c',s:'Ha en fin helg! – I like måte!',a:'I like måte',o:['Ha det','Unnskyld'],w:'I like måte = the same to you.'},
- {k:'c',s:'Kan du hjelpe meg, vær så snill?',a:'vær så snill',o:['vær så god'],w:'A real request to someone → vær så snill (please).'}]}
+ {k:'c',s:'Kan du hjelpe meg, vær så snill?',a:'vær så snill',o:['vær så god'],w:'A real request to someone → vær så snill (please).'}]},
+{id:'a2-weak-strong',lv:'A2',t:'Weak verbs and strong verbs',no:'Svake og sterke verb',
+ rule:'<b>Weak</b> verbs take an ending in the past: <b>‑et</b> (<i>vasket</i>), <b>‑te</b> (<i>kjøpte</i>), <b>‑de</b> (<i>prøvde</i>) or <b>‑dde</b> (<i>bodde</i>). <b>Strong</b> verbs take no ending and usually change the vowel: <i>drikke → drakk</i>. The form is the same for every person. Learn each verb with its three forms: <i>drikke – drakk – har drukket</i>.',
+ w:'Weak = ending (-et, -te, -de, -dde); strong = no ending, often a new vowel.',
+ ex:[{k:'f',s:'Vi bodde på landet om sommeren.',a:'bodde',h:'å bo',w:'Short verb ending in a stressed vowel → -dde.'},
+ {k:'f',s:'Jeg drakk kaffe i morges.',a:'drakk',h:'å drikke',w:'Strong: drikke – drakk – har drukket.'},
+ {k:'f',s:'Hun kjøpte en kjole til festen.',a:'kjøpte',h:'å kjøpe',w:'Stem in one consonant → -te.'},
+ {k:'f',s:'Vi prøvde den nye restauranten i går.',a:'prøvde',h:'å prøve',w:'Stem in -v → -de.'},
+ {k:'c',s:'Jeg vasket opp etter middagen.',a:'vasket',o:['vaskte','vaskde'],w:'Stem in two consonants → -et.'},
+ {k:'c',s:'Måken stjal brødskiva mi!',a:'stjal',o:['stjelte','stjålet'],w:'Strong: stjele – stjal – har stjålet.'},
+ {k:'c',s:'Jeg begynte på kurset i januar.',a:'begynte',o:['begynnet','begynnde'],w:'Exception: begynne takes -te, and one n goes: begynte.'},
+ {k:'f',s:'Han sovnet under filmen.',a:'sovnet',h:'å sovne',alt:['sovna'],w:'Stem in two consonants → -et. (Not sove – sov = sleep.)'},
+ {k:'c',s:'Jeg fant oppskriften på nettet.',a:'fant',o:['finnet','funnet'],w:'Strong: finne – fant – har funnet.'},
+ {k:'f',s:'Hun sa at hun ikke likte fisk.',a:'sa',h:'å si',w:'Irregular: si – sa – har sagt.'}]},
+{id:'a2-past',lv:'A2',t:'Past tense',no:'Preteritum',
+ rule:'For something <b>finished at a time in the past</b> (<i>i går, i fjor, forrige uke, for to år siden</i>), and for telling a story: <i>Jeg så en film i går.</i> With a time expression first, the verb still comes second: <i>I går spiste jeg pizza.</i> “Used to” = <i>pleide å</i>.',
+ w:'A finished time in the past → past tense.',
+ ex:[{k:'f',s:'Jeg fikk en ny jobb i forrige måned.',a:'fikk',h:'å få',w:'få – fikk – har fått.'},
+ {k:'f',s:'Vi så en film på kino i helgen.',a:'så',h:'å se',w:'se – så – har sett.'},
+ {k:'c',s:'Hva gjorde du i helgen?',a:'gjorde',o:['gjør','gjort'],w:'gjøre – gjorde – har gjort. gjort needs har.'},
+ {k:'o',s:'I natt sov jeg dårlig.',w:'Time first → the verb comes second: I natt sov jeg …'},
+ {k:'f',s:'Jeg spiste frokost på hotellet.',a:'spiste',h:'å spise',c:'Past'},
+ {k:'c',s:'Det regnet hele dagen i går.',a:'regnet',o:['regner','har regnet'],w:'i går = a finished time → past, not har + participle.'},
+ {k:'c',s:'Vi var på kino i går.',a:'var',o:['er','har vært'],w:'være – var – har vært. i går → past.'},
+ {k:'f',s:'Flyet landet en time for sent.',a:'landet',h:'å lande',alt:['landa'],c:'Past'},
+ {k:'c',s:'Jeg pleide å spille fotball da jeg var yngre.',a:'pleide',o:['pleier','har pleid'],w:'pleide å = used to.'},
+ {k:'f',s:'I går sto jeg opp klokka sju, men i dag sov jeg lenge.',a:'sto',h:'å stå',alt:['stod'],w:'stå – sto – har stått.'}]},
+{id:'a2-perfect',lv:'A2',t:'Present perfect',no:'Presens perfektum',
+ rule:'<b>har + participle</b>: <i>har bodd, har spist, har vært</i>. It links the past to now: still going on (<i>i to år, siden 2022</i>), experience (<i>aldri, noen gang</i>), just happened (<i>nettopp, allerede, ikke … ennå</i>) or a result now. <i>Ikke, aldri, nettopp</i> stand between <i>har</i> and the participle.',
+ w:'har + participle: it links the past to now.',
+ ex:[{k:'f',s:'Jeg har bodd her i tre år.',a:'bodd',h:'å bo',w:'Still going on → har bodd. English: have lived.'},
+ {k:'c',s:'Hun har jobbet her siden 2015.',a:'har jobbet',o:['jobber','jobbet'],w:'siden 2015 and still going on → har + participle.'},
+ {k:'f',s:'Jeg har allerede spist frokost.',a:'spist',h:'å spise'},
+ {k:'f',s:'Jeg har mistet nøklene mine.',a:'mistet',h:'å miste',alt:['mista'],w:'The result matters now: I still don’t have them.'},
+ {k:'c',s:'Har du sett hodetelefonene mine? Jeg finner dem ikke.',a:'sett',o:['så','sette'],w:'After har comes the participle: se – så – har sett.'},
+ {k:'o',s:'Vi har ikke hatt ferie på lenge.',w:'ikke stands between har and the participle.'},
+ {k:'c',s:'Snakk lavt, barna har nettopp sovnet.',a:'har nettopp sovnet',o:['nettopp har sovnet','har sovnet nettopp'],w:'nettopp stands between har and the participle.'},
+ {k:'f',s:'Jeg har glemt å svare på e-posten.',a:'glemt',h:'å glemme',w:'glemme – glemte – har glemt.'},
+ {k:'c',s:'Jeg har aldri vært i Tromsø.',a:'har aldri vært',o:['har aldri var','aldri har vært'],w:'Experience: har + aldri + participle.'},
+ {k:'f',s:'Jeg har ikke fått lønn ennå denne måneden.',a:'fått',h:'å få',w:'få – fikk – har fått. ikke … ennå goes with har.'}]},
+{id:'a2-past-perfect',lv:'A2',t:'Past × Present perfect',no:'Preteritum × presens perfektum',
+ rule:'Is the time <b>finished</b> (<i>i går, i fjor, for fem år siden, når?</i>) → past: <i>Jeg så ham i går.</i> Is it <b>still true</b>, still relevant, or is no time given → <b>har</b> + participle: <i>Jeg har bodd her siden 2022.</i> <i>Hun bodde i Bergen i fem år</i> = she doesn’t live there any more.',
+ w:'Finished time → past. Still true, or no time given → har + participle.',
+ ex:[{k:'c',s:'Hun kom til Norge for fem år siden.',a:'kom',o:['har kommet'],w:'for fem år siden = a finished time → past.'},
+ {k:'c',s:'Hun har lært norsk i seks måneder.',a:'har lært',o:['lærte'],c:'She is still learning.',w:'Still going on → har + participle.'},
+ {k:'c',s:'Han bodde i Bergen i tre år, men nå bor han i Oslo.',a:'bodde',o:['har bodd'],w:'He doesn’t live there any more → past.'},
+ {k:'c',s:'Han har vært i Norge i tre år.',a:'har vært',o:['var'],c:'He is still here.',w:'Still true → har + participle.'},
+ {k:'f',s:'Han ringte til meg i går.',a:'ringte',h:'å ringe',w:'i går → past.'},
+ {k:'f',s:'Jeg har hatt vondt i hodet hele dagen.',a:'har hatt',h:'å ha',c:'It still hurts.',w:'Still true now → har hatt (ha – hadde – har hatt).'},
+ {k:'c',s:'Jeg så det på TV i går.',a:'så',o:['har sett'],w:'i går → past.'},
+ {k:'c',s:'Når kom du til Norge?',a:'kom du',o:['har du kommet'],w:'når asks for a finished time → past.'},
+ {k:'c',s:'Broren min har bodd i Trondheim siden han begynte å studere.',a:'har bodd',o:['bodde','bor'],w:'siden = from then until now → har + participle.'},
+ {k:'c',s:'Jeg mistet bilnøkkelen min på vei hjem.',a:'mistet',o:['har mistet'],c:'Telling what happened',w:'What happened, and when → past.'}]},
+{id:'a2-future',lv:'A2',t:'Future tense',no:'Futurum',
+ rule:'No single future form. A <b>plan</b> or decision → <b>skal</b>: <i>Jeg skal reise i helga.</i> A <b>prediction</b> → <b>kommer til å</b>: <i>Det kommer til å regne.</i> With a time expression, the <b>present</b> is often enough: <i>Jeg reiser i morgen.</i> <i>Vil</i> usually means “want to”.',
+ w:'Decided → skal. Predicted → kommer til å. Or the present + a time.',
+ ex:[{k:'c',s:'Jeg skal flytte til en annen by.',a:'skal',o:['skal å','kommer til'],c:'It’s decided.',w:'A plan → skal + infinitive without å.'},
+ {k:'c',s:'Det kommer til å regne i morgen.',a:'kommer til å',o:['skal','kommer til'],w:'Nobody decides the rain: a prediction → kommer til å.'},
+ {k:'c',s:'Jeg kommer til å savne dere når jeg flytter.',a:'kommer til å savne',o:['skal savne','kommer til savne'],w:'A feeling you predict → kommer til å.'},
+ {k:'o',s:'Hva skal du gjøre i kveld?',w:'Question word + skal + subject + infinitive.'},
+ {k:'f',s:'Vi reiser til Bergen i morgen.',a:'reiser',h:'å reise',c:'One word',w:'Present + a time (i morgen) = the future.'},
+ {k:'c',s:'Vi skal flytte inn den første januar.',a:'skal flytte',o:['skal å flytte','flyttet'],w:'An agreement → skal, and no å after it.'},
+ {k:'c',s:'I høst skal jeg begynne på norskkurs.',a:'skal jeg begynne',o:['jeg skal begynne','skal jeg å begynne'],w:'Time first → skal comes before the subject.'},
+ {k:'f',s:'Toget går klokka åtte.',a:'går',h:'å gå',c:'One word',w:'Timetables: the present tense.'},
+ {k:'c',s:'Du kommer til å like filmen.',a:'kommer til å like',o:['skal like','kommer til like'],w:'A prediction → kommer til å.'},
+ {k:'f',s:'Jeg skal besøke besteforeldrene mine i helgen.',a:'skal besøke',h:'å besøke, a plan',alt:['besøker'],w:'A plan → skal + infinitive. The present besøker is also right.'}]},
+{id:'a2-bli-vaere',lv:'A2',t:'Bli × Være',no:'Bli × være',
+ rule:'<b>Være</b> = be, a state: <i>Jeg er sliten.</i> <b>Bli</b> = become, get, a change: <i>Jeg blir sliten når jeg trener.</i> <i>Bli</i> is also “stay” (<i>Jeg blir hjemme</i>) and the future of <i>være</i> (<i>Det blir kaldt i morgen</i>). Forms: <i>blir – ble – har blitt</i>.',
+ w:'State → være. Change, “stay” or the future → bli.',
+ ex:[{k:'c',s:'Jeg er trøtt i dag.',a:'er',o:['blir'],w:'How I am now: a state → er.'},
+ {k:'c',s:'Ifølge værmeldingen blir det sol i morgen.',a:'blir',o:['er'],w:'The future of være → blir.'},
+ {k:'c',s:'Fetteren min studerer for å bli ingeniør.',a:'bli',o:['være'],w:'He isn’t one yet: become → bli.'},
+ {k:'f',s:'Hun ble syk av maten.',a:'ble',h:'å bli',c:'Past',w:'A change: she got ill. bli – ble – har blitt.'},
+ {k:'c',s:'Bussen var sen i morges.',a:'var',o:['ble','er'],w:'A description of this morning: a state in the past → var.'},
+ {k:'c',s:'Om våren blir dagene lengre.',a:'blir',o:['er'],w:'They change: get longer → blir.'},
+ {k:'c',s:'God bedring! Jeg håper du blir frisk snart.',a:'blir',o:['er'],w:'From ill to well: a change → blir.'},
+ {k:'c',s:'Jeg blir hjemme i dag.',a:'blir',o:['går','kommer'],w:'bli = stay.'},
+ {k:'c',s:'Hun ble kjent med mannen sin på jobben.',a:'ble',o:['var'],w:'bli kjent med = get to know.'},
+ {k:'c',s:'Hva vil du bli når du blir stor?',a:'bli',o:['være','blir'],w:'become → bli; the infinitive after vil.'}]},
+{id:'a2-infinitive',lv:'A2',t:'Infinitive with and without å',no:'Infinitiv med og uten å',
+ rule:'Usually <b>with å</b>: after most verbs (<i>liker å lese</i>), adjectives (<i>lett å lære</i>) and prepositions (<i>flink til å lage mat</i>). <b>Without å</b>: after <i>kan, må, skal, vil, bør</i> and after <i>la</i>. Purpose = <b>for å</b>. <i>Trenge</i> keeps <i>å</i> in positive sentences (<i>Jeg trenger å sove</i>); in negatives and questions it is optional: <i>Du trenger ikke (å) komme.</i>',
+ w:'With å, except after the modals and la. Purpose = for å.',
+ ex:[{k:'c',s:'Barna liker ikke å stå opp tidlig.',a:'å stå',o:['stå','til å stå'],w:'like + å + infinitive.'},
+ {k:'c',s:'Vi må handle før butikken stenger.',a:'handle',o:['å handle','handler'],w:'After a modal (må): the infinitive without å.'},
+ {k:'c',s:'Mange innvandrere tar norskkurs for å få jobb.',a:'for å få',o:['til å få','for få'],w:'Purpose (in order to) = for å.'},
+ {k:'c',s:'Jeg trenger å koble av etter jobb.',a:'trenger å koble',o:['trenger koble','trenger til å koble'],w:'In a positive sentence, trenge keeps å.'},
+ {k:'c',s:'Du trenger ikke å ta med mat.',a:'trenger ikke å ta',o:['trenger å ikke ta','trenger ikke til å ta'],w:'ikke comes right after trenger. In negatives the å is optional: trenger ikke ta med is also right.'},
+ {k:'c',s:'Hun er god til å lage mat.',a:'til å lage',o:['til lage','å lage'],w:'After a preposition: å + infinitive. god til å = good at.'},
+ {k:'c',s:'Hun gikk uten å si noe.',a:'uten å si',o:['uten si','uten sier'],w:'uten å = without …-ing.'},
+ {k:'o',s:'Jeg vil gjerne lære å svømme.',w:'vil + lære without å; lære + å svømme.'},
+ {k:'c',s:'Det er smart å ta med paraply i dag.',a:'å ta',o:['ta','for å ta'],w:'Det er + adjective + å + infinitive.'},
+ {k:'c',s:'Han burde ha klaget tidligere i stedet for å vente.',a:'i stedet for å vente',o:['i stedet for vente','i stedet å vente'],w:'i stedet for å = instead of …-ing.'},
+ {k:'c',s:'La meg hjelpe deg med koffertene.',a:'hjelpe',o:['å hjelpe','hjelper'],w:'After la: the infinitive without å.'}]}
 ];
 let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
 let GRC=null,grOnlyMiss=false;

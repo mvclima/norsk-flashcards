@@ -1,54 +1,64 @@
 {
-  "doc": "Norwegian grammar – summary (Docs artifact 3cc4aa70-29fa-4aeb-83be-fba1629d422b)",
-  "how": "Each paragraph of the summary carries a revision number. Paragraphs with a revision above the one below were changed or added after the last sync; the topic list shows topics added, removed or moved. A long tab is read in parts: keep reading until the read says it is complete, or topics at the end are missed. The Home tab's index lists every topic by level and group.",
-  "levels": {
-    "A1": {
-      "tab": "aabe249b-249b",
-      "syncedRevision": 85,
-      "syncedOn": "2026-12-20",
-      "inApp": true,
-      "topics": [
-        "Present tense",
-        "Imperative",
-        "Modal verbs: kan, må, skal, vil, bør",
-        "Liker × Har lyst til × Vil gjerne",
-        "Nouns: gender and the definite form",
-        "Nouns without article or possessive",
-        "Adjectives: agreement",
-        "Subject pronouns",
-        "Object pronouns",
-        "Possessive pronouns",
-        "Demonstrative pronouns",
-        "Noe × Noen",
-        "Det er × Det finnes",
-        "Question words",
-        "Ja × Jo",
-        "Short answers",
-        "Også × Heller",
-        "Coordinating conjunctions: og, men, eller",
-        "V2 word order: starting with an adverb",
-        "Negation: ikke",
-        "Hos",
-        "Hjem × Hjemme / Ut × Ute / Inn × Inne",
-        "I × På",
-        "Til × Fra × Med",
-        "Prepositions of place",
-        "Numbers",
-        "Dates and time",
-        "Polite expressions"
-      ]
-    },
-    "A2": {
-      "tab": "926a9d8b-05b9",
-      "revisionSeen": 107,
-      "inApp": false,
-      "topics": 38
-    },
-    "B1": {
-      "tab": "76d7143c-25e1",
-      "revisionSeen": 64,
-      "inApp": false,
-      "topics": 20
-    }
+ "doc": "Norwegian grammar – summary (Docs artifact 3cc4aa70-29fa-4aeb-83be-fba1629d422b)",
+ "how": "Each paragraph of the summary carries a revision number. Paragraphs with a revision above the one below were changed or added after the last sync; the topic list shows topics added, removed or moved. A long tab is read in parts: keep reading until the read says it is complete, or topics at the end are missed. The Home tab's index lists every topic by level and group.",
+ "levels": {
+  "A1": {
+   "tab": "aabe249b-249b",
+   "syncedRevision": 85,
+   "syncedOn": "2026-12-20",
+   "inApp": true,
+   "topics": [
+    "Present tense",
+    "Imperative",
+    "Modal verbs: kan, må, skal, vil, bør",
+    "Liker × Har lyst til × Vil gjerne",
+    "Nouns: gender and the definite form",
+    "Nouns without article or possessive",
+    "Adjectives: agreement",
+    "Subject pronouns",
+    "Object pronouns",
+    "Possessive pronouns",
+    "Demonstrative pronouns",
+    "Noe × Noen",
+    "Det er × Det finnes",
+    "Question words",
+    "Ja × Jo",
+    "Short answers",
+    "Også × Heller",
+    "Coordinating conjunctions: og, men, eller",
+    "V2 word order: starting with an adverb",
+    "Negation: ikke",
+    "Hos",
+    "Hjem × Hjemme / Ut × Ute / Inn × Inne",
+    "I × På",
+    "Til × Fra × Med",
+    "Prepositions of place",
+    "Numbers",
+    "Dates and time",
+    "Polite expressions"
+   ]
+  },
+  "A2": {
+   "tab": "926a9d8b-05b9",
+   "revisionSeen": 107,
+   "inApp": "partly",
+   "topics": 38,
+   "topicsInApp": [
+    "Weak verbs and strong verbs",
+    "Past tense",
+    "Present perfect",
+    "Past × Present perfect",
+    "Future tense",
+    "Bli × Være",
+    "Infinitive with and without å"
+   ],
+   "topicsInAppFromRevision": 107
+  },
+  "B1": {
+   "tab": "76d7143c-25e1",
+   "revisionSeen": 64,
+   "inApp": false,
+   "topics": 20
   }
+ }
 }
