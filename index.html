@@ -223,7 +223,7 @@ body.nav .scrim{display:block}
 .otrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:14px;color:var(--mut)}
 .otrow b{color:var(--ink)}
 .ostrip{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin-top:12px;max-width:520px}
-.ostrip i{aspect-ratio:1;border-radius:3px;background:var(--line)}.ostrip i.c1{background:#9fd9bb}.ostrip i.c2{background:#2e9e5b}
+.ostrip i{aspect-ratio:1;border-radius:3px;background:var(--line)}.ostrip i.c1{background:#9fd9bb}.ostrip i.c2{background:#2e9e5b}.ostrip i.cz{background:#6aa9e0}
 .ocalx summary{cursor:pointer;font-size:14px;color:var(--mut);margin-top:8px;list-style:none}.ocalx summary::-webkit-details-marker{display:none}
 .ocalx .ocal{border:0;padding:0;margin:8px 0 0;background:none}
 .prow{border-top:1px solid var(--line)}.prow:first-child{border-top:0}
@@ -274,7 +274,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .ocmon{display:grid;gap:2px;height:14px;font-size:10px;color:var(--mut);margin-bottom:2px}.ocmon span{white-space:nowrap;overflow:visible}
 .ocgrid{display:grid;grid-template-rows:14px repeat(7,auto);gap:2px;max-width:560px}.ocm{font-size:10px;color:var(--mut);white-space:nowrap;align-self:end}.ocd{font-size:10px;line-height:12px;color:var(--mut);padding-right:4px;height:0;align-self:center;overflow:visible;transform:translateY(-6px)}
 .ocgrid i,.ocleg i{display:block;aspect-ratio:1;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
-.ocgrid i.c1,.ocleg i.c1{background:#9fd8b5;border-color:#9fd8b5}.ocgrid i.c2,.ocleg i.c2{background:#2e9e5b;border-color:#2e9e5b}.ocgrid i.cf{visibility:hidden}
+.ocgrid i.c1,.ocleg i.c1{background:#9fd8b5;border-color:#9fd8b5}.ocgrid i.c2,.ocleg i.c2{background:#2e9e5b;border-color:#2e9e5b}.ocgrid i.cz,.ocleg i.cz{background:#6aa9e0;border-color:#6aa9e0}.ocgrid i.cf{visibility:hidden}
 .ocleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--mut)}.ocleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}.ocleg i{width:12px}
 .dglist{display:grid;gap:8px}
 .dgcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:9px 14px;line-height:1.25;min-height:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
@@ -331,6 +331,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .rsl{display:grid;gap:8px}.rsr{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:8px;align-items:center}.rsr select{min-width:0}.rsr button{min-height:44px}.rsr button.cf{background:var(--red);border-color:var(--red);color:#fff}.rsr button.dn{color:var(--et);border-color:var(--et)}
 @media(max-width:480px){.rsr{grid-template-columns:88px minmax(0,1fr) 70px;gap:6px}.rsr b{font-size:14px}.rsr button{padding:0 6px}.rsr select{padding-left:8px;padding-right:4px;font-size:14px}}
 .setCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.rmrow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.rmrow .seg{flex:0 1 auto}.rmrow input{font:600 16px Inter,sans-serif;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);color-scheme:light dark}.rmrow>button{min-height:48px;padding:0 16px}#rmMsg{margin:10px 0 0}#rmMsg:empty{display:none}
 .setCard h2{font:700 20px/1.2 Rubik,sans-serif;margin:0 0 4px}
 .setCard p{margin:0 0 12px;color:var(--mut)}.bkrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.bkrow button,.bkpick{flex:1 1 160px;min-height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}#bkOut,#bkPaste{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);margin:0 0 10px;resize:vertical}.bkh{font:700 16px/1.2 Rubik,sans-serif;margin:14px 0 8px}.bkmsg{min-height:1em;font-size:14px}.bkmsg.ok{color:var(--et)}.bkmsg.bad{color:var(--red)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -582,6 +583,13 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <button type="button" data-g="10">10</button><button type="button" data-g="20">20</button><button type="button" data-g="30">30</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button>
 </div>
 </section>
+<section class="setCard" id="rmCard" hidden>
+<h2>Daily reminder</h2>
+<p>A notification at this time if you haven’t reached the daily goal yet. It comes on time while the app is open, also minimised. <a style="color:inherit" href="#h-goal">How it works</a></p>
+<div class="rmrow"><div class="seg" role="group" aria-label="Daily reminder" id="rmOn"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div>
+<input type="time" id="rmTime" aria-label="Reminder time" value="20:00"><button type="button" id="rmTest">Test notification</button></div>
+<p id="rmMsg" class="bkmsg" role="status"></p>
+</section>
 <section class="setCard">
 <h2>Pronunciation</h2>
 <p>The voice that reads the words aloud. Tap <b>Test</b> to hear it.</p>
@@ -813,7 +821,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-progress">Progress</h2>
 <p>Four blocks, from what you look at most to what you look at least.</p>
 <ul>
-<li><b>Today</b>: cards today, your daily goal and your streak, the last 4 weeks as small squares (light green: some cards, dark green: goal reached), and what is due for review, with <b>Review</b> buttons for words and sentences (when nothing is due, when the next review is). <b>Learning / mastered</b> is here too: see <a href="#h-review">Review</a> above. <b>Streak calendar</b> opens the last 26 weeks, one square per day, with your streak now, your best streak, and on how many of the last 30 days you reached the goal; hold the mouse over a square (or tap it) to see the date and the number of cards.</li>
+<li><b>Today</b>: cards today, your daily goal and your streak, the last 4 weeks as small squares (light green: some cards, dark green: goal reached, blue: day off), and what is due for review, with <b>Review</b> buttons for words and sentences (when nothing is due, when the next review is). <b>Learning / mastered</b> is here too: see <a href="#h-review">Review</a> above. <b>Streak calendar</b> opens the last 26 weeks, one square per day, with your streak now, your best streak, and on how many of the last 30 days you reached the goal; hold the mouse over a square (or tap it) to see the date and the number of cards.</li>
 <li><b>By page</b>: one line per page with a bar: words known in <b>Vocabulary</b>, sentences known, dialogues done, verb forms known, nouns practised in <b>Gender</b> and sentences practised in <b>Prepositions</b> (with the % right in the details), and grammar topics done. Tap a line for more: sentences per level (with the %), your results in dialogues and grammar, and how many are waiting in your mistakes, with a link that opens Dialogues or Grammar on <b>Only the ones with mistakes</b>.</li>
 <li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order, and your lines in Dialogues). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between <b>All time</b> and the last <b>7 days</b>, and tap a skill to see it per page. Counting started with this version, so older answers are not included.</li>
 <li><b>By theme</b>: closed at first; open it to see your progress in each theme, and tap a theme to open it.</li>
@@ -824,6 +832,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>Every answer in Daily practice, Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Grammar, Clock and Numbers counts towards today’s goal. It is shown under <b>Daily practice</b> at the top of the menu.</li>
 <li>Choose the goal in <b>Settings</b>: 10, 20, 30, 50 or 100 cards a day. It starts at 20.</li>
 <li>Your <b>streak</b> counts the days in a row on which you reached the goal. If you haven’t reached it yet today, yesterday’s streak still counts until the day is over.</li>
+<li><b>Day off</b>: every 7 goal days in a row earn you one day off, and one at most is kept. If you miss a day, it is used by itself and your streak goes on (the day off doesn’t add to the count). After that, 7 new goal days in a row earn the next one. A day off is blue in the calendar, and <b>Progress</b> shows whether you have one saved.</li>
+<li><b>Daily reminder</b> (GitHub version of the app, not the Claude version): turn it on in <b>Settings</b> and choose a time. If you haven’t reached the goal by then, you get a notification; on days when you have, you don’t. It comes on time while the app is open, also minimised. When the app is closed, the browser decides if and when it can check, and only for the installed app in Chrome or Edge. To have it always open on Windows: in Edge, go to <b>edge://apps</b>, open the app’s options and turn on <b>Auto-start on device login</b>.</li>
 </ul>
 
 <h2 id="h-lang">NO / EN names</h2>
@@ -861,6 +871,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Appearance</b>: <b>Automatic</b> follows your device’s light or dark mode; <b>Light</b> or <b>Dark</b> keeps it fixed.</li>
 <li><b>Daily practice</b>: how long the session is (Short, Normal or Long), see <a href="#h-daily">Daily practice</a>.</li>
 <li><b>Daily goal</b>: 10, 20, 30, 50 or 100 cards a day, see <a href="#h-goal">Daily goal</a>.</li>
+<li><b>Daily reminder</b> (GitHub version): a notification at the time you choose if the goal isn’t reached, see <a href="#h-goal">Daily goal and streak</a>. It belongs to this device and isn’t part of the backup.</li>
 <li><b>Pronunciation</b>: the voice that reads the words, with a <b>Test</b> button, see <a href="#h-voice">Pronunciation</a>.</li>
 <li><b>Back up and move progress</b>: <b>Download file</b> or <b>Copy code</b> saves all your progress and settings (not the voice). On another device or browser, open Settings, <b>Choose file</b> or paste the code, tap <b>Load</b> and confirm. It replaces the progress there. Good for a new phone, a second computer, or between the GitHub and Claude versions of the app.</li>
 <li><b>Reset one page</b> (Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Grammar, Clock, Numbers) and <b>Reset everything</b>, see <a href="#h-reset">Reset progress</a>.</li>
@@ -6980,7 +6991,7 @@ function oRender(){
   $('oList').innerHTML=rows.join('');$('oThN').textContent=nTh;
   /* Today: goal and streak, the last 4 weeks (the full calendar opens below), and what is due for review */
   const sd=seDue().length,nr=nextRev().replace(/<[^>]+>/g,'').replace(/^Next review: /,'');
-  const strip=Array.from({length:28},(_,k)=>{const dk=dayKey(27-k),n=DAILY.days[dk]||0;return `<i class="${n>=DAILY.goal?'c2':n>0?'c1':''}" title="${new Date(dk+'T12:00:00').toLocaleDateString('en',{day:'numeric',month:'short'})}: ${n} card${n===1?'':'s'}"></i>`}).join('');
+  const offs=streakInfo().used,strip=Array.from({length:28},(_,k)=>{const dk=dayKey(27-k),n=DAILY.days[dk]||0;return `<i class="${offs.has(dk)?'cz':n>=DAILY.goal?'c2':n>0?'c1':''}" title="${new Date(dk+'T12:00:00').toLocaleDateString('en',{day:'numeric',month:'short'})}: ${n} card${n===1?'':'s'}${offs.has(dk)?' · day off':''}"></i>`}).join('');
   const cOpen=$('oCalX')&&$('oCalX').open;
   $('oToday').innerHTML=`<h2 class="opgh">Today</h2><div id="oDaily"></div>
    <div class="ostrip" aria-hidden="true">${strip}</div>
@@ -7479,12 +7490,20 @@ $('setDLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;DSET=b.
 dLenUI();
 /* ---- daily goal & streak UI ---- */
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-function streak(){let s=0,off=(DAILY.days[dayKey(0)]||0)>=DAILY.goal?0:1;while((DAILY.days[dayKey(off)]||0)>=DAILY.goal){s++;off++}return s}
+/* streak with days off: 7 goal days in a row earn one day off (at most one is kept). A missed day uses it by itself, and the streak goes on;
+   the day off itself doesn't add to the count. Worked out from the saved days each time, so it also holds for the past. Today is open until it is over.
+   {cur, best, off: saved days off (0/1), left: goal days until the next one, used: Set of days off} */
+function streakInfo(){const D=DAILY.days,g=DAILY.goal,t0=dayKey(0),ks=Object.keys(D).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k<=t0).sort(),used=new Set();let cur=0,best=0,off=0,n=0;
+  if(ks.length)for(let t=Date.parse(ks[0]+'T00:00:00Z');;t+=864e5){const k=new Date(t).toISOString().slice(0,10);if(k>t0)break;
+    if((D[k]||0)>=g){cur++;if(!off&&++n>=7){off=1;n=0}if(cur>best)best=cur}
+    else if(k!==t0){if(off&&cur){off=0;n=0;used.add(k)}else{cur=0;n=0;off=0}}}
+  return{cur,best,off,left:7-n,used}}
+const streak=()=>streakInfo().cur;
 function dailyUI(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
   const d=dCur(),ds=!d?'Start':d.i<d.q.length?(d.i?`${d.i}/${d.q.length}`:'Start'):'✓';
   $('today').innerHTML=`<span class="dp">Daily practice<i>${ds}</i></span>Today <b>${n} / ${g}</b><div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>${st?`<span class="stk">🔥 ${st}-day streak</span>`:''}`;
   $('today').setAttribute('aria-label',`Daily practice: ${ds}. Today ${n} of ${g} cards${st?`, ${st}-day streak`:''}`);
-  if(!$('vStats').hidden&&$('oDaily'))oDaily()}
+  if(!$('vStats').hidden&&$('oDaily'))oDaily();window.dispatchEvent(new CustomEvent('nf-daily',{detail:{n,goal:g,streak:st}}))}
 let skSpan='all',skOpen='';
 function oSkills(){const el=$('oSkills');if(!el)return;const cut=skSpan==='7'?dayKey(6):'';
   const tot={r:{},w:{},l:{}};Object.keys(SK).forEach(d=>{if(cut&&d<cut)return;['r','w','l'].forEach(k=>{const s=SK[d][k];if(!s)return;Object.keys(s).forEach(pg0=>{const pg=pg0==='Flashcards'?'Vocabulary':pg0,c=tot[k][pg]||(tot[k][pg]=[0,0]);c[0]+=s[pg0][0];c[1]+=s[pg0][1]})})});
@@ -7495,9 +7514,9 @@ function oSkills(){const el=$('oSkills');if(!el)return;const cut=skSpan==='7'?da
   el.innerHTML=`<div class="skh"><b>Skills</b><div class="seg sksw"><button type="button" data-s="all" class="${skSpan==='all'?'on':''}">All time</button><button type="button" data-s="7" class="${skSpan==='7'?'on':''}">7 days</button></div></div>${rows}<div class="lab" style="margin-top:6px">Tap a skill to see it per page. <a class="q" href="#h-skills">What counts where?</a></div>`;
   el.querySelectorAll('.sksw button').forEach(b=>b.onclick=()=>{skSpan=b.dataset.s;oSkills()});
   el.querySelectorAll('.skrow').forEach(b=>b.onclick=()=>{skOpen=skOpen===b.dataset.k?'':b.dataset.k;oSkills()})}
-function oDaily(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,st=streak();
-  const best=(()=>{const ks=Object.keys(DAILY.days).sort();let b=0,c=0,prev=null;ks.forEach(k=>{const ok=DAILY.days[k]>=g;const d=new Date(k);if(ok){c=prev&&(d-prev)/864e5===1?c+1:1;b=Math.max(b,c);prev=d}else{c=0;prev=null}});return b})();
+function oDaily(){const n=DAILY.days[dayKey(0)]||0,g=DAILY.goal,si=streakInfo(),st=si.cur,best=si.best;
   $('oDaily').innerHTML=`<div class="big">${n} <span style="font-size:20px;color:var(--mut)">/ ${g}</span></div><div class="lab">cards today${n>=g?' · goal reached!':''} · streak ${st} day${st===1?'':'s'} (best ${best})</div><div class="track"><i style="width:${Math.min(n/g*100,100)}%"></i></div>
+  <div class="lab">${si.off?'1 day off saved: if you miss a day, your streak goes on':`next day off after ${si.left} more goal day${si.left===1?'':'s'} in a row`} · <a class="q" href="#h-goal">What is a day off?</a></div>
   <a class="q" href="#settings">Change the daily goal</a>`}
 function goalUI(){document.querySelectorAll('#setGoal button').forEach(b=>{const on=+b.dataset.g===DAILY.goal;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('setGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;DAILY.goal=+b.dataset.g;try{localStorage.setItem('kjp-daily',JSON.stringify(DAILY))}catch(e){}dailyUI();goalUI()};
@@ -8254,23 +8273,20 @@ function dgNavMark(){const d=dgDaily;$('navD').classList.toggle('on',!d);$('navD
 function dgShow(){if(dgV.id&&DG.some(d=>d.id===dgV.id))dgOpen(dgV.id,dgV.mode);else dgList()}
 function resetDlg(){dgLeaveDaily();try{localStorage.removeItem('kjp-dlg-drun');localStorage.removeItem('kjp-dlg-lq');localStorage.removeItem('kjp-dlg-dnext')}catch(e){}DLQ={};DGR={};DGC=null;dgV={id:null,mode:'read'};dgSave();if(!$('vDlg').hidden)dgList()}
 /* streak calendar (Progress): the last 26 weeks, one square per day */
-function calRender(){const el=$('oCal');if(!el)return;const W=26,g=DAILY.goal,D=DAILY.days;
+function calRender(){const el=$('oCal');if(!el)return;const W=26,g=DAILY.goal,D=DAILY.days,si=streakInfo();
   const now=new Date();now.setHours(12,0,0,0);const dow=(now.getDay()+6)%7;const start=new Date(now);start.setDate(now.getDate()-dow-(W-1)*7);
   const key=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
   let cells='',months='',lastM=-1,hit30=0;
   for(let w=0;w<W;w++){const wd=new Date(start);wd.setDate(start.getDate()+w*7);
     const m=wd.getMonth();if(m!==lastM&&wd.getDate()<=7){months+=`<span class="ocm" style="grid-column:${w+2};grid-row:1">${wd.toLocaleString('en',{month:'short'})}</span>`;lastM=m}
     for(let d=0;d<7;d++){const x=new Date(start);x.setDate(start.getDate()+w*7+d);const k=key(x),n=D[k]||0,fut=x>now;
-      const lv=fut?'f':n>=g?'2':n>0?'1':'0';
-      cells+=`<i class="c${lv}" style="grid-column:${w+2};grid-row:${d+2}" title="${fut?'':`${x.toLocaleDateString('en',{day:'numeric',month:'short'})}: ${n} card${n===1?'':'s'}`}"></i>`}}
+      const lv=fut?'f':si.used.has(k)?'z':n>=g?'2':n>0?'1':'0';
+      cells+=`<i class="c${lv}" style="grid-column:${w+2};grid-row:${d+2}" title="${fut?'':`${x.toLocaleDateString('en',{day:'numeric',month:'short'})}: ${n} card${n===1?'':'s'}${si.used.has(k)?' · day off':''}`}"></i>`}}
   for(let o=0;o<30;o++)if((D[dayKey(o)]||0)>=g)hit30++;
-  /* best streak over all saved days */
-  const ks=Object.keys(D).filter(k=>D[k]>=g).sort();let best=0,run=0,prev=null;
-  ks.forEach(k=>{const t=Date.parse(k+'T12:00:00Z');run=prev!==null&&Math.round((t-prev)/864e5)===1?run+1:1;prev=t;if(run>best)best=run});
-  const s=streak();
-  el.innerHTML=`<h2>Streak calendar</h2><p class="ocsum"><b>${s}</b> day${s===1?'':'s'} in a row now · best <b>${Math.max(best,s)}</b> · goal reached on <b>${hit30}</b> of the last 30 days</p>
+  const s=si.cur;
+  el.innerHTML=`<h2>Streak calendar</h2><p class="ocsum"><b>${s}</b> day${s===1?'':'s'} in a row now · best <b>${si.best}</b> · goal reached on <b>${hit30}</b> of the last 30 days</p>
   <div class="ocgrid" style="grid-template-columns:auto repeat(${W},1fr)">${['Mon','','Wed','','Fri','','Sun'].map((l,d)=>`<span class="ocd" style="grid-column:1;grid-row:${d+2}">${l}</span>`).join('')}${months}${cells}</div>
-  <div class="ocleg"><span><i class="c0"></i> no cards</span><span><i class="c1"></i> some cards</span><span><i class="c2"></i> goal reached (${g})</span></div>`}
+  <div class="ocleg"><span><i class="c0"></i> no cards</span><span><i class="c1"></i> some cards</span><span><i class="c2"></i> goal reached (${g})</span><span><i class="cz"></i> day off</span></div>`}
 /* ---- Grammar: topics from the grammar summary, each with a short rule and ~10 exercises built on sentences from the bank ---- */
 const GRAM=[
 {id:'a1-present',lv:'A1',t:'Present tense',no:'Presens',
@@ -8739,6 +8755,42 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!st
 window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=true;dp=null});
 b.onclick=async()=>{if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')b.hidden=true}catch(e){}dp=null}else if(msg){tip.hidden=!tip.hidden}};
 }</script>
+<script>
+/* Daily reminder (GitHub version only). The settings and today's count are also kept in a small cache, which the service worker can read
+   (it can't read localStorage), so the app and the worker share the rule: once a day, after the chosen time, only when the goal isn't reached. */
+if('serviceWorker' in navigator&&'Notification' in window&&'caches' in window){
+const el=id=>document.getElementById(id),KEY='nf-remind',BOX='norsk-state',URL_='./reminder-state';
+let R={on:false,time:'20:00'},D={n:0,goal:20,streak:0},busy=false;
+try{R={...R,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const day=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const readBox=async()=>{try{const r=await(await caches.open(BOX)).match(URL_);return r?await r.json():{}}catch(e){return{}}};
+const sync=async fired=>{try{const o=await readBox();await(await caches.open(BOX)).put(URL_,new Response(JSON.stringify({on:R.on,time:R.time,day:day(),n:D.n,goal:D.goal,streak:D.streak,fired:fired||o.fired||''})))}catch(e){}};
+const text=()=>`Today ${D.n} / ${D.goal}. ${D.streak?`Keep your ${D.streak}-day streak!`:'A few cards are enough to start a new streak.'}`;
+const notify=async(body,tag)=>(await navigator.serviceWorker.ready).showNotification('Norsk Flashcards',{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',lang:'en'});
+const ui=t=>{document.querySelectorAll('#rmOn button').forEach(b=>{const on=(b.dataset.v==='1')===!!R.on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});el('rmTime').value=R.time;
+  el('rmMsg').textContent=t!=null?t:R.on&&Notification.permission!=='granted'?'This browser isn’t allowed to show notifications for the app yet. Turn the reminder off and on again to allow them.':''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}sync()};
+const allow=async()=>{let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();if(p==='granted')return true;ui('Notifications are blocked for this app. Allow them in the browser’s site settings (or in the app’s … menu), then try again.');return false};
+/* while the app is open: the browser runs this about once a minute, also when the window is minimised */
+const check=async()=>{if(busy||!R.on||Notification.permission!=='granted')return;const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  if(hm<R.time||document.hasFocus())return;busy=true;
+  try{let o={};try{o=JSON.parse(localStorage.getItem('kjp-daily')||'{}')||{}}catch(e){}D.n=(o.days||{})[day()]||0;
+    if(D.n<D.goal&&(await readBox()).fired!==day()){await sync(day());await notify(text(),'daily')}}catch(e){}busy=false};
+/* with the app closed: Chrome and Edge may wake the worker of an installed app now and then */
+const background=async()=>{try{const r=await navigator.serviceWorker.ready;if(!r.periodicSync)return;if(R.on)await r.periodicSync.register('daily-reminder',{minInterval:3600000});else await r.periodicSync.unregister('daily-reminder')}catch(e){}};
+el('rmOn').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='1'){if(!await allow())return;R.on=true}else R.on=false;save();background();ui(R.on?`On: you get a notification at ${R.time} on days when the goal isn’t reached.`:'')};
+el('rmTime').onchange=()=>{if(!el('rmTime').value)return;R.time=el('rmTime').value;save();ui(R.on?`On: you get a notification at ${R.time} on days when the goal isn’t reached.`:null)};
+el('rmTest').onclick=async()=>{if(!await allow())return;try{await notify('Test: '+text(),'test');ui('Sent. If you saw nothing, check that Windows or your phone allows notifications from the browser, and that Do not disturb is off.')}catch(e){ui('This browser couldn’t show the notification.')}};
+window.addEventListener('nf-daily',e=>{D=e.detail;if(R.on)sync()});
+navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='open-daily')location.hash='#daily'});
+el('setYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}R.on=false;sync();background()});
+/* a held lock keeps the browser from putting the page to sleep */
+if(navigator.locks)navigator.locks.request('norsk-reminder',{mode:'shared'},()=>new Promise(()=>{})).catch(()=>{});
+try{const o=JSON.parse(localStorage.getItem('kjp-daily')||'{}')||{};D.goal=+o.goal||20;D.n=(o.days||{})[day()]||0}catch(e){}
+if(typeof streakInfo==='function')D.streak=streakInfo().cur;
+el('rmCard').hidden=false;ui();if(R.on){sync();background()}
+setInterval(check,30000);setTimeout(check,3000)}
+</script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script data-goatcounter="https://mvclima.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>window.addEventListener('hashchange',()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}})</script>
