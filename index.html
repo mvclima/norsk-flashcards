@@ -3735,7 +3735,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å telle','to count','teller · talte · har talt']]],
 ['Deciding & choosing · bestemme og velge',[
 ['verb','å avvise','to reject, decline','avviser · avviste · har avvist · Kortet ble avvist.'],
-['verb','å trenge','to need','trenger · trengte · har trengt'],
+['verb','å trenge','to need','trenger · trengte · har trengt · Jeg trenger å sove. = I need to sleep. · Du trenger ikke (å) komme. = You don’t need to come (å is optional in negatives and questions)'],
 ['verb','å prøve','to try','prøver · prøvde · har prøvd'],
 ['verb','å la','to let, allow','lar · lot · har latt'],
 ['verb','å løse','to solve','løser · løste · har løst'],
@@ -7097,6 +7097,9 @@ document.addEventListener('keydown',e=>{
 });
 /* ---- sentences (#26) ---- */
 const PID=new Map(ALL.map(w=>[w.pid,w]));
+/* Write: other right ways to say a sentence. trenger ikke takes the infinitive with or without å. Not used in dictation, where you type what you hear */
+const SEALT={'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.']};
+const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const woHint=x=>x.wo?`<div class="wohint"><b>Word order</b> ${esc(x.wo)}</div>`:'';
 const LVS=['A1','A2','B1'];
@@ -7199,7 +7202,7 @@ function seRender(){seSavePos();const st=$('seStage');
   if(od&&!noTTS){const t=ordToks(x.nb);let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
   else if(gp&&!noTTS)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
-  else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:[no?x.en:x.nb]}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
+  else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:no?[x.en]:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
   seProg()}
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||f==='due'||!seRestore(f))seBuild(true)};
 $('seShuf').onclick=()=>seBuild(true);
@@ -7451,7 +7454,7 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   if(od){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
   else if(gp)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...dKeep()});
-  else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
+  else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
   const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
   const wMiss=new Set(first.filter(([it,r])=>it.w2&&r!==1).map(([it])=>it.id));
@@ -8304,7 +8307,7 @@ const GRAM=[
  {k:'c',s:'Jeg må lade telefonen min.',a:'lade',o:['å lade','lader']},
  {k:'f',s:'Vi skal male stua neste uke.',a:'male',h:'å male'},
  {k:'c',s:'Du må ikke røyke her.',a:'må',o:['trenger','vil'],c:'It is forbidden.',w:'må ikke = must not (forbidden).'},
- {k:'c',s:'Du trenger ikke komme i morgen, vi er ferdige.',a:'trenger',o:['må','vil'],w:'trenger ikke = don’t need to.'},
+ {k:'c',s:'Du trenger ikke komme i morgen, vi er ferdige.',a:'trenger',o:['må','vil'],w:'trenger ikke = don’t need to. You can also say trenger ikke å komme.'},
  {k:'c',s:'Jeg vil ha en kopp te.',a:'ha',o:['–','å ha'],w:'vil + a thing needs ha: Jeg vil ha …'},
  {k:'o',s:'I morgen må jeg jobbe hele dagen.',w:'V2: after I morgen the modal comes 2nd: må jeg jobbe.'},
  {k:'f',s:'Du bør hvile når du har feber.',a:'bør',h:'should',w:'bør = should, ought to.'},
