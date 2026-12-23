@@ -712,7 +712,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,307 sentences (268 A1 · 561 A2 · 478 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,354 sentences (268 A1 · 561 A2 · 525 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -777,7 +777,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; all 28 A1 topics, all 38 A2 topics and the first 14 of B1 are ready; the rest of B1 is coming.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 28 at A1, 38 at A2 and 20 at B1.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
@@ -1089,6 +1089,7 @@ mat:{name:'Mat',desc:'food and drink',key:'kjp-mat',groups:[
 ['en','oppskrift','recipe','pl. oppskrifter ← å skrive opp'],
 ['ei','kokebok','cookbook','pl. kokebøker · koke + bok']]],
 ['Fruit · frukt',[
+['en','frukt','fruit',''],
 ['et','eple','apple',''],
 ['en','banan','banana',''],
 ['ei','pære','pear','also: a light bulb!'],
@@ -1635,6 +1636,7 @@ yrker:{name:'Yrker',desc:'jobs and professions',key:'kjp-yrker',groups:[
 ['Trades & services · håndverk og service',[
 ['en','snekker','carpenter','pl. snekkere'],
 ['en','elektriker','electrician','pl. elektrikere'],
+['en','reparatør','repairer, repair technician','← å reparere · pl. reparatører'],
 ['en','rørlegger','plumber','rør = pipe + legge = lay'],
 ['en','maler','painter (decorator)','pl. malere'],
 ['en','mekaniker','mechanic','pl. mekanikere'],
@@ -3002,6 +3004,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','i morgen','tomorrow',''],
 ['x','i går','yesterday',''],
 ['x','i overmorgen','the day after tomorrow',''],
+['x','dagen etter','the day after, the next day','dagen før = the day before · in reported speech: i morgen → dagen etter, i går → dagen før'],
 ['x','i forgårs','the day before yesterday',''],
 ['x','i kveld','tonight',''],
 ['x','i natt','tonight; last night','future: Vi blir hjemme i natt. = We’re staying home tonight. · past: Jeg sov dårlig i natt. = I slept badly last night.'],
@@ -3657,6 +3660,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å fjerne','to remove','fjerner · fjernet · har fjernet'],
 ['verb','å gjemme','to hide','gjemmer · gjemte · har gjemt'],
 ['verb','å finne','to find','finner · fant · har funnet'],
+['verb','å finne ut','to find out','finner ut · fant ut · har funnet ut · Jeg må finne ut når toget går. = I have to find out when the train leaves. · with a pronoun: finne det ut'],
 ['verb','å miste','to lose','mister · mistet · har mistet'],
 ['verb','å beholde','to keep','beholder · beholdt · har beholdt'],
 ['verb','å oppbevare','to store, keep (safely)','oppbevarer · oppbevarte · har oppbevart · oppbevares kjølig = store in a cool place · bagasjeoppbevaring = left luggage'],
@@ -3713,6 +3717,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å varsle','to notify, warn','varsler · varslet · har varslet · et varsel = a notice, warning'],
 ['verb','å stave','to spell','staver · stavet · har stavet'],
 ['verb','å vise','to show','viser · viste · har vist'],
+['verb','å vise til','to refer to','viser til · viste til · har vist til · Jeg viser til annonsen på Finn. = I refer to the advertisement on Finn.'],
 ['verb','å bekrefte','to confirm','bekrefter · bekreftet · har bekreftet'],
 ['verb','å kommunisere','to communicate','kommuniserer · kommuniserte · har kommunisert · en kommunikasjon'],
 ['verb','å kontakte','to contact','kontakter · kontaktet · har kontaktet'],
@@ -4773,6 +4778,8 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','likevel','still, anyway','Det regnet, men vi gikk likevel. = It rained, but we went anyway.'],
 ['x','også','also, too','Jeg snakker også engelsk. = I also speak English.'],
 ['x','dessuten','besides, moreover','Det er dyrt, og dessuten er det langt unna. = It’s expensive, and besides it’s far away.'],
+['x','i tillegg','in addition','I tillegg jobber hun i helgene. = In addition, she works at weekends.'],
+['x','alt i alt','all in all','Alt i alt var det en fin tur. = All in all, it was a nice trip.'],
 ['x','først','first','Først spiser vi, så går vi. = First we eat, then we go.'],
 ['x','deretter','then, after that','also: så, etterpå'],
 ['x','til slutt','finally, in the end','Til slutt fant vi veien. = In the end we found the way.'],
@@ -6210,7 +6217,54 @@ const SENTS=[
 ['B1','Vi står og venter på bussen.','We’re standing waiting for the bus.',['verb|å stå','verb|å vente','transport|buss']],
 ['B1','Hun lot meg vente i en time.','She made me wait for an hour.',['verb|å la','pronomen|meg','verb|å vente','tid|time']],
 ['B1','Jeg lar barna leke ute.','I let the children play outside.',['verb|å la','familie|barn','verb|å leke']],
-['B1','Jeg skulle akkurat til å ringe deg.','I was just about to call you.',['verb|å skulle til å','adverb|akkurat','verb|å ringe','pronomen|deg']]
+['B1','Jeg skulle akkurat til å ringe deg.','I was just about to call you.',['verb|å skulle til å','adverb|akkurat','verb|å ringe','pronomen|deg']],
+['B1','TV-en er på. Kan du slå den av?','The TV is on. Can you turn it off?',['hjem|TV','verb|å kunne','verb|å slå av']],
+['B1','Ikke gi opp, du klarer det!','Don’t give up, you can do it!',['adverb|ikke','verb|å gi opp','verb|å klare']],
+['B1','Du ser sliten ut i dag.','You look tired today.',['verb|å se ut','adjektiv|sliten','tid|i dag']],
+['B1','Han ga ikke opp, selv om det var vanskelig.','He didn’t give up, even though it was difficult.',['verb|å gi opp','adverb|ikke','konjunksjoner|selv om','adjektiv|vanskelig']],
+['B1','Jeg vet ikke svaret, men jeg skal finne det ut.','I don’t know the answer, but I’ll find it out.',['verb|å vite','skole|svar','konjunksjoner|men','verb|å finne ut']],
+['B1','Jeg må finne ut når toget går.','I have to find out when the train leaves.',['verb|å måtte','verb|å finne ut','transport|tog','verb|å gå']],
+['B1','Det sitter en mann i bilen.','There is a man sitting in the car.',['verb|å sitte','folk|mann','transport|bil']],
+['B1','I går kom det mye snø.','There was a lot of snow yesterday.',['tid|i går','verb|å komme','adverb|mye','natur|snø']],
+['B1','Er det mange folk her i dag?','Are there many people here today?',['adverb|mange','adverb|her','tid|i dag']],
+['B1','Mannen sitter i bilen.','The man is sitting in the car.',['folk|mann','verb|å sitte','transport|bil']],
+['B1','Det snakkes mye engelsk her.','A lot of English is spoken here.',['verb|å snakke','adverb|mye','land|engelsk','adverb|her']],
+['B1','Om vinteren blir det tidlig mørkt.','In winter it gets dark early.',['tid|vinter','verb|å bli','adverb|tidlig','farger|mørk']],
+['B1','Det var Kari som ringte i går.','It was Kari who called yesterday.',['konjunksjoner|som','verb|å ringe','tid|i går']],
+['B1','Den filmen har jeg sett.','I have seen that film.',['fritid|film','verb|å se']],
+['B1','Det vet jeg ikke.','I don’t know that.',['verb|å vite','adverb|ikke']],
+['B1','Hvem var det som tok nøklene mine?','Who was it that took my keys?',['pronomen|hvem','konjunksjoner|som','verb|å ta','hjem|nøkkel','pronomen|min']],
+['B1','Hva er det som skjer?','What is happening?',['pronomen|hva','konjunksjoner|som','verb|å skje']],
+['B1','Kaffe drikker jeg ikke, men te liker jeg.','I don’t drink coffee, but I do like tea.',['mat|kaffe','verb|å drikke','adverb|ikke','konjunksjoner|men','mat|te','verb|å like']],
+['B1','Ham kjenner jeg godt.','Him I know well.',['pronomen|ham','verb|å kjenne','adjektiv|god']],
+['B1','Det var i går hun kom.','It was yesterday that she came.',['tid|i går','verb|å komme']],
+['B1','Det er broren min som bor i Trondheim, ikke søsteren min.','It’s my brother who lives in Trondheim, not my sister.',['familie|bror','konjunksjoner|som','verb|å bo','adverb|ikke','familie|søster']],
+['B1','Det var bestemor som lærte meg å strikke.','It was Grandma who taught me to knit.',['familie|bestemor','konjunksjoner|som','verb|å lære','pronomen|meg','verb|å strikke']],
+['B1','Hun sa at hun var trøtt.','She said that she was tired.',['verb|å si','konjunksjoner|at','adjektiv|trøtt']],
+['B1','Han sa at han hadde spist.','He said that he had eaten.',['verb|å si','konjunksjoner|at','verb|å spise']],
+['B1','Hun sa at hun skulle komme dagen etter.','She said that she would come the next day.',['verb|å si','konjunksjoner|at','verb|å skulle','verb|å komme','tid|dagen etter']],
+['B1','Han spurte hvor jeg bodde.','He asked where I lived.',['verb|å spørre','pronomen|hvor','verb|å bo']],
+['B1','Hun ba meg komme dit.','She asked me to come there.',['verb|å be','pronomen|meg','verb|å komme','adverb|dit']],
+['B1','De sa at de hadde flyttet uka før.','They said that they had moved the week before.',['verb|å si','konjunksjoner|at','verb|å flytte','tid|uke','preposisjoner|før']],
+['B1','Han fortalte at han hadde fått ny jobb.','He told us that he had got a new job.',['verb|å fortelle','konjunksjoner|at','verb|å få','adjektiv|ny','arbeid|jobb']],
+['B1','Det regnet. Likevel gikk vi tur.','It was raining. Still, we went for a walk.',['verb|å regne','adverb|likevel','verb|å gå','fritid|tur']],
+['B1','Leiligheten er stor. Dessuten er den billig.','The flat is big. Besides, it’s cheap.',['hjem|leilighet','adjektiv|stor','adverb|dessuten','adjektiv|billig']],
+['B1','Kari liker kaffe. Ole drikker derimot bare te.','Kari likes coffee. Ole, on the other hand, only drinks tea.',['verb|å like','mat|kaffe','verb|å drikke','adverb|derimot','adverb|bare','mat|te']],
+['B1','I tillegg jobber hun i helgene.','In addition, she works at weekends.',['adverb|i tillegg','verb|å jobbe','tid|helg']],
+['B1','Etter min mening bør skolen starte senere.','In my opinion, school should start later.',['uttrykk|etter min mening …','verb|å burde','byen|skole','verb|å starte','adverb|sent']],
+['B1','Først leste jeg brevet. Deretter ringte jeg banken.','First I read the letter. Then I called the bank.',['adverb|først','verb|å lese','hverdag|brev','adverb|deretter','verb|å ringe','byen|bank']],
+['B1','Jeg liker frukt, for eksempel epler.','I like fruit, for example apples.',['verb|å like','mat|frukt','adverb|for eksempel','mat|eple']],
+['B1','Alt i alt var det en fin tur.','All in all, it was a nice trip.',['adverb|alt i alt','adjektiv|fin','fritid|tur']],
+['B1','Jeg skriver for å klage på en vare jeg kjøpte hos dere.','I am writing to complain about an item I bought from you.',['verb|å skrive','preposisjoner|for å','verb|å klage','byen|vare','verb|å kjøpe','preposisjoner|hos']],
+['B1','Jeg vil gjerne vite mer om kurset.','I would like to know more about the course.',['adverb|gjerne','verb|å vite','adverb|mer','preposisjoner|om','skole|kurs']],
+['B1','Med vennlig hilsen Kari Hansen','Kind regards, Kari Hansen',['smaord|med vennlig hilsen']],
+['B1','Kunne dere sende en reparatør så snart som mulig?','Could you send a repairer as soon as possible?',['verb|å kunne','verb|å sende','yrker|reparatør','tid|så fort som mulig']],
+['B1','Jeg ser fram til å høre fra dere.','I look forward to hearing from you.',['verb|å se fram til','verb|å høre','preposisjoner|fra']],
+['B1','Ta gjerne kontakt hvis dere har spørsmål.','Please get in touch if you have any questions.',['verb|å ta kontakt','adverb|gjerne','konjunksjoner|hvis','hverdag|spørsmål']],
+['B1','Jeg viser til annonsen på Finn.','I refer to the advertisement on Finn.',['verb|å vise til','hverdag|annonse']],
+['B1','Oppvaskmaskinen har vært ødelagt siden mandag.','The dishwasher has been broken since Monday.',['hjem|oppvaskmaskin','verb|å være','adjektiv|ødelagt','preposisjoner|siden','tid|mandag']],
+['B1','Takk for at dere svarte så raskt.','Thank you for replying so quickly.',['smaord|takk','verb|å svare','adverb|så','adjektiv|rask']],
+['B1','Jeg forventer at dere retter feilen.','I expect you to correct the mistake.',['verb|å forvente','konjunksjoner|at','verb|å rette']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
@@ -7362,7 +7416,9 @@ const ORDALT={'Vi har verken tid eller penger.':['Vi har verken penger eller tid
  'Da vi kom til stasjonen, hadde toget gått.':['Toget hadde gått da vi kom til stasjonen.'],
  'Du får svar når sjefen har lest søknaden.':['Når sjefen har lest søknaden, får du svar.'],
  'Dersom du har spørsmål, kan du ringe meg.':['Du kan ringe meg dersom du har spørsmål.'],
- 'Leiligheten må vaskes før vi flytter ut.':['Før vi flytter ut, må leiligheten vaskes.']};
+ 'Leiligheten må vaskes før vi flytter ut.':['Før vi flytter ut, må leiligheten vaskes.'],
+ 'Det er ikke lov å parkere her.':['Her er det ikke lov å parkere.'],
+ 'Alt i alt var det en fin tur.':['Det var alt i alt en fin tur.']};
 const ordOpt=t=>[t,...ORDALT[t]||[]];
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
@@ -9592,7 +9648,85 @@ const GRAM=[
  {k:'c',s:'Vi står og venter på bussen.',a:'venter',o:['vente','ventende'],w:'står og venter: both verbs in the present.'},
  {k:'c',s:'Hun lot meg vente i en time.',a:'lot',o:['la','latt'],w:'å la – lot – har latt.'},
  {k:'c',s:'Jeg lar barna leke ute.',a:'leke',o:['å leke','leker'],w:'la + infinitive without å.'},
- {k:'o',s:'Jeg skulle akkurat til å ringe deg.',w:'just about to = skulle akkurat til å.'}]}
+ {k:'o',s:'Jeg skulle akkurat til å ringe deg.',w:'just about to = skulle akkurat til å.'}]},
+{id:'b1-particles',lv:'B1',t:'Verbs with particles',no:'Partikkelverb',
+ rule:'A short stressed word after the verb changes its meaning: <i>finne → finne <b>ut</b></i> (find out), <i>gi <b>opp</b></i> (give up), <i>slå <b>av</b></i> (turn off). A noun comes <b>after</b> the particle: <i>Slå av lyset.</i> A pronoun comes <b>before</b> it: <i>Slå det av.</i> <i>ikke</i> also comes before it: <i>Han ga ikke opp.</i> With <i>se ut</i> the adjective stands in the middle: <i>Du ser sliten ut.</i>',
+ w:'Particle + noun, but pronoun + particle. ikke comes before the particle.',
+ ex:[{k:'f',s:'Kan du slå av musikken?',a:'slå av',h:'turn off',w:'turn off = slå av; the noun comes after the particle.'},
+ {k:'c',s:'TV-en er på. Kan du slå den av?',a:'den av',o:['av den','av'],w:'A pronoun comes before the particle: slå den av.'},
+ {k:'c',s:'Jeg har lagt merke til at mange nordmenn er stille på bussen.',a:'til',o:['på','av'],w:'notice = legge merke til.'},
+ {k:'c',s:'Kan du hjelpe meg å fylle ut skjemaet?',a:'ut',o:['på','av'],w:'fill in a form = fylle ut.'},
+ {k:'f',s:'Ikke gi opp, du klarer det!',a:'opp',h:'give up',w:'give up = gi opp.'},
+ {k:'c',s:'Du ser sliten ut i dag.',a:'ser sliten ut',o:['ser ut sliten','ut ser sliten'],w:'se + adjective + ut.'},
+ {k:'c',s:'Han ga ikke opp, selv om det var vanskelig.',a:'ga ikke opp',o:['ga opp ikke','ikke ga opp'],w:'Verb + ikke + particle.'},
+ {k:'c',s:'Jeg vet ikke svaret, men jeg skal finne det ut.',a:'det ut',o:['ut det','ut'],w:'A pronoun comes before the particle: finne det ut.'},
+ {k:'c',s:'Hun ser frem til ferien.',a:'frem',o:['ut','på'],w:'look forward to = se frem til (or fram til).'},
+ {k:'o',s:'Jeg må finne ut når toget går.',w:'find out = finne ut.'}]},
+{id:'b1-formal-det',lv:'B1',t:'Det as a formal subject',no:'Formelt subjekt',
+ rule:'Every sentence needs a subject. <b>det</b> fills the place for weather and time (<i>Det regner</i>), before an infinitive or an at-clause (<i>Det er viktig å sove</i>), and when something new comes after the verb: <i>Det sitter <b>en mann</b> i bilen</i> (indefinite). With a definite subject: <i>Mannen sitter i bilen.</i> In questions and after inversion <i>det</i> comes after the verb: <i>I går kom det mye snø.</i>',
+ w:'No subject yet → det. Something new after the verb is indefinite.',
+ ex:[{k:'c',s:'Det er viktig at barna får nok søvn.',a:'Det er',o:['Er','Den er'],w:'The at-clause is the real subject → det fills the place.'},
+ {k:'c',s:'Det sitter en mann i bilen.',a:'en mann',o:['mannen','den mannen'],w:'Something new after det + verb → indefinite.'},
+ {k:'c',s:'I går kom det mye snø.',a:'kom det',o:['kom','det kom'],w:'After inversion det stays, right after the verb.'},
+ {k:'c',s:'Er det mange folk her i dag?',a:'Er det',o:['Er','Er den'],w:'A question: verb + det.'},
+ {k:'f',s:'Det tok lang tid før jeg forsto norsk humor.',a:'Det',h:'formal subject',w:'The real subject comes later → det.'},
+ {k:'c',s:'Mannen sitter i bilen.',a:'Mannen sitter',o:['Det sitter mannen','Det mannen sitter'],w:'A definite subject → normal order, no det.'},
+ {k:'c',s:'I bakhagen vår er det mange sommerfugler om sommeren.',a:'er det',o:['det er','er den'],w:'I bakhagen vår takes position 1 → verb + det.'},
+ {k:'c',s:'Det snakkes mye engelsk her.',a:'snakkes',o:['snakker','snakke'],w:'A passive without a subject → det snakkes.'},
+ {k:'f',s:'Om vinteren blir det tidlig mørkt.',a:'det',h:'formal subject',w:'Weather and light → det, after the verb.'},
+ {k:'o',s:'Det er ikke lov å parkere her.',w:'The infinitive is the real subject → det er.'}]},
+{id:'b1-emphasis',lv:'B1',t:'Emphasis: Det er … som and fronting',no:'Utbrytning og topikalisering',
+ rule:'To stress one part, put it in a frame: <b>det er / det var … som</b> for the subject or object (<i>Det var Kari som ringte</i>); for time, place and reason <b>at</b>, often left out (<i>Det var i går hun kom</i>). Or move it to the <b>front</b>, and the verb stays in position 2: <i>Den filmen <b>har jeg</b> sett. Det <b>vet jeg</b> ikke.</i> A pronoun at the front keeps the object form: <i>Ham kjenner jeg.</i>',
+ w:'Det var + person + som. Something at the front → verb + subject.',
+ ex:[{k:'c',s:'Det var Kari som ringte i går.',a:'som ringte',o:['ringte','at ringte'],w:'The subject is stressed → det var … som.'},
+ {k:'c',s:'Den filmen har jeg sett.',a:'har jeg',o:['jeg har','har'],w:'The object at the front → verb + subject.'},
+ {k:'c',s:'Det vet jeg ikke.',a:'vet jeg',o:['jeg vet','vet'],w:'Det at the front → verb + subject.'},
+ {k:'c',s:'Hvem var det som tok nøklene mine?',a:'som',o:['at','hvem'],w:'A question word is stressed → var det som.'},
+ {k:'f',s:'Hva er det som skjer?',a:'som',h:'som / at',w:'Hva er det + som + verb.'},
+ {k:'c',s:'Kaffe drikker jeg ikke, men te liker jeg.',a:'drikker jeg',o:['jeg drikker','drikker'],w:'The object at the front → verb + subject.'},
+ {k:'c',s:'Ham kjenner jeg godt.',a:'Ham',o:['Hans','Seg'],w:'The object form: Ham.'},
+ {k:'c',s:'Det var i går hun kom.',a:'hun kom',o:['kom hun','hun komme'],w:'Time is stressed: (at) + subject + verb, no inversion.'},
+ {k:'f',s:'Det er broren min som bor i Trondheim, ikke søsteren min.',a:'som',h:'who',w:'The subject is stressed → det er … som.'},
+ {k:'o',s:'Det var bestemor som lærte meg å strikke.',w:'The subject is stressed → det var … som.'}]},
+{id:'b1-indirect-shift',lv:'B1',t:'Indirect speech: tense and time shifts',no:'Indirekte tale: tid og sted',
+ rule:'After <i>sa, spurte, fortalte</i> the tense usually moves <b>one step back</b>: <i>er → var, har spist → hadde spist, skal → skulle, kan → kunne</i>. Time and place change too: <i>i dag → den dagen, i går → dagen før, i morgen → dagen etter, neste uke → uka etter, her → der, hit → dit</i>. After <i>sier</i> nothing moves. If it is still true, the present is often kept: <i>Hun sa at hun bor i Oslo.</i>',
+ w:'Past reporting verb → one step back: er → var, har → hadde, skal → skulle.',
+ ex:[{k:'c',s:'Hun sa at hun var trøtt.',a:'var',o:['har vært','blir'],c:'«Jeg er trøtt.»',w:'er → var after sa.'},
+ {k:'c',s:'Veterinæren sa at hunden vår trengte mer bevegelse og sunnere mat.',a:'trengte',o:['trengt','trenge'],w:'Present → past after sa: trenger → trengte.'},
+ {k:'c',s:'Han sa at han hadde spist.',a:'hadde spist',o:['hadde spiste','spiser'],c:'«Jeg har spist.»',w:'har spist → hadde spist.'},
+ {k:'c',s:'Det ble bestemt at møtet skulle flyttes til mandag.',a:'skulle',o:['skullet','skulle å'],w:'skal → skulle after ble bestemt.'},
+ {k:'f',s:'Leietakeren fikk et varsel om at husleia skulle øke.',a:'skulle',h:'skal → past',w:'skal → skulle.'},
+ {k:'c',s:'Hun sa at hun skulle komme dagen etter.',a:'dagen etter',o:['dagen før','i går'],c:'«Jeg skal komme i morgen.»',w:'i morgen → dagen etter.'},
+ {k:'c',s:'Han spurte hvor jeg bodde.',a:'jeg bodde',o:['bodde jeg','du bor'],c:'«Hvor bor du?»',w:'Question word + subject + verb, one step back.'},
+ {k:'c',s:'Hun ba meg komme dit.',a:'komme',o:['kom','kommet'],c:'«Kom hit!»',w:'å be noen + infinitive; hit → dit.'},
+ {k:'f',s:'De sa at de hadde flyttet uka før.',a:'hadde',h:'har → past',w:'flyttet or har flyttet → hadde flyttet.'},
+ {k:'o',s:'Han fortalte at han hadde fått ny jobb.',w:'har fått → hadde fått.'}]},
+{id:'b1-connectors',lv:'B1',t:'Text connectors',no:'Tekstbindere',
+ rule:'Adding: <b>dessuten, i tillegg</b>. Contrast: <b>likevel, derimot, imidlertid</b>. Result: <b>derfor, dermed</b>. Order: <b>først, deretter, til slutt</b>. Examples: <b>for eksempel, blant annet</b>. To sum up: <b>alt i alt, kort sagt</b>. At the start of a sentence they take position 1, so the verb comes next: <i>Likevel <b>gikk vi</b> tur.</i> <b>på grunn av</b> + noun, but <b>fordi</b> + clause.',
+ w:'Connector first → verb + subject. på grunn av + noun, fordi + clause.',
+ ex:[{k:'c',s:'Det regnet. Likevel gikk vi tur.',a:'gikk vi',o:['vi gikk','vi går'],w:'likevel takes position 1 → verb + subject.'},
+ {k:'c',s:'Leiligheten er stor. Dessuten er den billig.',a:'Dessuten',o:['Derimot','Imidlertid'],c:'besides',w:'Adding one more good thing → dessuten.'},
+ {k:'c',s:'Toget er forsinket på grunn av snøværet, så vi må vente.',a:'på grunn av',o:['fordi','derfor'],w:'Before a noun → på grunn av.'},
+ {k:'f',s:'Kari liker kaffe. Ole drikker derimot bare te.',a:'derimot',h:'on the other hand',w:'A contrast after the verb → derimot.'},
+ {k:'c',s:'I tillegg jobber hun i helgene.',a:'jobber hun',o:['hun jobber','hun jobbe'],w:'I tillegg takes position 1 → verb + subject.'},
+ {k:'c',s:'Etter min mening bør skolen starte senere.',a:'bør skolen',o:['skolen bør','bør skole'],w:'Etter min mening takes position 1 → verb + subject.'},
+ {k:'c',s:'Først leste jeg brevet. Deretter ringte jeg banken.',a:'Deretter',o:['Derimot','Likevel'],c:'after that',w:'first … then = først … deretter.'},
+ {k:'f',s:'Jeg liker frukt, for eksempel epler.',a:'for eksempel',h:'for example',w:'for example = for eksempel.'},
+ {k:'c',s:'For å få norsk statsborgerskap må man blant annet bestå statsborgerprøven.',a:'blant annet',o:['altså','dermed'],c:'among other things',w:'among other things = blant annet.'},
+ {k:'o',s:'Alt i alt var det en fin tur.',w:'Alt i alt takes position 1 → verb + subject.'}]},
+{id:'b1-formal-letters',lv:'B1',t:'Formal emails and letters',no:'Formelle e-poster og brev',
+ rule:'Start with <b>Hei,</b> (<i>Kjære</i> only for people you know well) and say why you write: <b>Jeg skriver for å …</b>, <b>Jeg viser til …</b> Ask politely: <b>Jeg vil gjerne …</b>, <b>Kunne dere …?</b> Complain: <b>Jeg vil klage på …</b> Close: <b>Jeg ser fram til å høre fra dere.</b> Sign: <b>Med vennlig hilsen</b> and your name on the next line. Use <i>du / dere</i>, never <i>De</i>.',
+ w:'Hei, → why you write → details → a clear request → Med vennlig hilsen.',
+ ex:[{k:'c',s:'Jeg skriver for å klage på en vare jeg kjøpte hos dere.',a:'for å',o:['å','for'],w:'in order to = for å.'},
+ {k:'c',s:'Jeg vil gjerne vite mer om kurset.',a:'vil gjerne',o:['ville like å','vil like'],w:'I would like to = jeg vil gjerne, without å.'},
+ {k:'c',s:'Med vennlig hilsen Kari Hansen',a:'vennlig hilsen',o:['vennlige hilsen','vennlig hilsener'],w:'A set phrase: Med vennlig hilsen, singular.'},
+ {k:'c',s:'Kunne dere sende en reparatør så snart som mulig?',a:'Kunne dere',o:['Dere kunne','Kunnet dere'],w:'A polite request: Kunne dere …?'},
+ {k:'c',s:'Jeg ser fram til å høre fra dere.',a:'å høre',o:['høre','å hører'],w:'se fram til + å + infinitive.'},
+ {k:'f',s:'Ta gjerne kontakt hvis dere har spørsmål.',a:'kontakt',h:'å kontakte → noun',w:'A set phrase: ta kontakt.'},
+ {k:'c',s:'Jeg viser til annonsen på Finn.',a:'til',o:['på','for'],w:'refer to = vise til.'},
+ {k:'c',s:'Oppvaskmaskinen har vært ødelagt siden mandag.',a:'har vært',o:['var','er'],w:'It started on Monday and is still true → har vært … siden.'},
+ {k:'c',s:'Takk for at dere svarte så raskt.',a:'for',o:['til','om'],w:'thank you for = takk for.'},
+ {k:'o',s:'Jeg forventer at dere retter feilen.',w:'å forvente at + subject + verb.'}]}
 ];
 let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
 let GRC=null,grOnlyMiss=false;

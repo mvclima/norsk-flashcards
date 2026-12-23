@@ -86,10 +86,10 @@
   },
   "B1": {
    "tab": "76d7143c-25e1",
-   "revisionSeen": 64,
-   "inApp": "partly",
-   "topics": 20,
-   "topicsInApp": [
+   "syncedRevision": 64,
+   "syncedOn": "2026-12-23",
+   "inApp": true,
+   "topics": [
     "Word endings: nouns, adjectives and adverbs",
     "Present participle (-ende)",
     "Past participle as adjective",
@@ -103,9 +103,14 @@
     "Modal verbs in the past",
     "Conditional sentences (hvis)",
     "Passive voice: S-passive × Bli-passive",
-    "Aspect: holde på å, pleie å, være i ferd med å"
-   ],
-   "topicsInAppFromRevision": 64
+    "Aspect: holde på å, pleie å, være i ferd med å",
+    "Verbs with particles",
+    "Det as a formal subject",
+    "Emphasis: Det er … som and fronting",
+    "Indirect speech: tense and time shifts",
+    "Text connectors",
+    "Formal emails and letters"
+   ]
   }
  }
 }
