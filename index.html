@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,359 sentences (268 A1 · 562 A2 · 529 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,363 sentences (268 A1 · 566 A2 · 529 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3664,7 +3664,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å fjerne','to remove','fjerner · fjernet · har fjernet'],
 ['verb','å gjemme','to hide','gjemmer · gjemte · har gjemt'],
 ['verb','å finne','to find','finner · fant · har funnet'],
-['verb','å finne ut','to find out','finner ut · fant ut · har funnet ut · Jeg må finne ut når toget går. = I have to find out when the train leaves. · with a pronoun: finne det ut · ≠ få vite = be told'],
+['verb','å finne ut','to find out','finner ut · fant ut · har funnet ut · Jeg må finne ut når toget går. = I have to find out when the train leaves. · with a pronoun: finne det ut · finne ut av = work out, solve · ≠ få vite = be told'],
 ['verb','å få vite','to find out, to be told','får vite · fikk vite · har fått vite · Når fikk du vite det? = When did you find out? · someone tells you; ≠ finne ut = find out by yourself'],
 ['verb','å miste','to lose','mister · mistet · har mistet'],
 ['verb','å beholde','to keep','beholder · beholdt · har beholdt'],
@@ -6076,6 +6076,10 @@ const SENTS=[
 ['A2','Byen der jeg bor, er liten.','The town where I live is small.',['byen|by','verb|å bo','adjektiv|liten']],
 ['A2','Det som skjedde, var trist.','What happened was sad.',['konjunksjoner|som','verb|å skje','adjektiv|trist']],
 ['A2','Ikke vær slem mot søsteren din!','Don’t be mean to your sister!',['adverb|ikke','verb|å være','adjektiv|slem','preposisjoner|mot','familie|søster','pronomen|din']],
+['A2','Jeg fikk vite at jeg fikk jobben.','I was told that I got the job.',['verb|å få vite','konjunksjoner|at','verb|å få','arbeid|jobb']],
+['A2','Når fant du det ut?','When did you find that out? (by yourself)',['pronomen|når','verb|å finne ut']],
+['A2','Vi finner ut av det!','We’ll figure it out!',['verb|å finne ut']],
+['A2','Jeg fikk vite det i går.','I found out yesterday. (= was told)',['verb|å få vite','tid|i går']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7424,6 +7428,7 @@ const ORDALT={'Vi har verken tid eller penger.':['Vi har verken penger eller tid
  'Det regnet, og derfor tok vi bussen.':['Det regnet, og vi tok derfor bussen.'],
  'Jeg hører på musikk mens jeg lager mat.':['Jeg lager mat mens jeg hører på musikk.'],
  'Vi reiste til Spania forrige sommer.':['Forrige sommer reiste vi til Spania.'],
+ 'Jeg fikk vite det i går.':['I går fikk jeg vite det.'],
  'Jo mer du snakker, desto bedre blir du.':['Jo bedre du blir, desto mer snakker du.'],
  'Uansett hva du sier, gjør jeg det.':['Jeg gjør det uansett hva du sier.'],
  'Jeg jobber her fram til jul.':['Fram til jul jobber jeg her.'],
@@ -9186,7 +9191,7 @@ const GRAM=[
  {k:'f',s:'Jeg er enig med deg.',a:'med',h:'preposition',w:'enig med (a person) = agree with.'},
  {k:'o',s:'Hva tenker du på?',w:'In questions the preposition goes last.'}]},
 {id:'a2-faa',lv:'A2',t:'Få',no:'Få',
- rule:'<i>få – får – fikk – har fått</i>. Get: <i>Jeg fikk en gave.</i> Polite request: <i>Kan jeg få …?</i> Before another verb, <b>without å</b>: be allowed (<i>Får jeg sitte her?</i>), have to (<i>Vi får vente</i>), manage to (<i>Jeg fikk ikke sove</i>), <i>få vite</i> = find out. Make someone do something = <b>få noen til å</b>: <i>Hun fikk meg til å le.</i>',
+ rule:'<i>få – får – fikk – har fått</i>. Get: <i>Jeg fikk en gave.</i> Polite request: <i>Kan jeg få …?</i> Before another verb, <b>without å</b>: be allowed (<i>Får jeg sitte her?</i>), have to (<i>Vi får vente</i>), manage to (<i>Jeg fikk ikke sove</i>). Make someone do something = <b>få noen til å</b>: <i>Hun fikk meg til å le.</i><br><b>få vite</b> or <b>finne ut</b> for find out? <b>få vite</b> = someone tells you: <i>Når fikk du vite det?</i> <b>finne ut</b> = you discover it yourself: <i>Når fant du det ut?</i> <b>finne ut av</b> = work out, solve: <i>Vi finner ut av det!</i>',
  w:'få + infinitive without å; but få noen til å.',
  ex:[{k:'c',s:'Kan jeg få regningen, takk?',a:'Kan jeg få',o:['Kan jeg ha','Jeg kan få'],w:'The polite request is Kan jeg få …?, not ha.'},
  {k:'f',s:'Jeg fikk en fin gave av bestemora mi.',a:'fikk',h:'å få',c:'Past',w:'få – fikk – har fått: get, receive.'},
@@ -9197,7 +9202,11 @@ const GRAM=[
  {k:'c',s:'Hva fikk deg til å flytte til Norge?',a:'fikk deg til å',o:['fikk du til å','fikk deg å'],w:'få + object (deg) + til å + infinitive.'},
  {k:'c',s:'Når fikk du vite det?',a:'fikk du vite',o:['fikk du å vite','får du vite'],w:'få vite = find out. No å; past → fikk.'},
  {k:'c',s:'Barna fikk lov til å se på TV lenge på lørdag.',a:'fikk lov',o:['ble lov','var lov'],w:'få lov til å = be allowed to.'},
- {k:'f',s:'Flere arbeidsledige har fått jobb i år.',a:'fått',h:'å få',w:'få – fikk – har fått.'}]},
+ {k:'f',s:'Flere arbeidsledige har fått jobb i år.',a:'fått',h:'å få',w:'få – fikk – har fått.'},
+ {k:'c',s:'Jeg fikk vite at jeg fikk jobben.',a:'fikk vite',o:['fant ut','fikk å vite'],c:'they told me',w:'Someone tells you → få vite, without å.'},
+ {k:'c',s:'Når fant du det ut?',a:'fant du det ut',o:['fikk du vite det','fant du vite det'],c:'by yourself',w:'You discover it yourself → finne ut; the pronoun comes before ut.'},
+ {k:'c',s:'Vi finner ut av det!',a:'finner ut av',o:['finner ut','finner av'],c:'work out, solve',w:'work out, solve = finne ut av.'},
+ {k:'o',s:'Jeg fikk vite det i går.',w:'få vite: someone told you.'}]},
 {id:'a2-nar-da',lv:'A2',t:'Når × Da',no:'Når × da',
  rule:'Both mean “when”. <b>Da</b> = one time, or one period, in the past: <i>Da jeg var barn, …</i> <b>Når</b> = everything else: the present, the future, and “every time” in the past. The question word is always <i>når</i>. If the clause comes first, the main clause inverts: <i>Da jeg var barn, <b>bodde jeg</b> …</i>',
  w:'Once, in the past → da. Everything else → når.',
