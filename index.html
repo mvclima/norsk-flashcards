@@ -712,7 +712,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,354 sentences (268 A1 · 561 A2 · 525 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,355 sentences (268 A1 · 561 A2 · 526 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3016,6 +3016,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','hele dagen','all day',''],
 ['x','i mellomtiden','in the meantime',''],
 ['x','for øyeblikket','at the moment',''],
+['x','for tiden','currently, these days','also: for tida · Jeg leser mye for tiden. = I’m reading a lot these days. · ≠ før i tiden = in the old days'],
 ['x','i tide','in time',''],
 ['x','i sted','a moment ago','= nettopp · ≠ i stedet (instead)'],
 ['x','i årevis','for years',''],
@@ -6264,7 +6265,8 @@ const SENTS=[
 ['B1','Jeg viser til annonsen på Finn.','I refer to the advertisement on Finn.',['verb|å vise til','hverdag|annonse']],
 ['B1','Oppvaskmaskinen har vært ødelagt siden mandag.','The dishwasher has been broken since Monday.',['hjem|oppvaskmaskin','verb|å være','adjektiv|ødelagt','preposisjoner|siden','tid|mandag']],
 ['B1','Takk for at dere svarte så raskt.','Thank you for replying so quickly.',['smaord|takk','verb|å svare','adverb|så','adjektiv|rask']],
-['B1','Jeg forventer at dere retter feilen.','I expect you to correct the mistake.',['verb|å forvente','konjunksjoner|at','verb|å rette']]
+['B1','Jeg forventer at dere retter feilen.','I expect you to correct the mistake.',['verb|å forvente','konjunksjoner|at','verb|å rette']],
+['B1','For tiden jobber jeg hjemmefra to dager i uka.','I’m currently working from home two days a week.',['tid|for tiden','verb|å jobbe','adverb|hjemmefra','tall|to','tid|dag','tid|uke']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 try{if(!localStorage.getItem('kjp-mig-sing3')){const M={mat:{'sprøstekt løk':'sprøstekt'},hjem:{'ildfast form':'ildfast'}};
@@ -7955,7 +7957,7 @@ q:[['Hvorfor ringer Alex legekontoret?',['Han vil avbestille en time.','Han vil 
 ['D','Ok. Hva må jeg skrive i meldekortet?','OK. What do I have to write in the form?',['verb|å måtte','verb|å skrive','samfunn|meldekort']],
 ['a','Du svarer på om du har jobbet, vært syk eller på kurs, og om du fortsatt vil være registrert som arbeidssøker.','You say whether you have worked, been ill or on a course, and whether you still want to be registered as a jobseeker.',['verb|å svare','verb|å jobbe','verb|å være','adjektiv|syk','skole|kurs','adverb|fortsatt','verb|å ville','verb|å registrere','arbeid|arbeidssøker']],
 ['D','Jeg forstår. Når får jeg svar på søknaden?','I see. When will I get an answer to my application?',['verb|å forstå','konjunksjoner|når','verb|å få','skole|svar','arbeid|søknad']],
-['a','Saksbehandlingstiden er for tiden omtrent fire uker. Du får beskjed på nav.no.','The processing time is currently about four weeks. You’ll be notified on nav.no.',['samfunn|saksbehandlingstid','tid|tid','adverb|omtrent','tall|fire','tid|uke','verb|å få','hverdag|beskjed','samfunn|NAV']],
+['a','Saksbehandlingstiden er for tiden omtrent fire uker. Du får beskjed på nav.no.','The processing time is currently about four weeks. You’ll be notified on nav.no.',['samfunn|saksbehandlingstid','tid|for tiden','adverb|omtrent','tall|fire','tid|uke','verb|å få','hverdag|beskjed','samfunn|NAV']],
 ['D','Kan jeg ta et norskkurs mens jeg får dagpenger?','Can I take a Norwegian course while I’m on benefit?',['verb|å kunne','verb|å ta','konjunksjoner|mens','verb|å få','samfunn|dagpenger']],
 ['a','Ja, men du må avtale det med oss først. Det skal stå i aktivitetsplanen din.','Yes, but you must agree it with us first. It must be in your activity plan.',['uttrykk|ja','verb|å måtte','verb|å avtale','adverb|først','verb|å skulle','verb|å stå','samfunn|aktivitetsplan','pronomen|din']],
 ['D','Hva er en aktivitetsplan?','What is an activity plan?',['samfunn|aktivitetsplan']],
