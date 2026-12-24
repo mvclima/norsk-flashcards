@@ -318,6 +318,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dall li.on{border-color:var(--red);color:var(--ink);font-weight:600}
 .ans button.skipb{background:var(--card);color:var(--mut);border:1px solid var(--line)}
 .num .dnew{color:var(--red)}
+.dwk{margin:-6px 0 14px;text-align:center;font-size:14px;color:var(--mut)}.dwk b{color:var(--ink)}
 .dsum{text-align:left;align-items:stretch}.dsum h2,.dsum>p{text-align:center}
 .dsum h3{font:600 16px Rubik,sans-serif;margin:16px 0 6px}
 .dtab{width:100%;margin:8px 0}.dtab td{padding:8px 4px;border-bottom:1px solid var(--line)}
@@ -436,6 +437,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </div></header>
 <main class="band">
 <div class="dsteps" id="dSteps"></div>
+<p class="dwk" id="dWk" hidden></p>
 <div id="dStage"></div>
 <div class="prog"><span id="dTxt"></span><span></span></div>
 <div class="track"><i id="dBar" style="width:0"></i></div>
@@ -657,7 +659,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Prepositions</b>: a few sentences where you pick the right preposition out of four (or press <kbd>1</kbd> to <kbd>4</kbd>), as on the <a href="#h-prep">Prepositions</a> page: first your mistakes there, then sentences you have never answered, and none you answered today. A miss goes into <b>Only my mistakes</b>, a right answer takes it out.</li>
 <li><b>Grammar</b>: one topic of the <a href="#h-gram">Grammar</a> page at a time, with its rule above the exercises: the topic you are in the middle of, else the first one you haven’t done, else the one you did worst, longest ago. Normal and Long take all the exercises left in it; Short takes 3, and the next session goes on from there. When every exercise has an answer, the topic counts as done on the Grammar page, with its score and <b>Only the ones I missed</b>.</li>
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
-<li><b>Dialogue</b> (Normal and Long only): one whole dialogue, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. Each dialogue comes twice: first in <a href="#h-dlg">Listen</a> (hear it with no text, then answer the questions; the summary shows how many you got right), and in the next session in <b>Play a role</b>. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the summary. If you leave halfway, the step says <b>Continue</b> (also in the next session), and the other person’s last line is read again. <b>Skip</b> goes straight to the summary: it counts as neither right nor wrong, and the dialogue comes back next time. This dialogue keeps its own place and answers, apart from the Dialogues page, and while you do it the menu stays on Daily practice.</li>
+<li><b>Dialogue</b> (Normal and Long only): one whole dialogue, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. Each dialogue comes twice: first in <a href="#h-dlg">Listen</a> (hear it with no text, then answer the questions; the summary shows how many you got right), and in the next session in <b>Play a role</b>. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the next step. If you leave halfway, the step says <b>Continue</b> (also in the next session), and the other person’s last line is read again. <b>Skip</b> goes on to the next step: it counts as neither right nor wrong, and the dialogue comes back next time. This dialogue keeps its own place and answers, apart from the Dialogues page, and while you do it the menu stays on Daily practice.</li>
+<li id="h-weak"><b>Weak spot</b>: a few exercises (Short and Normal 5, Long 8) of the <a href="#h-skills">skill</a> you get right least often: Reading, Writing or Listening. The app looks at your answers from the last 30 days and needs at least 20 of them in a skill. <b>Listening</b> is a dictation; <b>Writing</b> takes the page where you make most mistakes when you type (Vocabulary, Sentences, Verbs or Grammar), and <b>Reading</b> the page where you make most mistakes when you choose (Gender, Prepositions or Grammar). Your misses come first, and nothing you have already answered today. A line at the top tells you the skill, its score and the page. The same skill comes in at most two sessions in a row, if another one is weak too. There is no weak spot when you have too few answers, or when every skill is at 90% or more. Clock and Numbers don’t count here.</li>
 <li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
 <ul>
@@ -7542,14 +7545,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&$('seBack')&&!$('seBack').disabled)$('seBack').click();
 });
 /* ---- Daily practice (#37): one session a day of reviews, new words and sentences ---- */
-const DLEN={short:{rev:8,nw:6,vb:3,gn:5,pr:3,gr:3,se:9},normal:{rev:15,nw:12,vb:5,gn:8,pr:5,gr:99,se:18,dlg:1},long:{rev:25,nw:18,vb:8,gn:12,pr:8,gr:99,se:27,dlg:1}};
+const DLEN={short:{rev:8,nw:6,vb:3,gn:5,pr:3,gr:3,se:9,wk:5},normal:{rev:15,nw:12,vb:5,gn:8,pr:5,gr:99,se:18,dlg:1,wk:5},long:{rev:25,nw:18,vb:8,gn:12,pr:8,gr:99,se:27,dlg:1,wk:8}};
 let DSET='normal';try{const v=localStorage.getItem('kjp-dlen');if(DLEN[v])DSET=v}catch(e){}
 let DS=null;try{DS=JSON.parse(localStorage.getItem('kjp-session')||'null')}catch(e){}
 try{if(DS&&Array.isArray(DS.q))DS.q.forEach((it,k)=>{if(k>=DS.i&&it.t==='s'&&it.m==='tap')it.m='write'})}catch(e){}
 let fStale=false,sStale=false;
 const dCur=()=>DS&&DS.day===today()&&Array.isArray(DS.q)?DS:null;
 const dSave=()=>{try{localStorage.setItem('kjp-session',JSON.stringify(DS))}catch(e){}};
-const DBL={rev:'Review',new:'New words',vb:'Verbs',gn:'Gender',pr:'Prepositions',gr:'Grammar',sen:'Sentences',dlg:'Dialogue'};
+const DBL={rev:'Review',new:'New words',vb:'Verbs',gn:'Gender',pr:'Prepositions',gr:'Grammar',sen:'Sentences',dlg:'Dialogue',wk:'Weak spot'};
 const dShuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 function dSeen(){const s=new Set(Object.keys(SRS));for(const k in THEMES){let o={};try{o=JSON.parse(localStorage.getItem(THEMES[k].key)||'{}')||{}}catch(e){}[...(o.k||[]),...(o.m||[])].forEach(x=>s.add(k+'|'+x))}return s}
 function dBuild(){const L=DLEN[DSET],seen=dSeen();
@@ -7577,7 +7580,32 @@ function dBuild(){const L=DLEN[DSET],seen=dSeen();
     ...dShuf([...sd,...sn]).map((x,k)=>({t:'s',b:'sen',id:x.id,m:SM[k%SM.length]}))];
   /* 4. Normal and Long: one whole dialogue in Play a role (one you haven't done yet, else the one you did worst, longest ago) */
   if(L.dlg){const d=dPickDlg();if(d)q.push({t:'d',b:'dlg',id:d.id,p:dPart(d)})}
-  DS={day:today(),t:Date.now(),q,i:0,r:{}};dSave();dailyUI();dRender()}
+  /* 5. the weak spot: a few exercises of the skill you get right least often */
+  const wk=L.wk?dPickWk(L.wk,q,seen):null;if(wk)q.push(...wk.q);
+  DS={day:today(),t:Date.now(),q,i:0,r:{}};if(wk)DS.wk=wk.i;dSave();dailyUI();dRender()}
+/* the weak spot (#38): first the skill (reading, writing or listening) with the lowest score in the last 30 days, with 20 answers or more and under 90% right;
+   then, inside it, the page you do worst (10 answers or more). Clock and Numbers are left out. The same skill comes in at most two sessions in a row (kjp-weak = the last two), if another one is weak too.
+   Never an item already in the session or answered today; your misses come first. Returns {q: items, i:{s: skill, pc: % right, pg: page, w: it is your worst page, n2: second weakest skill}} or null */
+const WKN={r:'Reading',w:'Writing',l:'Listening'};
+const wkHist=()=>{try{const a=JSON.parse(localStorage.getItem('kjp-weak')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+function dPickWk(n,q,seen){const cut=dayKey(29),tot={r:{},w:{},l:{}};
+  Object.keys(SK).forEach(d=>{if(d<cut)return;['r','w','l'].forEach(k=>{const o=SK[d][k];if(o)Object.keys(o).forEach(p0=>{const p=p0==='Flashcards'?'Vocabulary':p0;if(p==='Clock'||p==='Numbers')return;const c=tot[k][p]||(tot[k][p]=[0,0]);c[0]+=o[p0][0];c[1]+=o[p0][1]})})});
+  let sk=['r','w','l'].filter(k=>k!=='l'||'speechSynthesis' in window).map(k=>{const v=Object.values(tot[k]),ok=v.reduce((a,c)=>a+c[0],0),m=v.reduce((a,c)=>a+c[1],0);return{k,m,p:m?ok/m:1}}).filter(o=>o.m>=20&&o.p<.9).sort((a,b)=>a.p-b.p);
+  const h=wkHist();if(sk.length>1&&h.length>1&&h.slice(-2).every(x=>x===sk[0].k))sk=[{...sk[1],n2:1},sk[0],...sk.slice(2)];
+  const PG={l:['Sentences'],w:['Vocabulary','Sentences','Verbs','Grammar'],r:['Gender','Prepositions','Grammar']};
+  for(const o of sk){const pg=PG[o.k].map(p=>{const c=tot[o.k][p]||[0,0];return{p,m:c[1],e:c[1]>=10,v:c[1]?c[0]/c[1]:1}}).sort((a,b)=>b.e-a.e||(a.e?a.v-b.v:b.m-a.m));
+    for(let j=0;j<pg.length;j++){const it=wkItems(o.k,pg[j].p,n,q,seen);if(it.length)return{q:it.map(x=>({...x,b:'wk'})),i:{s:o.k,pc:Math.round(o.p*100),pg:pg[j].p,w:!j&&pg[j].e?1:0,...(o.n2?{n2:1}:{})}}}}
+  return null}
+function wkItems(k,p,n,q,seen){const has=t=>new Set(q.filter(it=>it.t===t).map(it=>it.id)),d0=dDay0();
+  if(p==='Verbs')return dPickVb(n,seen,has('v')).map(x=>({t:'v',id:x.id}));
+  if(p==='Gender')return dPickGn(n,seen,has('g')).map(x=>({t:'g',id:x.id}));
+  if(p==='Prepositions'){const u=has('p');return dPickPr(n+u.size).filter(x=>!u.has(x.id)).slice(0,n).map(x=>({t:'p',id:x.id}))}
+  if(p==='Sentences'){const u=has('s'),SM=['gap','order','write'];return SE.filter(x=>!u.has(x.id)&&(seA[x.id]||0)<d0).map(x=>[(seMissed.has(x.id)?20:0)+(SSR[x.id]?6-SSR[x.id][0]*.5:0)+Math.random()*2,x]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(([,x],j)=>({t:'s',id:x.id,m:k==='l'?'listen':SM[j%3]}))}
+  if(p==='Vocabulary'){const u=has('w'),ms=new Set(),at={};for(const t in THEMES){let o={};try{o=JSON.parse(localStorage.getItem(THEMES[t].key)||'{}')||{}}catch(e){}(o.m||[]).forEach(x=>ms.add(t+'|'+x));const a=ansGet(THEMES[t].key+'-ans');for(const x in a)at[t+'|'+x]=a[x]}
+    return ALL.filter(w=>seen.has(w.pid)&&!u.has(w.pid)&&(at[w.pid]||0)<d0).map(w=>[(ms.has(w.pid)?20:0)-(SRS[w.pid]?SRS[w.pid][0]:0)+Math.random()*2,w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(([,w])=>({t:'w',id:w.pid,d:'en',m:'write'}))}
+  /* grammar: exercises you missed in topics you have done, then others from the topics you did worst; choosing a word is reading, typing and ordering are writing */
+  const u=has('gr'),ga=ansGet('kjp-gram-ans'),c=[];GRAM.forEach(g=>{const r=GRR[g.id];if(!r)return;const ms=new Set(r.miss||[]);g.ex.forEach((x,j)=>{const id=g.id+'#'+j;if((x.k==='c')===(k==='r')&&!u.has(id)&&(ga[id]||0)<d0)c.push([(ms.has(j)?20:0)+(1-r.last/r.n)*5+Math.random()*2,id])})});
+  return c.sort((a,b)=>b[0]-a[0]).slice(0,n).map(([,id])=>({t:'gr',id}))}
 /* verbs and gender for Daily practice: never one you answered today (on its page or in an earlier session);
    your misses from earlier days first, then words you have studied (verbs: half strong, half weak or modal); ones you knew in the last week go to the back */
 const dDay0=()=>new Date().setHours(0,0,0,0);
@@ -7605,17 +7633,20 @@ function dPickDlg(){const nx=dNextGet(),dn=nx&&DG.find(d=>d.id===nx.id);if(dn)re
   return DG.slice().sort((a,b)=>{const x=DGR[a.id],y=DGR[b.id];return x.last/x.n-y.last/y.n||x.t-y.t})[0]||null}
 function dOpen(){if(!dCur())dBuild();else{dFreshVG();dRender()}}
 function dAns(ok){const it=DS.q[DS.i];if(!it)return;DS.r[DS.i]=ok?1:0;delete DS.pv;
-  if(!ok&&!it.rq&&it.t!=='d'&&it.t!=='gr'){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
+  if(it.b==='wk'&&DS.wk&&!DS.wk.on){DS.wk.on=1;try{localStorage.setItem('kjp-weak',JSON.stringify([...wkHist(),DS.wk.s].slice(-2)))}catch(e){}}
+  if(!ok&&!it.rq&&it.t!=='d'&&(it.t!=='gr'||it.b==='wk')){let j=DS.i;for(let k=DS.i+1;k<DS.q.length;k++)if(DS.q[k].b===it.b)j=k;DS.q.splice(j+1,0,{...it,rq:1})}
   DS.i++;dSave();dailyUI();dRender()}
 function dGradeW(w,ok,write,second){skRec('Vocabulary',write,false,ok);if(!second||!ok){vSave({k:w.k,id:w.pid},ok?'k':'m');srsGrade(w.pid,ok)}tick();
   const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.pid.slice(w.k.length+1)]=Date.now();ansSet(tk,o);fStale=true}
 function dGradeS(x,ok,write,listen){skRec('Sentences',write,!!listen,ok);ssrGrade(x.id,ok);if(ok){seKnown.add(x.id);seMissed.delete(x.id)}else{seMissed.add(x.id);seKnown.delete(x.id)}seSave();tick();seMark(x.id);sStale=true}
 function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?q[i].b:null;
-  const bs=['rev','new','vb','gn','pr','gr','sen','dlg'].filter(b=>q.some(it=>it.b===b));
+  const wk=DS&&DS.wk,wkL=wk?'Weak spot: '+WKN[wk.s]:DBL.wk;
+  $('dWk').hidden=!(cur==='wk'&&wk);if(cur==='wk'&&wk)$('dWk').innerHTML=`Your ${wk.n2?'second weakest':'weakest'} skill in the last 30 days: <b>${WKN[wk.s]}</b>, ${wk.pc}% right${wk.s==='l'?'':wk.w?` · most mistakes in <b>${wk.pg}</b>`:` · practised here with <b>${wk.pg}</b>`}`;
+  const bs=['rev','new','vb','gn','pr','gr','sen','dlg','wk'].filter(b=>q.some(it=>it.b===b));
   /* one line: the current step, and an All steps list with every step and how far you are in it (just to look at; the order stays fixed) */
   const rows=bs.map((b,k)=>{const all=q.filter(it=>it.b===b).length,done=q.slice(0,i).filter(it=>it.b===b).length;
     const sk=b==='dlg'&&q.some((it,k)=>it.b==='dlg'&&k<i&&DS.r[k]==='s');
-    return{c:b===cur?'on':sk?'skip':done===all?'ok':'',t:`${k+1}. ${DBL[b]}`,v:sk?'skipped':done+'/'+all}});
+    return{c:b===cur?'on':sk?'skip':done===all?'ok':'',t:`${k+1}. ${b==='wk'?wkL:DBL[b]}`,v:sk?'skipped':done+'/'+all}});
   if(n)rows.push({c:i>=n?'on':'',t:`${bs.length+1}. Summary`,v:''});
   const ci=Math.max(0,rows.findIndex(r=>r.c==='on')),cr=rows[ci],N=rows.length,op=$('dAll')&&$('dAll').open;
   $('dSteps').innerHTML=n?`<span class="dcur"><span class="lg">Step ${ci+1} of ${N} · </span><span class="sm">${ci+1}/${N} · </span>${cr.t.replace(/^\d+\. /,'')}${cr.v?` <b>${cr.v}</b>`:''}</span>
@@ -7718,7 +7749,9 @@ function dGram(it){const [id,ks]=it.id.split('#'),g=GRAM.find(t=>t.id===id),k=+k
    <div id="dGrA"></div><div class="gfb" id="dGrFb" aria-live="polite"></div><button id="dGrNext" class="dgnext" hidden>Next →</button>`;
   $('dgs').onclick=()=>say(x.s);cpyWire('dgc',x.s);
   const hid=v=>['dgs','dgc'].forEach(i=>{const b=$(i);if(b)b.style.display=v?'none':''});hid(true);
-  const rec=ok=>{skRec('Grammar',x.k!=='c',false,ok);tick();gdrRec(g,k,ok)};
+  /* in the weak spot the topic was done before: the answer only moves the exercise in or out of Only the ones I missed */
+  const rec=ok=>{skRec('Grammar',x.k!=='c',false,ok);tick();const ga=ansGet('kjp-gram-ans');ga[it.id]=Date.now();ansSet('kjp-gram-ans',ga);
+    if(it.b!=='wk')return gdrRec(g,k,ok);const r=GRR[id];if(r){const m=new Set(r.miss||[]);ok?m.delete(k):m.add(k);r.miss=[...m].sort((a,b)=>a-b);grSave()}};
   const K=dKeep();
   if(x.k==='c'){const opts=dShuf([x.a,...x.o]);$('dGrA').innerHTML=`<div class="grch">${opts.map((o,j)=>`<button type="button" data-o="${esc(o)}" aria-keyshortcuts="${j+1}">${esc(o)}</button>`).join('')}</div>`;
     const show=o=>{const ok=o===x.a;$('dGrA').querySelectorAll('button').forEach(z=>{z.disabled=true;if(z.dataset.o===x.a)z.classList.add('right');else if(z.dataset.o===o)z.classList.add('wrong')});
@@ -7737,7 +7770,7 @@ function dGram(it){const [id,ks]=it.id.split('#'),g=GRAM.find(t=>t.id===id),k=+k
 function dDlg(it,d){if(it.p==='listen')return dDlgL(it,d);const mine=d.l.filter(x=>x.s==='D').length,r=dRun(),on=r&&r.id===d.id&&!r.done&&Object.keys(r.r||{}).length>0;
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
   <p class="dlgt"><b>${esc(LANG==='en'?d.en:d.t)}</b><br><small>${d.l.length} lines</small></p>
-  <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here for the summary.</p>
+  <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here.</p>
   <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button><button class="skipb" id="dDlgSkip">Skip</button></div></div>`;
   $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'};
   /* Skip: no right or wrong; the dialogue stays not done, so it comes back next session (where you left it, if you started) */
@@ -7781,12 +7814,12 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   else if(gp)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...dKeep()});
   else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
-  const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
+  const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${b==='wk'&&DS.wk?'Weak spot: '+WKN[DS.wk.s]:DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
   const wMiss=new Set(first.filter(([it,r])=>it.w2&&r!==1).map(([it])=>it.id));
   const nw=first.filter(([it])=>it.b==='new'&&!it.w2).map(([it,r])=>{if(wMiss.has(it.id))r=0;const w=PID.get(it.id);return w?`<span class="${r===1?'ok':'miss'}"><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`:''}).join('');
   const n=DAILY.days[dayKey(0)]||0,s=streak();
   $('dStage').innerHTML=`<div class="face done dsum" style="position:static"><h2>Ferdig! Session complete</h2>
-  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('pr')}${row('gr')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(LANG==='en'?g.en:g.t)}</td><td class="num2">${DS.dl.skip?'skipped':DS.dl.lq?`Listen: ${DS.dl.ok} of ${DS.dl.n} questions right`:`${DS.dl.ok} of ${DS.dl.n} right the first time`}</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}</tbody></table>
+  <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('pr')}${row('gr')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(LANG==='en'?g.en:g.t)}</td><td class="num2">${DS.dl.skip?'skipped':DS.dl.lq?`Listen: ${DS.dl.ok} of ${DS.dl.n} questions right`:`${DS.dl.ok} of ${DS.dl.n} right the first time`}</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}${row('wk')}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
   <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
