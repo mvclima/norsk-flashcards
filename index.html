@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,356 sentences (268 A1 · 562 A2 · 526 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,359 sentences (268 A1 · 562 A2 · 529 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -6271,7 +6271,10 @@ const SENTS=[
 ['B1','Oppvaskmaskinen har vært ødelagt siden mandag.','The dishwasher has been broken since Monday.',['hjem|oppvaskmaskin','verb|å være','adjektiv|ødelagt','preposisjoner|siden','tid|mandag']],
 ['B1','Takk for at dere svarte så raskt.','Thank you for replying so quickly.',['smaord|takk','verb|å svare','adverb|så','adjektiv|rask']],
 ['B1','Jeg forventer at dere retter feilen.','I expect you to correct the mistake.',['verb|å forvente','konjunksjoner|at','verb|å rette']],
-['B1','For tiden jobber jeg hjemmefra to dager i uka.','I’m currently working from home two days a week.',['tid|for tiden','verb|å jobbe','adverb|hjemmefra','tall|to','tid|dag','tid|uke']]
+['B1','For tiden jobber jeg hjemmefra to dager i uka.','I’m currently working from home two days a week.',['tid|for tiden','verb|å jobbe','adverb|hjemmefra','tall|to','tid|dag','tid|uke']],
+['B1','Barnet ville ikke spise.','The child didn’t want to eat.',['familie|barn','verb|å ville','adverb|ikke','verb|å spise']],
+['B1','Han sa at det ville bli kaldt.','He said that it would get cold.',['verb|å si','konjunksjoner|at','verb|å ville','verb|å bli','adjektiv|kald']],
+['B1','Vi skulle reise i går, men flyet ble avlyst.','We were going to travel yesterday, but the flight was cancelled.',['verb|å skulle','verb|å reise','tid|i går','konjunksjoner|men','transport|fly','verb|å avlyse']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 /* NAV is now written Nav: saved progress (the card and three sentences) follows the new spelling; it runs at every start, so an old backup is moved too */
@@ -9638,7 +9641,7 @@ const GRAM=[
  {k:'c',s:'Innen mandag skal jeg ha skrevet rapporten.',a:'skal jeg ha',o:['jeg skal ha','skal jeg har'],w:'Innen mandag takes position 1 → skal + subject + ha.'},
  {k:'o',s:'Du får svar når sjefen har lest søknaden.',w:'After når: har + participle.'}]},
 {id:'b1-modals-past',lv:'B1',t:'Modal verbs in the past',no:'Modale hjelpeverb i preteritum',
- rule:'<b>kunne, måtte, skulle, ville, burde</b> + infinitive without <i>å</i>. Real past: <i>Jeg måtte jobbe i går.</i> Polite: <i>Kunne du hjelpe meg?</i> Advice: <i>Du burde hvile.</i> Future seen from the past: <i>Han sa at han skulle komme.</i> A wish: <i>Jeg skulle ønske …</i> <b>Modal + ha + participle</b> = it did not happen: <i>Du burde ha sagt det.</i>',
+ rule:'<b>kunne, måtte, skulle, ville, burde</b> + infinitive without <i>å</i>. Real past: <i>Jeg måtte jobbe i går.</i> Polite: <i>Kunne du hjelpe meg?</i> Advice: <i>Du burde hvile.</i> Future seen from the past: <i>Han sa at han skulle komme.</i> A wish: <i>Jeg skulle ønske …</i> <b>Modal + ha + participle</b> = it did not happen: <i>Du burde ha sagt det.</i><br><b>ville</b> or <b>skulle</b> for would? <b>ville</b> (from <i>vil</i>) = will, prediction, hypothesis: <i>Hun ville ikke spise. Det ville bli kaldt.</i> <b>skulle</b> (from <i>skal</i>) = plan, arrangement: <i>Vi skulle reise i går.</i> Test: put it in the present: <i>vil</i> → ville, <i>skal</i> → skulle. Set phrases: <i>skulle gjerne, skulle ønske</i>.',
  w:'Modal + infinitive without å. It didn’t happen → modal + ha + participle.',
  ex:[{k:'c',s:'Vedlegget var for stort, så jeg måtte sende filen på nytt.',a:'måtte',o:['måtte å','måttet'],w:'måtte + infinitive without å.'},
  {k:'c',s:'I går kveld kunne jeg ikke sove på grunn av bråket.',a:'kunne jeg',o:['jeg kunne','kan jeg'],w:'I går kveld takes position 1 → verb + subject.'},
@@ -9649,7 +9652,11 @@ const GRAM=[
  {k:'c',s:'Kunne vi få regningen, takk?',a:'Kunne vi',o:['Vi kunne','Kunnet vi'],w:'A polite question: kunne first, then the subject.'},
  {k:'c',s:'Jeg skulle ønske at jeg hadde mer tid.',a:'skulle ønske',o:['skal ønske','skulle å ønske'],w:'I wish = jeg skulle ønske.'},
  {k:'c',s:'Jeg kunne ikke komme i går.',a:'komme',o:['kom','kommer'],w:'kunne + infinitive.'},
- {k:'o',s:'Du burde ha sagt det før.',w:'burde + ha + participle: you didn’t say it.'}]},
+ {k:'o',s:'Du burde ha sagt det før.',w:'burde + ha + participle: you didn’t say it.'},
+ {k:'f',s:'Jeg skulle gjerne hjulpet deg, men jeg har ikke tid.',a:'hjulpet',h:'å hjelpe',w:'skulle gjerne + participle: would like to, would have liked to.'},
+ {k:'c',s:'Barnet ville ikke spise.',a:'ville',o:['skulle','vil'],c:'didn’t want to',w:'Will (vil) in the past → ville.'},
+ {k:'c',s:'Han sa at det ville bli kaldt.',a:'ville',o:['skulle','vil'],c:'«Det vil bli kaldt.»',w:'A prediction: vil → ville.'},
+ {k:'f',s:'Vi skulle reise i går, men flyet ble avlyst.',a:'skulle',h:'skulle / ville: a plan',w:'A plan: skal → skulle.'}]},
 {id:'b1-conditional',lv:'B1',t:'Conditional sentences (hvis)',no:'Hvis-setninger (betingelsessetninger)',
  rule:'<b>1. Possible:</b> <i>Hvis det regner, blir vi hjemme.</i> <b>2. Unreal now:</b> <i>Hvis jeg hadde tid, ville jeg reist mer.</i> <b>3. Unreal past:</b> <i>Hvis jeg hadde hatt tid, ville jeg ha reist mer.</i> With <i>hvis</i> first, the main clause starts with the verb. Without <i>hvis</i>: <i>Hadde jeg visst det, ville jeg kommet.</i> <b>dersom</b> = hvis, more formal; <b>med mindre</b> = unless; <b>i tilfelle</b> = in case.',
  w:'Hvis + past → ville + (ha) + participle. After the hvis clause: verb + subject.',
