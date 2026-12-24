@@ -719,7 +719,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
-<li><b>Only word order</b> in the list shows 140 sentences made to train Norwegian word order: the verb in 2nd place (<i>I morgen <b>reiser jeg</b>…</i>), the verb right after a sub-clause that comes first (<i>Hvis det regner, <b>blir vi</b> hjemme</i>), <i>ikke</i> before the verb in a sub-clause (<i>…fordi jeg <b>ikke har</b> bil</i>) and after it in a main clause, indirect questions without inversion (<i>Vet du <b>hvor hun bor</b>?</i>) a pronoun before <i>ikke</i> (<i>Jeg kjenner <b>ham ikke</b></i>), <i>jo … desto</i> (<i>Jo mer jeg leser, desto flere ord <b>forstår jeg</b></i>) and a verb first instead of <i>hvis</i> (<i><b>Hadde jeg</b> visst det…</i>). Their back shows the rule in one line. They work best with <b>Order</b>.</li>
+<li><b>Only word order</b> in the list shows 216 sentences that train Norwegian word order: the verb in 2nd place (<i>I morgen <b>reiser jeg</b>…</i>), the verb right after a sub-clause that comes first (<i>Hvis det regner, <b>blir vi</b> hjemme</i>), <i>ikke</i> before the verb in a sub-clause (<i>…fordi jeg <b>ikke har</b> bil</i>) and after it in a main clause, indirect questions without inversion (<i>Vet du <b>hvor hun bor</b>?</i>) a pronoun before <i>ikke</i> (<i>Jeg kjenner <b>ham ikke</b></i>), <i>jo … desto</i> (<i>Jo mer jeg leser, desto flere ord <b>forstår jeg</b></i>) a verb first instead of <i>hvis</i> (<i><b>Hadde jeg</b> visst det…</i>), an object first (<i>Det <b>vet jeg</b> ikke</i>) and a pronoun before a particle (<i>slå <b>den av</b></i>). Their back shows the rule in one line. They work best with <b>Order</b>.</li>
 <li>The second list chooses how you answer, from easiest to hardest: <b>Tap</b> (say it and flip), <b>Order</b> (see below), <b>Gap</b> or <b>Write</b> (type the whole sentence). In <b>Gap</b> a part of the sentence is missing and you type it, in the right form. The gap starts from a deck word and takes in the words that belong with it, so it is often a chunk of 2 or 3 words (<i>Hei, ___ Alex Silva.</i> → <i>jeg heter</i>; <i>…bestille en time ___.</i> → <i>hos fastlegen</i>). A gap never goes past a comma or a full stop. Short sentences (up to 4 words) have a gap of one word, sentences of 5 to 8 words a gap of 2 words, and long sentences (9 words or more, at any level) two gaps of 2 or 3 words, numbered 1 and 2, apart from each other and if possible of different word types (<kbd>Enter</kbd> in box 1 goes to box 2). Both right is <i>Riktig</i>, both wrong is <i>Feil</i>, anything in between is <i>Nesten</i> and you choose. Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>), the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>), reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>), the <i>-en</i> form of <i>ei</i> words (<i>søsteren</i> = <i>søstera</i>) and other accepted plurals (<i>kuer</i> = <i>kyr</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
 <li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). You can also drag a word, with the mouse or your finger, to any place in your sentence, or back down to the others. The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
@@ -7435,6 +7435,60 @@ const ORDALT={'Vi har verken tid eller penger.':['Vi har verken penger eller tid
  'Alt i alt var det en fin tur.':['Det var alt i alt en fin tur.']};
 const ordOpt=t=>[t,...ORDALT[t]||[]];
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
+/* more sentences for Only word order, grouped by their hint (the same as the fifth item in SENTS) */
+const WO_MORE=[
+['Sub-clause first → the main verb comes right after the comma',['Ettersom det var dårlig vær, ble turen avlyst.','Uansett hva som skjer, skal jeg støtte deg.','Når vi besøkte bestemor, fikk vi alltid kake.','Da jeg var liten, bodde vi på en gård.','Fordi jeg var syk, ble jeg hjemme.','Da jeg var barn, spilte jeg fotball hver dag.','Når jeg er syk, blir jeg hjemme.','Uansett hvor mye det koster, kjøper jeg det.','Uansett hva du sier, gjør jeg det.','Da jeg kom hjem, hadde de allerede spist.','Da vi kom til stasjonen, hadde toget gått.','Når du kommer hjem, har jeg laget middag.','Hvis du hadde ringt, ville jeg kommet.','Hvis jeg hadde mer tid, ville jeg lært mer norsk.','Dersom du har spørsmål, kan du ringe meg.','Da jeg var liten, pleide vi å reise på hytta.']],
+['Sub-clause first → verb right after the comma; ikke before the verb in the sub-clause',['Fordi jeg ikke hadde tid, kunne jeg ikke komme.','Hvis du ikke har tid, kan vi møtes i morgen.']],
+['No hvis: the verb comes first (Hadde jeg visst …), then the verb right after the comma',['Hadde jeg visst det, ville jeg kommet.']],
+['Jo … desto: after “desto + word” the verb comes before the subject',['Jo lenger vi bor her, desto bedre forstår vi dialekten.','Jo fortere du kjører, desto farligere er det.','Jo mer du snakker, desto bedre blir du.']],
+['Jo … jo: after the second “jo + word” the verb comes before the subject',['Jo kaldere det er, jo mer strøm bruker vi.','Jo mindre jeg sover, jo dårligere jobber jeg.']],
+['V2: the verb comes 2nd, after “I dag”',['I dag er det enda kaldere enn i går.']],
+['V2: the verb comes 2nd, after “Etter jobben”',['Etter jobben går jeg på trening.']],
+['V2: the verb comes 2nd, after “For å få norsk statsborgerskap”',['For å få norsk statsborgerskap må man blant annet bestå statsborgerprøven.']],
+['V2: the verb comes 2nd, after “Vanligvis”',['Vanligvis spiser vi middag klokka fem.']],
+['V2: the verb comes 2nd, after “Etter middagen”',['Etter middagen ble vi sittende og snakke i flere timer.']],
+['V2: the verb comes 2nd, after “Innen fredag”',['Innen fredag skal jeg ha lest boka.']],
+['V2: the verb comes 2nd, after “Om et år”',['Om et år vil jeg ha bodd i Norge i fem år.']],
+['V2: the verb comes 2nd, after “Neste sommer”',['Neste sommer kommer jeg til å ha jobbet her i ti år.']],
+['V2: the verb comes 2nd, after “Før jul”',['Før jul skal vi ha malt hele huset.']],
+['V2: the verb comes 2nd, after “Om ti år”',['Om ti år vil de ha bygget en ny bru her.']],
+['V2: the verb comes 2nd, after “Innen mandag”',['Innen mandag skal jeg ha skrevet rapporten.']],
+['V2: the verb comes 2nd, after “I går”',['I går kom det mye snø.']],
+['V2: the verb comes 2nd, after “Om vinteren”',['Om vinteren blir det tidlig mørkt.']],
+['V2: the verb comes 2nd, after “I tillegg”',['I tillegg jobber hun i helgene.']],
+['V2: the verb comes 2nd, after “Etter min mening”',['Etter min mening bør skolen starte senere.']],
+['V2: the verb comes 2nd, after “Alt i alt”',['Alt i alt var det en fin tur.']],
+['V2: the verb comes 2nd, after “For tiden”',['For tiden jobber jeg hjemmefra to dager i uka.']],
+['V2 after “Enten” and after “eller så”: kommer han',['Enten kommer han i dag, eller så kommer han i morgen.']],
+['V2: the verb comes 2nd, after “Derfor”',['Jeg var syk. Derfor ble jeg hjemme.','Bussen kom ikke. Derfor måtte vi gå.','Han har eksamen i morgen. Derfor leser han hele kvelden.']],
+['V2: the verb comes 2nd, after “Likevel”',['Det regnet. Likevel gikk vi tur.']],
+['V2: the verb comes 2nd, after “Dessuten”',['Leiligheten er stor. Dessuten er den billig.']],
+['V2 after “Derfor”, then ikke after the subject',['Jeg jobber på lørdag. Derfor kan jeg ikke komme på festen.']],
+['og takes no position; derfor is 1st, so the verb comes before the subject: la jeg',['Jeg var trøtt, og derfor la jeg meg tidlig.']],
+['og takes no position; derfor is 1st, so the verb comes before the subject: tok vi',['Det regnet, og derfor tok vi bussen.']],
+['V2 after “Først” and after “Deretter”: leste jeg, ringte jeg',['Først leste jeg brevet. Deretter ringte jeg banken.']],
+['V2 after “Først” and after “så” (then): spiste vi, gikk vi',['Først spiste vi, så gikk vi en tur.']],
+['The object first takes position 1: har jeg',['Den filmen har jeg sett.']],
+['Det first takes position 1: vet jeg, then ikke',['Det vet jeg ikke.']],
+['The object first takes position 1: drikker jeg, liker jeg',['Kaffe drikker jeg ikke, men te liker jeg.']],
+['The object first takes position 1: kjenner jeg',['Ham kjenner jeg godt.']],
+['Sub-clause (som…): ikke goes before the verb',['Det er vanskelig å finne en leilighet som ikke er for dyr.','Jeg har en kollega som ikke snakker engelsk.']],
+['Sub-clause (fordi): ikke goes before the verb',['Jeg kunne ikke ringe fordi jeg ikke hadde mobilen med meg.','Han var sulten fordi han ikke hadde spist.']],
+['Sub-clause (at): ikke goes before the verb',['Det er synd at du ikke kan komme.','Kari sier at hun ikke liker kaffe.','Teksten er så liten at den ikke er lesbar.']],
+['Indirect question: no inversion (hvor jeg bor)',['Hun spør hvor jeg bor.']],
+['Indirect question: no inversion (om jeg hadde)',['Han spurte om jeg hadde tid.']],
+['Indirect question: no inversion (om jeg kunne)',['Kari spurte om jeg kunne hjelpe henne.']],
+['Indirect question: no inversion (hvor jeg kom)',['Han spurte hvor jeg kom fra.']],
+['Indirect question: no inversion (hvor jeg bodde)',['Han spurte hvor jeg bodde.']],
+['for joins two main clauses: ikke comes after the verb',['Jeg kan ikke komme, for jeg har ikke tid.','Hun ringte ikke, for hun hadde ikke mobilen med seg.']],
+['for joins two main clauses: alltid comes after the verb',['Han er trøtt, for han jobber alltid om natta.']],
+['så (so) takes no position: no inversion, vi måtte',['Toget ble avlyst, så vi måtte ta bussen i stedet.']],
+['A pronoun goes before the particle: slå den av (but: slå av TV-en)',['TV-en er på. Kan du slå den av?']],
+['A pronoun goes before the particle: finne det ut',['Jeg vet ikke svaret, men jeg skal finne det ut.']],
+['ikke goes before the particle: ga ikke opp',['Han ga ikke opp, selv om det var vanskelig.']],
+['After “Det var i går” (at): no inversion, hun kom',['Det var i går hun kom.']]
+];
+{const wo=new Map(WO_MORE.flatMap(([h,a])=>a.map(t=>[t,h])));SENTS.forEach(x=>{if(!x[4]&&wo.has(x[1]))x[4]=wo.get(x[1])})}
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const woHint=x=>x.wo?`<div class="wohint"><b>Word order</b> ${esc(x.wo)}</div>`:'';
 const LVS=['A1','A2','B1'];
