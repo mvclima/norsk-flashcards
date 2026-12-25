@@ -6,7 +6,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 
 **Live app:** https://mvclima.github.io/norsk-flashcards/
 
-- **3,600+ words** in **32 themes** (food, home, work, society, the body, verbs, adjectives, expressions…), each with English translation, grammatical gender and a note: plurals, verb forms, example sentences or usage tips.
+- **3,600+ words** in **33 themes** (food, home, work, society, the body, verbs, adjectives, expressions…), each with English translation, grammatical gender and a note: plurals, verb forms, example sentences or usage tips.
 - Practise **reading, writing and listening**: type your answers (with a forgiving check: right, almost or wrong), listen instead of reading, take dictations, and work with a **sentence bank** of 1,467 sentences (A1 268 · A2 620 · B1 579) through fill-in-the-gap and word-order exercises.
 - Trainers for **verbs**, **gender**, **prepositions**, **grammar** (87 topics from A1 to B1), the **clock** and **numbers**, **30 dialogues** from everyday life in Norway to read, listen to and play a role in, and a **Daily practice** button that puts a session together for you.
 - Works on phone and computer, can be installed as an app and works offline.
@@ -39,7 +39,7 @@ A free web app for learning Norwegian (Bokmål) vocabulary, built by **Marcus Li
 ## Technology
 
 - **One HTML file** with plain HTML, CSS and JavaScript. No framework, no build step, no backend.
-- **Vocabulary as data** inside the page: a `THEMES` object with themes → groups → cards (`[gender, Norwegian, English, note]`). The app renders everything from it.
+- **Vocabulary as data** inside the page: a `THEMES` object with themes → groups → cards (`[gender, Norwegian, English, note]`). The app renders everything from it. When a card changes theme or is merged into another, `MOVED` maps the old word id to the new one, so sentences, dialogues and saved progress follow it.
 - **Web Speech API** (`speechSynthesis`) for pronunciation, using the voices installed on the device.
 - **localStorage** for all progress, positions, review schedule, daily goal and settings. Data never leaves the browser.
 - **Progressive Web App**: `manifest.webmanifest`, icons and a service worker (`sw.js`) for installation and offline use. Pages and files are fetched network-first, so updates arrive straight away, with the saved copy as fallback offline.
