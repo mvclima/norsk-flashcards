@@ -773,7 +773,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
-<li>All 215 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
+<li>All 240 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
 <li>There are 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
@@ -1814,7 +1814,7 @@ konjunksjoner:{name:'Konjunksjoner',desc:'conjunctions and linking words',key:'k
 ['x','uten at','without','Han gikk uten at jeg så det'],
 ['x','med mindre','unless','Vi går på tur, med mindre det regner. = We’ll go hiking unless it rains.']]]
 ]},
-preposisjoner:{name:'Preposisjoner',desc:'prepositions',key:'kjp-prep',groups:[
+preposisjoner:{name:'Preposisjoner',desc:'prepositions',key:'kjp-prepord',groups:[
 ['Place · sted',[
 ['x','i','in','i huset, i Oslo, i Norge'],
 ['x','på','on; at','på bordet, på jobb, på skolen'],
@@ -6453,6 +6453,13 @@ try{const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e
     if(sr&&sr[o]){if(!sr[n]||sr[o][0]>sr[n][0])sr[n]=sr[o];delete sr[o];sc=true}}
   if(sc)put('kjp-srs',sr);
   Object.keys(localStorage).filter(k=>/^kjp/.test(k)&&k!=='kjp-voice'&&k!=='kjp-srs').forEach(k=>{const v=localStorage.getItem(k),r=v.replace(/"([a-z]+\|[^"\\]+)"/g,(q,p)=>MOVED[p]?'"'+MOVED[p]+'"':q);if(r!==v)localStorage.setItem(k,r)})}catch(e){}
+/* the theme Preposisjoner used to share its key with the Prepositions page, so each could overwrite the other: the words now have a key of their own.
+   Words that were lost come back once from the review schedule (step 2 or more = known, step 1 = missed) */
+try{const N='kjp-prepord',P=JSON.parse(localStorage.getItem('kjp-prep')||'null'),first=!localStorage.getItem('kjp-mig-prep');
+  if(first||(P&&(P.k||P.m))){const T=JSON.parse(localStorage.getItem(N)||'null')||{},k=new Set(T.k||[]),m=new Set(T.m||[]);
+    ((P&&P.k)||[]).forEach(x=>{k.add(x);m.delete(x)});((P&&P.m)||[]).forEach(x=>{if(!k.has(x))m.add(x)});
+    if(first){const sr=JSON.parse(localStorage.getItem('kjp-srs')||'{}')||{};for(const p in sr)if(p.startsWith('preposisjoner|')){const x=p.slice(14);if(!k.has(x)&&!m.has(x))(sr[p][0]>1?k:m).add(x)}}
+    localStorage.setItem(N,JSON.stringify({k:[...k],m:[...m]}));if(P){delete P.k;delete P.m;localStorage.setItem('kjp-prep',JSON.stringify(P))}localStorage.setItem('kjp-mig-prep','1')}}catch(e){}
 let W=[],tKey='',catList=[],curK='';
 let LANG='no';try{if(localStorage.getItem('kjp-lang')==='en')LANG='en'}catch(e){}
 const T_EN={smaord:'Greetings',uttrykk:'Expressions',tall:'Numbers',farger:'Colours',tid:'Time',pronomen:'Pronouns',familie:'Family',folk:'People',land:'Countries & languages',kroppen:'The body',tanker:'Thoughts & feelings',mat:'Food & drink',klaer:'Clothes',hjem:'Home',hverdag:'Everyday things',skole:'School',byen:'The city',natur:'Nature & weather',dyr:'Animals',reise:'Travel',transport:'Transport',fritid:'Free time & sport',teknologi:'Technology',yrker:'Jobs',arbeid:'Work',samfunn:'Society',handel:'Shopping & money',verb:'Verbs',adjektiv:'Adjectives',adverb:'Adverbs',preposisjoner:'Prepositions',konjunksjoner:'Conjunctions',abstrakt:'Abstract nouns'};
@@ -7376,6 +7383,31 @@ const PREPS=[
 ['av','Jeg fikk en fin gave __ bestemora mi.',['av','fra'],['til','på'],'I got a nice present from my grandmother.','Getting something from someone: få noe av noen (fra is also right)'],
 ['av','Han ble bitt __ en hund.',['av'],['fra','med','på'],'He was bitten by a dog.','Who did it (passive) → av'],
 ['av','Hun ble syk __ maten.',['av'],['fra','med','på'],'She got sick from the food.','Cause → av'],
+['verb','Mange jakter __ elg om høsten.',['på'],['til','av','om'],'Many people hunt moose in the autumn.','jakte på = hunt (an animal)'],
+['verb','Jeg takket den vennlige damen __ hjelpen.',['for'],['på','med','til'],'I thanked the friendly lady for her help.','takke for = thank for'],
+['verb','Han samler __ gamle mynter.',['på'],['til','om','med'],'He collects old coins.','samle på = collect (as a hobby)'],
+['verb','Disse nøklene hører __ leiligheten.',['til'],['for','av','med'],'These keys belong to the flat.','høre til = belong to, be part of'],
+['verb','Vi samarbeider __ en frivillig organisasjon.',['med'],['til','på','av'],'We work with a voluntary organisation.','samarbeide med = work together with'],
+['verb','Banken investerer bare __ bærekraftige selskaper.',['i'],['på','til','av'],'The bank only invests in sustainable companies.','investere i = invest in'],
+['verb','Regelen gjelder __ alle, uten unntak.',['for'],['til','på','av'],'The rule applies to everyone, without exception.','gjelde for = apply to'],
+['verb','De kjempet __ et rettferdig samfunn og like rettigheter.',['for'],['på','til','av'],'They fought for a just society and equal rights.','kjempe for = fight for (kjempe mot = fight against)'],
+['verb','Selskapet erstattet de midlertidige ansatte __ faste.',['med'],['av','til','for'],'The company replaced the temporary employees with permanent ones.','erstatte med = replace with'],
+['verb','Vi har mottatt en skriftlig bekreftelse __ Skatteetaten.',['fra'],['til','på','med'],'We have received a written confirmation from the Tax Administration.','motta noe fra = receive something from'],
+['noun','Partiet foreslo å senke avgiften __ fornybar energi.',['på'],['til','om','med'],'The party proposed lowering the tax on renewable energy.','en avgift på = a tax on (like prisen på)'],
+['noun','Kommunen må redusere utgiftene __ offentlig transport.',['til'],['om','med','av'],'The municipality has to reduce spending on public transport.','utgifter til = spending on'],
+['noun','Selskapet oppnådde en betydelig økning __ salget.',['i'],['til','med','for'],'The company achieved a significant increase in sales.','en økning i = an increase in',{'av':'The company achieved a significant increase in sales.'}],
+['noun','Nav tilbyr personlig veiledning __ arbeidssøkere.',['til','for'],['på','av'],'Nav offers personal guidance to jobseekers.','veiledning til / for = guidance for: both are right'],
+['noun','Han risikerer en streng straff __ svindel.',['for'],['til','på','med'],'He risks a severe punishment for fraud.','straff for = punishment for'],
+['noun','Du har plikt __ å si ifra hvis noe er ulovlig.',['til'],['på','om','med'],'You have a duty to speak up if something is illegal.','plikt til å + verb = a duty to (like lov til, grunn til)'],
+['fixed','Vi er på jakt __ en større leilighet.',['etter'],['om','på','til'],'We’re looking for a bigger flat.','på jakt etter = in search of (like lete etter)'],
+['fixed','Jeg gikk glipp __ møtet, men en hjelpsom kollega oppsummerte det.',['av'],['på','for','med'],'I missed the meeting, but a helpful colleague summarised it.','gå glipp av = miss (an event, a chance)'],
+['fixed','Vi avbestilte reisen på grunn __ alvorlig sykdom.',['av'],['for','til','med'],'We cancelled the trip because of serious illness.','på grunn av = because of'],
+['fixed','Hun beskrev situasjonen __ en tydelig og nøytral måte.',['på'],['i','med','til'],'She described the situation in a clear and neutral way.','på en … måte = in a … way'],
+['fixed','Han har vært plaget __ hodepine i flere uker.',['av','med'],['på','til'],'He has been suffering from headaches for several weeks.','plaget av = suffering from (plaget med is also right)'],
+['time','Temperaturen synker gradvis __ kvelden.',['utover'],['for','til','av'],'The temperature drops gradually during the evening.','Little by little during a period → utover kvelden',{'om':'The temperature drops gradually in the evening.','på':'The temperature drops gradually in the evening.'}],
+['time','Barnet våknet midt __ natten og var tørst.',['på'],['til','for','av'],'The child woke up in the middle of the night and was thirsty.','In the middle of a time of day → midt på natten, midt på dagen'],
+['place','Vi badet __ sjøen selv om vannet var kjølig.',['i'],['på','til','av'],'We swam in the sea even though the water was chilly.','In the water → i sjøen (but ved sjøen = by the sea)',{'ved':'We swam by the sea even though the water was chilly.'}],
+['transport','Hakk løken __ en skarp kniv.',['med'],['av','på','til'],'Chop the onion with a sharp knife.','The tool you use → med']
 ];
 const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + preposition',transport:'Transport & communication',possession:'Possession (til, på)',motion:'Movement or place',direction:'Direction (inn i, ut av …)',noun:'Noun + preposition',measure:'Measures & prices',av:'Uses of av'};
 /* ---- prepositions page ---- */
