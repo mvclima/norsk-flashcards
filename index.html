@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,469 sentences (268 A1 · 621 A2 · 580 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,482 sentences (268 A1 · 634 A2 · 580 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -780,7 +780,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 28 at A1, 39 at A2 and 20 at B1.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 28 at A1, 40 at A2 and 20 at B1.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 14 exercises.</li>
@@ -1810,6 +1810,7 @@ konjunksjoner:{name:'Konjunksjoner',desc:'conjunctions and linking words',key:'k
 ['x','for at','in order that','Jeg sparer for at vi skal kunne reise. = I’m saving so that we can travel.'],
 ['x','som','who, which, that','also: as, like'],
 ['x','enn','than','større enn = bigger than'],
+['x','sånn som / slik som','like, such as','en jakke sånn som din = a jacket like yours · slik som is more neutral and written'],
 ['x','som om','as if','Han oppfører seg som om ingenting har skjedd. = He behaves as if nothing has happened.'],
 ['x','uten at','without','Han gikk uten at jeg så det'],
 ['x','med mindre','unless','Vi går på tur, med mindre det regner. = We’ll go hiking unless it rains.']]]
@@ -3187,6 +3188,7 @@ pronomen:{name:'Pronomen',desc:'pronouns and question words',key:'kjp-pronomen',
 ['Indefinite · ubestemte',[
 ['x','noen','someone, anyone; some, any (plural)','people: Er det noen her? = Is anyone here? · + plural: noen epler = some apples · + en/ei word in questions and negatives: Har du noen bil? · ≠ noe'],
 ['x','noe','something, anything; some (uncountable)','things: Vil du ha noe? = Do you want anything? · + uncountable: noe vann = some water · + et word in questions and negatives: Har du noe kart? · ≠ noen'],
+['x','noe sånt','something like that','Han heter Olsen eller noe sånt. = His name is Olsen or something like that. · also: noe slikt (more formal)'],
 ['x','ingen','nobody; no','ingen bøker (countable) · ikke noe vann (uncountable) · ingenting = nothing'],
 ['x','ingenting','nothing','also: ikke noe'],
 ['x','alle','everyone, all','before a noun: all maten (en/ei) · alt vannet (et) · alle barna (plural)'],
@@ -4770,8 +4772,8 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','godt','well','Sov godt! = Sleep well!'],
 ['x','høyt','loudly; high','Ikke snakk så høyt! Flyet flyr høyt. = Don’t talk so loudly! The plane flies high.'],
 ['x','nøye','carefully','Les kontrakten nøye. = Read the contract carefully.'],
-['x','sånn','like that, such','Sånn er det bare. = That’s just how it is. · informal for slik'],
-['x','slik','so, like this','Gjør det slik. = Do it like this.'],
+['x','sånn','like that, such','Sånn er det bare. = That’s just how it is. · before a noun: en sånn bil, et sånt hus, sånne biler · informal for slik'],
+['x','slik','so, like this','Gjør det slik. = Do it like this. · before a noun: en slik bil, et slikt hus, slike biler · ≈ sånn (more spoken)'],
 ['x','rett og slett','simply','Det var rett og slett perfekt. = It was simply perfect.'],
 ['x','med vilje','on purpose','Jeg gjorde det ikke med vilje! = I didn’t do it on purpose!']]],
 ['Attitude & opinion · holdning',[
@@ -6155,6 +6157,19 @@ const SENTS=[
 ['A2','Husk å re opp senga!','Remember to make the bed!',['verb|å huske','verb|å re opp','hjem|seng']],
 ['A2','Hun gjorde en god jobb.','She did a good job.',['verb|å gjøre','adjektiv|god','arbeid|jobb']],
 ['A2','Myggen plaget oss hele natten.','The mosquitoes bothered us all night.',['dyr|mygg','verb|å plage','pronomen|oss','adjektiv|hel','tid|natt']],
+['A2','Sånn gjør vi det.','This is how we do it.',['adverb|sånn','verb|å gjøre','pronomen|vi']],
+['A2','Jeg vil ha en sånn bil.','I want a car like that.',['verb|å ville','verb|å ha','adverb|sånn','transport|bil']],
+['A2','Vi drømmer om et sånt hus.','We dream of a house like that.',['verb|å drømme','preposisjoner|om','adverb|sånn','hjem|hus']],
+['A2','Sånne biler er dyre.','Cars like that are expensive.',['adverb|sånn','transport|bil','adjektiv|dyr']],
+['A2','Vi har aldri hatt et slikt problem før.','We have never had such a problem before.',['adverb|aldri','verb|å ha','adverb|slik','tanker|problem']],
+['A2','Slike feil er helt vanlige.','Such mistakes are completely normal.',['adverb|slik','skole|feil','adverb|helt','adjektiv|vanlig']],
+['A2','Han heter Olsen eller noe sånt.','His name is Olsen or something like that.',['verb|å hete','konjunksjoner|eller','pronomen|noe sånt']],
+['A2','Hunden deres er så stor!','Their dog is so big!',['dyr|hund','pronomen|deres','adverb|så','adjektiv|stor']],
+['A2','Han snakket høyt, slik at alle hørte ham.','He spoke loudly, so that everyone could hear him.',['verb|å snakke','adverb|høyt','konjunksjoner|slik at','pronomen|alle','verb|å høre','pronomen|ham']],
+['A2','Jeg vil ha en jakke sånn som din.','I want a jacket like yours.',['verb|å ville','verb|å ha','klaer|jakke','konjunksjoner|sånn som / slik som','pronomen|din']],
+['A2','Hvordan går det? – Sånn passe.','How’s it going? – So-so.',['pronomen|hvordan','verb|å gå','smaord|sånn passe']],
+['A2','Møtet varer sånn cirka en time.','The meeting lasts roughly an hour.',['arbeid|møte','verb|å vare','adverb|sånn','adverb|cirka','tid|time']],
+['A2','Hvorfor gjør du det sånn?','Why do you do it like that?',['pronomen|hvorfor','verb|å gjøre','adverb|sånn']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7074,6 +7089,7 @@ function sFiltUI(){const t=$('sTheme').value,k=$('sKind').value;
   $('sTheme').value=t||'';$('sKind').value=k||'';sFltDot()}
 sFiltUI();
 $('sTheme').onchange=$('sKind').onchange=()=>{sFltDot();if($('sQ').value.trim())search()};
+const X_FORMS={'sånn':['sånt','sånne'],slik:['slikt','slike']};
 const VB_ALT={'å brenne':['brente'],'å henge':['hengte']};
 const ADJ_IRR={god:['bedre','best','beste'],bra:['bedre','best','beste'],dårlig:['verre','verst','verste'],vond:['verre','verst','verste'],gammel:['eldre','eldst','eldste'],ung:['yngre','yngst','yngste'],stor:['større','størst','største'],liten:['mindre','minst','minste'],lang:['lengre','lengst','lengste'],tung:['tyngre','tyngst','tyngste'],nær:['nærmere','nærmest','nærmeste'],få:['færre','færrest','færreste'],mange:['flere','flest','fleste']};
 function adjCmp(nb){if(/ /.test(nb))return null;if(ADJ_IRR[nb])return ADJ_IRR[nb];
@@ -7086,6 +7102,7 @@ function wForms(w){if(w._f)return w._f;let f=[];const nf=nForms(w),pf=plForms(w)
   if(po)f=po.f;else if(nf)f=nf.f.slice(1).concat([w.nb]);else if(pf)f=pf;else if(af)f=af.f;else if(vf)f=vf.f.flatMap(x=>/^har /.test(x)?[x,x.slice(4)]:[x]);
   if(w.g==='adj'){const c=adjCmp(w.nb);if(c)f.push(...c)}
   if(w.g==='verb'&&VB_ALT[w.nb])f.push(...VB_ALT[w.nb]);
+  if(w.g==='x'&&X_FORMS[w.nb])f.push(...X_FORMS[w.nb]);
   if(nf&&w.g==='ei'&&/a$/.test(nf.f[1]||''))f.push(nf.f[1].replace(/a$/,'en'));
   if(nf&&N_ALT[w.nb])f.push(...N_ALT[w.nb]);
   if(w.g==='verb'&&/ seg\b/.test(w.nb)){const base=f.slice();['meg','deg','oss','dere'].forEach(p=>base.forEach(x=>{if(/\b(seg|deg)\b/.test(x))f.push(x.replace(/\b(seg|deg)\b/,p))}))}
@@ -7596,9 +7613,21 @@ document.addEventListener('keydown',e=>{
 /* ---- sentences (#26) ---- */
 const PID=new Map(ALL.map(w=>[w.pid,w]));for(const o in MOVED)PID.set(o,PID.get(MOVED[o]));
 /* Write: other right ways to say a sentence. trenger ikke takes the infinitive with or without å. Not used in dictation, where you type what you hear */
-const SEALT={'Han er lat og gidder ikke å rydde.':['Han er lat og gidder ikke rydde.'],'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.'],'Du trenger ikke å ta med mat.':['Du trenger ikke ta med mat.']};
+const SEALT={
+ 'Sånn gjør vi det.':['Slik gjør vi det.'],
+ 'Jeg vil ha en sånn bil.':['Jeg vil ha en slik bil.'],
+ 'Vi drømmer om et sånt hus.':['Vi drømmer om et slikt hus.'],
+ 'Sånne biler er dyre.':['Slike biler er dyre.'],
+ 'Vi har aldri hatt et slikt problem før.':['Vi har aldri hatt et sånt problem før.'],
+ 'Slike feil er helt vanlige.':['Sånne feil er helt vanlige.'],
+ 'Han heter Olsen eller noe sånt.':['Han heter Olsen eller noe slikt.'],
+ 'Han snakket høyt, slik at alle hørte ham.':['Han snakket høyt, sånn at alle hørte ham.'],
+ 'Jeg vil ha en jakke sånn som din.':['Jeg vil ha en jakke slik som din.'],
+ 'Hvorfor gjør du det sånn?':['Hvorfor gjør du det slik?'],
+ 'Han er lat og gidder ikke å rydde.':['Han er lat og gidder ikke rydde.'],'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.'],'Du trenger ikke å ta med mat.':['Du trenger ikke ta med mat.']};
 /* other right answers when the sentence is put in order from tiles */
 const ORDALT={
+ 'Sånn gjør vi det.':['Vi gjør det sånn.'],
  'Myggen plaget oss hele natten.':['Hele natten plaget myggen oss.'],
  'Han har vært plaget av hodepine i flere uker.':['I flere uker har han vært plaget av hodepine.'],
  'Vi dyrker økologiske grønnsaker i hagen.':['I hagen dyrker vi økologiske grønnsaker.'],
@@ -9894,6 +9923,23 @@ const GRAM=[
  {k:'c',s:'Selv om jeg var nervøs, gikk eksamenen veldig bra.',a:'bra',o:['brat','god'],w:'bra never changes.'},
  {k:'c',s:'Det er farlig å kjøre fort på glatte veier.',a:'fort',o:['rask','forte'],w:'fort is already an adverb and never changes.'},
  {k:'o',s:'Han kjører altfor fort.',w:'Subject + verb + how.'}]},
+{id:'a2-slik-sann',lv:'A2',t:'Slik × Sånn',no:'Slik × sånn',
+ rule:'Both mean <i>like this / like that</i> or <i>such</i>. <b>sånn</b> is spoken and informal, <b>slik</b> is more neutral and written.<br><b>How?</b> It never changes: <i>Sånn gjør vi det. = Slik gjør vi det.</i><br><b>What kind?</b> It follows the noun: <i>en <b>sånn / slik</b> bil · et <b>sånt / slikt</b> hus · <b>sånne / slike</b> biler</i>.<br>Fixed: <i>sånn cirka</i> (roughly), <i>sånn passe</i> (so-so), <i>noe sånt</i> (something like that), <i>slik at</i> (so that, in writing), <i>sånn som / slik som</i> (like, such as). “So” before an adjective = <b>så</b>: <i>Den er så stor!</i>',
+ w:'How? → sånn / slik, no change. What kind? → sånn, sånt, sånne / slik, slikt, slike.',
+ ex:[{k:'c',s:'Sånn gjør vi det.',a:'Sånn',o:['Sånt','Sånne'],w:'How we do it → sånn never changes. Slik gjør vi det is also right.'},
+ {k:'c',s:'Jeg vil ha en sånn bil.',a:'sånn',o:['sånt','sånne'],w:'What kind? en bil → en sånn bil.'},
+ {k:'c',s:'Vi drømmer om et sånt hus.',a:'sånt',o:['sånn','sånne'],w:'What kind? et hus → et sånt hus.'},
+ {k:'c',s:'Sånne biler er dyre.',a:'Sånne',o:['Sånn','Sånt'],w:'Plural → sånne.'},
+ {k:'f',s:'Vi har aldri hatt et slikt problem før.',a:'slikt',h:'slik',w:'et problem → et slikt problem.'},
+ {k:'f',s:'Slike feil er helt vanlige.',a:'Slike',h:'slik',w:'Plural: en feil – flere feil → slike feil.'},
+ {k:'c',s:'Han heter Olsen eller noe sånt.',a:'sånt',o:['sånn','sånne'],w:'something like that = noe sånt.'},
+ {k:'c',s:'Hunden deres er så stor!',a:'så',o:['sånn','slik'],w:'“So” before an adjective → så.'},
+ {k:'c',s:'Han snakket høyt, slik at alle hørte ham.',a:'slik',o:['slikt','slike'],w:'so that = slik at: slik never changes here.'},
+ {k:'c',s:'Jeg vil ha en jakke sånn som din.',a:'sånn',o:['sånt','sånne'],w:'like yours = sånn som din (or slik som din).'},
+ {k:'c',s:'Hvordan går det? – Sånn passe.',a:'Sånn',o:['Sånt','Så'],w:'so-so = sånn passe, a set phrase.'},
+ {k:'c',s:'Møtet varer sånn cirka en time.',a:'sånn',o:['sånt','sånne'],w:'roughly = sånn cirka, a set phrase.'},
+ {k:'c',s:'Læreren forklarte hvorfor man ikke kan si det slik.',a:'slik',o:['slikt','slike'],w:'How you say it → slik never changes.'},
+ {k:'o',s:'Hvorfor gjør du det sånn?',w:'Question word + verb + subject; sånn (how) comes last.'}]},
 {id:'a2-sin',lv:'A2',t:'Reflexive possessive: sin / si / sitt / sine',no:'Refleksivt eiendomspronomen',
  rule:'<b>sin</b> = his, her, its or their <b>own</b>: the owner is the subject of the same clause. <i>Kari vasker bilen sin</i> = her own car; <i>bilen hennes</i> = another woman’s. The form follows the thing: <i>bilen <b>sin</b>, lua <b>si</b>, huset <b>sitt</b>, barna <b>sine</b></i>. Never in the subject itself (<i>Kona hans jobber</i>), and never with <i>jeg, du, vi, dere</i>.',
  w:'The subject’s own → sin, si, sitt, sine, after the gender of the thing.',
