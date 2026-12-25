@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,467 sentences (268 A1 · 620 A2 · 579 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,469 sentences (268 A1 · 621 A2 · 580 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3838,6 +3838,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å forsvare','to defend; to justify','forsvarer · forsvarte · har forsvart · forsvare seg = defend oneself · Han forsvarte valget sitt. = He defended his choice. · beskytte = protect (from danger) · et forsvar = defence · Forsvaret = the Norwegian Armed Forces'],
 ['verb','å motstå','to resist, withstand','motstår · motsto · har motstått · motstå fristelsen = resist the temptation · spoken: stå imot · en motstand = resistance'],
 ['verb','å erte','to tease','erter · ertet · har ertet'],
+['verb','å plage','to bother, pester, torment','plager · plaget · har plaget · also: plagde, har plagd · være plaget av = suffer from · ≠ forstyrre = disturb, interrupt · ≠ erte = tease'],
 ['verb','å ignorere','to ignore','ignorerer · ignorerte · har ignorert'],
 ['verb','å imponere','to impress','imponerer · imponerte · har imponert'],
 ['verb','å kjempe','to fight','kjemper · kjempet · har kjempet'],
@@ -6153,6 +6154,7 @@ const SENTS=[
 ['A2','Jeg har fått nye venner.','I’ve made new friends.',['verb|å få','adjektiv|ny','folk|venn']],
 ['A2','Husk å re opp senga!','Remember to make the bed!',['verb|å huske','verb|å re opp','hjem|seng']],
 ['A2','Hun gjorde en god jobb.','She did a good job.',['verb|å gjøre','adjektiv|god','arbeid|jobb']],
+['A2','Myggen plaget oss hele natten.','The mosquitoes bothered us all night.',['dyr|mygg','verb|å plage','pronomen|oss','adjektiv|hel','tid|natt']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6402,7 +6404,8 @@ const SENTS=[
 ['B1','Regelen gjelder for alle, uten unntak.','The rule applies to everyone, without exception.',['samfunn|regel','verb|å gjelde','pronomen|alle','preposisjoner|uten','samfunn|unntak']],
 ['B1','Foreldrenes holdninger påvirker ofte barna.','Parents’ attitudes often influence their children.',['familie|forelder','tanker|holdning','verb|å påvirke','adverb|ofte','familie|barn']],
 ['B1','De kjempet for et rettferdig samfunn og like rettigheter.','They fought for a just society and equal rights.',['verb|å kjempe','preposisjoner|for','adjektiv|rettferdig','hverdag|samfunn','adjektiv|lik','samfunn|rettighet']],
-['B1','Du har plikt til å si ifra hvis noe er ulovlig.','You have a duty to speak up if something is illegal.',['verb|å ha','samfunn|plikt','verb|å si ifra','konjunksjoner|hvis','pronomen|noe','adjektiv|ulovlig']]
+['B1','Du har plikt til å si ifra hvis noe er ulovlig.','You have a duty to speak up if something is illegal.',['verb|å ha','samfunn|plikt','verb|å si ifra','konjunksjoner|hvis','pronomen|noe','adjektiv|ulovlig']],
+['B1','Han har vært plaget av hodepine i flere uker.','He has been suffering from headaches for several weeks.',['verb|å være','verb|å plage','preposisjoner|av','kroppen|hodepine','adverb|flere','tid|uke']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 /* NAV is now written Nav: saved progress (the card and three sentences) follows the new spelling; it runs at every start, so an old backup is moved too */
@@ -7564,6 +7567,8 @@ const PID=new Map(ALL.map(w=>[w.pid,w]));for(const o in MOVED)PID.set(o,PID.get(
 const SEALT={'Han er lat og gidder ikke å rydde.':['Han er lat og gidder ikke rydde.'],'Du trenger ikke komme i morgen, vi er ferdige.':['Du trenger ikke å komme i morgen, vi er ferdige.'],'Du trenger ikke å ta med mat.':['Du trenger ikke ta med mat.']};
 /* other right answers when the sentence is put in order from tiles */
 const ORDALT={
+ 'Myggen plaget oss hele natten.':['Hele natten plaget myggen oss.'],
+ 'Han har vært plaget av hodepine i flere uker.':['I flere uker har han vært plaget av hodepine.'],
  'Vi dyrker økologiske grønnsaker i hagen.':['I hagen dyrker vi økologiske grønnsaker.'],
  'Alkohol kan skade både den fysiske og den psykiske helsa.':['Alkohol kan skade både den psykiske og den fysiske helsa.'],
  'Hun godtok tilbudet fordi vilkårene var rimelige.':['Fordi vilkårene var rimelige, godtok hun tilbudet.'],
