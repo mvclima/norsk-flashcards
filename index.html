@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,460 sentences (268 A1 · 613 A2 · 579 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,467 sentences (268 A1 · 620 A2 · 579 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -780,7 +780,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 28 at A1, 38 at A2 and 20 at B1.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 28 at A1, 39 at A2 and 20 at B1.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
@@ -2134,6 +2134,7 @@ skole:{name:'Skole',desc:'school and studying',key:'kjp-skole',groups:[
 ['en','klasse','class',''],
 ['et','klasserom','classroom',''],
 ['ei','lekse','homework (one assignment)','pl. lekser · gjøre lekser = do homework · leksehjelp = homework help'],
+['en','feil','mistake, error','pl. feil · gjøre en feil = make a mistake · ≠ feil (adj.) = wrong'],
 ['et','fag','subject','pl. fag (unchanged)'],
 ['et','kurs','course','norskkurs'],
 ['ei','tavle','board (in a classroom)',''],
@@ -4096,6 +4097,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å ta med','to bring, take along','tar med · tok med · har tatt med'],
 ['verb','å ta imot','to receive, welcome','tar imot · tok imot · har tatt imot'],
 ['verb','å vaske opp','to do the dishes','vasker opp · vasket opp · har vasket opp'],
+['verb','å re opp','to make the bed','rer opp · redde opp · har redd opp · re opp senga'],
 ['verb','å velge ut','to pick out, select','velger ut · valgte ut · har valgt ut · Hun valgte ut tre kandidater. = She selected three candidates. · utvalgt = selected · ≠ velge = choose, elect'],
 ['verb','å koble til','to connect, to plug in','kobler til · koblet til · har koblet til · koble til Wi-Fi = connect to Wi-Fi'],
 ['verb','å koble fra','to disconnect, to unplug','kobler fra · koblet fra · har koblet fra · also: koble ifra · koble fra laderen = unplug the charger'],
@@ -6136,6 +6138,13 @@ const SENTS=[
 ['A2','Han jogger nesten daglig i parken.','He jogs in the park almost daily.',['verb|å jogge','adverb|nesten','adjektiv|daglig','byen|park']],
 ['A2','Jeg hater fuktig vær.','I hate damp weather.',['verb|å hate','adjektiv|fuktig','natur|vær']],
 ['A2','Vi dyrker økologiske grønnsaker i hagen.','We grow organic vegetables in the garden.',['verb|å dyrke','adjektiv|økologisk','mat|grønnsak','hjem|hage']],
+['A2','Barna lager mye bråk.','The children make a lot of noise.',['familie|barn','verb|å lage','adverb|mye','fritid|bråk']],
+['A2','Jeg gjorde en feil.','I made a mistake.',['verb|å gjøre','skole|feil']],
+['A2','Det gjør meg glad.','That makes me happy.',['verb|å gjøre','pronomen|meg','adjektiv|glad']],
+['A2','Vi må ta en avgjørelse.','We have to make a decision.',['verb|å måtte','verb|å ta','abstrakt|avgjørelse']],
+['A2','Jeg har fått nye venner.','I’ve made new friends.',['verb|å få','adjektiv|ny','folk|venn']],
+['A2','Husk å re opp senga!','Remember to make the bed!',['verb|å huske','verb|å re opp','hjem|seng']],
+['A2','Hun gjorde en god jobb.','She did a good job.',['verb|å gjøre','adjektiv|god','arbeid|jobb']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -9702,6 +9711,22 @@ const GRAM=[
  {k:'c',s:'Vi drar på hytta i helga.',a:'drar',o:['går','tar'],w:'Going somewhere, by any means → dra.'},
  {k:'f',s:'Vi gikk over brua til den andre siden.',a:'gikk',h:'å gå',c:'Past',w:'gå – gikk – har gått.'},
  {k:'o',s:'Når går neste buss?',w:'Question word + verb + subject. Buses → gå.'}]},
+{id:'a2-gjore-lage',lv:'A2',t:'Gjøre × Lage',no:'Gjøre × lage',
+ rule:'<b>gjøre</b> = do: an action or a task: <i>Jeg må gjøre leksene.</i> <b>lage</b> = make, create, cook: <i>Jeg lager middag.</i> Quick test: is there something new at the end (food, a list, even noise)? → <b>lage</b>. Only an action? → <b>gjøre</b>.<br>English <i>make</i>, but not <i>lage</i>: <b>gjøre</b> en feil, <b>gjøre</b> noen glad, <b>få</b> noen til å le, <b>ta</b> en avgjørelse, <b>tjene</b> penger, <b>få</b> venner, <b>re opp</b> senga.<br>Short answers: <i>Snakker du norsk? – Ja, det <b>gjør</b> jeg.</i> Do the dishes = <b>vaske opp</b> or <b>ta oppvasken</b>. Past: <i>gjorde – har gjort · laget / lagde – har laget / lagd</i>.',
+ w:'Something new at the end → lage; only an action → gjøre.',
+ ex:[{k:'c',s:'Når jeg kommer hjem, lager jeg middag.',a:'lager',o:['gjør','tar'],w:'Something new at the end (food) → lage.'},
+ {k:'c',s:'Hun gjør leksene sine nå.',a:'gjør',o:['lager','tar'],w:'A task, nothing new is created → gjøre.'},
+ {k:'c',s:'Hun lagde pannekaker til frokost.',a:'lagde',o:['gjorde','tok'],w:'Food → lage. Past: lagde or laget.'},
+ {k:'c',s:'Hva skal du gjøre i kveld?',a:'gjøre',o:['lage','få'],c:'do',w:'do, an action in general → gjøre.'},
+ {k:'c',s:'Barna lager mye bråk.',a:'lager',o:['gjør','får'],w:'lage bråk = make noise: the noise is what they create.'},
+ {k:'f',s:'Jeg gjorde en feil.',a:'gjorde',h:'å gjøre',c:'Past',w:'make a mistake = gjøre en feil, not lage. gjøre – gjorde – har gjort.'},
+ {k:'c',s:'Det gjør meg glad.',a:'gjør',o:['lager','får'],w:'make someone happy = gjøre noen glad.'},
+ {k:'c',s:'Vi må ta en avgjørelse.',a:'ta',o:['lage','gjøre'],w:'make a decision = ta en avgjørelse.'},
+ {k:'c',s:'Hun tjener mye penger.',a:'tjener',o:['lager','gjør'],w:'make money = tjene penger.'},
+ {k:'c',s:'Jeg har fått nye venner.',a:'fått',o:['laget','gjort'],w:'make friends = få venner.'},
+ {k:'c',s:'Husk å re opp senga!',a:'re opp',o:['lage','gjøre'],w:'make the bed = re opp senga.'},
+ {k:'c',s:'Snakker du norsk? – Ja, det gjør jeg.',a:'gjør',o:['lager','er'],w:'In short answers, gjøre replaces the other verb.'},
+ {k:'o',s:'Hun gjorde en god jobb.',w:'do a good job = gjøre en god jobb.'}]},
 {id:'a2-ligge-legge',lv:'A2',t:'Ligge × Legge / Sitte × Sette / Stå',no:'Ligge × legge / sitte × sette / stå',
  rule:'Something <b>is</b> there: <b>ligge</b> (flat), <b>stå</b> (upright), <b>sitte</b> (people, animals), <b>henge</b>. Someone <b>puts</b> it there: <b>legge</b> (flat), <b>sette</b> (upright). <i>Boka ligger på bordet. Jeg legger boka på bordet.</i> <i>legge seg</i> = lie down, <i>sette seg</i> = sit down. Past: <i>lå, sto, satt, hang · la, satte</i>.',
  w:'Is there → ligge, stå, sitte. Puts it there → legge, sette.',
