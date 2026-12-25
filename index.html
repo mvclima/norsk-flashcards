@@ -7431,6 +7431,12 @@ const PCATS={time:'Time',place:'Place',fixed:'Fixed expressions',verb:'Verb + pr
 const PR=PREPS.map(([c,t,ok,bad,en,rule,alt])=>({id:t,c,t,ok,bad,en,rule,alt:alt||{}}));
 let pReady=false,pDeck=[],pI=0,pDone=false,pOk=0,pN=0,pWrong=new Set(),pTot={r:0,t:0},pW='tap',pLs=false;
 try{const o=JSON.parse(localStorage.getItem('kjp-prep')||'{}');pWrong=new Set(o.wr||[]);pTot=o.tot||{r:0,t:0};pW=o.w==='write'?'write':'tap';pLs=!!o.ls}catch(e){}
+/* one-time: the all-time score was lost while the theme Preposisjoner shared this key. The skills log still has every answer, so take it from there, from the day of the oldest practised sentence (a dictation is logged as both writing and listening: count it once) */
+try{if(!localStorage.getItem('kjp-mig-prep2')){const ts=Object.values(ansGet('kjp-prep-ans')).filter(x=>x>0);
+  if(ts.length){const m=Math.min(...ts),d0=new Date(m-new Date(m).getTimezoneOffset()*60000).toISOString().slice(0,10);let r=0,t=0;
+    for(const d in SK)if(d>=d0){const g=k=>(SK[d][k]||{}).Prepositions||[0,0],R=g('r'),A=g('w'),B=g('l'),M=A[1]>=B[1]?A:B;r+=R[0]+M[0];t+=R[1]+M[1]}
+    if(t>pTot.t){pTot={r,t};localStorage.setItem('kjp-prep',JSON.stringify({wr:[...pWrong],tot:pTot,w:pW,ls:pLs}))}}
+  localStorage.setItem('kjp-mig-prep2','1')}}catch(e){}
 const pSave=()=>{try{localStorage.setItem('kjp-prep',JSON.stringify({wr:[...pWrong],tot:pTot,w:pW,ls:pLs}))}catch(e){}};
 const pPick=f=>PR.filter(x=>f==='all'||(f==='miss'?pWrong.has(x.id):x.c===f));
 function pFiltUI(){const v=$('pFilt').value||'all';$('pFilt').innerHTML=`<option value="all">All sentences (${PR.length})</option>`+Object.keys(PCATS).filter(c=>PR.some(x=>x.c===c)).map(c=>`<option value="${c}">Only ${PCATS[c].toLowerCase()} (${PR.filter(x=>x.c===c).length})</option>`).join('')+`<option value="miss">Only my mistakes (${pWrong.size})</option>`;$('pFilt').value=v}
