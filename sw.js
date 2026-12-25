@@ -1,7 +1,7 @@
 // Norwegian Flashcards – offline support.
 // The page is fetched from the network first (so updates show up right away)
 // and falls back to the saved copy when offline. Fonts are cached as they load.
-const CACHE = 'norsk-v341';
+const CACHE = 'norsk-v342';
 const STATE = 'norsk-state'; // reminder settings and today's count, written by the page
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
