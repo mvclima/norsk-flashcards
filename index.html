@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,367 sentences (268 A1 · 566 A2 · 533 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,369 sentences (268 A1 · 567 A2 · 534 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -1547,7 +1547,8 @@ dyr:{name:'Dyr',desc:'animals',key:'kjp-dyr',groups:[
 ['et','ekorn','squirrel',''],
 ['et','pinnsvin','hedgehog','pinne = stick + svin = swine'],
 ['ei','mus','mouse','pl. mus'],
-['ei','rotte','rat','']]],
+['ei','rotte','rat',''],
+['en','jakt','hunt, hunting','also: ei jakt · dra på jakt = go hunting · på jakt etter = in search of · elgjakt = moose hunting']]],
 ['Birds · fugler',[
 ['en','fugl','bird',''],
 ['en','måke','seagull',''],
@@ -3980,6 +3981,8 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å plukke','to pick','plukker · plukket · har plukket'],
 ['verb','å vanne','to water','vanner · vannet · har vannet'],
 ['verb','å fiske','to fish','fisker · fisket · har fisket'],
+['verb','å jakte','to hunt','jakter · jaktet · har jaktet · jakte på elg = hunt moose · ≠ jage = chase'],
+['verb','å jage','to chase','jager · jaget · har jaget · Hunden jager katten. = The dog is chasing the cat. · jage bort = chase away · ≠ jakte = hunt'],
 ['verb','å smelte','to melt','smelter · smeltet · har smeltet · Snøen smelter'],
 ['verb','å strø','to sprinkle, scatter; grit (a road)','strør · strødde · har strødd · strø sukker på = sprinkle sugar on · strø veien = grit the road · strøsand = grit']]],
 ['Start, stop & change · starte, stoppe og endre',[
@@ -6084,6 +6087,7 @@ const SENTS=[
 ['A2','Når fant du det ut?','When did you find that out? (by yourself)',['pronomen|når','verb|å finne ut']],
 ['A2','Vi finner ut av det!','We’ll figure it out!',['verb|å finne ut']],
 ['A2','Jeg fikk vite det i går.','I found out yesterday. (= was told)',['verb|å få vite','tid|i går']],
+['A2','Mange jakter på elg om høsten.','Many people hunt moose in the autumn.',['adverb|mange','verb|å jakte','preposisjoner|på','dyr|elg','tid|høst']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6287,7 +6291,8 @@ const SENTS=[
 ['B1','Politiet overvåker området med kameraer.','The police are monitoring the area with cameras.',['yrker|politi','verb|å overvåke','byen|område','preposisjoner|med','hverdag|kamera']],
 ['B1','Søppel hører ikke hjemme i naturen.','Rubbish doesn’t belong in nature.',['hjem|søppel','verb|å høre hjemme','adverb|ikke','preposisjoner|i','natur|natur']],
 ['B1','Huset tilhører foreldrene mine.','The house belongs to my parents.',['hjem|hus','verb|å tilhøre','familie|forelder','pronomen|min']],
-['B1','Disse nøklene hører til leiligheten.','These keys belong to the flat.',['pronomen|disse','hjem|nøkkel','verb|å høre til','hjem|leilighet']]
+['B1','Disse nøklene hører til leiligheten.','These keys belong to the flat.',['pronomen|disse','hjem|nøkkel','verb|å høre til','hjem|leilighet']],
+['B1','Vi er på jakt etter en større leilighet.','We’re looking for a bigger flat.',['pronomen|vi','verb|å være','dyr|jakt','adjektiv|større','adjektiv|stor','hjem|leilighet']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 /* NAV is now written Nav: saved progress (the card and three sentences) follows the new spelling; it runs at every start, so an old backup is moved too */
