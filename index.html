@@ -561,7 +561,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <header><div class="band">
 <div class="top"><button class="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></div>
 <h1>Settings</h1>
-<p>Appearance, daily goal and pronunciation</p>
+<p>Appearance, daily practice, goal, pronunciation, backup and reset</p>
 </div></header>
 <main class="band">
 <section class="setCard">
@@ -580,7 +580,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </section>
 <section class="setCard">
 <h2>Daily goal</h2>
-<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Verbs, Gender, Prepositions, Grammar, Clock and Numbers counts.</p>
+<p>How many cards you want to answer each day. Every answer in Vocabulary, Sentences, Dialogues, Verbs, Gender, Prepositions, Grammar, Clock and Numbers counts.</p>
 <div class="seg" role="group" aria-label="Daily goal" id="setGoal">
 <button type="button" data-g="10">10</button><button type="button" data-g="20">20</button><button type="button" data-g="30">30</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button>
 </div>
@@ -719,9 +719,9 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
-<li><b>Only word order</b> in the list shows 230 sentences that train Norwegian word order: the verb in 2nd place (<i>I morgen <b>reiser jeg</b>…</i>), the verb right after a sub-clause that comes first (<i>Hvis det regner, <b>blir vi</b> hjemme</i>), <i>ikke</i> before the verb in a sub-clause (<i>…fordi jeg <b>ikke har</b> bil</i>) and after it in a main clause, indirect questions without inversion (<i>Vet du <b>hvor hun bor</b>?</i>) a pronoun before <i>ikke</i> (<i>Jeg kjenner <b>ham ikke</b></i>), <i>jo … desto</i> (<i>Jo mer jeg leser, desto flere ord <b>forstår jeg</b></i>) a verb first instead of <i>hvis</i> (<i><b>Hadde jeg</b> visst det…</i>), an object first (<i>Det <b>vet jeg</b> ikke</i>) and a pronoun before a particle (<i>slå <b>den av</b></i>). Their back shows the rule in one line. They work best with <b>Order</b>.</li>
+<li><b>Only word order</b> in the list shows 230 sentences that train Norwegian word order: the verb in 2nd place (<i>I morgen <b>reiser jeg</b>…</i>), the verb right after a sub-clause that comes first (<i>Hvis det regner, <b>blir vi</b> hjemme</i>), <i>ikke</i> before the verb in a sub-clause (<i>…fordi jeg <b>ikke har</b> bil</i>) and after it in a main clause (<i>aldri</i>, <i>ofte</i> and <i>fortsatt</i> follow the same rule), no inversion after <i>for</i> and <i>så</i> (<i>…så <b>jeg må</b> velge en annen</i>), indirect questions without inversion (<i>Vet du <b>hvor hun bor</b>?</i>) a pronoun before <i>ikke</i> (<i>Jeg kjenner <b>ham ikke</b></i>), <i>jo … desto</i> (<i>Jo mer jeg leser, desto flere ord <b>forstår jeg</b></i>) a verb first instead of <i>hvis</i> (<i><b>Hadde jeg</b> visst det…</i>), an object first (<i>Det <b>vet jeg</b> ikke</i>) and a pronoun before a particle (<i>slå <b>den av</b></i>). Their back shows the rule in one line. They work best with <b>Order</b>.</li>
 <li>The second list chooses how you answer, from easiest to hardest: <b>Tap</b> (say it and flip), <b>Order</b> (see below), <b>Gap</b> or <b>Write</b> (type the whole sentence). In <b>Gap</b> a part of the sentence is missing and you type it, in the right form. The gap starts from a deck word and takes in the words that belong with it, so it is often a chunk of 2 or 3 words (<i>Hei, ___ Alex Silva.</i> → <i>jeg heter</i>; <i>…bestille en time ___.</i> → <i>hos fastlegen</i>). A gap never goes past a comma or a full stop. Short sentences (up to 4 words) have a gap of one word, sentences of 5 to 8 words a gap of 2 words, and long sentences (9 words or more, at any level) two gaps of 2 or 3 words, numbered 1 and 2, apart from each other and if possible of different word types (<kbd>Enter</kbd> in box 1 goes to box 2). Both right is <i>Riktig</i>, both wrong is <i>Feil</i>, anything in between is <i>Nesten</i> and you choose. Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>), the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>), reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>), the <i>-en</i> form of <i>ei</i> words (<i>søsteren</i> = <i>søstera</i>) and other accepted plurals (<i>kuer</i> = <i>kyr</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
-<li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). You can also drag a word, with the mouse or your finger, to any place in your sentence, or back down to the others. The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost.</li>
+<li><b>Order</b>: the Norwegian words of the sentence come shuffled; tap them in the right order (tap a word again to send it back). You can also drag a word, with the mouse or your finger, to any place in your sentence, or back down to the others. The words are shown in lower case, so the first word is no clue; only names like <i>Oslo</i> keep their capital letter, then <b>Check</b>. The English sentence, or the sound with <b>🔊 Listen</b>, tells you what to build. One or two words in the wrong place count as almost. When the sentence has another correct order (<i>Selv om vannet var kjølig, badet vi i sjøen</i>), that one counts as right too.</li>
 <li><b>🔊 Listen → Norsk</b> is the listening mode: the card shows no text and plays the sentence. Tap the big speaker to hear it again, or <b>🐢 Slower</b> to hear it slowly. Say it and flip, or with <b>Write</b> type what you hear (a dictation). It uses your device’s Norwegian voice, see <a href="#h-voice">Pronunciation</a>.</li>
 <li>Filter by level or by the ones you missed. <b>Shuffle</b>, <b>Back</b>, the speaker, the arrow keys and the daily goal work as in Vocabulary.</li>
 </ul>
@@ -732,7 +732,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –). In Norwegian sentences, a number can be written in digits or in words: <i>60</i> and <i>seksti</i>, <i>12 000</i> and <i>tolv tusen</i>, <i>1990</i> and <i>nitten nitti</i> all count the same (not in Clock, where the time is practised in words).</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and extra words you wrote, with nothing to match in the answer, are marked in <i>You wrote</i>. A word in the wrong place is marked only in the right answer. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
-<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
+<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. A few sentences have two correct forms (<i>gidder ikke å rydde</i> = <i>gidder ikke rydde</i>), and both count. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 <li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
 </ul>
@@ -776,19 +776,19 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>All 215 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
-<li>215 sentences in 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
+<li>There are 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
 <p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 28 at A1, 39 at A2 and 20 at B1.</p>
 <ul>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
-<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then about 10 exercises.</li>
+<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 14 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
 <li>At the end you see your score and the sentences to look at again. <b>Only the ones I missed</b> gives you just those. The list shows your best score for each topic.</li>
 <li>The sentences come from the sentence bank, and the ones made for these exercises are in the bank too, so you also meet them in Sentences and in Daily practice.</li>
-<li>Every answer counts towards today’s goal and shows as <b>Grammar</b> in the skills on the Progress page. To start a topic list again, use <b>Reset one page</b> in <a href="#h-settings">Settings</a>.</li>
+<li>Every answer counts towards today’s goal and shows as <b>Grammar</b> in the skills on the Progress page. To start Grammar again, use <b>Reset one page</b> in <a href="#h-settings">Settings</a>.</li>
 </ul>
 <h2 id="h-clock">Clock</h2>
 <p>Practise telling the time in Norwegian. The card shows a random time; say it out loud, then flip to see how Norwegians say it, for example <i>04:30</i> → <i>Klokka er halv fem.</i></p>
@@ -825,7 +825,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li><b>Today</b>: cards today, your daily goal and your streak, the last 4 weeks as small squares (light green: some cards, dark green: goal reached, blue: day off), and what is due for review, with <b>Review</b> buttons for words and sentences (when nothing is due, when the next review is). <b>Learning / mastered</b> is here too: see <a href="#h-review">Review</a> above. <b>Streak calendar</b> opens the last 26 weeks, one square per day, with your streak now, your best streak, and on how many of the last 30 days you reached the goal; hold the mouse over a square (or tap it) to see the date and the number of cards.</li>
 <li><b>By page</b>: one line per page with a bar: words known in <b>Vocabulary</b>, sentences known, dialogues done, verb forms known, nouns practised in <b>Gender</b> and sentences practised in <b>Prepositions</b> (with the % right in the details), and grammar topics done. Tap a line for more: sentences per level (with the %), your results in dialogues and grammar, and how many are waiting in your mistakes, with a link that opens Dialogues or Grammar on <b>Only the ones with mistakes</b>.</li>
-<li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order, and your lines in Dialogues). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between the last <b>7 days</b>, the last <b>30 days</b> (the ones the <a href="#h-weak">Weak spot</a> in Daily practice looks at) and <b>All time</b>, and tap a skill to see it per page. Counting started with this version, so older answers are not included.</li>
+<li id="h-skills"><b>Skills</b>: how often you got it right, per skill. <b>Reading</b> = answers with the text in front of you (Tap). <b>Writing</b> = answers you typed or built (Write, Gap, Order, and your lines in Dialogues). <b>Listening</b> = answers with <b>🔊 Listen</b> on. A dictation (Listen + Write) counts for both Writing and Listening. Switch between the last <b>7 days</b>, the last <b>30 days</b> (the ones the <a href="#h-weak">Weak spot</a> in Daily practice looks at) and <b>All time</b>, and tap a skill to see it per page. Answers from before Skills was added are not included.</li>
 <li><b>By theme</b>: closed at first; open it to see your progress in each theme, and tap a theme to open it.</li>
 </ul>
 
@@ -844,7 +844,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li>the word <b>Tema</b> / <b>Theme</b> next to the theme list;</li>
 <li>the theme names, for example <i>Kroppen</i> / <i>The body</i>;</li>
 <li>the sections of the theme list, for example <i>Hverdagsliv</i> / <i>Everyday life</i>;</li>
-<li>the groups of words inside a theme, for example <i>daglige rutiner</i> / <i>Daily routine</i>.</li>
+<li>the groups of words inside a theme, for example <i>daglige rutiner</i> / <i>Daily routine</i>;</li>
+<li>the titles of the dialogues and the grammar topics.</li>
 </ul>
 <p>The words on the cards don’t change. The app remembers your choice; it starts in <b>NO</b>.</p>
 
@@ -858,7 +859,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li><kbd>Space</kbd> or <kbd>Enter</kbd>: flip the card</li>
 <li><kbd>→</kbd> Knew it! · <kbd>←</kbd> Didn’t know · <kbd>Backspace</kbd> Back</li>
-<li>Daily practice: <kbd>→</kbd> Knew it! · <kbd>←</kbd> Didn’t know · in the Gender step <kbd>1</kbd> en · <kbd>2</kbd> ei · <kbd>3</kbd> et</li>
+<li>Daily practice: <kbd>→</kbd> Knew it! · <kbd>←</kbd> Didn’t know · in the Gender step <kbd>1</kbd> en · <kbd>2</kbd> ei · <kbd>3</kbd> et · in the Prepositions and Grammar steps <kbd>1</kbd>–<kbd>4</kbd> pick an answer</li>
 <li>Gender: <kbd>1</kbd> en · <kbd>2</kbd> ei · <kbd>3</kbd> et · <kbd>Enter</kbd> next</li>
 <li>Prepositions: <kbd>1</kbd>–<kbd>4</kbd> pick an answer · <kbd>Enter</kbd> next</li>
 <li>Grammar: <kbd>1</kbd>–<kbd>4</kbd> pick an option · <kbd>Enter</kbd> next</li>
