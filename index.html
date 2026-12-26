@@ -729,7 +729,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-write">Write</h2>
 <p>In <b>Vocabulary</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Prepositions</b>, <b>Clock</b> and <b>Numbers</b> (and in the writing steps of Daily practice, Play a role and Grammar), switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
-<li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –). In Norwegian sentences, a number can be written in digits or in words: <i>60</i> and <i>seksti</i>, <i>12 000</i> and <i>tolv tusen</i>, <i>1990</i> and <i>nitten nitti</i> all count the same (not in Clock, where the time is practised in words).</li>
+<li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –). In Norwegian sentences, a number can be written in digits or in words: <i>60</i> and <i>seksti</i>, <i>12 000</i> and <i>tolv tusen</i>, <i>1990</i> and <i>nitten nitti</i> all count the same (not in Clock, where the time is practised in words). <i>fram</i> and <i>frem</i> are both right everywhere, and so are <i>framme / fremme</i>, <i>framtid / fremtid</i> and <i>framover / fremover</i>.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and extra words you wrote, with nothing to match in the answer, are marked in <i>You wrote</i>. A word in the wrong place is marked only in the right answer. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. A few sentences have two correct forms (<i>gidder ikke å rydde</i> = <i>gidder ikke rydde</i>), and both count. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
@@ -2964,7 +2964,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['et','århundre','century',''],
 ['ei','fortid','the past','for = before + tid; also: past tense'],
 ['ei','nåtid','the present','nå = now + tid; also: present tense'],
-['ei','fremtid','the future','frem = forward + tid; also: future tense'],
+['ei','fremtid','the future','frem = forward + tid; also: framtid · future tense'],
 ['ei','tidssone','time zone','pl. tidssoner · tid + sone']]],
 ['Times of day · tider på døgnet',[
 ['en','morgen','morning','i morgen = tomorrow!'],
@@ -3052,7 +3052,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','i måneden','per month',''],
 ['x','i året','per year',''],
 ['x','inntil','until',''],
-['x','fram til','until, up to','Jeg jobber her fram til jul. = I’m working here until Christmas.'],
+['x','fram til','until, up to','also: frem til · Jeg jobber her fram til jul. = I’m working here until Christmas.'],
 ['x','fra og med','from … (inclusive)','short: f.o.m. · Butikken er stengt fra og med mandag. = The shop is closed from Monday. · ≠ til og med'],
 ['x','for … siden','… ago','for to år siden = two years ago']]]
 ]},
@@ -4106,7 +4106,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å se på','to look at, watch','ser på · så på · har sett på'],
 ['verb','å se ut','to look (appearance)','ser ut · så ut · har sett ut · Du ser trøtt ut'],
 ['verb','å se etter','to look for; look after; check','ser etter · så etter · har sett etter · Jeg ser etter nøklene mine. · Kan du se etter barna? · Se etter om døra er låst.'],
-['verb','å se fram til','to look forward to','ser fram til · så fram til · har sett fram til · Jeg ser fram til å høre fra deg. · a bit more formal than glede seg til'],
+['verb','å se fram til','to look forward to','ser fram til · så fram til · har sett fram til · also: se frem til · Jeg ser fram til å høre fra deg. · a bit more formal than glede seg til'],
 ['verb','å skrive under','to sign','skriver under · skrev under · har skrevet under'],
 ['verb','å slappe av','to relax','slapper av · slappet av · har slappet av'],
 ['verb','å slå av','to turn off','slår av · slo av · har slått av'],
@@ -4582,7 +4582,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','klassisk','classic, classical','klassisk · klassisk · klassiske'],
 ['adj','tradisjonell','traditional','tradisjonell · tradisjonelt · tradisjonelle'],
 ['adj','tidligere','former, previous; earlier','tidligere · never changes · min tidligere jobb'],
-['adj','fremtidig','future','fremtidig · fremtidig · fremtidige']]],
+['adj','fremtidig','future','fremtidig · fremtidig · fremtidige · also: framtidig']]],
 ['Society & law · samfunn og lov',[
 ['adj','mistenkelig','suspicious','mistenkelig · mistenkelig · mistenkelige · ← å mistenke'],
 ['adj','fattig','poor','fattig · fattig · fattige'],
@@ -4720,12 +4720,12 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','nederst','at the bottom','nederst på siden = at the bottom of the page · nederste = bottom, lowest: den nederste skuffen = the bottom drawer · nedre = lower'],
 ['x','hjem / hjemme','home (going) / at home','Jeg går hjem. · Jeg er hjemme.'],
 ['x','bort / borte','away / gone, over there','bort = movement, borte = position · Gå bort! Nøkkelen er borte. = Go away! The key is gone.'],
-['x','frem og tilbake','back and forth','Han gikk frem og tilbake. = He walked back and forth.'],
+['x','frem og tilbake','back and forth','also: fram og tilbake · Han gikk frem og tilbake. = He walked back and forth.'],
 ['x','langt','far','Det er langt til Oslo. = It’s far to Oslo. · Hvor langt er det? = How far is it? · langt bedre = much better · ≠ nær'],
 ['x','langt unna','far away','Hytta er langt unna. = The cabin is far away.'],
 ['x','vekk','away','Legg det vekk! = Put it away!'],
 ['x','unna','away (from)','Hold deg unna! = Stay away!'],
-['x','fremover','ahead, forward','Vi må se fremover. = We have to look ahead.'],
+['x','fremover','ahead, forward','also: framover · Vi må se fremover. = We have to look ahead.'],
 ['x','fram / frem','forward, ahead','both spellings are correct · gå rett fram = go straight ahead'],
 ['x','videre','further, on','Hva skjer videre? = What happens next?']]],
 ['Degree & quantity · grad og mengde',[
@@ -6767,7 +6767,9 @@ function loadTheme(id){
 let dir='no',deck=[],i=0,flipped=false;
 const full=w=>(ART.includes(w.g)?w.g+' ':'')+w.nb;
 /* ---- write mode (#4): answer checking ---- */
-const wNorm=t=>String(t).toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?,;:"“”«»()¡¿…–—]/g,' ').replace(/(^|\s)-+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();/* a hyphen on its own counts as a dash; inside a word (PC-en, e-post) it stays */
+/* fram = frem, framme = fremme, framtid(ig) = fremtid(ig), framover = fremover, framstille = fremstille: both are right, in every answer. Not in fremdeles, fremmed or the verb å fremme */
+const frem=t=>t.replace(/(^|[^\p{L}])fram(?=(me|over|tid\p{L}*|still\p{L}*)?(?![\p{L}]))/gu,(m,a,e,k)=>e==='me'&&/å $/.test(t.slice(0,k)+a)?m:a+'frem');
+const wNorm=t=>frem(String(t).toLowerCase()).replace(/[’`´]/g,"'").replace(/[.!?,;:"“”«»()¡¿…–—]/g,' ').replace(/(^|\s)-+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();/* a hyphen on its own counts as a dash; inside a word (PC-en, e-post) it stays */
 function lev(a,b,eq=(x,y)=>x===y){const m=a.length,n=b.length,d=[...Array(m+1)].map((_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d}
 /* mark the parts of the expected text (b) that the typed text (a) got wrong */
@@ -7866,7 +7868,7 @@ function seOrd(x){if(x._o)return x._o;const toks=[...x.nb.matchAll(/[\p{L}’'-]
    (jeg heter, hos fastlegen, en ny jakke), never across punctuation. 9+ words: two gaps of 2–3 words, apart and if
    possible of different word types; 5–8 words: one gap of 2 words; up to 4 words: one gap of 1 word */
 const GAP_L=new Set('i på til fra med hos av for om under over etter før ved mot uten gjennom mellom bak foran langs rundt innen hjem en ei et den det de denne dette disse min mi mitt mine din di ditt dine hans hennes vår vårt våre deres sin si sitt sine hver alle noen ingen mange flere få litt mye å jeg du han hun vi dere man ikke aldri alltid også bare veldig så mer mest helt'.split(' '));
-const GAP_R=new Set('ikke aldri alltid også meg deg ham henne oss dem seg det den opp ut inn ned bort fram tilbake hjem igjen'.split(' '));
+const GAP_R=new Set('ikke aldri alltid også meg deg ham henne oss dem seg det den opp ut inn ned bort fram frem tilbake hjem igjen'.split(' '));
 const GAP_W=new Set('og eller men at som fordi hvis når da mens siden selv enn hva hvor hvorfor hvem hvordan hvilken hvilket hvilke'.split(' '));/* never at the edge of a gap */
 function seGap(x){if(x._g)return x._g;const s=x.nb,toks=[...s.matchAll(/[\p{L}\d’'-]+/gu)].map((m,i)=>({t:m[0],a:m.index,b:m.index+m[0].length,s:i,e:i}));const hits=[],n=toks.length;
   x.w.forEach(w=>{const fs=new Set([...w.nb.split(' / ').map(x=>x.replace(/^å /,'')),...wForms(w).map(f=>f.replace(/^(har|å) /,''))].map(f=>f.toLowerCase().replace(/[!?.]+$/,'').replace(/ …$/,'')));
