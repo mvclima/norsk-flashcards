@@ -4,8 +4,8 @@
  "levels": {
   "A1": {
    "tab": "aabe249b-249b",
-   "syncedRevision": 85,
-   "syncedOn": "2026-12-20",
+   "syncedRevision": 90,
+   "syncedOn": "2026-12-26",
    "inApp": true,
    "topics": [
     "Present tense",
@@ -20,6 +20,7 @@
     "Possessive pronouns",
     "Demonstrative pronouns",
     "Noe × Noen",
+    "Annen / Anna / Annet / Andre",
     "Det er × Det finnes",
     "Question words",
     "Ja × Jo",
@@ -35,13 +36,14 @@
     "Prepositions of place",
     "Numbers",
     "Dates and time",
-    "Polite expressions"
+    "Polite expressions",
+    "Nationalities"
    ]
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "syncedRevision": 110,
-   "syncedOn": "2026-12-25",
+   "syncedRevision": 113,
+   "syncedOn": "2026-12-26",
    "inApp": true,
    "topics": [
     "Weak verbs and strong verbs",
@@ -52,6 +54,7 @@
     "Bli × Være",
     "Infinitive with and without å",
     "Reflexive verbs",
+    "S-verbs",
     "Verbs with fixed prepositions",
     "Få",
     "Når × Da",
@@ -83,13 +86,14 @@
     "V2 word order: sentences starting with a subordinate clause",
     "Position of ikke / aldri in subordinate clauses",
     "Indirect speech: At × Om",
-    "Relative clauses with Som"
+    "Relative clauses with Som",
+    "Comma rules"
    ]
   },
   "B1": {
    "tab": "76d7143c-25e1",
-   "syncedRevision": 66,
-   "syncedOn": "2026-12-24",
+   "syncedRevision": 67,
+   "syncedOn": "2026-12-26",
    "inApp": true,
    "topics": [
     "Word endings: nouns, adjectives and adverbs",
