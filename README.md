@@ -1,6 +1,6 @@
 # Norsk Flashcards
 
-[![Norsk Flashcards: learn Norwegian, from A1 to B1. 3,700+ words, 1,400+ sentences, 80+ grammar topics, 30 dialogues; read, write, listen](assets/thumbnail.png)](https://mvclima.github.io/norsk-flashcards/)
+[![Norsk Flashcards: learn Norwegian, from A1 to B1. 3,700+ words, 1,500+ sentences, 90+ grammar topics, 30 dialogues; read, write, listen](assets/thumbnail.png)](https://mvclima.github.io/norsk-flashcards/)
 
 A free web app for learning Norwegian (Bokmål): vocabulary, sentences, grammar and dialogues, built by **Marcus Lima** ([LinkedIn](https://www.linkedin.com/in/mvcarvalholima/)) for his own study of Norwegian, working towards level A2–B1.
 
