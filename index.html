@@ -67,7 +67,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 #setDLen .dlt::before{content:' · '}@media(max-width:560px){#setDLen button{line-height:1.25;padding-top:8px;padding-bottom:8px}#setDLen .dlt{display:block;font-size:.85em;opacity:.75}#setDLen .dlt::before{content:none}}
 #today .stk{display:block;margin-top:6px;font-size:.92em;opacity:.85}
 .lfbar{margin:4px 0 6px}.lfbar+.grlv{margin-top:10px}
-.grlv{font:700 20px Rubik,sans-serif;margin:22px 0 10px}.grsoon{color:var(--mut);font-size:14px;margin-top:18px}
+.grlv{font:700 20px Rubik,sans-serif;margin:22px 0 10px}.grg{border-bottom:1px solid var(--line)}.grlv+.grg{border-top:1px solid var(--line)}.grg summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 2px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}.grg summary::-webkit-details-marker{display:none}.grg summary>span:first-child{flex:1;min-width:0}.grg summary::after{content:'▾';color:var(--mut);font-size:12px}.grg[open] summary::after{content:'▴'}.grgn{color:var(--mut);font-size:14px;font-weight:400}.grgn.ok{color:#2e9e5b;font-weight:600}.grg .dglist{padding:2px 0 14px}.grsoon{color:var(--mut);font-size:14px;margin-top:18px}
 .grrule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.5}.grrule>b:first-child{display:block;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:4px}
 .grcard{padding-top:44px}.grq{font:700 26px/1.35 Rubik,sans-serif;margin:8px 0 6px}.grh{font:500 17px Inter,sans-serif;color:var(--mut)}.grctx{font-size:14px;color:var(--mut);font-style:italic;margin-top:6px}
 .grgap{display:inline-block;border-bottom:3px solid var(--red);min-width:3em;line-height:1}.grans{color:var(--et)}.grwhy{color:var(--mut);font-size:15px}.grfull{font:600 18px Rubik,sans-serif;margin:4px 0}
@@ -782,6 +782,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-gram">Grammar</h2>
 <p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 30 at A1, 42 at A2 and 20 at B1.</p>
 <ul>
+<li>The topics are in groups (<b>Verbs</b>, <b>Nouns and adjectives</b> …). Tap a group to open or close it; <b>2/6</b> means that you have done 2 of its 6 topics, and a green ✓ that you have done them all. At first only the group of your next topic is open; after that, the app remembers the groups you open and close. With <b>Not done yet</b> and <b>Only the ones with mistakes</b>, every group is open.</li>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
 <li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 16 exercises.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
@@ -10539,19 +10540,48 @@ const GRAM=[
  {k:'c',s:'Takk for at dere svarte så raskt.',a:'for',o:['til','om'],w:'thank you for = takk for.'},
  {k:'o',s:'Jeg forventer at dere retter feilen.',w:'å forvente at + subject + verb.'}]}
 ];
+/* groups of topics, as in the index of the grammar summary: [first topic of the group, English, Norwegian]. A group goes on until the next one starts */
+const GRGRP=[['a1-present','Verbs','Verb'],
+ ['a1-nouns','Nouns and adjectives','Substantiv og adjektiv'],
+ ['a1-subject','Pronouns and determiners','Pronomen og bestemmerord'],
+ ['a1-det-er','Questions, answers and word order','Spørsmål, svar og ordstilling'],
+ ['a1-hos','Place and prepositions','Sted og preposisjoner'],
+ ['a1-numbers','Numbers and time','Tall og tid'],
+ ['a1-polite','Everyday language','Hverdagsspråk'],
+ ['a2-weak-strong','Tenses','Verbtider'],
+ ['a2-bli-vaere','Verb constructions','Verbkonstruksjoner'],
+ ['a2-nar-da','Time expressions','Tidsuttrykk'],
+ ['a2-synes-tror','Verbs often confused','Verb som ofte forveksles'],
+ ['a2-begge-bade','Quantifiers and determiners','Mengdeord og bestemmerord'],
+ ['a2-comparative','Adjectives and adverbs','Adjektiv og adverb'],
+ ['a2-sin','Possession and word formation','Eieforhold og orddannelse'],
+ ['a2-bade-enten-verken','Conjunctions','Konjunksjoner'],
+ ['a2-subordinating','Subordinate clauses','Leddsetninger'],
+ ['a2-comma','Writing','Skriving'],
+ ['b1-endings','Word formation and adjectives','Orddannelse og adjektiv'],
+ ['b1-selv','Pronouns','Pronomen'],
+ ['b1-time-prep','Prepositions','Preposisjoner'],
+ ['b1-past-perfect','Tenses and moods','Verbtider og modus'],
+ ['b1-passive','Verb constructions','Verbkonstruksjoner'],
+ ['b1-formal-det','Sentence structure','Setningsstruktur'],
+ ['b1-connectors','Writing','Skriving']];
+{let c=null;GRAM.forEach(g=>{c=GRGRP.find(x=>x[0]===g.id)||c;g.grp=c[0]})}
 let GRR=(()=>{try{return JSON.parse(localStorage.getItem('kjp-gram')||'{}')}catch(e){return{}}})();/* {topic:{b:best,n,last,t,miss:[k]}} */
 let GRC=null,grOnlyMiss=false;
 const grSave=()=>{try{localStorage.setItem('kjp-gram',JSON.stringify(GRR))}catch(e){}};
 const grEn=s=>{const x=SE.find(e=>e.nb===s);return x?x.en:''};
+const grOp=()=>{try{return JSON.parse(localStorage.getItem('kjp-grg')||'{}')||{}}catch(e){return{}}};
 function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
   const lv=['A1','A2','B1'].filter(l=>GRAM.some(g=>g.lv===l)),num=new Map(GRAM.map((g,k)=>[g.id,k+1]));
   const grMiss=g=>{const r=GRR[g.id];return!!(r&&r.miss&&r.miss.length)};
   const F={all:()=>true,new:g=>!GRR[g.id],miss:grMiss};lv.forEach(l=>F['lv'+l]=g=>g.lv===l);
   const [bar,cur]=lfBar('grFilt','Which topics',[['all',`All topics (${GRAM.length})`],...lv.map(l=>['lv'+l,`Only ${l} (${GRAM.filter(g=>g.lv===l).length})`]),['new',`Not done yet (${GRAM.filter(F.new).length})`],['miss',`Only the ones with mistakes (${GRAM.filter(grMiss).length})`]],lfGet('kjp-grf'));
   const show=GRAM.filter(F[cur]);
-  $('grBody').innerHTML=bar+(show.length?'':'<p class="grsoon">Nothing here yet.</p>')+lv.filter(l=>show.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2><div class="dglist">${show.filter(g=>g.lv===l).map(g=>{const n=num.get(g.id),r=GRR[g.id];
-    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span class="dgcnt">${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div>`).join('')
-    +(cur==='all'?`<p class="grsoon">More topics (A2 and B1) are on the way.</p>`:'');
+  /* a group is open if you opened it; until you touch it, only the group of the next topic is open. With Not done yet and the mistakes filter, all are open */
+  const flt=cur==='new'||cur==='miss',nx=show.find(g=>!GRR[g.id]),op=grOp(),isOpen=k=>flt||(k in op?!!op[k]:!!nx&&nx.grp===k);
+  $('grBody').innerHTML=bar+(show.length?'':'<p class="grsoon">Nothing here yet.</p>')+lv.filter(l=>show.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2>${GRGRP.filter(q=>show.some(g=>g.lv===l&&g.grp===q[0])).map(q=>{const tp=GRAM.filter(g=>g.grp===q[0]),dn=tp.filter(g=>GRR[g.id]).length;return`<details class="grg" data-g="${q[0]}"${isOpen(q[0])?' open':''}><summary><span>${esc(LANG==='en'?q[1]:q[2])}</span><span class="grgn${dn===tp.length?' ok':''}">${dn===tp.length?'✓ ':''}${dn}/${tp.length}</span></summary><div class="dglist">${show.filter(g=>g.grp===q[0]).map(g=>{const n=num.get(g.id),r=GRR[g.id];
+    return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span class="dgcnt">${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div></details>`}).join('')}`).join('');
+  $('grBody').querySelectorAll('.grg').forEach(d=>d.querySelector('summary').onclick=()=>{if(flt)return;const o=grOp();o[d.dataset.g]=d.open?0:1;try{localStorage.setItem('kjp-grg',JSON.stringify(o))}catch(e){}});
   $('grFilt').onchange=e=>{lfSet('kjp-grf',e.target.value);grList()};
   /* with the mistakes filter, a topic opens on the exercises you missed */
   $('grBody').querySelectorAll('.dgcard').forEach(b=>b.onclick=()=>grOpen(b.dataset.id,cur==='miss'))}

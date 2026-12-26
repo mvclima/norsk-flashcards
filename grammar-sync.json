@@ -1,6 +1,6 @@
 {
  "doc": "Norwegian grammar – summary (Docs artifact 3cc4aa70-29fa-4aeb-83be-fba1629d422b)",
- "how": "Each paragraph of the summary carries a revision number. Paragraphs with a revision above the one below were changed or added after the last sync; the topic list shows topics added, removed or moved. A long tab is read in parts: keep reading until the read says it is complete, or topics at the end are missed. The Home tab's index lists every topic by level and group.",
+ "how": "Each paragraph of the summary carries a revision number. Paragraphs with a revision above the one below were changed or added after the last sync; the topic list shows topics added, removed or moved. A long tab is read in parts: keep reading until the read says it is complete, or topics at the end are missed. The Home tab's index lists every topic by level and group; groups = the groups of each level in that order, with the number of topics (in the app: GRGRP).",
  "levels": {
   "A1": {
    "tab": "aabe249b-249b",
@@ -38,7 +38,16 @@
     "Dates and time",
     "Polite expressions",
     "Nationalities"
-   ]
+   ],
+   "groups": {
+    "Verbs": 4,
+    "Nouns and adjectives": 3,
+    "Pronouns and determiners": 6,
+    "Questions, answers and word order": 8,
+    "Place and prepositions": 5,
+    "Numbers and time": 2,
+    "Everyday language": 2
+   }
   },
   "A2": {
    "tab": "926a9d8b-05b9",
@@ -88,7 +97,19 @@
     "Indirect speech: At × Om",
     "Relative clauses with Som",
     "Comma rules"
-   ]
+   ],
+   "groups": {
+    "Tenses": 5,
+    "Verb constructions": 6,
+    "Time expressions": 4,
+    "Verbs often confused": 6,
+    "Quantifiers and determiners": 4,
+    "Adjectives and adverbs": 4,
+    "Possession and word formation": 3,
+    "Conjunctions": 4,
+    "Subordinate clauses": 5,
+    "Writing": 1
+   }
   },
   "B1": {
    "tab": "76d7143c-25e1",
@@ -116,7 +137,16 @@
     "Indirect speech: tense and time shifts",
     "Text connectors",
     "Formal emails and letters"
-   ]
+   ],
+   "groups": {
+    "Word formation and adjectives": 5,
+    "Pronouns": 2,
+    "Prepositions": 1,
+    "Tenses and moods": 4,
+    "Verb constructions": 3,
+    "Sentence structure": 3,
+    "Writing": 2
+   }
   }
  }
 }
