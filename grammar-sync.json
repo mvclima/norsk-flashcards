@@ -4,7 +4,7 @@
  "levels": {
   "A1": {
    "tab": "aabe249b-249b",
-   "syncedRevision": 90,
+   "syncedRevision": 93,
    "syncedOn": "2026-12-26",
    "inApp": true,
    "topics": [
@@ -42,7 +42,7 @@
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "syncedRevision": 113,
+   "syncedRevision": 123,
    "syncedOn": "2026-12-26",
    "inApp": true,
    "topics": [
@@ -61,9 +61,9 @@
     "Om × I × For … siden",
     "Tid × Gang × Time",
     "Ennå × Fortsatt × Enda",
-    "Synes × Tror",
+    "Synes × Tror × Tenke",
     "Kjenne × Vite × Kunne",
-    "Spørre × Be / Lære × Låne / Leie",
+    "Spørre × Be / Lære / Låne × Leie",
     "Gå × Dra × Reise × Kjøre",
     "Gjøre × Lage",
     "Ligge × Legge / Sitte × Sette / Stå",
@@ -79,10 +79,10 @@
     "Genitive -s × Possession with Til",
     "Compound words",
     "Både … og / Enten … eller / Verken … eller",
-    "For × Så (sentence connectors)",
+    "For × Så",
     "For × Fordi",
     "Fordi × Derfor",
-    "Subordinating conjunctions: mens, før, etter at, siden, selv om, til",
+    "Subordinating conjunctions",
     "V2 word order: sentences starting with a subordinate clause",
     "Position of ikke / aldri in subordinate clauses",
     "Indirect speech: At × Om",
@@ -92,7 +92,7 @@
   },
   "B1": {
    "tab": "76d7143c-25e1",
-   "syncedRevision": 67,
+   "syncedRevision": 68,
    "syncedOn": "2026-12-26",
    "inApp": true,
    "topics": [

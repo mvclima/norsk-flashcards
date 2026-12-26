@@ -7881,7 +7881,9 @@ function seGap(x){if(x._g)return x._g;const s=x.nb,toks=[...s.matchAll(/[\p{L}\d
   return x._g=span(H)}
 const gapParts=G=>[[G.a,G.b,G.t],...(G.two?[[G.two.a,G.two.b,G.two.t]]:[])];
 function gapHTML(x,G,back){let out='',p=0;gapParts(G).forEach(([a,b,t],k)=>{out+=esc(x.nb.slice(p,a))+(back?`<mark class="gapm">${esc(t)}</mark>`:`<span class="gap" style="min-width:${Math.max(3,t.length)}ch">${G.two?`<sup>${k+1}</sup>`:''}</span>`);p=b});return `<div class="word sent">${out}${esc(x.nb.slice(p))}</div>`}
-const gapAns=G=>G.two?{multi:gapParts(G).map(([a,b,t])=>[{t,opt:[t]}])}:{answers:[{t:G.t,opt:[G.t]}]};
+/* the other right ways to say the sentence (SEALT, ORDALT) also count in a gap, when the text around the gap is the same: ikke Kari / Kari ikke, å ta med / ta med, sånn / slik. Not in dictation */
+const gapOpt=(nb,ls,a,b,t)=>{const pre=nb.slice(0,a),post=nb.slice(b),o=[t];if(!ls)[...SEALT[nb]||[],...ORDALT[nb]||[]].forEach(y=>{if(y.length>=pre.length+post.length&&y.startsWith(pre)&&y.endsWith(post)){const m=y.slice(pre.length,y.length-post.length).trim();if(m&&!o.includes(m))o.push(m)}});return o};
+const gapAns=(G,nb,ls)=>{const p=gapParts(G).map(([a,b,t])=>[{t,opt:gapOpt(nb,ls,a,b,t)}]);return G.two?{multi:p}:{answers:p[0]}};
 function seBuild(shuffle){SE.forEach(x=>delete x._g);seFiltUI();seDeck=sePick($('seFilt').value);
   if(shuffle!==false)for(let k=seDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[seDeck[k],seDeck[j]]=[seDeck[j],seDeck[k]]}
   seI=0;seB=Date.now();seRender()}
@@ -7919,7 +7921,7 @@ function seRender(){seSavePos();const st=$('seStage');
   $('seBack').onclick=()=>{if(seI>0){seI--;seRender()}};
   if(od&&!noTTS){const t=ordToks(x.nb);let sh;do{sh=t.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:ordOpt(x.nb)}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)})}
-  else if(gp&&!noTTS)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
+  else if(gp&&!noTTS)wMount({stage:st,lang:'no',...gapAns(G,x.nb,ls),flip:()=>{if(!fl)flip()},...wKeep('sent',kk,{g:G})});
   else if(seMode==='write'&&!noTTS)wMount({stage:st,lang:no?'en':'no',sentence:true,answers:[{t:no?x.en:x.nb,opt:no?[x.en]:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...wKeep('sent',kk)});
   seProg()}
 $('seFilt').onchange=()=>{const f=$('seFilt').value;if(f==='miss'||f==='due'||!seRestore(f))seBuild(true)};
@@ -8201,7 +8203,7 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
   $('dYes').onclick=()=>{dGradeS(x,true,!no,ls);dAns(true)};$('dNo').onclick=()=>{dGradeS(x,false,!no,ls);dAns(false)};
   if(od){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:ordOpt(x.nb)}],flip:()=>{if(!fl)flip()},...dKeep()})}
-  else if(gp)wMount({stage:st,lang:'no',...gapAns(G),flip:()=>{if(!fl)flip()},...dKeep()});
+  else if(gp)wMount({stage:st,lang:'no',...gapAns(G,x.nb,ls),flip:()=>{if(!fl)flip()},...dKeep()});
   else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:seOpt(x,ls)}],flip:()=>{if(!fl)flip()},...dKeep()})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
   const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length;return `<tr><td>${b==='wk'&&DS.wk?'Weak spot: '+WKN[DS.wk.s]:DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${ok} of ${r.length} right the first time</td></tr>`};
@@ -9244,7 +9246,7 @@ function dgStep(d,pre){const chat=$('dgChat');let speak=(pre||[]).slice();
   const keep=wKeep('dlg',[d.id,DGC.run,i,m].join('|'));
   if(m==='order'){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:$('dgSt'),lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep})}
-  else if(m==='gap')wMount({stage:$('dgSt'),lang:'no',...gapAns(G),flip:()=>{},...keep});
+  else if(m==='gap')wMount({stage:$('dgSt'),lang:'no',...gapAns(G,x.nb,false),flip:()=>{},...keep});
   else wMount({stage:$('dgSt'),lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep});
   $('dgEx').scrollIntoView({block:'nearest'})}
 function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=mine.filter(([,i])=>DGC.r[i]===1).length,n=mine.length;
@@ -9345,7 +9347,7 @@ const GRAM=[
  {k:'f',s:'Lærerne på skolen er hyggelige.',a:'Lærerne',h:'en lærer → the teachers',w:'lærer → lærere → lærerne.'},
  {k:'f',s:'Jeg har mistet nøklene mine.',a:'nøklene',h:'en nøkkel → the keys',w:'nøkkel → nøkler → nøklene: one k, and the e goes.'},
  {k:'f',s:'Vi skal male stua neste uke.',a:'stua',h:'ei stue → the living room',alt:['stuen'],w:'ei stue → stua: -a replaces -e. (stuen is also correct)'}]},
-{id:'a1-bare-nouns',lv:'A1',t:'Nouns without article or possessive',no:'Substantiv uten artikkel',
+{id:'a1-bare-nouns',lv:'A1',t:'Nouns without article or possessive',no:'Substantiv uten artikkel eller eiendomsord',
  rule:'<b>No article</b> with a profession or nationality after <i>være / bli</i> (<i>Jeg er lege</i>), with uncountable nouns, with things you typically have or use (<i>Har du bil? Jeg tar buss</i>) and in fixed expressions (<i>bo på hotell, ha feber</i>). With an adjective the article comes back: <i>en flink lege</i>. Body parts and clothes take the <b>definite form, not a possessive</b>: <i>Jeg har vondt i ryggen.</i>',
  w:'No article for professions and typical things; the definite form for body parts and clothes.',
  ex:[{k:'c',s:'Han er lærer.',a:'lærer',o:['en lærer','læreren'],w:'A profession after være takes no article.'},
@@ -9404,7 +9406,7 @@ const GRAM=[
  {k:'f',s:'Kjenner du Per? – Ja, jeg kjenner ham godt.',a:'ham',h:'han',alt:['han'],w:'Object form: ham (han is also accepted).'},
  {k:'c',s:'Kom og spis middag med oss!',a:'oss',o:['vi','våre'],w:'After a preposition (med) → oss.'},
  {k:'f',s:'Jeg ringer deg når jeg kommer fram.',a:'deg',h:'du'}]},
-{id:'a1-possessive',lv:'A1',t:'Possessive pronouns',no:'Eiendomspronomen',
+{id:'a1-possessive',lv:'A1',t:'Possessive pronouns',no:'Eiendomsord (possessiver)',
  rule:'They agree with the <b>noun</b>, not the owner: <i>min / mi / mitt / mine</i> · <i>din / di / ditt / dine</i> · <i>vår / vårt / våre</i>. <i>hans, hennes, deres</i> never change. Usual place: after the noun in the definite form: <i>bilen min, huset mitt</i>.',
  w:'The possessive agrees with the noun: en-word min, ei-word mi, et-word mitt, plural mine.',
  ex:[{k:'f',s:'Moren min er lege.',a:'min',h:'my',alt:['mi'],w:'en mor → moren min (mora mi is also common).'},
@@ -9417,7 +9419,7 @@ const GRAM=[
  {k:'f',s:'Jeg har mistet lommeboka mi.',a:'mi',h:'my',alt:['min'],w:'ei lommebok → lommeboka mi (or lommeboken min).'},
  {k:'c',s:'Barna våre går på skolen.',a:'våre',o:['vår','vårt'],w:'Plural → våre.'},
  {k:'c',s:'Huset deres er stort.',a:'deres',o:['dems','sine'],c:'Their house.',w:'deres = their, and it never changes.'}]},
-{id:'a1-demonstr',lv:'A1',t:'Demonstrative pronouns',no:'Pekeord',
+{id:'a1-demonstr',lv:'A1',t:'Demonstrative pronouns',no:'Pekeord (demonstrativer)',
  rule:'<b>denne / dette / disse</b> = this, these · <b>den / det / de</b> = that, those. The noun after them is in the <b>definite</b> form: <i>denne bilen, dette huset, disse bilene</i>. To present someone or something: <i>Dette er …</i> for any gender.',
  w:'denne (en/ei-word), dette (et-word), disse (plural), with the noun in the definite form.',
  ex:[{k:'c',s:'Hvor mye koster denne genseren?',a:'denne',o:['dette','disse'],w:'en genser → denne genseren.'},
@@ -9652,7 +9654,7 @@ const GRAM=[
  {k:'c',s:'Det var hundre gjester i bryllupet.',a:'hundre',o:['tusen','ti'],c:'100',w:'100 = hundre.'},
  {k:'c',s:'Det går tre hundre elever på skolen.',a:'tre hundre',o:['tre tusen','tretti'],c:'300',w:'300 = tre hundre.'},
  {k:'c',s:'Vi spiser lunsj klokka tolv.',a:'tolv',o:['to','tjue'],c:'12',w:'12 = tolv.'}]},
-{id:'a1-time',lv:'A1',t:'Dates and time',no:'Dato og klokka',
+{id:'a1-time',lv:'A1',t:'Dates and time',no:'Dato og klokkeslett',
  rule:'Norwegians count towards the half hour: <b><i>halv fire</i> = 3:30</b>, not 4:30. <i>kvart over / kvart på</i> = quarter past / to; <i>ti på halv fire</i> = 3:20. A clock time takes no preposition: <i>klokka åtte</i>. Weekdays take <i>på</i> (<i>på fredag</i>), months and years take <i>i</i> (<i>i januar, i 2024</i>). Dates use ordinals: <i>den tredje mai</i>, 16. desember = <i>sekstende desember</i>.',
  w:'halv = half way to the next hour. på + weekday, i + month/year.',
  ex:[{k:'c',s:'Vi spiser lunsj i kantina klokka halv tolv.',a:'halv tolv',o:['halv ett'],c:'11:30',w:'11:30 = halv tolv (half way to twelve).'},
@@ -9752,7 +9754,7 @@ const GRAM=[
  {k:'c',s:'Når kom du til Norge?',a:'kom du',o:['har du kommet'],w:'når asks for a finished time → past.'},
  {k:'c',s:'Broren min har bodd i Trondheim siden han begynte å studere.',a:'har bodd',o:['bodde','bor'],w:'siden = from then until now → har + participle.'},
  {k:'c',s:'Jeg mistet bilnøkkelen min på vei hjem.',a:'mistet',o:['har mistet'],c:'Telling what happened',w:'What happened, and when → past.'}]},
-{id:'a2-future',lv:'A2',t:'Future tense',no:'Futurum',
+{id:'a2-future',lv:'A2',t:'Future tense',no:'Presens futurum',
  rule:'No single future form. A <b>plan</b> or decision → <b>skal</b>: <i>Jeg skal reise i helga.</i> A <b>prediction</b> → <b>kommer til å</b>: <i>Det kommer til å regne.</i> With a time expression, the <b>present</b> is often enough: <i>Jeg reiser i morgen.</i> <i>Vil</i> usually means “want to”.',
  w:'Decided → skal. Predicted → kommer til å. Or the present + a time.',
  ex:[{k:'c',s:'Jeg skal flytte til en annen by.',a:'skal',o:['skal å','kommer til'],c:'It’s decided.',w:'A plan → skal + infinitive without å.'},
@@ -9904,8 +9906,8 @@ const GRAM=[
  {k:'f',s:'Engelsk er vanskelig, men norsk er enda vanskeligere.',a:'enda',h:'even',w:'even + comparative → enda.'},
  {k:'c',s:'Hun ble hjemme fordi hun fortsatt var syk.',a:'fortsatt var',o:['var fortsatt'],w:'In a subordinate clause, fortsatt comes before the verb, like ikke.'},
  {k:'c',s:'Vi har bodd i Norge i to år, men har ennå ikke vært i Nord-Norge.',a:'ennå ikke',o:['ikke lenger','enda en'],w:'not yet = ennå ikke (or ikke … ennå).'}]},
-{id:'a2-synes-tror',lv:'A2',t:'Synes × Tror',no:'Synes × tror',
- rule:'Both mean “think”. <b>synes</b> = an opinion, from what you feel or have tried (“in my opinion”): <i>Jeg synes det er kaldt.</i> <b>tror</b> = a guess about something you don’t know for sure (“probably”): <i>Jeg tror det blir regn.</i> Negative: <i>Jeg tror ikke …</i> At the end the verb comes first: <i>…, synes jeg.</i> Past: <i>syntes, trodde</i>.<br><b>tenke</b> = the activity of thinking, not an opinion or a guess: <i>tenke på</i> = think about; <i>tenke å</i> = plan to.',
+{id:'a2-synes-tror',lv:'A2',t:'Synes × Tror × Tenke',no:'Synes × tror × tenke',
+ rule:'<b>synes</b> and <b>tror</b> can both be translated as “think”. <b>synes</b> = an opinion, from what you feel or have tried (“in my opinion”): <i>Jeg synes det er kaldt.</i> <b>tror</b> = a guess about something you don’t know for sure (“probably”): <i>Jeg tror det blir regn.</i> Negative: <i>Jeg tror ikke …</i> At the end the verb comes first: <i>…, synes jeg.</i> Past: <i>syntes, trodde</i>.<br><b>tenke</b> = the activity of thinking, not an opinion or a guess: <i>tenke på</i> = think about; <i>tenke å</i> = plan to.',
  w:'Opinion → synes. Guess → tror.',
  ex:[{k:'c',s:'Hva synes du om filmen?',a:'synes',o:['tror','liker'],w:'Asking for an opinion → synes om.'},
  {k:'c',s:'Jeg tror det blir regn i morgen.',a:'tror',o:['synes'],w:'Nobody knows for sure: a guess → tror.'},
@@ -9933,7 +9935,7 @@ const GRAM=[
  {k:'c',s:'Jeg har kjent henne i ti år.',a:'kjent',o:['visst','kunnet'],w:'A person → kjenne – kjente – har kjent.'},
  {k:'c',s:'Vi ble kjent på norskkurset.',a:'ble kjent',o:['ble visst','kjente'],w:'bli kjent (med) = get to know.'},
  {k:'c',s:'Hadde jeg visst det, ville jeg ha kommet tidligere.',a:'visst',o:['kjent','kunnet'],w:'det = a fact → vite – visste – har visst.'}]},
-{id:'a2-sporre-be',lv:'A2',t:'Spørre × Be / Lære × Låne / Leie',no:'Spørre × be / lære × låne / leie',
+{id:'a2-sporre-be',lv:'A2',t:'Spørre × Be / Lære / Låne × Leie',no:'Spørre × be / lære / låne × leie',
  rule:'<b>spørre</b> = ask a question; <b>be (om)</b> = ask for something, or ask someone to do it: <i>Han ba meg om å vente.</i> <b>lære</b> = learn, and with a person = teach: <i>Hun lærte meg å kjøre.</i> <b>låne</b> = borrow and lend, for free; <b>leie</b> = rent, you pay; <b>leie ut</b> = rent out. Past: <i>spurte, ba, lærte, lånte, leide</i>.',
  w:'Question → spørre; request → be. Free → låne; you pay → leie.',
  ex:[{k:'c',s:'Kan jeg spørre deg om noe?',a:'spørre',o:['be','bestille'],c:'A question',w:'Asking a question → spørre.'},
@@ -10100,7 +10102,7 @@ const GRAM=[
  {k:'c',s:'Møtet varer sånn cirka en time.',a:'sånn',o:['sånt','sånne'],w:'roughly = sånn cirka, a set phrase.'},
  {k:'c',s:'Læreren forklarte hvorfor man ikke kan si det slik.',a:'slik',o:['slikt','slike'],w:'How you say it → slik never changes.'},
  {k:'o',s:'Hvorfor gjør du det sånn?',w:'Question word + verb + subject; sånn (how) comes last.'}]},
-{id:'a2-sin',lv:'A2',t:'Reflexive possessive: sin / si / sitt / sine',no:'Refleksivt eiendomspronomen',
+{id:'a2-sin',lv:'A2',t:'Reflexive possessive: sin / si / sitt / sine',no:'Refleksivt eiendomsord',
  rule:'<b>sin</b> = his, her, its or their <b>own</b>: the owner is the subject of the same clause. <i>Kari vasker bilen sin</i> = her own car; <i>bilen hennes</i> = another woman’s. The form follows the thing: <i>bilen <b>sin</b>, lua <b>si</b>, huset <b>sitt</b>, barna <b>sine</b></i>. Never in the subject itself (<i>Kona hans jobber</i>), and never with <i>jeg, du, vi, dere</i>.',
  w:'The subject’s own → sin, si, sitt, sine, after the gender of the thing.',
  ex:[{k:'c',s:'Han spiller sjakk med bestefaren sin.',a:'sin',o:['hans','sitt'],c:'His own grandfather',w:'His own → sin (en bestefar).'},
@@ -10113,7 +10115,7 @@ const GRAM=[
  {k:'c',s:'Kona hans jobber på et sykehus.',a:'hans',o:['sin','si'],w:'Inside the subject → hans, never sin.'},
  {k:'c',s:'Jeg vasker bilen min.',a:'min',o:['sin','mitt'],w:'With jeg → min. sin is only for the third person.'},
  {k:'o',s:'Hun liker jobben sin.',w:'Definite noun + sin.'}]},
-{id:'a2-genitive',lv:'A2',t:'Genitive -s × Possession with Til',no:'Genitiv og eieform med til',
+{id:'a2-genitive',lv:'A2',t:'Genitive -s × Possession with Til',no:'Genitiv og eieforhold med til',
  rule:'Two ways: owner + <b>-s</b> + noun <b>without</b> ending: <i>Karis bil</i> (no apostrophe); or <b>definite</b> noun + <b>til</b> + owner: <i>bilen til Kari</i>. With pronouns: <i>bilen hans</i>, not <i>bilen til ham</i>. For places and things often another preposition: <i>taket på huset, hovedstaden i Norge</i>.',
  w:'Karis bil = bilen til Kari.',
  ex:[{k:'c',s:'Karis bil er rød.',a:'Karis bil',o:['Kari’s bil','Karis bilen'],w:'No apostrophe, and the noun has no ending.'},
@@ -10152,7 +10154,7 @@ const GRAM=[
  {k:'f',s:'Du kan betale enten med kort eller med mobilen.',a:'enten',h:'either',w:'either … or = enten … eller.'},
  {k:'c',s:'Enten kommer han i dag, eller så kommer han i morgen.',a:'eller så kommer han',o:['eller så han kommer','og så kommer han'],w:'Two whole clauses: enten …, eller så + verb + subject.'},
  {k:'o',s:'Vi har verken tid eller penger.',w:'neither … nor = verken … eller.'}]},
-{id:'a2-for-sa',lv:'A2',t:'For × Så (sentence connectors)',no:'Sideordnende konjunksjoner: for, så',
+{id:'a2-for-sa',lv:'A2',t:'For × Så',no:'Sideordnende konjunksjoner: for, så',
  rule:'Both join two main clauses, with a comma before them and normal word order after them. <b>for</b> gives the reason: <i>Jeg ble hjemme, for jeg var syk.</i> <b>så</b> gives the result: <i>Jeg var syk, så jeg ble hjemme.</i> But <b>så</b> = then takes position 1, so the verb comes next: <i>Først spiste vi, så gikk vi en tur.</i>',
  w:'for + reason, så + result, then subject + verb. så = then → verb first.',
  ex:[{k:'c',s:'Bussen var forsinket, så jeg kom for sent til jobben.',a:'så',o:['for','fordi'],w:'The result comes after → så.'},
@@ -10191,7 +10193,7 @@ const GRAM=[
  {k:'c',s:'Jeg jobber på lørdag. Derfor kan jeg ikke komme på festen.',a:'kan jeg ikke',o:['jeg kan ikke','jeg ikke kan'],w:'derfor + verb + subject + ikke.'},
  {k:'c',s:'Han måtte betale ei bot fordi han kjørte for fort.',a:'fordi han kjørte',o:['fordi kjørte han','derfor kjørte han'],w:'The cause → fordi + subject + verb.'},
  {k:'o',s:'Det regnet, og derfor tok vi bussen.',w:'og derfor + verb + subject.'}]},
-{id:'a2-subordinating',lv:'A2',t:'Subordinating conjunctions: mens, før, etter at, siden, selv om, til',no:'Underordnende konjunksjoner',
+{id:'a2-subordinating',lv:'A2',t:'Subordinating conjunctions',no:'Subjunksjoner (underordnende konjunksjoner)',
  rule:'They start a subordinate clause: <b>mens</b> while, <b>før</b> before, <b>etter at</b> after, <b>til</b> until, <b>så snart</b> as soon as, <b>siden</b> since (time or reason), <b>selv om</b> even though. Before a clause <i>etter</i> needs <b>at</b>: <i>etter at vi har spist</i>; before a noun it stands alone: <i>etter jobben</i>. If the clause comes first, the main clause starts with the verb: <i>Selv om det er kaldt, går vi tur.</i>',
  w:'Before a clause: etter at. Before a noun: etter.',
  ex:[{k:'c',s:'Tyven ble tatt mens han stjal en lommebok.',a:'mens',o:['til','etter at'],c:'while',w:'Two things at the same time → mens.'},
@@ -10389,7 +10391,7 @@ const GRAM=[
  {k:'c',s:'Hadde du sett filmen før?',a:'Hadde du sett',o:['Du hadde sett','Hadde du så'],w:'A yes/no question: hadde first, then the subject.'},
  {k:'c',s:'Han var sulten fordi han ikke hadde spist.',a:'ikke hadde',o:['hadde ikke','ikke har'],w:'Subordinate clause: ikke + hadde.'},
  {k:'o',s:'Da vi kom til stasjonen, hadde toget gått.',w:'After the comma: hadde + subject + participle.'}]},
-{id:'b1-future-perfect',lv:'B1',t:'Future perfect',no:'Futurum perfektum',
+{id:'b1-future-perfect',lv:'B1',t:'Future perfect',no:'Presens futurum perfektum',
  rule:'Something that will be finished at a point in the future: <b>skal ha</b> + participle (a plan), <b>vil ha</b> + participle (a prediction), <b>kommer til å ha</b> + participle (a prediction, common in speech). <i>Innen fredag skal jeg ha lest boka.</i> When <i>når</i> already shows the future, use the plain perfect: <i>Ring meg når du <b>har spist</b>.</i>',
  w:'skal / vil / kommer til å + ha + participle. After når: only har + participle.',
  ex:[{k:'c',s:'Innen fredag skal jeg ha lest boka.',a:'ha lest',o:['har lest','ha leser'],w:'skal + ha + participle.'},
