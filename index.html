@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,536 sentences (298 A1 · 658 A2 · 580 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,539 sentences (298 A1 · 659 A2 · 582 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4755,6 +4755,8 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','altfor','far too','altfor dyrt'],
 ['x','nesten','almost','Jeg er nesten ferdig. = I’m almost done.'],
 ['x','helt','completely, totally','Det er helt greit. = That’s totally fine.'],
+['x','delvis','partly, partially','Jeg er delvis enig. = I partly agree. · ≠ helt = completely · before a noun, no ending: en delvis løsning = a partial solution'],
+['x','stort sett','mostly, generally','Det gikk stort sett bra. = It mostly went well.'],
 ['x','bare','only, just','Jeg bare tuller! = I’m only joking!'],
 ['x','kun','only','= bare'],
 ['x','knapt','barely','Jeg sov knapt i natt. = I barely slept last night.'],
@@ -6234,6 +6236,7 @@ const SENTS=[
 ['A2','Hvilken by er størst, Oslo eller Bergen?','Which city is bigger, Oslo or Bergen?',['pronomen|hvilken','byen|by','adjektiv|stor','konjunksjoner|eller']],
 ['A2','Bilen ville ikke starte, så vi måtte dytte den.','The car wouldn’t start, so we had to push it.',['transport|bil','verb|å ville','adverb|ikke','verb|å starte','konjunksjoner|så','pronomen|vi','verb|å måtte','verb|å dytte']],
 ['A2','Hun bandt båten til brygga.','She tied the boat to the jetty.',['pronomen|hun','verb|å binde','transport|båt','preposisjoner|til','byen|brygge']],
+['A2','I morgen blir det delvis skyet.','Tomorrow it will be partly cloudy.',['tid|i morgen','verb|å bli','adverb|delvis','adjektiv|skyet'],'V2: the verb comes 2nd, after “I morgen”'],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6484,7 +6487,9 @@ const SENTS=[
 ['B1','Foreldrenes holdninger påvirker ofte barna.','Parents’ attitudes often influence their children.',['familie|forelder','tanker|holdning','verb|å påvirke','adverb|ofte','familie|barn']],
 ['B1','De kjempet for et rettferdig samfunn og like rettigheter.','They fought for a just society and equal rights.',['verb|å kjempe','preposisjoner|for','adjektiv|rettferdig','hverdag|samfunn','adjektiv|lik','samfunn|rettighet']],
 ['B1','Du har plikt til å si ifra hvis noe er ulovlig.','You have a duty to speak up if something is illegal.',['verb|å ha','samfunn|plikt','verb|å si ifra','konjunksjoner|hvis','pronomen|noe','adjektiv|ulovlig']],
-['B1','Han har vært plaget av hodepine i flere uker.','He has been suffering from headaches for several weeks.',['verb|å være','verb|å plage','preposisjoner|av','kroppen|hodepine','adverb|flere','tid|uke']]
+['B1','Han har vært plaget av hodepine i flere uker.','He has been suffering from headaches for several weeks.',['verb|å være','verb|å plage','preposisjoner|av','kroppen|hodepine','adverb|flere','tid|uke']],
+['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
+['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
 /* ---- one-time: plural cards became singular (keep progress) ---- */
 /* NAV is now written Nav: saved progress (the card and three sentences) follows the new spelling; it runs at every start, so an old backup is moved too */
