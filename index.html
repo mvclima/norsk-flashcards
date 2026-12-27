@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,539 sentences (290 A1 · 662 A2 · 587 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,579 sentences (301 A1 · 680 A2 · 598 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -5249,6 +5249,17 @@ const SENTS=[
 ['A1','Han bor i Karl Johans gate.','He lives in Karl Johans gate.',['pronomen|han','verb|å bo','preposisjoner|i','byen|gate']],
 ['A1','Hun går på badet.','She’s going to the bathroom.',['pronomen|hun','verb|å gå','preposisjoner|på','hjem|bad']],
 ['A1','Endelig er vi framme!','We’re finally there!',['adverb|endelig','verb|å være','pronomen|vi','adverb|framme / fremme']],
+['A1','Jeg liker salt, men ikke pepper.','I like salt, but not pepper.',['verb|å like','mat|salt','konjunksjoner|men','adverb|ikke','mat|pepper']],
+['A1','Jakka er grønn, og buksa er grå.','The jacket is green, and the trousers are grey.',['klaer|jakke','farger|grønn','klaer|bukse','farger|grå']],
+['A1','Hun har en rosa bluse og et svart skjørt.','She has a pink blouse and a black skirt.',['verb|å ha','farger|rosa','klaer|bluse','farger|svart','klaer|skjørt']],
+['A1','Farmor og farfar kommer på søndag.','Grandma and Grandpa are coming on Sunday.',['familie|farmor','familie|farfar','verb|å komme','tid|søndag']],
+['A1','Jeg har bursdag i oktober, og hun har bursdag i april.','My birthday is in October, and hers is in April.',['verb|å ha','tid|bursdag','tid|oktober','tid|april']],
+['A1','Gaffelen og skjeen ligger på bordet.','The fork and the spoon are on the table.',['hjem|gaffel','hjem|skje','verb|å ligge','hjem|bord']],
+['A1','Jeg har ti fingre og ti tær.','I have ten fingers and ten toes.',['verb|å ha','tall|ti','kroppen|finger','kroppen|tå']],
+['A1','Hva er etternavnet og telefonnummeret ditt?','What is your surname and phone number?',['pronomen|hva','hverdag|etternavn','hverdag|telefonnummer']],
+['A1','Han kommer fra Polen, og hun kommer fra Ukraina.','He is from Poland, and she is from Ukraine.',['verb|å komme','preposisjoner|fra','land|Polen','land|Ukraina']],
+['A1','Det bor en bjørn og en hare i skogen.','A bear and a hare live in the forest.',['verb|å bo','dyr|bjørn','dyr|hare','natur|skog']],
+['A1','Hun har på seg briller og en gul kåpe.','She is wearing glasses and a yellow coat.',['verb|å ha på seg','klaer|briller','farger|gul','klaer|kåpe']],
 ['A2','I går kjøpte jeg en ny jakke på salg.','Yesterday I bought a new jacket on sale.',['tid|i går','verb|å kjøpe','adjektiv|ny','klaer|jakke','klaer|salg'],'V2: the verb comes 2nd, after “I går”'],
 ['A2','Hvis det er fint vær i morgen, går vi en tur i skogen.','If the weather is nice tomorrow, we’ll go for a walk in the forest.',['konjunksjoner|hvis','adjektiv|fin','natur|vær','tid|i morgen','fritid|tur','natur|skog'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Jeg har bodd i Norge i to år.','I have lived in Norway for two years.',['verb|å bo','land|Norge','tid|år']],
@@ -6237,6 +6248,24 @@ const SENTS=[
 ['A2','Bilen ville ikke starte, så vi måtte dytte den.','The car wouldn’t start, so we had to push it.',['transport|bil','verb|å ville','adverb|ikke','verb|å starte','konjunksjoner|så','pronomen|vi','verb|å måtte','verb|å dytte']],
 ['A2','Hun bandt båten til brygga.','She tied the boat to the jetty.',['pronomen|hun','verb|å binde','transport|båt','preposisjoner|til','byen|brygge']],
 ['A2','I morgen blir det delvis skyet.','Tomorrow it will be partly cloudy.',['tid|i morgen','verb|å bli','adverb|delvis','adjektiv|skyet'],'V2: the verb comes 2nd, after “I morgen”'],
+['A2','Vi trenger en ny dyne, en pute og et laken.','We need a new duvet, a pillow and a sheet.',['verb|å trenge','adjektiv|ny','hjem|dyne','hjem|pute','hjem|laken']],
+['A2','Det henger et speil ved siden av knaggene i gangen.','There is a mirror next to the coat hooks in the hall.',['verb|å henge','hjem|speil','preposisjoner|ved siden av','hjem|knagg','hjem|gang']],
+['A2','Husk å pakke tannbørste, såpe og sjampo.','Remember to pack a toothbrush, soap and shampoo.',['verb|å huske','verb|å pakke','hjem|tannbørste','hjem|såpe','hjem|sjampo']],
+['A2','Vi bestilte et dobbeltrom og sjekket ut klokka elleve.','We booked a double room and checked out at eleven.',['verb|å bestille','reise|dobbeltrom','verb|å sjekke ut','tid|klokke','tall|elleve']],
+['A2','Stek løken i stekepanna, og tilsett krydder.','Fry the onion in the frying pan and add spices.',['verb|å steke','mat|løk','hjem|stekepanne','verb|å tilsette','mat|krydder']],
+['A2','Vi spiste torsk til hovedrett og is til dessert.','We had cod for the main course and ice cream for dessert.',['verb|å spise','mat|torsk','mat|hovedrett','mat|is','mat|dessert']],
+['A2','Kan du pante flaskene og kaste plastavfallet?','Can you return the bottles and throw away the plastic waste?',['verb|å kunne','verb|å pante','hjem|flaske','verb|å kaste','hjem|plastavfall']],
+['A2','Jeg fikk rabatt, men de glemte å gi meg kvitteringen.','I got a discount, but they forgot to give me the receipt.',['verb|å få','handel|rabatt','konjunksjoner|men','verb|å glemme','verb|å gi','handel|kvittering']],
+['A2','Babyen trenger en ny bleie og smokken sin.','The baby needs a new nappy and its dummy.',['folk|baby','verb|å trenge','adjektiv|ny','familie|bleie','familie|smokk']],
+['A2','Jeg har vondt i skulderen og albuen etter treningen.','My shoulder and elbow hurt after the workout.',['adjektiv|vond','kroppen|skulder','kroppen|albue','preposisjoner|etter','fritid|trening']],
+['A2','Han pleier å barbere seg, men nå har han skjegg.','He usually shaves, but now he has a beard.',['verb|å pleie','verb|å barbere seg','konjunksjoner|men','adverb|nå','kroppen|skjegg']],
+['A2','Katten fanget en rotte i bakgården.','The cat caught a rat in the backyard.',['dyr|katt','verb|å fange','dyr|rotte','hjem|bakgård']],
+['A2','Om våren planter hun blomster og raker i hagen.','In spring she plants flowers and rakes the garden.',['tid|vår','verb|å plante','natur|blomst','verb|å rake','hjem|hage'],'V2: the verb comes 2nd, after “Om våren”'],
+['A2','Vi så en rev og en hjort på fjellturen.','We saw a fox and a deer on the mountain hike.',['verb|å se','dyr|rev','dyr|hjort','fritid|fjelltur']],
+['A2','Avgangen er klokka ni, så vi venter på perrongen.','The departure is at nine, so we’re waiting on the platform.',['reise|avgang','tid|klokke','konjunksjoner|så','verb|å vente','transport|perrong']],
+['A2','Fartsgrensa er femti, og sjåføren må stoppe ved lyskrysset.','The speed limit is fifty, and the driver has to stop at the traffic lights.',['transport|fartsgrense','tall|femti','yrker|sjåfør','verb|å måtte','verb|å stoppe','transport|lyskryss']],
+['A2','Legen tok en blodprøve og ga meg en sprøyte.','The doctor took a blood test and gave me an injection.',['yrker|lege','verb|å ta','kroppen|blodprøve','verb|å gi','kroppen|sprøyte']],
+['A2','Last ned appen og endre innstillingene på nettbrettet.','Download the app and change the settings on the tablet.',['verb|å laste ned','teknologi|app','verb|å endre','teknologi|innstilling','teknologi|nettbrett']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6488,6 +6517,17 @@ const SENTS=[
 ['B1','De kjempet for et rettferdig samfunn og like rettigheter.','They fought for a just society and equal rights.',['verb|å kjempe','preposisjoner|for','adjektiv|rettferdig','hverdag|samfunn','adjektiv|lik','samfunn|rettighet']],
 ['B1','Du har plikt til å si ifra hvis noe er ulovlig.','You have a duty to speak up if something is illegal.',['verb|å ha','samfunn|plikt','verb|å si ifra','konjunksjoner|hvis','pronomen|noe','adjektiv|ulovlig']],
 ['B1','Han har vært plaget av hodepine i flere uker.','He has been suffering from headaches for several weeks.',['verb|å være','verb|å plage','preposisjoner|av','kroppen|hodepine','adverb|flere','tid|uke']],
+['B1','Hun har allergi og får ofte utslett og hoste.','She has an allergy and often gets a rash and a cough.',['verb|å ha','kroppen|allergi','verb|å få','adverb|ofte','kroppen|utslett','kroppen|hoste']],
+['B1','Vis passet og reservasjonen i resepsjonen når dere ankommer.','Show your passport and reservation at reception when you arrive.',['verb|å vise','reise|pass','reise|reservasjon','reise|resepsjon','konjunksjoner|når','verb|å ankomme']],
+['B1','Turistinformasjonen anbefalte en guide som kjenner severdighetene i byen.','The tourist office recommended a guide who knows the sights in the city.',['reise|turistinformasjon','verb|å anbefale','reise|guide','konjunksjoner|som','verb|å kjenne','reise|severdighet','byen|by']],
+['B1','Ifølge arbeidsavtalen har jeg seks måneders prøvetid.','According to the employment contract, I have a six-month probation period.',['preposisjoner|ifølge','arbeid|arbeidsavtale','tall|seks','tid|måned','arbeid|prøvetid'],'V2: the verb comes 2nd, after “Ifølge arbeidsavtalen”'],
+['B1','Lønnsslippen viser at jeg har fått feriepenger.','The payslip shows that I have received holiday pay.',['arbeid|lønnsslipp','verb|å vise','konjunksjoner|at','verb|å få','arbeid|feriepenger']],
+['B1','Etter fødselen tok hun permisjon i ett år.','After the birth she took leave for a year.',['preposisjoner|etter','familie|fødsel','verb|å ta','arbeid|permisjon','tid|år'],'V2: the verb comes 2nd, after “Etter fødselen”'],
+['B1','Jeg fikk avslag på søknaden fordi jeg manglet en referanse.','My application was rejected because I was missing a reference.',['verb|å få','arbeid|avslag','arbeid|søknad','konjunksjoner|fordi','verb|å mangle','arbeid|referanse']],
+['B1','Aksjer kan gi høy avkastning, men risikoen er stor.','Shares can give a high return, but the risk is great.',['handel|aksje','verb|å gi','adjektiv|høy','handel|avkastning','konjunksjoner|men','handel|risiko','adjektiv|stor']],
+['B1','Leiekontrakten sier at beboerne må holde fellesområdene rene.','The lease says that the residents must keep the common areas clean.',['hjem|leiekontrakt','verb|å si','konjunksjoner|at','hjem|beboer','verb|å måtte','verb|å holde','hjem|fellesområde','adjektiv|ren']],
+['B1','Etter mange år med krig håper alle på fred.','After many years of war, everyone hopes for peace.',['preposisjoner|etter','adverb|mange','tid|år','samfunn|krig','pronomen|alle','verb|å håpe','samfunn|fred'],'V2: the verb comes 2nd, after “Etter mange år med krig”'],
+['B1','Begravelsen var trist, men hele slekten var til stede.','The funeral was sad, but all the relatives were present.',['familie|begravelse','adjektiv|trist','konjunksjoner|men','familie|slekt','verb|å være til stede']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
