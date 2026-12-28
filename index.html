@@ -773,7 +773,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
-<li>All 241 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
+<li>All 266 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
 <li>There are 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
@@ -7603,6 +7603,32 @@ document.addEventListener('keydown',e=>{
 });
 /* ---- preposition bank: [category, sentence with __, right answer(s), wrong answers, English, rule] ---- */
 const PREPS=[
+/* 28/12/2026: sentences of the bank with prepositions not yet trained here */
+['verb','Vi må ta hensyn __ andres behov og ønsker.',['til'],['på','av','med'],'We must take other people’s needs and wishes into account.','ta hensyn til = take into account, be considerate of'],
+['verb','Prisen avhenger __ størrelsen og beliggenheten.',['av'],['på','til','med'],'The price depends on the size and the location.','avhenge av = depend on'],
+['verb','Jeg lengter __ familien og gleder meg til å se dem igjen i jula.',['etter'],['på','av','med'],'I miss my family and look forward to seeing them again at Christmas.','lengte etter = long for, miss'],
+['verb','Hun jobber turnus og sliter __ å sove om dagen.',['med'],['på','av','for'],'She works shifts and struggles to sleep during the day.','slite med = struggle with'],
+['verb','Søstrene ligner __ hverandre, men de har ikke snakket sammen på flere år.',['på'],['til','med','av'],'The sisters look like each other, but they haven’t spoken for several years.','ligne på = look like, resemble'],
+['verb','Hun har tilgitt ham, men hun stoler ikke __ ham lenger.',['på'],['av','til','med'],'She has forgiven him, but she doesn’t trust him any more.','stole på = trust'],
+['verb','Ta med legitimasjon, og skriv under __ erklæringen.',['på'],['av','til','med'],'Bring identification and sign the declaration.','skrive under på = sign'],
+['verb','Ta kontakt __ meg i begynnelsen av august.',['med'],['til','på','for'],'Get in touch with me at the beginning of August.','ta kontakt med = contact, get in touch with'],
+['verb','Jeg vil gjerne bytte denne jakka __ en større.',['i','mot','til'],['for','på','av'],'I would like to exchange this jacket for a bigger one.','bytte … i / mot = exchange for'],
+['fixed','Han er misunnelig __ den vellykkede broren sin.',['på'],['for','av','til'],'He is jealous of his successful brother.','misunnelig på = jealous of, envious of'],
+['fixed','Oslo er forskjellig __ Bergen.',['fra'],['av','til','med'],'Oslo is different from Bergen.','forskjellig fra = different from (but annerledes enn)'],
+['fixed','Vi har gått tom __ melk, og butikken er kun åpen til seks.',['for'],['med','på','til'],'We have run out of milk, and the shop is only open until six.','gå tom for = run out of'],
+['fixed','Lange skjørt er __ moten igjen.',['på'],['i','til','for'],'Long skirts are in fashion again.','på moten = in fashion'],
+['fixed','Unnskyld, jeg gjorde det ikke __ vilje.',['med'],['på','for','til'],'Sorry, I didn’t do it on purpose.','med vilje = on purpose'],
+['noun','Årsaken __ ulykken var at bilen kjørte i for høy fart.',['til'],['av','på','med'],'The cause of the accident was that the car was going too fast.','årsaken til = the cause of, the reason for'],
+['noun','Jeg fikk avslag __ søknaden fordi jeg manglet en referanse.',['på'],['til','med','av'],'My application was rejected because I was missing a reference.','avslag på = rejection of'],
+['noun','Kontakt Nav hvis du lurer på om du har rett __ pensjon.',['på','til'],['av','for','med'],'Contact Nav if you wonder whether you are entitled to a pension.','rett på / til = a right to, entitled to'],
+['av','Prosjektet er delvis finansiert __ kommunen.',['av'],['på','til','for'],'The project is partly funded by the municipality.','Passive: who does it → av (by)'],
+['av','Hun er medlem __ en forening og synger i kor.',['av','i'],['på','til','med'],'She is a member of an association and sings in a choir.','medlem av (or i) = a member of'],
+['av','Praktikanten får tett oppfølging __ en rådgiver.',['av','fra'],['på','til','for'],'The intern gets close follow-up from an adviser.','Who does it → av (by); fra = from is also right'],
+['place','En lastebil stoppet midt __ krysset.',['i'],['av','til','med'],'A lorry stopped in the middle of the junction.','midt i = in the middle of'],
+['place','Nøkkelen ligger øverst i skapet __ høyre side.',['på'],['i','av','med'],'The key is at the top of the cupboard on the right-hand side.','på høyre side = on the right-hand side'],
+['place','Postkontoret ligger til venstre __ kirka.',['for'],['på','med','til'],'The post office is to the left of the church.','til venstre / høyre for = to the left / right of'],
+['time','Vi så på fyrverkeriet fra balkongen __ midnatt.',['ved'],['i','for','av'],'We watched the fireworks from the balcony at midnight.','ved midnatt = at midnight'],
+['motion','Vi ruslet __ elva og kikket på svanene.',['langs'],['gjennom','mellom','under'],'We strolled along the river and looked at the swans.','along → langs'],
 ['time','Jeg har bodd her __ tre år.',['i'],['på','om','for'],'I have lived here for three years.','Duration in a positive sentence → i'],
 ['time','Han har ikke spist __ to dager.',['på'],['til','om','for'],'He hasn’t eaten for two days.','Duration in a negative sentence → på',{'i':'He hasn’t eaten for two days.'}],
 ['time','Toget går __ ti minutter.',['om'],['for','til','siden'],'The train leaves in ten minutes.','In (time from now) → om'],
@@ -8140,6 +8166,28 @@ const ordOpt=t=>[t,...ORDALT[t]||[]];
 const seOpt=(x,ls)=>[x.nb,...(ls?[]:SEALT[x.nb]||[])];
 /* more sentences for Only word order, grouped by their hint (the same as the fifth item in SENTS) */
 const WO_MORE=[
+['V2: the verb comes 2nd, after “I Brasil”',['I Brasil snakker de portugisisk.']],
+['V2: the verb comes 2nd, after “I går”',['I går møtte jeg Kari på butikken.']],
+['men takes no position; nå is 1st, so the verb comes before the subject: nå har han',['Han pleier å barbere seg, men nå har han skjegg.']],
+['så (so) takes no position; nå is 1st, so the verb comes before the subject: nå er jeg',['Jeg glemte matpakka, så nå er jeg innmari sulten.']],
+['så (so) takes no position: no inversion, vi måtte',['Bilen ville ikke starte, så vi måtte dytte den.']],
+['neppe comes after the verb; så (so) takes no position: no inversion, vi må',['Vi rekker neppe toget, så vi må skaffe en taxi.']],
+['V2 after “I dag”; ikke goes before a name (but after a pronoun: vil hun ikke)',['I dag vil ikke Kari komme.']],
+['V2 after “I dag”; ikke goes after a pronoun (but before a name: vil ikke Kari)',['I dag vil hun ikke komme.']],
+['Question: the verb comes first; ikke goes before a noun (but after a pronoun: kommer den ikke)',['Kommer ikke bussen?']],
+['det first takes position 1: er den, then ikke',['Er bilen ny? – Nei, det er den ikke.']],
+['A pronoun object goes before ikke',['Unnskyld, jeg gjorde det ikke med vilje.']],
+['Main clause: egentlig, then ikke, after the verb',['Vi har egentlig ikke tid til å se på TV.']],
+['Main clause: alltid comes after the (first) verb',['Hun har alltid drømt om å fotografere nordlyset.']],
+['Main clause: aldri comes after the verb',['Arbeidstiden er fleksibel, men vi jobber aldri på helligdager.']],
+['Main clause: ikke comes after the verb',['Hun har tilgitt ham, men hun stoler ikke på ham lenger.']],
+['Sub-clause (da…): plutselig goes before the verb',['Barna ble begeistret da de plutselig så julenissen.']],
+['Sub-clause (som… left out): noensinne goes before the verb',['Det var den mest spesielle ferien jeg noensinne har hatt.']],
+['Indirect question: no inversion (om jeg trengte)',['Butikkmedarbeideren spurte om jeg trengte en pose.']],
+['Indirect question: no inversion (hvor hun er)',['Jeg aner ikke hvor hun er, og hun svarer ikke engang på meldinger.']],
+['Indirect question: no inversion (om du har)',['Kontakt Nav hvis du lurer på om du har rett på pensjon.']],
+['A quote first → the verb comes before the subject (sa hun)',['«Jeg kommer snart», sa hun.']],
+['After kanskje the subject can come before the verb (Kanskje glemte jeg is also right)',['Kanskje jeg glemte å slå av stekeovnen.']],
 ['Sub-clause (fordi): ikke goes before the verb',['Han nektet å betale fakturaen fordi beløpet ikke var korrekt.','Jeg ombestemte meg fordi tilbudet ikke var seriøst.']],
 ['Sub-clause (at): fortsatt goes before the verb',['Kan du bekrefte at avtalen fortsatt er gyldig?']],
 ['Main clause: sjelden after the verb; sub-clause (selv om): ofte before the verb',['Vi krangler sjelden, selv om vi ofte er uenige.']],
