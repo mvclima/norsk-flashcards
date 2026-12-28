@@ -66,6 +66,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .swords span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mut)}.swords b{color:var(--ink);font-weight:600}
 #setDLen .dlt::before{content:' · '}@media(max-width:560px){#setDLen button{line-height:1.25;padding-top:8px;padding-bottom:8px}#setDLen .dlt{display:block;font-size:.85em;opacity:.75}#setDLen .dlt::before{content:none}}
 #today .stk{display:block;margin-top:6px;font-size:.92em;opacity:.85}
+.grmore{margin:0 0 12px;font-size:14px;color:var(--mut)}.grmore a{color:var(--red);font-weight:600}.grrule .grmore{margin:8px 0 0}
 .lfbar{margin:4px 0 6px}.lfbar+.grlv{margin-top:10px}
 .grlv{font:700 20px Rubik,sans-serif;margin:22px 0 10px}.grg{border-bottom:1px solid var(--line)}.grlv+.grg{border-top:1px solid var(--line)}.grg summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 2px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}.grg summary::-webkit-details-marker{display:none}.grg summary>span:first-child{flex:1;min-width:0}.grg summary::after{content:'▾';color:var(--mut);font-size:12px}.grg[open] summary::after{content:'▴'}.grgn{color:var(--mut);font-size:14px;font-weight:400}.grgn.ok{color:#2e9e5b;font-weight:600}.grg .dglist{padding:2px 0 14px}.grsoon{color:var(--mut);font-size:14px;margin-top:18px}
 .grrule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.5}.grrule>b:first-child{display:block;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:4px}
@@ -784,7 +785,8 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>The topics are in groups (<b>Verbs</b>, <b>Nouns and adjectives</b> …). Tap a group to open or close it; <b>2/6</b> means that you have done 2 of its 6 topics, and a green ✓ that you have done them all. At first only the group of your next topic is open; after that, the app remembers the groups you open and close. With <b>Not done yet</b> and <b>Only the ones with mistakes</b>, every group is open.</li>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
-<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 16 exercises.</li>
+<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 16 exercises. <b>Read more in Norsk Grammatikk ↗</b>, under the rule, opens the full page of that topic, with tables and more examples, in a new tab.</li>
+<li><a href="https://mvclima.github.io/norsk-grammatikk/" target="_blank" rel="noopener">Norsk Grammatikk</a> is the companion app: it explains the same 94 topics in full, and 7 pronunciation topics. It links back to the exercises here.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
 <li>At the end you see your score and the sentences to look at again. <b>Only the ones I missed</b> gives you just those. The list shows your best score for each topic.</li>
@@ -7433,7 +7435,10 @@ function show(v){
   document.body.classList.remove('nav');window.scrollTo(0,0);
   if(s&&matchMedia('(min-width:900px)').matches)setTimeout(()=>$('sQ').focus(),0);
 }
-const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#dialogues':'dialogues','#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#grammar':'grammar','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}show(m[location.hash]||'flash')};
+const route=()=>{if(location.hash==='#flashcards')history.replaceState(null,'','#vocabulary');if(location.hash==='#practice'){$('theme').value='mix';loadTheme('mix');history.replaceState(null,'','#vocabulary')}const m={'#dialogues':'dialogues','#daily':'daily','#search':'search','#sentences':'sentences','#verbs':'verbs','#gender':'gender','#prepositions':'prepositions','#grammar':'grammar','#clock':'clock','#numbers':'numbers','#progress':'progress','#settings':'settings','#help':'help'};if(/^#h-/.test(location.hash)){if($('vHelp').hidden)show('help');const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();return}
+  /* #grammar/a2-endre-bytte opens that topic (Norsk Grammatikk links here); an unknown code opens the list */
+  const gt=location.hash.match(/^#grammar\/(.*)$/);if(gt){grGo(gt[1]);show('grammar');return}
+  show(m[location.hash]||'flash')};
 window.addEventListener('hashchange',route);
 document.querySelectorAll('.menuBtn').forEach(b=>b.onclick=()=>document.body.classList.add('nav'));
 document.querySelectorAll('header .top').forEach(t=>{const h=t.parentElement.querySelector(':scope>h1');if(h)t.append(h);if(t.querySelector('.tsel'))t.classList.add('withsel')});
@@ -11096,7 +11101,11 @@ let GRC=null,grOnlyMiss=false;
 const grSave=()=>{try{localStorage.setItem('kjp-gram',JSON.stringify(GRR))}catch(e){}};
 const grEn=s=>{const x=SE.find(e=>e.nb===s);return x?x.en:''};
 const grOp=()=>{try{return JSON.parse(localStorage.getItem('kjp-grg')||'{}')||{}}catch(e){return{}}};
-function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
+const GRK='https://mvclima.github.io/norsk-grammatikk/#';/* the companion app: one page per topic, same topic ids */
+const grkA=(h,t)=>`<a href="${GRK}${h}" target="_blank" rel="noopener">${t}</a>`;
+/* a link to one topic; a topic already open keeps its place */
+function grGo(id){if(!GRAM.some(g=>g.id===id)){history.replaceState(null,'','#grammar');grList()}else if(!GRC||GRC.id!==id)grOpen(id)}
+function grList(){GRC=null;if(/^#grammar\//.test(location.hash))history.replaceState(null,'','#grammar');$('grTitle').textContent='Grammar';$('grDesc').textContent='Short rules and exercises, A1 to B1';
   const lv=['A1','A2','B1'].filter(l=>GRAM.some(g=>g.lv===l)),num=new Map(GRAM.map((g,k)=>[g.id,k+1]));
   const grMiss=g=>{const r=GRR[g.id];return!!(r&&r.miss&&r.miss.length)};
   const F={all:()=>true,new:g=>!GRR[g.id],miss:grMiss};lv.forEach(l=>F['lv'+l]=g=>g.lv===l);
@@ -11104,7 +11113,7 @@ function grList(){GRC=null;$('grTitle').textContent='Grammar';$('grDesc').textCo
   const show=GRAM.filter(F[cur]);
   /* a group is open if you opened it; until you touch it, only the group of the next topic is open. With Not done yet and the mistakes filter, all are open */
   const flt=cur==='new'||cur==='miss',nx=show.find(g=>!GRR[g.id]),op=grOp(),isOpen=k=>flt||(k in op?!!op[k]:!!nx&&nx.grp===k);
-  $('grBody').innerHTML=bar+(show.length?'':'<p class="grsoon">Nothing here yet.</p>')+lv.filter(l=>show.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2>${GRGRP.filter(q=>show.some(g=>g.lv===l&&g.grp===q[0])).map(q=>{const tp=GRAM.filter(g=>g.grp===q[0]),dn=tp.filter(g=>GRR[g.id]).length;return`<details class="grg" data-g="${q[0]}"${isOpen(q[0])?' open':''}><summary><span>${esc(LANG==='en'?q[1]:q[2])}</span><span class="grgn${dn===tp.length?' ok':''}">${dn===tp.length?'✓ ':''}${dn}/${tp.length}</span></summary><div class="dglist">${show.filter(g=>g.grp===q[0]).map(g=>{const n=num.get(g.id),r=GRR[g.id];
+  $('grBody').innerHTML=`<p class="grmore">Full explanations of every topic: ${grkA('home','Norsk Grammatikk ↗')}, also with ${grkA('pron','pronunciation ↗')}</p>`+bar+(show.length?'':'<p class="grsoon">Nothing here yet.</p>')+lv.filter(l=>show.some(g=>g.lv===l)).map(l=>`<h2 class="grlv">${l}</h2>${GRGRP.filter(q=>show.some(g=>g.lv===l&&g.grp===q[0])).map(q=>{const tp=GRAM.filter(g=>g.grp===q[0]),dn=tp.filter(g=>GRR[g.id]).length;return`<details class="grg" data-g="${q[0]}"${isOpen(q[0])?' open':''}><summary><span>${esc(LANG==='en'?q[1]:q[2])}</span><span class="grgn${dn===tp.length?' ok':''}">${dn===tp.length?'✓ ':''}${dn}/${tp.length}</span></summary><div class="dglist">${show.filter(g=>g.grp===q[0]).map(g=>{const n=num.get(g.id),r=GRR[g.id];
     return`<button type="button" class="dgcard" data-id="${g.id}"><span class="dgnum">${n}</span><span class="dgct"><b>${esc(LANG==='en'?g.t:g.no)}</b></span><span class="dgmeta"><span class="dgcnt">${g.ex.length} exercises</span>${r?`<span class="dgok">✓ ${r.b}/${r.n}</span>`:''}</span></button>`}).join('')}</div></details>`}).join('')}`).join('');
   $('grBody').querySelectorAll('.grg').forEach(d=>d.querySelector('summary').onclick=()=>{if(flt)return;const o=grOp();o[d.dataset.g]=d.open?0:1;try{localStorage.setItem('kjp-grg',JSON.stringify(o))}catch(e){}});
   $('grFilt').onchange=e=>{lfSet('kjp-grf',e.target.value);grList()};
@@ -11114,7 +11123,7 @@ function grOpen(id,onlyMiss){const g=GRAM.find(x=>x.id===id);if(!g)return grList
   let idx=g.ex.map((_,k)=>k);if(onlyMiss&&r&&r.miss&&r.miss.length)idx=r.miss.slice();
   GRC={id,idx,i:0,res:{},only:!!onlyMiss};$('grTitle').textContent=LANG==='en'?g.t:g.no;$('grDesc').textContent=g.lv+' · '+g.ex.length+' exercises';
   $('grBody').innerHTML=`<div class="dgtop"><button type="button" class="dgback" id="grBack">← All topics</button></div>
-   <div class="grrule"><b>Rule</b> ${g.rule}</div><div id="grStage"></div>
+   <div class="grrule"><b>Rule</b> ${g.rule}<p class="grmore">${grkA(g.id,'Read more in Norsk Grammatikk ↗')}</p></div><div id="grStage"></div>
    <div class="prog"><span id="grTxt"></span><span id="grScore"></span></div><div class="track"><i id="grBar" style="width:0"></i></div>`;
   $('grBack').onclick=grList;grStep(g);scrollTo(0,0)}
 /* find the answer as a whole word: “i” must not match inside “Vi” */
