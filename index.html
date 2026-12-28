@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,725 sentences (332 A1 · 745 A2 · 648 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,727 sentences (332 A1 · 746 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -2711,7 +2711,7 @@ tanker:{name:'Tanker og følelser',desc:'ideas and feelings',key:'kjp-tanker',gr
 ['en','fordel','advantage','pl. fordeler'],
 ['ei','ulempe','disadvantage',''],
 ['ei','utvikling','development',''],
-['ei','endring','change',''],
+['ei','endring','change, modification','← å endre'],
 ['en','kvalitet','quality',''],
 ['et','behov','need',''],
 ['en','interesse','interest',''],
@@ -4030,11 +4030,11 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å stoppe','to stop','stopper · stoppet · har stoppet'],
 ['verb','å stanse','to stop','stanser · stanset · har stanset'],
 ['verb','å avslutte','to finish, end','avslutter · avsluttet · har avsluttet'],
-['verb','å endre','to change','endrer · endret · har endret'],
-['verb','å forandre','to change','forandrer · forandret · har forandret'],
+['verb','å endre','to change, modify','endrer · endret · har endret · endre planen = change the plan · parts or details of something'],
+['verb','å forandre','to change, transform','forandrer · forandret · har forandret · Han har forandret seg. = He has changed. · often bigger changes; also people'],
 ['verb','å tilpasse','to adapt, adjust','tilpasser · tilpasset · har tilpasset · tilpasse seg = adapt (oneself)'],
-['verb','å bytte','to change, swap','bytter · byttet · har byttet'],
-['verb','å skifte','to change','skifter · skiftet · har skiftet'],
+['verb','å bytte','to swap, switch, exchange','bytter · byttet · har byttet · bytte jobb / tog = change jobs / trains · bytte plass = swap seats'],
+['verb','å skifte','to change (clothes, tyres)','skifter · skiftet · har skiftet · skifte klær / dekk = change clothes / tyres · new for old, the same kind of thing'],
 ['verb','å erstatte','to replace','erstatter · erstattet · har erstattet'],
 ['verb','å forbedre','to improve','forbedrer · forbedret · har forbedret'],
 ['verb','å utvikle','to develop','utvikler · utviklet · har utviklet · utvikle seg = develop, evolve · ei utvikling = development'],
@@ -4958,7 +4958,7 @@ abstrakt:{name:'Abstrakte ord',desc:'abstract nouns by ending',key:'kjp-abstrakt
 ['en','beslutning','decision','← å beslutte'],
 ['en','forklaring','explanation','← å forklare'],
 ['en','forbedring','improvement','← å forbedre'],
-['en','forandring','change','← å forandre'],
+['en','forandring','change, transformation','← å forandre'],
 ['en','betaling','payment','← å betale'],
 ['en','bestilling','order, booking','← å bestille'],
 ['en','anbefaling','recommendation','← å anbefale'],
@@ -6379,6 +6379,7 @@ const SENTS=[
 ['A2','Er dere allergiske mot nøtter?','Are you (plural) allergic to nuts?',['verb|å være','pronomen|Subject · subjektsform|dere','adjektiv|allergisk','preposisjoner|mot','mat|nøtt']],
 ['A2','Sønnen min er allergisk mot katter.','My son is allergic to cats.',['familie|sønn','pronomen|min','verb|å være','adjektiv|allergisk','preposisjoner|mot','dyr|katt']],
 ['A2','Jeg møtte naboen på butikken her om dagen.','I met the neighbour at the shop the other day.',['pronomen|jeg','verb|å møte','folk|nabo','preposisjoner|på','byen|butikk','tid|her om dagen']],
+['A2','Jeg må skifte klær før festen.','I have to change clothes before the party.',['pronomen|jeg','verb|å måtte','verb|å skifte','klaer|klær','preposisjoner|før','fritid|fest']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6691,6 +6692,7 @@ const SENTS=[
 ['B1','Mange flyktninger ble forfulgt i hjemlandet sitt.','Many refugees were persecuted in their home country.',['adverb|mange','land|flyktning','verb|å bli','verb|å forfølge','preposisjoner|i','land|hjemland','pronomen|sin']],
 ['B1','Sosiale medier er et viktig redskap for mange bedrifter.','Social media is an important tool for many companies.',['teknologi|sosiale medier','verb|å være','adjektiv|viktig','hjem|redskap','preposisjoner|for','adverb|mange','arbeid|bedrift']],
 ['B1','Forleden dag traff jeg en gammel kollega på bussen.','The other day I ran into an old colleague on the bus.',['tid|forleden dag','verb|å treffe','pronomen|jeg','adjektiv|gammel','arbeid|kollega','preposisjoner|på','transport|buss'],'V2: the verb comes 2nd, after “Forleden dag”'],
+['B1','Byen har forandret seg mye de siste årene.','The city has changed a lot in recent years.',['byen|by','verb|å forandre','adverb|mye','tall|siste','tid|år']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -6983,7 +6985,7 @@ function nounForms(g,nb,note,MONO_NT,IRR,MASS){
 let N_MONO=null;
 /* English meaning with a/an for countable nouns (to encourage the article) */
 const EN_AN=/^(hour|honest|honou?r|heir)/i,EN_A=/^(uni|use|usu|uro|eu|one|once|ewe|u-)/i;
-const EN_UNC=new Set(['fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','change','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
+const EN_UNC=new Set(['fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
 const anA=x=>{const f=x.trim();if(/^[A-Z]{2,}\b/.test(f))return /^[AEFHILMNORSX]/.test(f)?'an':'a';return EN_AN.test(f)?'an':EN_A.test(f)?'a':/^[aeiou]/i.test(f)?'an':'a'};
 function enPt(w){if(!ART.includes(w.g)||w._ep===0)return w.pt;if(w._ep)return w._ep;const nf=nForms(w);
   if(!nf||nf.f[2]==='—'){w._ep=0;return w.pt}
