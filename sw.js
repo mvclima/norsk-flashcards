@@ -1,8 +1,11 @@
 // Norwegian Flashcards – offline support.
 // The page is fetched from the network first (so updates show up right away)
 // and falls back to the saved copy when offline. Fonts are cached as they load.
-const CACHE = 'norsk-v400';
+const CACHE = 'norsk-v401';
 const STATE = 'norsk-state'; // reminder settings and today's count, written by the page
+// Norsk Grammatikk lives on the same address and shares the cache storage:
+// only this app's own old copies (norsk-v1, norsk-v2 …) are ever deleted here.
+const OLD = /^norsk-v\d+$/;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -11,7 +14,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== STATE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => OLD.test(k) && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
