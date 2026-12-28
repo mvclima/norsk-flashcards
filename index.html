@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,702 sentences (332 A1 · 727 A2 · 643 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,704 sentences (332 A1 · 728 A2 · 644 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3004,6 +3004,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['Christmas · jul',[
 ['x','jul','Christmas','God jul! = Merry Christmas!'],
 ['x','julaften','Christmas Eve','24 December: the main celebration in Norway, with presents'],
+['en','romjul','the days between Christmas and New Year','from 26 to 31 December · i romjulen = between Christmas and New Year · also: ei romjul, romjula'],
 ['et','juletre','Christmas tree','usually ei gran'],
 ['en','julegave','Christmas present',''],
 ['en','julepynt','Christmas decorations',''],
@@ -6353,6 +6354,7 @@ const SENTS=[
 ['A2','Historien var merkelig og litt latterlig.','The story was strange and a bit ridiculous.',['fritid|historie','adjektiv|merkelig','adverb|litt','adjektiv|latterlig']],
 ['A2','Unnskyld, jeg gjorde det ikke med vilje.','Sorry, I didn’t do it on purpose.',['smaord|unnskyld','verb|å gjøre','adverb|ikke','adverb|med vilje']],
 ['A2','Hun er veldig interessert i mote.','She is very interested in fashion.',['adverb|veldig','adjektiv|interessert','klaer|mote']],
+['A2','Hva skal du gjøre i romjulen?','What are you going to do between Christmas and New Year?',['pronomen|hva','verb|å skulle','pronomen|du','verb|å gjøre','tid|romjul']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6660,6 +6662,7 @@ const SENTS=[
 ['B1','På den ene siden er jobben spennende, på den andre siden er den stressende.','On the one hand the job is exciting, on the other hand it is stressful.',['uttrykk|på den ene siden …','arbeid|jobb','adjektiv|spennende','uttrykk|på den andre siden …','adjektiv|stressende'],'V2: the verb comes 2nd, after “På den ene siden” and “på den andre siden”'],
 ['B1','Lange skjørt er på moten igjen.','Long skirts are in fashion again.',['adjektiv|lang','klaer|skjørt','klaer|mote','adverb|igjen']],
 ['B1','Mange reiser til Lofoten for å oppleve naturens skjønnhet.','Many people travel to Lofoten to experience the beauty of nature.',['adverb|mange','verb|å reise','preposisjoner|for å','verb|å oppleve','natur|natur','abstrakt|skjønnhet']],
+['B1','I romjulen slapper vi av og spiser rester fra julaften.','Between Christmas and New Year we relax and eat leftovers from Christmas Eve.',['tid|romjul','verb|å slappe av','pronomen|vi','konjunksjoner|og','verb|å spise','preposisjoner|fra','tid|julaften'],'V2: the verb comes 2nd, after “I romjulen”'],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -6890,7 +6893,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','skjønnhet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
