@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,721 sentences (332 A1 · 742 A2 · 647 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,723 sentences (332 A1 · 744 A2 · 647 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -773,7 +773,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
-<li>All 240 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
+<li>All 241 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
 <li>There are 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
@@ -4356,7 +4356,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','død','dead','død · dødt · døde'],
 ['adj','blind','blind','blind · blindt · blinde'],
 ['adj','døv','deaf','døv · døvt · døve'],
-['adj','allergisk','allergic','allergisk · allergisk · allergiske'],
+['adj','allergisk','allergic','allergisk · allergisk · allergiske · allergisk mot = allergic to · Er du allergisk mot nøtter? = Are you allergic to nuts?'],
 ['adj','skadelig','harmful','skadelig · skadelig · skadelige'],
 ['adj','giftig','poisonous','giftig · giftig · giftige'],
 ['adj','vond','painful, sore','vond · vondt · vonde · verre · verst · Jeg har vondt i… = My … hurts · Smerten ble verre. = The pain got worse.'],
@@ -6374,6 +6374,8 @@ const SENTS=[
 ['A2','Hvorfor er alt så annerledes i dag?','Why is everything so different today?',['pronomen|hvorfor','verb|å være','pronomen|alt','adverb|så','adjektiv|annerledes','tid|i dag']],
 ['A2','Har du noen gang vært i Nord-Norge?','Have you ever been to Northern Norway?',['verb|å ha','pronomen|du','adverb|noen gang','verb|å være','preposisjoner|i','land|Nord-Norge']],
 ['A2','Alle redskapene til hagen ligger i boden.','All the garden tools are in the storage room.',['pronomen|alle','hjem|redskap','preposisjoner|til','hjem|hage','verb|å ligge','preposisjoner|i','hjem|bod']],
+['A2','Er dere allergiske mot nøtter?','Are you (plural) allergic to nuts?',['verb|å være','pronomen|Subject · subjektsform|dere','adjektiv|allergisk','preposisjoner|mot','mat|nøtt']],
+['A2','Sønnen min er allergisk mot katter.','My son is allergic to cats.',['familie|sønn','pronomen|min','verb|å være','adjektiv|allergisk','preposisjoner|mot','dyr|katt']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7666,6 +7668,7 @@ const PREPS=[
 ['fixed','Jeg er glad __ deg.',['i'],['på','til','med'],'I love you. / I’m fond of you.','glad i = to love, be fond of (≠ glad for)',{'for':'I’m happy for you.'}],
 ['fixed','Jeg er glad __ hjelpen.',['for'],['i','på','med'],'I’m grateful for the help.','glad for = grateful for, happy about'],
 ['fixed','Hun er redd __ hunder.',['for'],['av','på','i'],'She is afraid of dogs.','redd for = afraid of'],
+['fixed','Sønnen min er allergisk __ katter.',['mot'],['til','av','på'],'My son is allergic to cats.','allergisk mot = allergic to'],
 ['fixed','Han er interessert __ historie.',['i'],['på','for','av'],'He is interested in history.','interessert i = interested in'],
 ['fixed','Du er flink __ å lage mat.',['til'],['i','på','for'],'You are good at cooking.','flink til å + verb = good at doing'],
 ['fixed','Hun er flink __ matte.',['i'],['til','på','for'],'She is good at maths.','flink i + subject = good at (a subject)'],
