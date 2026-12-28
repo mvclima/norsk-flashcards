@@ -730,7 +730,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <p>In <b>Vocabulary</b>, <b>Sentences</b>, <b>Verbs</b>, <b>Prepositions</b>, <b>Clock</b> and <b>Numbers</b> (and in the writing steps of Daily practice, Play a role and Grammar), switch <b>Tap</b> to <b>Write</b> to type the answer instead of saying it. Press <kbd>Enter</kbd> or <b>Check</b>; the card flips and shows the result.</p>
 <ul>
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –). In Norwegian sentences, a number can be written in digits or in words: <i>60</i> and <i>seksti</i>, <i>12 000</i> and <i>tolv tusen</i>, <i>1990</i> and <i>nitten nitti</i> all count the same (not in Clock, where the time is practised in words). <i>fram</i> and <i>frem</i> are both right everywhere, and so are <i>framme / fremme</i>, <i>framtid / fremtid</i> and <i>framover / fremover</i>.</li>
-<li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>.</li>
+<li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>. One exception: in a sentence about every week, the singular (<i>på fredag</i> for <i>på fredager</i>) is wrong, because it means one Friday only.</li>
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and extra words you wrote, with nothing to match in the answer, are marked in <i>You wrote</i>. A word in the wrong place is marked only in the right answer. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
 <li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. Some sentences have two correct forms (<i>trenger ikke å ta med</i> = <i>trenger ikke ta med</i>, <i>sånn</i> = <i>slik</i>), and both count, in Gap too. In a dictation (<b>🔊 Listen</b>) you type the one you hear. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
@@ -7178,7 +7178,10 @@ function numNorm(t){t=t.replace(/(\d) (?=\d{3}\b)/g,'$1');const w=t.split(' '),o
     out.push(String(tot+cur))}
   return out.join(' ')}
 /* answers: [{t:'text shown', opt:[accepted variants]}]; extra rules give 'near' */
+/* sentences about every week: the singular (på fredag = one Friday only) is wrong, not almost right */
+const SEWEEK=new Set(['Jeg trener hver mandag.','Har du norskkurs på onsdager?','Vi spiser alltid fisk på fredager.','Vi pleier å handle mat på lørdager.','De fleste butikkene er stengt på søndager i Norge.','Bestemor baker boller med kanel og kardemomme hver lørdag.','Kurset gjennomføres på nett hver tirsdag.','Det ble bestemt at alle skal jobbe hjemmefra på fredager.','Vi har fleksitid, og det er praktisk at jeg kan ha hjemmekontor på fredager.']),ONEDAY=/(^| )på (man|tirs|ons|tors|fre|lør|søn)dag( |$)/;
 function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let best=null;const nn=o.num?numNorm:x=>x;t=nn(t);
+  const wk=answers.find(a=>SEWEEK.has(a.s||a.t));if(wk&&ONEDAY.test(t))return{r:'no',a:wk};
   if(o.en)t=t.replace(/^(to|a|an|the) /,'');
   const tol=n=>n<=4?1:n<=10?2:Math.max(2,Math.round(n*.08));
   for(const a of answers)for(const v of a.opt){const vn=nn(wNorm(v));
@@ -8342,7 +8345,7 @@ const gapParts=G=>[[G.a,G.b,G.t],...(G.two?[[G.two.a,G.two.b,G.two.t]]:[])];
 function gapHTML(x,G,back){let out='',p=0;gapParts(G).forEach(([a,b,t],k)=>{out+=esc(x.nb.slice(p,a))+(back?`<mark class="gapm">${esc(t)}</mark>`:`<span class="gap" style="min-width:${Math.max(3,t.length)}ch">${G.two?`<sup>${k+1}</sup>`:''}</span>`);p=b});return `<div class="word sent">${out}${esc(x.nb.slice(p))}</div>`}
 /* the other right ways to say the sentence (SEALT, ORDALT) also count in a gap, when the text around the gap is the same: ikke Kari / Kari ikke, å ta med / ta med, sånn / slik. Not in dictation */
 const gapOpt=(nb,ls,a,b,t)=>{const pre=nb.slice(0,a),post=nb.slice(b),o=[t];if(!ls)[...SEALT[nb]||[],...ORDALT[nb]||[]].forEach(y=>{if(y.length>=pre.length+post.length&&y.startsWith(pre)&&y.endsWith(post)){const m=y.slice(pre.length,y.length-post.length).trim();if(m&&!o.includes(m))o.push(m)}});return o};
-const gapAns=(G,nb,ls)=>{const p=gapParts(G).map(([a,b,t])=>[{t,opt:gapOpt(nb,ls,a,b,t)}]);return G.two?{multi:p}:{answers:p[0]}};
+const gapAns=(G,nb,ls)=>{const p=gapParts(G).map(([a,b,t])=>[{t,s:nb,opt:gapOpt(nb,ls,a,b,t)}]);return G.two?{multi:p}:{answers:p[0]}};
 function seBuild(shuffle){SE.forEach(x=>delete x._g);seFiltUI();seDeck=sePick($('seFilt').value);
   if(shuffle!==false)for(let k=seDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[seDeck[k],seDeck[j]]=[seDeck[j],seDeck[k]]}
   seI=0;seB=Date.now();seRender()}
