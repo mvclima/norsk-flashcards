@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,741 sentences (332 A1 · 759 A2 · 650 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,746 sentences (332 A1 · 764 A2 · 650 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -2928,7 +2928,7 @@ kroppen:{name:'Kroppen',desc:'the body',key:'kjp-kroppen',groups:[
 ]},
 tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],groups:[
 ['Days · ukedager',[
-['en','mandag','Monday','days are lowercase; på mandag = on Monday'],
+['en','mandag','Monday','days are lowercase; på mandag = on Monday · på mandager / hver mandag = every Monday'],
 ['en','tirsdag','Tuesday',''],
 ['en','onsdag','Wednesday',''],
 ['en','torsdag','Thursday','Tor = Thor'],
@@ -4719,7 +4719,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','aldri','never','Jeg har aldri sett nordlyset. = I’ve never seen the northern lights.'],
 ['en','gang','time (occasion)','pl. ganger · en gang = once · to ganger = twice · første gang = the first time · ≠ en gang (hallway)'],
 ['x','fire ganger','four times','en gang, to ganger …'],
-['x','annenhver','every other','annenhver dag = every other day']]],
+['x','annenhver','every other','annenhver dag = every other day · annenhver mandag = every other Monday']]],
 ['Place & direction · sted og retning',[
 ['x','underveis','on the way, along the way','= på veien'],
 ['x','her','here','Bor du her? = Do you live here?'],
@@ -6400,6 +6400,11 @@ const SENTS=[
 ['A2','Det er én kjeks igjen i esken.','There is one biscuit left in the box.',['mat|kjeks','verb|å være igjen','preposisjoner|i','hverdag|eske']],
 ['A2','Jeg har bare hundre kroner igjen.','I only have a hundred kroner left.',['pronomen|jeg','verb|å ha igjen','adverb|bare','tall|hundre','handel|krone']],
 ['A2','Har du tilgang til dokumentene?','Do you have access to the documents?',['verb|å ha','pronomen|du','teknologi|tilgang','preposisjoner|til','hverdag|dokument']],
+['A2','Jeg trener hver mandag.','I work out every Monday.',['pronomen|jeg','verb|å trene','pronomen|hver','tid|mandag']],
+['A2','Har du norskkurs på onsdager?','Do you have a Norwegian course on Wednesdays?',['verb|å ha','pronomen|du','land|norsk','skole|kurs','preposisjoner|på','tid|onsdag']],
+['A2','Vi har møte annenhver mandag.','We have a meeting every other Monday.',['pronomen|vi','verb|å ha','arbeid|møte','adverb|annenhver','tid|mandag']],
+['A2','Har du bestilt time hos frisøren?','Have you booked an appointment at the hairdresser’s?',['pronomen|du','verb|å bestille','kroppen|time','preposisjoner|hos','yrker|frisør']],
+['A2','Vi har to timer norsk i dag.','We have two lessons of Norwegian today.',['pronomen|vi','verb|å ha','tall|to','tid|time','land|norsk','tid|i dag']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -8086,6 +8091,15 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'Jeg trener hver mandag.':['Jeg trener på mandager.','Jeg trener om mandagen.'],
+ 'Har du norskkurs på onsdager?':['Har du norskkurs hver onsdag?','Har du norskkurs om onsdagen?'],
+ 'Vi spiser alltid fisk på fredager.':['Vi spiser alltid fisk hver fredag.','Vi spiser alltid fisk om fredagen.'],
+ 'Vi pleier å handle mat på lørdager.':['Vi pleier å handle mat hver lørdag.','Vi pleier å handle mat om lørdagen.'],
+ 'De fleste butikkene er stengt på søndager i Norge.':['De fleste butikkene er stengt hver søndag i Norge.','De fleste butikkene er stengt om søndagen i Norge.'],
+ 'Bestemor baker boller med kanel og kardemomme hver lørdag.':['Bestemor baker boller med kanel og kardemomme på lørdager.','Bestemor baker boller med kanel og kardemomme om lørdagen.'],
+ 'Kurset gjennomføres på nett hver tirsdag.':['Kurset gjennomføres på nett på tirsdager.','Kurset gjennomføres på nett om tirsdagen.'],
+ 'Det ble bestemt at alle skal jobbe hjemmefra på fredager.':['Det ble bestemt at alle skal jobbe hjemmefra hver fredag.','Det ble bestemt at alle skal jobbe hjemmefra om fredagen.'],
+ 'Vi har fleksitid, og det er praktisk at jeg kan ha hjemmekontor på fredager.':['Vi har fleksitid, og det er praktisk at jeg kan ha hjemmekontor hver fredag.','Vi har fleksitid, og det er praktisk at jeg kan ha hjemmekontor om fredagen.'],
  'De har ulike meninger om saken.':['De har forskjellige meninger om saken.'],
  'Vi tenker forskjellig om mange ting.':['Vi tenker ulikt om mange ting.'],
  'Sjefen aksepterte forslaget, men ville endre noen detaljer.':['Sjefen aksepterte forslaget, men ville forandre noen detaljer.'],
@@ -10315,7 +10329,7 @@ const GRAM=[
  {k:'c',s:'Vet du når toget går?',a:'når',o:['da'],w:'A question about time is always når.'},
  {k:'c',s:'Når jeg kommer hjem fra jobben, liker jeg å slappe av med en bok.',a:'liker jeg',o:['jeg liker'],w:'The clause comes first → the main clause inverts.'}]},
 {id:'a2-om-i-for',lv:'A2',t:'Om × I × For … siden',no:'Om × I × For … siden',
- rule:'<b>om</b> + time = in, from now: <i>Vi flytter om ei uke.</i> <b>for … siden</b> = ago: <i>for to år siden</i>. <b>i</b> + time = how long: <i>Jeg har bodd her i to år.</i> (English “for two years”!) Seasons: <i>om sommeren</i> = every summer, <i>i sommer</i> = this summer. Weekdays: <i>på mandager</i> = every Monday.',
+ rule:'<b>om</b> + time = in, from now: <i>Vi flytter om ei uke.</i> <b>for … siden</b> = ago: <i>for to år siden</i>. <b>i</b> + time = how long: <i>Jeg har bodd her i to år.</i> (English “for two years”!) Seasons: <i>om sommeren</i> = every summer, <i>i sommer</i> = this summer. Weekdays: <i>på mandager = om mandagen = hver mandag</i> (every Monday); <i>på mandag</i> = one Monday only; <i>annenhver mandag</i> = every other Monday.',
  w:'om = from now; for … siden = ago; i = how long.',
  ex:[{k:'f',s:'Toget går om ti minutter.',a:'om',h:'in, from now',w:'From now → om.'},
  {k:'c',s:'Han har hatt feber i to dager.',a:'i',o:['for','om'],w:'How long → i. English “for two days” = i to dager.'},
@@ -10326,9 +10340,12 @@ const GRAM=[
  {k:'c',s:'Huset ble bygget for over hundre år siden.',a:'for',o:['i','om'],w:'With siden at the end → for.'},
  {k:'c',s:'Om sommeren bor familien på hytta ved sjøen.',a:'Om sommeren',o:['I sommer','På sommer'],c:'Every summer',w:'Every summer = om sommeren; i sommer = this summer.'},
  {k:'c',s:'Vi flyttet til en større leilighet i sommer.',a:'i sommer',o:['om sommeren','på sommeren'],c:'This summer',w:'One specific summer = i sommer.'},
- {k:'c',s:'Vi spiser alltid fisk på fredager.',a:'på fredager',o:['i fredager','om fredager'],w:'Every Friday = på fredager (or om fredagen).'}]},
+ {k:'c',s:'Vi spiser alltid fisk på fredager.',a:'på fredager',o:['i fredager','om fredager'],w:'Every Friday = på fredager (or om fredagen, hver fredag).'},
+ {k:'c',s:'Jeg trener hver mandag.',a:'hver mandag',o:['på mandag','alle mandag'],c:'Every Monday',w:'Every Monday = hver mandag (or på mandager, om mandagen). på mandag = one Monday only.'},
+ {k:'c',s:'Har du norskkurs på onsdager?',a:'på onsdager',o:['på onsdag','i onsdager'],c:'Every week',w:'Every Wednesday = på onsdager (or om onsdagen, hver onsdag). på onsdag = one Wednesday only.'},
+ {k:'c',s:'Vi har møte annenhver mandag.',a:'annenhver',o:['annet hvert','andre hver'],c:'Every other Monday',w:'every other = annenhver, one word before an en word: annenhver mandag.'}]},
 {id:'a2-tid-gang-time',lv:'A2',t:'Tid × Gang × Time',no:'Tid × Gang × Time',
- rule:'English “time” is several words. <b>tid</b> = time in general: <i>Jeg har ikke tid.</i> <b>gang</b> = an occurrence: <i>to ganger i uka</i>. <b>time</b> = an hour, a lesson or an appointment: <i>to timer</i>. On the clock: <i>Hva er klokka?</i> Expressions: <i>i tide</i> (in time), <i>hele tiden</i> (all the time), <i>for første gang</i>.',
+ rule:'English “time” is several words. <b>tid</b> = time in general: <i>Jeg har ikke tid.</i> <b>gang</b> = an occurrence: <i>to ganger i uka</i>. <b>time</b> = an hour (<i>to timer</i>), a lesson (<i>norsktime</i>) or an appointment (<i>time hos tannlegen</i>). On the clock: <i>Hva er klokka?</i> Expressions: <i>i tide</i> (in time), <i>hele tiden</i> (all the time), <i>for første gang</i>.',
  w:'tid = time in general; gang = occurrence; time = hour, appointment.',
  ex:[{k:'c',s:'Han har ikke tid til å lese.',a:'tid',o:['time','gang'],w:'Time in general → tid.'},
  {k:'c',s:'Han trener tre ganger i uka.',a:'ganger',o:['tider','tid'],w:'How often → gang: tre ganger.'},
@@ -10340,7 +10357,9 @@ const GRAM=[
  {k:'c',s:'Pasienten måtte vente i tre timer på legevakten.',a:'timer',o:['ganger','tider'],w:'Hours → timer.'},
  {k:'c',s:'Besteforeldrene gleder seg til å treffe barnebarnet sitt for første gang.',a:'gang',o:['tid','time'],w:'for første gang = for the first time.'},
  {k:'c',s:'Hun ser på mobilen hele tiden.',a:'hele tiden',o:['hele timen','alle ganger'],w:'hele tiden = all the time.'},
- {k:'c',s:'Hun ble ferdig i tide.',a:'i tide',o:['i tid','i time'],w:'i tide = in time.'}]},
+ {k:'c',s:'Hun ble ferdig i tide.',a:'i tide',o:['i tid','i time'],w:'i tide = in time.'},
+ {k:'f',s:'Har du bestilt time hos frisøren?',a:'time',h:'tid / gang / time',c:'An appointment',w:'An appointment → time: bestille time.'},
+ {k:'c',s:'Vi har to timer norsk i dag.',a:'timer',o:['ganger','tider'],c:'Lessons',w:'A lesson is also a time: to timer norsk.'}]},
 {id:'a2-enna',lv:'A2',t:'Ennå × Fortsatt × Enda',no:'Ennå × Fortsatt × Enda',
  rule:'<b>ennå</b> = yet, in questions and with <i>ikke</i>: <i>Hun har ikke kommet ennå.</i> <b>fortsatt</b> = still: <i>Hun bor fortsatt i Bergen.</i> <b>enda</b> = even, before a comparative (<i>enda kaldere</i>), and one more (<i>enda en kaffe</i>). Not any more = <b>ikke … lenger</b>. In a subordinate clause <i>fortsatt</i> comes before the verb.',
  w:'ennå = yet; fortsatt = still; enda = even, one more.',
