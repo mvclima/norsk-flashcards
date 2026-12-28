@@ -51,7 +51,7 @@
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "syncedRevision": 124,
+   "syncedRevision": 125,
    "syncedOn": "2026-12-28",
    "inApp": true,
    "topics": [
@@ -75,6 +75,7 @@
     "Spørre × Be / Lære / Låne × Leie",
     "Gå × Dra × Reise × Kjøre",
     "Gjøre × Lage",
+    "Endre × Forandre × Skifte × Bytte",
     "Ligge × Legge / Sitte × Sette / Stå",
     "Begge × Både … og",
     "All × Alt × Alle",
@@ -103,7 +104,7 @@
     "Tenses": 5,
     "Verb constructions": 6,
     "Time expressions": 4,
-    "Verbs often confused": 6,
+    "Verbs often confused": 7,
     "Quantifiers and determiners": 4,
     "Adjectives and adverbs": 5,
     "Possession and word formation": 3,

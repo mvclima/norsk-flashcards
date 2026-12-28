@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,727 sentences (332 A1 · 746 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,735 sentences (332 A1 · 754 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -780,7 +780,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 30 at A1, 43 at A2 and 20 at B1.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 30 at A1, 44 at A2 and 20 at B1.</p>
 <ul>
 <li>The topics are in groups (<b>Verbs</b>, <b>Nouns and adjectives</b> …). Tap a group to open or close it; <b>2/6</b> means that you have done 2 of its 6 topics, and a green ✓ that you have done them all. At first only the group of your next topic is open; after that, the app remembers the groups you open and close. With <b>Not done yet</b> and <b>Only the ones with mistakes</b>, every group is open.</li>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
@@ -1399,6 +1399,7 @@ hjem:{name:'Hjem',desc:'home, by room',key:'kjp-hjem',groups:[
 ['ei','dyne','duvet',''],
 ['ei','pute','pillow; cushion',''],
 ['et','laken','sheet',''],
+['et','sengetøy','bed linen, bedding','no plural · skifte / bytte sengetøy = change the sheets · laken, dynetrekk og putevar'],
 ['et','klesskap','wardrobe','klær = clothes + skap'],
 ['en','kleshenger','clothes hanger','klær + henge = hang'],
 ['en','kommode','chest of drawers',''],
@@ -6380,6 +6381,14 @@ const SENTS=[
 ['A2','Sønnen min er allergisk mot katter.','My son is allergic to cats.',['familie|sønn','pronomen|min','verb|å være','adjektiv|allergisk','preposisjoner|mot','dyr|katt']],
 ['A2','Jeg møtte naboen på butikken her om dagen.','I met the neighbour at the shop the other day.',['pronomen|jeg','verb|å møte','folk|nabo','preposisjoner|på','byen|butikk','tid|her om dagen']],
 ['A2','Jeg må skifte klær før festen.','I have to change clothes before the party.',['pronomen|jeg','verb|å måtte','verb|å skifte','klaer|klær','preposisjoner|før','fritid|fest']],
+['A2','Kan vi bytte plass?','Can we swap seats?',['verb|å kunne','pronomen|vi','verb|å bytte','hverdag|plass']],
+['A2','Vi må bytte tog i Lillestrøm.','We have to change trains in Lillestrøm.',['pronomen|vi','verb|å måtte','verb|å bytte','transport|tog','preposisjoner|i']],
+['A2','Vi må endre planen fordi det regner.','We have to change the plan because it is raining.',['pronomen|vi','verb|å måtte','verb|å endre','tanker|plan','konjunksjoner|fordi','verb|å regne']],
+['A2','Barnet forandret livet deres.','The child changed their life.',['familie|barn','verb|å forandre','hverdag|liv','pronomen|deres']],
+['A2','Været endrer seg fort i fjellet.','The weather changes quickly in the mountains.',['natur|vær','verb|å endre','adverb|fort','preposisjoner|i','natur|fjell']],
+['A2','Jeg vil gjerne bytte denne jakka i en større.','I would like to exchange this jacket for a bigger one.',['pronomen|jeg','verb|å ville','adverb|gjerne','verb|å bytte','pronomen|denne','klaer|jakke','adjektiv|større']],
+['A2','Har du skiftet lyspæra på kjøkkenet?','Have you changed the light bulb in the kitchen?',['verb|å ha','pronomen|du','verb|å skifte','hjem|lyspære','preposisjoner|på','hjem|kjøkken']],
+['A2','Hvor ofte skifter du sengetøy?','How often do you change the sheets?',['pronomen|hvor','adverb|ofte','verb|å skifte','pronomen|du','hjem|sengetøy']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6923,7 +6932,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['sengetøy','romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','skjønnhet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
@@ -6985,7 +6994,7 @@ function nounForms(g,nb,note,MONO_NT,IRR,MASS){
 let N_MONO=null;
 /* English meaning with a/an for countable nouns (to encourage the article) */
 const EN_AN=/^(hour|honest|honou?r|heir)/i,EN_A=/^(uni|use|usu|uro|eu|one|once|ewe|u-)/i;
-const EN_UNC=new Set(['fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
+const EN_UNC=new Set(['bed linen','bedding','fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
 const anA=x=>{const f=x.trim();if(/^[A-Z]{2,}\b/.test(f))return /^[AEFHILMNORSX]/.test(f)?'an':'a';return EN_AN.test(f)?'an':EN_A.test(f)?'a':/^[aeiou]/i.test(f)?'an':'a'};
 function enPt(w){if(!ART.includes(w.g)||w._ep===0)return w.pt;if(w._ep)return w._ep;const nf=nForms(w);
   if(!nf||nf.f[2]==='—'){w._ep=0;return w.pt}
@@ -8040,6 +8049,15 @@ const SEALT={
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
  'De har ulike meninger om saken.':['De har forskjellige meninger om saken.'],
  'Vi tenker forskjellig om mange ting.':['Vi tenker ulikt om mange ting.'],
+ 'Sjefen aksepterte forslaget, men ville endre noen detaljer.':['Sjefen aksepterte forslaget, men ville forandre noen detaljer.'],
+ 'Byen har forandret seg mye de siste årene.':['Byen har endret seg mye de siste årene.'],
+ 'Jeg vurderer å bytte jobb neste år.':['Jeg vurderer å skifte jobb neste år.'],
+ 'Vi må bytte tog i Lillestrøm.':['Vi må skifte tog i Lillestrøm.'],
+ 'Vi må endre planen fordi det regner.':['Vi må forandre planen fordi det regner.'],
+ 'Barnet forandret livet deres.':['Barnet endret livet deres.'],
+ 'Været endrer seg fort i fjellet.':['Været forandrer seg fort i fjellet.'],
+ 'Har du skiftet lyspæra på kjøkkenet?':['Har du byttet lyspæra på kjøkkenet?'],
+ 'Hvor ofte skifter du sengetøy?':['Hvor ofte bytter du sengetøy?'],
  'Jeg vil ha en sånn bil.':['Jeg vil ha en slik bil.'],
  'Vi drømmer om et sånt hus.':['Vi drømmer om et slikt hus.'],
  'Sånne biler er dyre.':['Slike biler er dyre.'],
@@ -10345,6 +10363,23 @@ const GRAM=[
  {k:'c',s:'Husk å re opp senga!',a:'re opp',o:['lage','gjøre'],w:'make the bed = re opp senga.'},
  {k:'c',s:'Snakker du norsk? – Ja, det gjør jeg.',a:'gjør',o:['lager','er'],w:'In short answers, gjøre replaces the other verb.'},
  {k:'o',s:'Hun gjorde en god jobb.',w:'do a good job = gjøre en god jobb.'}]},
+{id:'a2-endre-bytte',lv:'A2',t:'Endre × Forandre × Skifte × Bytte',no:'Endre × Forandre × Skifte × Bytte',
+ rule:'All four translate <i>change</i>.<br><b>endre / forandre</b>: the thing <b>stays</b>, but becomes different. <i>endre</i> = modify (plans, details); <i>forandre</i> = transform (people, life, bigger changes).<br><b>skifte / bytte</b>: one thing goes <b>out</b>, another comes <b>in</b>. <i>skifte</i> = another of the same kind (<i>klær, dekk</i>); <i>bytte</i> = swap, exchange, switch (<i>plass, tog</i>).<br>Changes by itself → <b>seg</b>: <i>Været endrer <b>seg</b>.</i><br>Both are right: <i>Det endrer / forandrer alt · skifte / bytte jobb, sengetøy</i>.<br>Change your mind = <b>ombestemme seg</b> · change money = <b>veksle</b>.',
+ w:'The same thing, but different → endre / forandre. Another thing in its place → skifte / bytte. A swap → bytte.',
+ ex:[{k:'c',s:'Sjefen aksepterte forslaget, men ville endre noen detaljer.',a:'endre',o:['skifte','bytte'],w:'The proposal stays, with some details different → endre (or forandre).'},
+ {k:'c',s:'Byen har forandret seg mye de siste årene.',a:'forandret',o:['skiftet','byttet'],w:'The same city, but different → forandre seg (or endre seg).'},
+ {k:'c',s:'Jeg må skifte klær før festen.',a:'skifte',o:['endre','forandre'],w:'Other clothes instead of these → skifte klær.'},
+ {k:'c',s:'Vi stoppet på en bensinstasjon og skiftet dekk.',a:'skiftet',o:['endret','forandret'],w:'A new tyre in place of the old one → skifte dekk.'},
+ {k:'c',s:'Jeg vurderer å bytte jobb neste år.',a:'bytte',o:['endre','forandre'],w:'Another job → bytte jobb (or skifte jobb).'},
+ {k:'c',s:'Kan vi bytte plass?',a:'bytte',o:['endre','skifte'],c:'You take my seat, I take yours.',w:'A swap between two people → bytte.'},
+ {k:'c',s:'Vi må bytte tog i Lillestrøm.',a:'bytte',o:['endre','forandre'],w:'Another train → bytte tog.'},
+ {k:'c',s:'Vi må endre planen fordi det regner.',a:'endre',o:['skifte','bytte'],w:'The plan stays, but becomes different → endre (or forandre).'},
+ {k:'c',s:'Barnet forandret livet deres.',a:'forandret',o:['skiftet','byttet'],w:'The same life, but very different → forandre (or endre).'},
+ {k:'c',s:'Været endrer seg fort i fjellet.',a:'endrer seg',o:['endrer','skifter seg'],w:'It changes by itself → endre seg (or forandre seg).'},
+ {k:'f',s:'Jeg vil gjerne bytte denne jakka i en større.',a:'bytte',h:'å bytte',c:'In a shop',w:'An exchange in a shop → bytte … i. Infinitive after vil gjerne.'},
+ {k:'f',s:'Har du skiftet lyspæra på kjøkkenet?',a:'skiftet',h:'å skifte',c:'Present perfect',w:'skifte – skiftet – har skiftet. har byttet is also right.'},
+ {k:'c',s:'Jeg ombestemte meg fordi tilbudet ikke var seriøst.',a:'ombestemte',o:['endret','forandret'],c:'I changed my mind.',w:'change your mind = ombestemme seg.'},
+ {k:'o',s:'Hvor ofte skifter du sengetøy?',w:'Question words + verb + subject. bytte sengetøy is also right.'}]},
 {id:'a2-ligge-legge',lv:'A2',t:'Ligge × Legge / Sitte × Sette / Stå',no:'Ligge × Legge / Sitte × Sette / Stå',
  rule:'Something <b>is</b> there: <b>ligge</b> (flat), <b>stå</b> (upright), <b>sitte</b> (people, animals), <b>henge</b>. Someone <b>puts</b> it there: <b>legge</b> (flat), <b>sette</b> (upright). <i>Boka ligger på bordet. Jeg legger boka på bordet.</i> <i>legge seg</i> = lie down, <i>sette seg</i> = sit down. Past: <i>lå, sto, satt, hang · la, satte</i>.',
  w:'Is there → ligge, stå, sitte. Puts it there → legge, sette.',
