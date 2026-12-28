@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,737 sentences (332 A1 · 756 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,739 sentences (332 A1 · 758 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -1225,6 +1225,7 @@ mat:{name:'Mat',desc:'food and drink',key:'kjp-mat',groups:[
 ['en','dessert','dessert',''],
 ['en','is','ice cream','also: ice'],
 ['ei','kake','cake',''],
+['en','kjeks','biscuit, cracker','pl. kjeks'],
 ['en','bolle','bun','sweet bun, often with raisins'],
 ['en','sjokolade','chocolate',''],
 ['et','potetgull','potato chips/crisps','potet + gull (gold)'],
@@ -4101,6 +4102,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å be om','to ask for, request','ber om · ba om · har bedt om · be om hjelp = ask for help'],
 ['verb','å bli med','to come along, join','blir med · ble med · har blitt med · Blir du med på kino? = Are you coming to the cinema? · bli med i et kor = join a choir · Jeg blir med på det. = Count me in. · bli med = decide to join; være med = take part, be there'],
 ['verb','å være med','to take part, be there, be in on','er med · var med · har vært med · Var du med på festen? = Were you at the party? · Jeg er med i et kor. = I’m in a choir. · Er du med? = Are you with me? / Are you in? · være med = take part; bli med = decide to join'],
+['verb','å være igjen','to be left, to remain','er igjen · var igjen · har vært igjen · Er det mer kaffe igjen? = Is there any coffee left? · ha igjen = have left: Jeg har ti kroner igjen. · ≈ gjenstå (more formal)'],
 ['verb','å dukke opp','to show up, appear','dukker opp · dukket opp · har dukket opp'],
 ['verb','å fylle ut','to fill in','fyller ut · fylte ut · har fylt ut'],
 ['verb','å følge med','to pay attention; keep up','følger med · fulgte med · har fulgt med'],
@@ -4671,7 +4673,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','allerede','already','Har du allerede spist? = Have you already eaten?'],
 ['x','akkurat','exactly; just now','akkurat nå = right now'],
 ['x','nettopp','just (a moment ago)','Hun har nettopp gått'],
-['x','igjen','again','Kan du si det igjen? = Can you say it again?'],
+['x','igjen','again','Kan du si det igjen? = Can you say it again? · also: back: Legg den på plass igjen. = Put it back. · ≠ være igjen = be left'],
 ['x','på nytt','again, anew (start over)','begynne på nytt = start over · Prøv på nytt. = Try again. · ≈ igjen'],
 ['x','lenge','(for) a long time','Jeg ventet lenge. = I waited for a long time.'],
 ['x','lenger','any longer, any more','ikke lenger = no longer'],
@@ -5109,7 +5111,7 @@ const SENTS=[
 ['A1','Det ligger en bok på bordet.','There is a book on the table.',['hjem|bord','skole|bok','verb|å ligge']],
 ['A1','Det står en bil utenfor huset.','There is a car outside the house.',['hjem|hus','preposisjoner|utenfor','transport|bil','verb|å stå']],
 ['A1','Er det en butikk her i nærheten?','Is there a shop near here?',['byen|butikk','verb|å være','adverb|her','adverb|i nærheten']],
-['A1','Det er ikke noe melk igjen.','There is no milk left.',['mat|melk','pronomen|noe','verb|å være','adverb|igjen','adverb|ikke']],
+['A1','Det er ikke noe melk igjen.','There is no milk left.',['mat|melk','pronomen|noe','verb|å være igjen','adverb|ikke']],
 ['A1','Hvor mange elever er det i klassen?','How many pupils are there in the class?',['yrker|elev','skole|klasse','pronomen|hvor mange','verb|å være','adverb|mange']],
 ['A1','Hvor mange barn har du?','How many children do you have?',['familie|barn','pronomen|hvor mange','verb|å ha','adverb|mange']],
 ['A1','Hvor kommer du fra?','Where are you from?',['land|hvor kommer du fra?','verb|å komme']],
@@ -6392,6 +6394,8 @@ const SENTS=[
 ['A2','Hvor ofte skifter du sengetøy?','How often do you change the sheets?',['pronomen|hvor','adverb|ofte','verb|å skifte','pronomen|du','hjem|sengetøy']],
 ['A2','Vi så på fyrverkeriet fra balkongen ved midnatt.','We watched the fireworks from the balcony at midnight.',['pronomen|vi','verb|å se på','tid|fyrverkeri','preposisjoner|fra','hjem|balkong','preposisjoner|ved','tid|midnatt']],
 ['A2','Mange hunder er redde for fyrverkeri.','Many dogs are afraid of fireworks.',['adverb|mange','dyr|hund','verb|å være','adjektiv|redd','preposisjoner|for','tid|fyrverkeri']],
+['A2','Det er én kjeks igjen i esken.','There is one biscuit left in the box.',['mat|kjeks','verb|å være igjen','preposisjoner|i','hverdag|eske']],
+['A2','Jeg har bare hundre kroner igjen.','I only have a hundred kroner left.',['pronomen|jeg','verb|å ha','adverb|bare','tall|hundre','handel|krone','verb|å være igjen']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
