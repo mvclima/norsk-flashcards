@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,748 sentences (332 A1 · 766 A2 · 650 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,751 sentences (332 A1 · 769 A2 · 650 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -773,7 +773,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
-<li>All 267 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
+<li>All 269 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
 <li>There are 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
@@ -3571,7 +3571,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å bruke','to use','bruker · brukte · har brukt'],
 ['verb','å vente','to wait','venter · ventet · har ventet'],
 ['verb','å pleie','to usually do; care for','pleier · pleide · har pleid · Jeg pleier å… = I usually…'],
-['verb','å passe','to fit; look after','passer · passet · har passet'],
+['verb','å passe','to fit; to suit','passer · passet · har passet · Buksa passer ikke. = The trousers don’t fit. · Det passer (for) meg bra. = That suits me well. · passe barn = babysit · ≠ passe på = look after'],
 ['verb','å stelle','to take care of, tend','steller · stelte · har stelt · stelle babyen = change and wash the baby · stelle hagen = tend the garden · stelle seg = get ready, groom oneself · stelle i stand = arrange, prepare · et stellebord = changing table'],
 ['verb','å tilbringe','to spend (time)','tilbringer · tilbrakte · har tilbrakt']]],
 ['Cooking · matlaging',[
@@ -4120,6 +4120,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å lete etter','to look for','leter etter · lette etter · har lett etter'],
 ['verb','å låne ut','to lend','låner ut · lånte ut · har lånt ut · å låne = to borrow'],
 ['verb','å passe på','to look after; watch out; make sure','passer på · passet på · har passet på · Pass på at døra er låst! = Make sure the door is locked! · Pass på! / Pass deg! = Watch out!'],
+['verb','å passe til','to go with, to match','passer til · passet til · har passet til · Skoene passer til kjolen. = The shoes go with the dress. · ≠ passe for = suit (a person)'],
 ['verb','å pusse opp','to renovate','pusser opp · pusset opp · har pusset opp'],
 ['verb','å regne med','to count on, expect','regner med · regnet med · har regnet med'],
 ['verb','å regne ut','to calculate, work out','regner ut · regnet ut · har regnet ut'],
@@ -6407,6 +6408,9 @@ const SENTS=[
 ['A2','Vi har to timer norsk i dag.','We have two lessons of Norwegian today.',['pronomen|vi','verb|å ha','tall|to','tid|time','land|norsk','tid|i dag']],
 ['A2','På vinteren er det mørkt klokka fire.','In winter it is dark at four o’clock.',['tid|om vinteren','verb|å være','farger|mørk','tid|klokke','tall|fire'],'V2: the verb comes 2nd, after “På vinteren”'],
 ['A2','Jeg leser alltid en bok på kvelden.','I always read a book in the evening.',['pronomen|jeg','verb|å lese','adverb|alltid','skole|bok','tid|kveld']],
+['A2','Slipset passer til skjorta.','The tie goes with the shirt.',['klaer|slips','verb|å passe til','klaer|skjorte']],
+['A2','Passer det for dere klokka tre?','Does three o’clock suit you (plural)?',['verb|å passe','preposisjoner|for','pronomen|Object & reflexive · objektsform og refleksiv|dere','tid|klokke','tall|tre']],
+['A2','Buksa passer ikke, den er for liten.','The trousers don’t fit, they are too small.',['klaer|bukse','verb|å passe','adverb|ikke','verb|å være','klaer|for liten']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7626,6 +7630,8 @@ document.addEventListener('keydown',e=>{
 /* ---- preposition bank: [category, sentence with __, right answer(s), wrong answers, English, rule] ---- */
 const PREPS=[
 /* 28/12/2026: sentences of the bank with prepositions not yet trained here */
+['verb','Slipset passer __ skjorta.',['til'],['på','av','i'],'The tie goes with the shirt.','passe til + a thing = go with, match'],
+['verb','Passer det __ dere klokka tre?',['for'],['på','av','med'],'Does three o’clock suit you (plural)?','passe for + a person = suit'],
 ['noun','Har du tilgang __ dokumentene?',['til'],['med','for','av'],'Do you have access to the documents?','tilgang til = access to (also adgang til)'],
 ['verb','Vi må ta hensyn __ andres behov og ønsker.',['til'],['på','av','med'],'We must take other people’s needs and wishes into account.','ta hensyn til = take into account, be considerate of'],
 ['verb','Prisen avhenger __ størrelsen og beliggenheten.',['av'],['på','til','med'],'The price depends on the size and the location.','avhenge av = depend on'],
@@ -8099,6 +8105,9 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'Passer det for dere klokka tre?':['Passer det dere klokka tre?'],
+ 'Vi må finne en løsning som passer for alle.':['Vi må finne en løsning som passer alle.'],
+ 'Det er ikke lett å finne en leilighet som passer for hele familien.':['Det er ikke lett å finne en leilighet som passer hele familien.'],
  'Jeg trener hver mandag.':['Jeg trener på mandager.','Jeg trener om mandagen.'],
  'Har du norskkurs på onsdager?':['Har du norskkurs hver onsdag?','Har du norskkurs om onsdagen?'],
  'Vi spiser alltid fisk på fredager.':['Vi spiser alltid fisk hver fredag.','Vi spiser alltid fisk om fredagen.'],
@@ -10296,7 +10305,7 @@ const GRAM=[
  {k:'c',s:'I går møtte jeg Kari på butikken.',a:'møtte',o:['møttes','møtes'],w:'With an object (Kari) → møtte, no -s.'},
  {k:'o',s:'Du kommer til å trives her.',w:'komme til å + infinitive: trives.'}]},
 {id:'a2-verb-prep',lv:'A2',t:'Verbs with fixed prepositions',no:'Preposisjonsverb',
- rule:'Many verbs and expressions always take the same preposition, often not the English one: <i>vente <b>på</b></i> (wait for), <i>drømme <b>om</b></i> (dream of), <i>redd <b>for</b></i> (afraid of), <i>glad <b>i</b></i> (fond of), <i>stolt <b>av</b></i> (proud of). Learn them as one unit. In questions the preposition goes last: <i>Hvem venter du på?</i>',
+ rule:'Many verbs and expressions always take the same preposition, often not the English one: <i>vente <b>på</b></i> (wait for), <i>drømme <b>om</b></i> (dream of), <i>redd <b>for</b></i> (afraid of), <i>glad <b>i</b></i> (fond of), <i>stolt <b>av</b></i> (proud of). Learn them as one unit. In questions the preposition goes last: <i>Hvem venter du på?</i><br>The preposition can change the meaning: <i>passe <b>for</b></i> + person = suit (<i>Passer det for deg?</i>) · <i>passe <b>til</b></i> + thing = go with, match (<i>Skoene passer til kjolen</i>) · <i>passe <b>på</b></i> = look after. No preposition: fit (<i>Buksa passer ikke</i>) or suit (<i>Det passer meg bra</i>).',
  w:'Learn the verb and its preposition as one unit.',
  ex:[{k:'c',s:'Vi venter på bussen.',a:'på',o:['for','til'],w:'vente på = wait for.'},
  {k:'c',s:'Jeg tenker ofte på deg.',a:'på',o:['om','av'],w:'tenke på = think about.'},
@@ -10307,7 +10316,11 @@ const GRAM=[
  {k:'c',s:'Jeg er glad i deg.',a:'i',o:['på','av'],w:'glad i = fond of, love.'},
  {k:'c',s:'Han er stolt av datteren sin.',a:'av',o:['på','med'],w:'stolt av = proud of.'},
  {k:'f',s:'Jeg er enig med deg.',a:'med',h:'preposition',w:'enig med (a person) = agree with.'},
- {k:'o',s:'Hva tenker du på?',w:'In questions the preposition goes last.'}]},
+ {k:'o',s:'Hva tenker du på?',w:'In questions the preposition goes last.'},
+ {k:'c',s:'Slipset passer til skjorta.',a:'til',o:['på','av'],c:'They go well together.',w:'passe til + a thing = go with, match.'},
+ {k:'c',s:'Passer det for dere klokka tre?',a:'for',o:['på','av'],c:'Is it convenient?',w:'passe for + a person = suit. Passer det dere …? is also right.'},
+ {k:'c',s:'Han passer på barna i kveld.',a:'på',o:['til','etter'],c:'He is the babysitter.',w:'passe på = look after.'},
+ {k:'c',s:'Buksa passer ikke, den er for liten.',a:'passer ikke',o:['passer ikke på','passer ikke til'],c:'The size is wrong.',w:'The size: passe with no preposition = fit.'}]},
 {id:'a2-faa',lv:'A2',t:'Få',no:'Få',
  rule:'<i>få – får – fikk – har fått</i>. Get: <i>Jeg fikk en gave.</i> Polite request: <i>Kan jeg få …?</i> Before another verb, <b>without å</b>: be allowed (<i>Får jeg sitte her?</i>), have to (<i>Vi får vente</i>), manage to (<i>Jeg fikk ikke sove</i>). Make someone do something = <b>få noen til å</b>: <i>Hun fikk meg til å le.</i><br><b>få vite</b> or <b>finne ut</b> for find out? <b>få vite</b> = someone tells you: <i>Når fikk du vite det?</i> <b>finne ut</b> = you discover it yourself: <i>Når fant du det ut?</i> <b>finne ut av</b> = work out, solve: <i>Vi finner ut av det!</i>',
  w:'få + infinitive without å; but få noen til å.',
