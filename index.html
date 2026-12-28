@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,723 sentences (332 A1 · 744 A2 · 647 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,725 sentences (332 A1 · 745 A2 · 648 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3039,6 +3039,8 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','i overmorgen','the day after tomorrow',''],
 ['x','dagen etter','the day after, the next day','dagen før = the day before · in reported speech: i morgen → dagen etter, i går → dagen før'],
 ['x','i forgårs','the day before yesterday',''],
+['x','forleden dag','the other day, a few days ago','Jeg så ham forleden dag. = I saw him the other day. · also just: forleden · a little formal; in speech: her om dagen · ≠ annenhver dag = every other day'],
+['x','her om dagen','the other day (in speech)','Vi snakket om det her om dagen. = We talked about it the other day. · = forleden dag'],
 ['x','i kveld','tonight',''],
 ['x','i natt','tonight; last night','future: Vi blir hjemme i natt. = We’re staying home tonight. · past: Jeg sov dårlig i natt. = I slept badly last night.'],
 ['x','i morgen tidlig','tomorrow morning',''],
@@ -6376,6 +6378,7 @@ const SENTS=[
 ['A2','Alle redskapene til hagen ligger i boden.','All the garden tools are in the storage room.',['pronomen|alle','hjem|redskap','preposisjoner|til','hjem|hage','verb|å ligge','preposisjoner|i','hjem|bod']],
 ['A2','Er dere allergiske mot nøtter?','Are you (plural) allergic to nuts?',['verb|å være','pronomen|Subject · subjektsform|dere','adjektiv|allergisk','preposisjoner|mot','mat|nøtt']],
 ['A2','Sønnen min er allergisk mot katter.','My son is allergic to cats.',['familie|sønn','pronomen|min','verb|å være','adjektiv|allergisk','preposisjoner|mot','dyr|katt']],
+['A2','Jeg møtte naboen på butikken her om dagen.','I met the neighbour at the shop the other day.',['pronomen|jeg','verb|å møte','folk|nabo','preposisjoner|på','byen|butikk','tid|her om dagen']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6687,6 +6690,7 @@ const SENTS=[
 ['B1','Politiet forfulgte tyven gjennom sentrum.','The police chased the thief through the city centre.',['yrker|politi','verb|å forfølge','folk|tyv','preposisjoner|gjennom','byen|sentrum']],
 ['B1','Mange flyktninger ble forfulgt i hjemlandet sitt.','Many refugees were persecuted in their home country.',['adverb|mange','land|flyktning','verb|å bli','verb|å forfølge','preposisjoner|i','land|hjemland','pronomen|sin']],
 ['B1','Sosiale medier er et viktig redskap for mange bedrifter.','Social media is an important tool for many companies.',['teknologi|sosiale medier','verb|å være','adjektiv|viktig','hjem|redskap','preposisjoner|for','adverb|mange','arbeid|bedrift']],
+['B1','Forleden dag traff jeg en gammel kollega på bussen.','The other day I ran into an old colleague on the bus.',['tid|forleden dag','verb|å treffe','pronomen|jeg','adjektiv|gammel','arbeid|kollega','preposisjoner|på','transport|buss'],'V2: the verb comes 2nd, after “Forleden dag”'],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -8061,6 +8065,8 @@ const ORDALT={
  'Det fantes ikke mobiler da jeg var barn.':['Da jeg var barn, fantes det ikke mobiler.'],
  'Hun lyktes til slutt.':['Til slutt lyktes hun.'],
  'I går møtte jeg Kari på butikken.':['Jeg møtte Kari på butikken i går.'],
+ 'Forleden dag traff jeg en gammel kollega på bussen.':['Jeg traff en gammel kollega på bussen forleden dag.'],
+ 'Jeg møtte naboen på butikken her om dagen.':['Her om dagen møtte jeg naboen på butikken.'],
  'De lo hele kvelden.':['Hele kvelden lo de.'],
  'Møtet fortsatte etter lunsj.':['Etter lunsj fortsatte møtet.'],
  'Jeg traff en gammel venn i byen.':['I byen traff jeg en gammel venn.'],
