@@ -715,7 +715,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,735 sentences (332 A1 · 754 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,737 sentences (332 A1 · 756 A2 · 649 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3003,6 +3003,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['x','påske','Easter','påskeferie: skiing and Kvikk Lunsj'],
 ['x','nyttår','New Year','Godt nytt år!'],
 ['x','nyttårsaften','New Year’s Eve','31 December · fyrverkeri ved midnatt = fireworks at midnight'],
+['et','fyrverkeri','fireworks','singular in Norwegian: Fyrverkeriet var flott! = The fireworks were great! · sende opp fyrverkeri = set off fireworks · en rakett = a rocket'],
 ['et','nyttårsforsett','New Year’s resolution','nyttår + forsett (intention) · pl. nyttårsforsett · Hva er nyttårsforsettet ditt?'],
 ['x','syttende mai','17 May, National Day','Gratulerer med dagen!']]],
 ['Christmas · jul',[
@@ -6389,6 +6390,8 @@ const SENTS=[
 ['A2','Jeg vil gjerne bytte denne jakka i en større.','I would like to exchange this jacket for a bigger one.',['pronomen|jeg','verb|å ville','adverb|gjerne','verb|å bytte','pronomen|denne','klaer|jakke','adjektiv|større']],
 ['A2','Har du skiftet lyspæra på kjøkkenet?','Have you changed the light bulb in the kitchen?',['verb|å ha','pronomen|du','verb|å skifte','hjem|lyspære','preposisjoner|på','hjem|kjøkken']],
 ['A2','Hvor ofte skifter du sengetøy?','How often do you change the sheets?',['pronomen|hvor','adverb|ofte','verb|å skifte','pronomen|du','hjem|sengetøy']],
+['A2','Vi så på fyrverkeriet fra balkongen ved midnatt.','We watched the fireworks from the balcony at midnight.',['pronomen|vi','verb|å se på','tid|fyrverkeri','preposisjoner|fra','hjem|balkong','preposisjoner|ved','tid|midnatt']],
+['A2','Mange hunder er redde for fyrverkeri.','Many dogs are afraid of fireworks.',['adverb|mange','dyr|hund','verb|å være','adjektiv|redd','preposisjoner|for','tid|fyrverkeri']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6994,7 +6997,7 @@ function nounForms(g,nb,note,MONO_NT,IRR,MASS){
 let N_MONO=null;
 /* English meaning with a/an for countable nouns (to encourage the article) */
 const EN_AN=/^(hour|honest|honou?r|heir)/i,EN_A=/^(uni|use|usu|uro|eu|one|once|ewe|u-)/i;
-const EN_UNC=new Set(['bed linen','bedding','fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
+const EN_UNC=new Set(['fireworks','bed linen','bedding','fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
 const anA=x=>{const f=x.trim();if(/^[A-Z]{2,}\b/.test(f))return /^[AEFHILMNORSX]/.test(f)?'an':'a';return EN_AN.test(f)?'an':EN_A.test(f)?'a':/^[aeiou]/i.test(f)?'an':'a'};
 function enPt(w){if(!ART.includes(w.g)||w._ep===0)return w.pt;if(w._ep)return w._ep;const nf=nForms(w);
   if(!nf||nf.f[2]==='—'){w._ep=0;return w.pt}
@@ -8087,6 +8090,7 @@ const ORDALT={
  'I går møtte jeg Kari på butikken.':['Jeg møtte Kari på butikken i går.'],
  'Forleden dag traff jeg en gammel kollega på bussen.':['Jeg traff en gammel kollega på bussen forleden dag.'],
  'Jeg møtte naboen på butikken her om dagen.':['Her om dagen møtte jeg naboen på butikken.'],
+ 'Vi så på fyrverkeriet fra balkongen ved midnatt.':['Ved midnatt så vi på fyrverkeriet fra balkongen.'],
  'De lo hele kvelden.':['Hele kvelden lo de.'],
  'Møtet fortsatte etter lunsj.':['Etter lunsj fortsatte møtet.'],
  'Jeg traff en gammel venn i byen.':['I byen traff jeg en gammel venn.'],
