@@ -717,7 +717,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,815 sentences (342 A1 · 811 A2 · 662 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,818 sentences (342 A1 · 812 A2 · 664 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4033,6 +4033,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['Start, stop & change · starte, stoppe og endre',[
 ['verb','å påvirke','to influence, affect','påvirker · påvirket · har påvirket · bli påvirket av = be influenced by · en påvirkning = influence, effect'],
 ['verb','å skape','to create','skaper · skapte · har skapt · skape debatt / problemer / arbeidsplasser · ≠ lage (make)'],
+['verb','å danne','to form','danner · dannet · har dannet · dannes = is formed, forms · danne en sirkel / kø / regjering = form a circle / a queue / a government · danne seg et bilde av = form an idea of · ≠ skape (create) · ≠ utdanne (educate)'],
 ['verb','å begynne','to begin','begynner · begynte · har begynt'],
 ['verb','å starte','to start','starter · startet · har startet'],
 ['verb','å fortsette','to continue','fortsetter · fortsatte · har fortsatt'],
@@ -6473,6 +6474,7 @@ const SENTS=[
 ['A2','Kan du skru ned lyden? Jeg prøver å jobbe.','Can you turn down the sound? I’m trying to work.',['verb|å kunne','verb|å skru ned','fritid|lyd','verb|å prøve','verb|å jobbe']],
 ['A2','Jeg skrudde på varmen fordi det var kaldt.','I turned on the heating because it was cold.',['verb|å skru på','natur|varme','konjunksjoner|fordi','adjektiv|kald']],
 ['A2','Vi trenger en skrutrekker og fire skruer.','We need a screwdriver and four screws.',['verb|å trenge','hjem|skrutrekker','tall|fire','hjem|skrue']],
+['A2','Barna dannet en sirkel på gulvet.','The children formed a circle on the floor.',['familie|barn','verb|å danne','tall|sirkel','hjem|gulv']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6799,6 +6801,8 @@ const SENTS=[
 ['B1','Vi ventet i en time. Endelig kom bussen!','We waited for an hour. At last the bus came!',['verb|å vente','preposisjoner|i','tid|time','adverb|endelig','verb|å komme','transport|buss']],
 ['B1','Først steker du løken. Til slutt har du i krydder.','First you fry the onion. Lastly, you add spices.',['adverb|først','verb|å steke','mat|løk','adverb|til slutt','verb|å ha','mat|krydder']],
 ['B1','Han skrudde hylla fast i veggen.','He screwed the shelf to the wall.',['verb|å skru','hjem|hylle','preposisjoner|i','hjem|vegg']],
+['B1','De to partiene vil danne regjering sammen.','The two parties want to form a government together.',['tall|to','samfunn|parti','verb|å ville','verb|å danne','samfunn|regjering','adverb|sammen']],
+['B1','Skyer som dannes over havet, gir ofte regn.','Clouds that form over the sea often bring rain.',['natur|sky','konjunksjoner|som','verb|å danne','preposisjoner|over','natur|hav','verb|å gi','adverb|ofte','natur|regn']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -8186,6 +8190,7 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'De to partiene vil danne regjering sammen.':['De to partiene vil danne en regjering sammen.'],
  'Kan du skru ned lyden? Jeg prøver å jobbe.':['Kan du skru lyden ned? Jeg prøver å jobbe.'],
  'Jeg skrudde på varmen fordi det var kaldt.':['Jeg slo på varmen fordi det var kaldt.'],
  'Vi ventet i en time. Endelig kom bussen!':['Vi ventet i en time. Bussen kom endelig!'],
