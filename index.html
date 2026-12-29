@@ -366,6 +366,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <meta name="twitter:card" content="summary_large_image">
 <style>
 .side .inst{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;margin-top:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer;width:100%;text-align:left}
+.side .inst[hidden]{display:none}
 .side .inst svg{width:22px;height:22px;fill:currentColor;flex:none}
 .side .inst:hover{border-color:var(--red);color:var(--red)}
 .side .iosTip{font-size:14px;line-height:1.45;color:var(--mut);margin:4px 6px 0;padding:10px 12px;border-radius:10px;background:var(--bg)}
@@ -11212,10 +11213,7 @@ route();
 const b=document.getElementById('navI'),tip=document.getElementById('iosTip');let dp=null,done=false;
 /* inside the installed app the button is hidden. Some phone browsers report the mode late, or as another app mode, so it is checked again and followed */
 const modes=['standalone','minimal-ui','fullscreen','window-controls-overlay'].map(m=>matchMedia('(display-mode: '+m+')'));
-/* Firefox and Samsung Internet on Android can say “browser” even inside the installed app. There, look for the space of an address bar:
-   the system bars alone take about 50 to 90 px of the screen height, with an address bar at least 50 more. Measured before scrolling, in portrait */
-let noBar=false;const bar=()=>{if(/android/i.test(navigator.userAgent)&&scrollY===0&&screen.height>screen.width&&innerHeight>innerWidth)noBar=screen.height-innerHeight<115};
-const inApp=()=>navigator.standalone===true||noBar||modes.some(m=>m.matches);
+const inApp=()=>navigator.standalone===true||modes.some(m=>m.matches);
 const ua=navigator.userAgent;
 const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const ff=/firefox|fxios/i.test(ua),android=/android/i.test(ua),win=/windows/i.test(ua);
@@ -11227,9 +11225,9 @@ else if(ff&&win)msg='Firefox can’t install apps the way Chrome does. In recent
 else if(ff)msg='Firefox on this computer can’t install web apps. To install, open this page in <b>Chrome</b> or <b>Edge</b>. You can still use it here as a normal page.';
 else if(macSafari)msg='In Safari: choose <b>File › Add to Dock</b> (or tap <b>Share</b>, then <b>Add to Dock</b>).';
 if(msg)tip.innerHTML=msg;
-const ui=()=>{b.hidden=done||inApp()||!(dp||msg);if(b.hidden)tip.hidden=true};bar();ui();
+const ui=()=>{b.hidden=done||inApp()||!(dp||msg);if(b.hidden)tip.hidden=true};ui();
 modes.forEach(m=>m.addEventListener&&m.addEventListener('change',ui));
-['load','pageshow','resize'].forEach(n=>window.addEventListener(n,ui));document.addEventListener('visibilitychange',ui);[300,1500].forEach(t=>setTimeout(()=>{bar();ui()},t));
+['load','pageshow','resize'].forEach(n=>window.addEventListener(n,ui));document.addEventListener('visibilitychange',ui);setTimeout(ui,1500);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;done=false;ui()});
 window.addEventListener('appinstalled',()=>{done=true;dp=null;ui()});
 b.onclick=async()=>{if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')done=true}catch(e){}dp=null;ui()}else if(msg){tip.hidden=!tip.hidden}};
