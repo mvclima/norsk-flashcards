@@ -11212,7 +11212,10 @@ route();
 const b=document.getElementById('navI'),tip=document.getElementById('iosTip');let dp=null,done=false;
 /* inside the installed app the button is hidden. Some phone browsers report the mode late, or as another app mode, so it is checked again and followed */
 const modes=['standalone','minimal-ui','fullscreen','window-controls-overlay'].map(m=>matchMedia('(display-mode: '+m+')'));
-const inApp=()=>navigator.standalone===true||modes.some(m=>m.matches);
+/* Firefox and Samsung Internet on Android can say “browser” even inside the installed app. There, look for the space of an address bar:
+   the system bars alone take about 50 to 90 px of the screen height, with an address bar at least 50 more. Measured before scrolling, in portrait */
+let noBar=false;const bar=()=>{if(/android/i.test(navigator.userAgent)&&scrollY===0&&screen.height>screen.width&&innerHeight>innerWidth)noBar=screen.height-innerHeight<115};
+const inApp=()=>navigator.standalone===true||noBar||modes.some(m=>m.matches);
 const ua=navigator.userAgent;
 const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const ff=/firefox|fxios/i.test(ua),android=/android/i.test(ua),win=/windows/i.test(ua);
@@ -11224,9 +11227,9 @@ else if(ff&&win)msg='Firefox can’t install apps the way Chrome does. In recent
 else if(ff)msg='Firefox on this computer can’t install web apps. To install, open this page in <b>Chrome</b> or <b>Edge</b>. You can still use it here as a normal page.';
 else if(macSafari)msg='In Safari: choose <b>File › Add to Dock</b> (or tap <b>Share</b>, then <b>Add to Dock</b>).';
 if(msg)tip.innerHTML=msg;
-const ui=()=>{b.hidden=done||inApp()||!(dp||msg);if(b.hidden)tip.hidden=true};ui();
+const ui=()=>{b.hidden=done||inApp()||!(dp||msg);if(b.hidden)tip.hidden=true};bar();ui();
 modes.forEach(m=>m.addEventListener&&m.addEventListener('change',ui));
-['load','pageshow','resize'].forEach(n=>window.addEventListener(n,ui));document.addEventListener('visibilitychange',ui);setTimeout(ui,1500);
+['load','pageshow','resize'].forEach(n=>window.addEventListener(n,ui));document.addEventListener('visibilitychange',ui);[300,1500].forEach(t=>setTimeout(()=>{bar();ui()},t));
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;done=false;ui()});
 window.addEventListener('appinstalled',()=>{done=true;dp=null;ui()});
 b.onclick=async()=>{if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')done=true}catch(e){}dp=null;ui()}else if(msg){tip.hidden=!tip.hidden}};
