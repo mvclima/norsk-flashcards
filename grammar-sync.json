@@ -4,8 +4,8 @@
  "levels": {
   "A1": {
    "tab": "aabe249b-249b",
-   "syncedRevision": 94,
-   "syncedOn": "2026-12-26",
+   "syncedRevision": 97,
+   "syncedOn": "2026-12-29",
    "inApp": true,
    "topics": [
     "Present tense",
@@ -13,6 +13,7 @@
     "Modal verbs: kan, må, skal, vil, bør",
     "Liker × Har lyst til × Vil gjerne",
     "Nouns: gender and the definite form",
+    "Indefinite × Definite form",
     "Nouns without article or possessive",
     "Adjectives: agreement",
     "Subject pronouns",
@@ -41,7 +42,7 @@
    ],
    "groups": {
     "Verbs": 4,
-    "Nouns and adjectives": 3,
+    "Nouns and adjectives": 4,
     "Pronouns and determiners": 6,
     "Questions, answers and word order": 8,
     "Place and prepositions": 5,
@@ -51,8 +52,8 @@
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "syncedRevision": 136,
-   "syncedOn": "2026-12-28",
+   "syncedRevision": 137,
+   "syncedOn": "2026-12-29",
    "inApp": true,
    "topics": [
     "Weak verbs and strong verbs",
@@ -81,12 +82,14 @@
     "Begge × Både … og",
     "All × Alt × Alle",
     "Mange × Mye / Få × Lite",
+    "Ingen × Ikke noen / Ingenting × Ikke noe",
     "Egen × Hel × Halv",
     "Comparative and superlative",
     "Lang × Lenge",
     "Adverbs from adjectives: -t",
     "Slik × Sånn",
     "Annerledes × Forskjellig × Ulik",
+    "Samme × Like",
     "Reflexive possessive: sin / si / sitt / sine",
     "Genitive -s × Possession with Til",
     "Compound words",
@@ -99,6 +102,7 @@
     "Position of ikke / aldri in subordinate clauses",
     "Indirect speech: At × Om",
     "Relative clauses with Som",
+    "At × Som",
     "Comma rules"
    ],
    "groups": {
@@ -106,24 +110,25 @@
     "Verb constructions": 6,
     "Time expressions": 4,
     "Verbs often confused": 8,
-    "Quantifiers and determiners": 4,
-    "Adjectives and adverbs": 5,
+    "Quantifiers and determiners": 5,
+    "Adjectives and adverbs": 6,
     "Possession and word formation": 3,
     "Conjunctions": 4,
-    "Subordinate clauses": 5,
+    "Subordinate clauses": 6,
     "Writing": 1
    }
   },
   "B1": {
    "tab": "76d7143c-25e1",
-   "syncedRevision": 68,
-   "syncedOn": "2026-12-26",
+   "syncedRevision": 70,
+   "syncedOn": "2026-12-29",
    "inApp": true,
    "topics": [
     "Word endings: nouns, adjectives and adverbs",
     "Present participle (-ende)",
     "Past participle as adjective",
     "Adjectives without double definiteness",
+    "Adjectives as nouns",
     "Jo … jo / jo … desto",
     "Selv × Seg selv × Hverandre",
     "Hvem / hva / når som helst × Uansett",
@@ -142,7 +147,7 @@
     "Formal emails and letters"
    ],
    "groups": {
-    "Word formation and adjectives": 5,
+    "Word formation and adjectives": 6,
     "Pronouns": 2,
     "Prepositions": 1,
     "Tenses and moods": 4,
