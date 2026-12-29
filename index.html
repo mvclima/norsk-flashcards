@@ -717,7 +717,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,809 sentences (342 A1 · 808 A2 · 659 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,811 sentences (342 A1 · 808 A2 · 661 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -3038,7 +3038,7 @@ tid:{name:'Tid',desc:'time and calendar',key:'kjp-tid',from:['kjp-adverb'],group
 ['et','tidspunkt','point in time, time','pl. tidspunkt / tidspunkter'],
 ['en','start','start, beginning','pl. starter · i starten = at the start, at first · ← å starte'],
 ['en','begynnelse','beginning','pl. begynnelser · i begynnelsen = at first · ← å begynne'],
-['en','slutt','end','pl. slutter · på slutten av = at the end of · til slutt = finally · ← å slutte'],
+['en','slutt','end','pl. slutter · på slutten av = at the end of · til slutt = in the end · ← å slutte'],
 ['x','i dag','today',''],
 ['x','i morgen','tomorrow',''],
 ['x','i går','yesterday',''],
@@ -4688,7 +4688,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','straks','immediately, in a moment','Jeg kommer straks. = I’ll be right there.'],
 ['x','plutselig','suddenly','Plutselig begynte det å regne. = Suddenly it started to rain.'],
 ['x','etterpå','afterwards','Vi spiser først og går tur etterpå. = We eat first and go for a walk afterwards.'],
-['x','endelig','finally, at last','Endelig er det fredag! = Finally it’s Friday!'],
+['x','endelig','finally, at last','Endelig er det fredag! = Finally it’s Friday! · as an adjective = final: en endelig avgjørelse = a final decision · ≠ til slutt (last in order)'],
 ['x','imens','meanwhile','Du lager mat, og jeg dekker på imens. = You cook, and meanwhile I set the table.'],
 ['x','i gamle dager','in the old days','I gamle dager hadde ingen mobil. = In the old days nobody had a mobile.'],
 ['x','før i tiden','in the past, in the old days','also: før i tida · Før i tiden skrev folk brev. = In the past people wrote letters. · ≈ i gamle dager · ≠ for tiden = these days'],
@@ -4850,7 +4850,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','alt i alt','all in all','Alt i alt var det en fin tur. = All in all, it was a nice trip.'],
 ['x','først','first','Først spiser vi, så går vi. = First we eat, then we go.'],
 ['x','deretter','then, after that','also: så, etterpå'],
-['x','til slutt','finally, in the end','Til slutt fant vi veien. = In the end we found the way.'],
+['x','til slutt','in the end, lastly','Til slutt fant vi veien. = In the end we found the way. · ≠ endelig (at last, after waiting for it)'],
 ['x','for eksempel','for example','short: f.eks.'],
 ['x','altså','so, in other words','Du kommer altså ikke? = So you’re not coming?'],
 ['x','egentlig','actually','Hva vil du egentlig? = What do you actually want?'],
@@ -6787,6 +6787,8 @@ const SENTS=[
 ['B1','Kollegaen min er norsk.','My colleague is Norwegian.',['arbeid|kollega','pronomen|min','adjektiv|norsk']],
 ['B1','Mange vil hjelpe de fattige.','Many people want to help the poor.',['adverb|mange','verb|å ville','verb|å hjelpe','adjektiv|fattig']],
 ['B1','Det morsomste var at ingen merket noe.','The funniest thing was that nobody noticed anything.',['adjektiv|morsom','konjunksjoner|at','pronomen|ingen','verb|å merke','pronomen|noe']],
+['B1','Vi ventet i en time. Endelig kom bussen!','We waited for an hour. At last the bus came!',['verb|å vente','preposisjoner|i','tid|time','adverb|endelig','verb|å komme','transport|buss']],
+['B1','Først steker du løken. Til slutt har du i krydder.','First you fry the onion. Lastly, you add spices.',['adverb|først','verb|å steke','mat|løk','adverb|til slutt','verb|å ha','mat|krydder']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -8174,6 +8176,9 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'Vi ventet i en time. Endelig kom bussen!':['Vi ventet i en time. Bussen kom endelig!'],
+ 'Rørleggeren kom endelig og fikset vasken.':['Endelig kom rørleggeren og fikset vasken.'],
+ 'Først steker du løken. Til slutt har du i krydder.':['Først steker du løken. Du har i krydder til slutt.'],
  'Jeg har ikke noen bil.':['Jeg har ingen bil.'],
  'Jeg ser ingenting uten briller.':['Jeg ser ikke noe uten briller.'],
  'Jeg skjønner ingenting.':['Jeg skjønner ikke noe.'],
@@ -11228,7 +11233,7 @@ const GRAM=[
  {k:'f',s:'De sa at de hadde flyttet uka før.',a:'hadde',h:'har → past',w:'flyttet or har flyttet → hadde flyttet.'},
  {k:'o',s:'Han fortalte at han hadde fått ny jobb.',w:'har fått → hadde fått.'}]},
 {id:'b1-connectors',lv:'B1',t:'Text connectors',no:'Tekstbindere',
- rule:'Adding: <b>dessuten, i tillegg</b>. Contrast: <b>likevel, derimot, imidlertid</b>. Result: <b>derfor, dermed</b>. Order: <b>først, deretter, til slutt</b>. Examples: <b>for eksempel, blant annet</b>. To sum up: <b>alt i alt, kort sagt</b>. At the start of a sentence they take position 1, so the verb comes next: <i>Likevel <b>gikk vi</b> tur.</i> <b>på grunn av</b> + noun, but <b>fordi</b> + clause.',
+ rule:'Adding: <b>dessuten, i tillegg</b>. Contrast: <b>likevel, derimot, imidlertid</b>. Result: <b>derfor, dermed</b>. Order: <b>først, deretter, til slutt</b>. Examples: <b>for eksempel, blant annet</b>. To sum up: <b>alt i alt, kort sagt</b>. At the start of a sentence they take position 1, so the verb comes next: <i>Likevel <b>gikk vi</b> tur.</i> <b>på grunn av</b> + noun, but <b>fordi</b> + clause.<br><b>til slutt</b> = last in order, in the end: <i>Til slutt kom bussen.</i> · <b>endelig</b> = at last, after waiting for it: <i>Endelig kom bussen!</i>',
  w:'Connector first → verb + subject. på grunn av + noun, fordi + clause.',
  ex:[{k:'c',s:'Det regnet. Likevel gikk vi tur.',a:'gikk vi',o:['vi gikk','vi går'],w:'likevel takes position 1 → verb + subject.'},
  {k:'c',s:'Leiligheten er stor. Dessuten er den billig.',a:'Dessuten',o:['Derimot','Imidlertid'],c:'besides',w:'Adding one more good thing → dessuten.'},
@@ -11239,7 +11244,10 @@ const GRAM=[
  {k:'c',s:'Først leste jeg brevet. Deretter ringte jeg banken.',a:'Deretter',o:['Derimot','Likevel'],c:'after that',w:'first … then = først … deretter.'},
  {k:'f',s:'Jeg liker frukt, for eksempel epler.',a:'for eksempel',h:'for example',w:'for example = for eksempel.'},
  {k:'c',s:'For å få norsk statsborgerskap må man blant annet bestå statsborgerprøven.',a:'blant annet',o:['altså','dermed'],c:'among other things',w:'among other things = blant annet.'},
- {k:'o',s:'Alt i alt var det en fin tur.',w:'Alt i alt takes position 1 → verb + subject.'}]},
+ {k:'o',s:'Alt i alt var det en fin tur.',w:'Alt i alt takes position 1 → verb + subject.'},
+ {k:'c',s:'Vi ventet i en time. Endelig kom bussen!',a:'Endelig',o:['Til slutt','Dessuten'],c:'at last',w:'After waiting for it → endelig.'},
+ {k:'c',s:'Først steker du løken. Til slutt har du i krydder.',a:'Til slutt',o:['Endelig','Likevel'],c:'the last step',w:'Last in order → til slutt.'},
+ {k:'f',s:'Rørleggeren kom endelig og fikset vasken.',a:'endelig',h:'at last',w:'After waiting for him → endelig.'}]},
 {id:'b1-formal-letters',lv:'B1',t:'Formal emails and letters',no:'Formelle e-poster og brev',
  rule:'Start with <b>Hei,</b> (<i>Kjære</i> only for people you know well) and say why you write: <b>Jeg skriver for å …</b>, <b>Jeg viser til …</b> Ask politely: <b>Jeg vil gjerne …</b>, <b>Kunne dere …?</b> Complain: <b>Jeg vil klage på …</b> Close: <b>Jeg ser fram til å høre fra dere.</b> Sign: <b>Med vennlig hilsen</b> and your name on the next line. Use <i>du / dere</i>, never <i>De</i>.',
  w:'Hei, → why you write → details → a clear request → Med vennlig hilsen.',
