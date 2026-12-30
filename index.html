@@ -321,7 +321,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dsteps .dskip{flex:none;margin-left:auto;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:14px;min-height:0;cursor:pointer}.dsteps .dskip:hover{color:var(--red);border-color:var(--red)}
 #dUndo button{border:0;background:none;padding:2px 4px;font:inherit;font-weight:600;color:var(--red);text-decoration:underline;cursor:pointer}
 @media(max-width:520px){.dsteps{gap:6px}.dsteps .dskip,.dall summary{padding:7px 10px}}
-.ans button.skipb{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.dlgstep .ans{display:flex;justify-content:center}.dlgstep .ans button{flex:0 1 260px}
 .num .dnew{color:var(--red)}
 .dwk{margin:-6px 0 14px;text-align:center;font-size:14px;color:var(--mut)}.dwk b{color:var(--ink)}
 .dsum{text-align:left;align-items:stretch}.dsum h2,.dsum>p{text-align:center}
@@ -670,7 +670,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li id="h-weak"><b>Weak spot</b>: a few exercises (Short and Normal 5, Long 8) of the <a href="#h-skills">skill</a> you get right least often: Reading, Writing or Listening. The app looks at your answers from the last 30 days and needs at least 20 of them in a skill. <b>Listening</b> is a dictation; <b>Writing</b> takes the page where you make most mistakes when you type (Vocabulary, Sentences, Verbs or Grammar), and <b>Reading</b> the page where you make most mistakes when you choose (Gender, Prepositions or Grammar). Your misses come first, and nothing you have already answered today. A line at the top tells you the skill, its score and the page. The same skill comes in at most three sessions in a row, if another one is weak too. There is no weak spot when you have too few answers, or when every skill is at 90% or more. Clock and Numbers don’t count here.</li>
 <li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
 </ol>
-<p><b>Skip</b>, at the top next to <b>All steps</b> (in the dialogue, next to <b>Start</b>), leaves the rest of any step and goes on to the next one. What you skip counts as neither right nor wrong, and nothing changes in your progress: words due stay due, new words stay new, and a grammar topic goes on where you left it in the next session. What you had already answered in the step still counts. Skipped by mistake? Tap <b>Undo</b>, which stays there until you answer something in the next step.</p>
+<p><b>Skip</b>, at the top next to <b>All steps</b>, leaves the rest of any step and goes on to the next one. What you skip counts as neither right nor wrong, and nothing changes in your progress: words due stay due, new words stay new, and a grammar topic goes on where you left it in the next session. What you had already answered in the step still counts. Skipped by mistake? Tap <b>Undo</b>, which stays there until you answer something in the next step.</p>
 <ul>
 <li>The line at the top shows the step you are in and how far you are (<i>Step 3 of 9 · Gender 1/8</i>). <b>All steps</b> opens the whole session in order, with ✓ on the steps you have done; it is only for looking, the order stays the same.</li>
 <li>A word or sentence you miss comes back once at the end of its step.</li>
@@ -8648,7 +8648,7 @@ function dProg(){const q=DS?DS.q:[],n=q.length,i=DS?Math.min(DS.i,n):0,cur=q[i]?
     return{c:b===cur?'on':sk?'skip':done===all?'ok':'',t:`${k+1}. ${b==='wk'?wkL:DBL[b]}`,v:sk?(done?done+'/'+all+' · skipped':'skipped'):done+'/'+all}});
   if(n)rows.push({c:i>=n?'on':'',t:`${bs.length+1}. Summary`,v:''});
   const ci=Math.max(0,rows.findIndex(r=>r.c==='on')),cr=rows[ci],N=rows.length,op=$('dAll')&&$('dAll').open;
-  $('dSteps').innerHTML=n?`<span class="dcur"><span class="lg">Step ${ci+1} of ${N} · </span><span class="sm">${ci+1}/${N} · </span><span class="nm">${cr.t.replace(/^\d+\. /,'')}</span>${cr.v?` <b>${cr.v}</b>`:''}</span>${cur&&cur!=='dlg'?`<button type="button" class="dskip" id="dSkipB" title="Skip the rest of this step">Skip</button>`:''}
+  $('dSteps').innerHTML=n?`<span class="dcur"><span class="lg">Step ${ci+1} of ${N} · </span><span class="sm">${ci+1}/${N} · </span><span class="nm">${cr.t.replace(/^\d+\. /,'')}</span>${cr.v?` <b>${cr.v}</b>`:''}</span>${cur?`<button type="button" class="dskip" id="dSkipB" title="Skip the rest of this step">Skip</button>`:''}
    <details class="dall" id="dAll"${op?' open':''}><summary>All steps ▾</summary><ol>${rows.map(r=>`<li class="${r.c}"><span>${r.t}</span><b>${r.v}</b></li>`).join('')}</ol></details>`:'';
   if($('dSkipB'))$('dSkipB').onclick=()=>dSkip();
   const u=DS&&DS.us&&DS.us.to===i&&!DS.pv?DS.us:null;$('dUndo').hidden=!u;
@@ -8773,18 +8773,15 @@ function dDlg(it,d){if(it.p==='listen')return dDlgL(it,d);const mine=d.l.filter(
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
   <p class="dlgt"><b>${esc(LANG==='en'?d.en:d.t)}</b><br><small>${d.l.length} lines</small></p>
   <p>Play a role: the other person’s lines are read aloud, and your ${mine} lines are Order, Gap and Write exercises. When it ends you come back here.</p>
-  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button><button class="skipb" id="dDlgSkip">Skip</button></div></div>`;
-  $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'};
-  /* Skip: no right or wrong; the dialogue stays not done, so it comes back next session (where you left it, if you started) */
-  $('dDlgSkip').onclick=()=>dSkip()}
+  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button></div></div>`;
+  $('dDlgGo').onclick=()=>{dgEnterDaily(d,it);dSave();location.hash='#dialogues'};}
 /* the Listen part: the dialogue runs in Listen on the Dialogues page; the role-play of the same dialogue comes in a later session */
 function dDlgL(it,d){const st=DLQ[d.id],on=it.lqs&&st&&(st.a||[]).some(x=>x!=null);
   $('dStage').innerHTML=`<div class="face done dsum dlgstep" style="position:static"><span class="tag lv-${d.lv.split('/').pop()}">${d.lv}</span><h2>Today’s dialogue</h2>
   <p class="dlgt"><b>${esc(LANG==='en'?d.en:d.t)}</b><br><small>${d.l.length} lines</small></p>
   <p>Listen: the conversation is read aloud with no text on screen, then you answer ${d.q.length} questions. In a later session you play a role in the same dialogue.</p>
-  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button><button class="skipb" id="dDlgSkip">Skip</button></div></div>`;
-  $('dDlgGo').onclick=()=>{dgEnterListen(d,it);dSave();location.hash='#dialogues'};
-  $('dDlgSkip').onclick=()=>dSkip()}
+  <div class="ans"><button class="yes" id="dDlgGo">${on?'Continue':'Start'}</button></div></div>`;
+  $('dDlgGo').onclick=()=>{dgEnterListen(d,it);dSave();location.hash='#dialogues'};}
 /* called when the Listen questions are all answered in Daily practice */
 function dLqDone(d,ok,n){const D=dCur(),it=D&&D.q[D.i];if(!(it&&it.t==='d'&&it.id===d.id&&it.p==='listen'))return false;
   D.dl={id:d.id,ok,n,lq:1};D.r[D.i]=ok===n?1:0;D.i++;dSave();try{localStorage.setItem('kjp-dlg-dnext',JSON.stringify({id:d.id}))}catch(e){}dailyUI();return true}
