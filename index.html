@@ -717,7 +717,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,818 sentences (342 A1 · 812 A2 · 664 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,820 sentences (342 A1 · 814 A2 · 664 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -1266,6 +1266,8 @@ mat:{name:'Mat',desc:'food and drink',key:'kjp-mat',groups:[
 ['en','øl','beer','also: et øl; skal vi ta en øl? = shall we grab a beer?'],
 ['en','pils','lager, pilsner','Skal vi ta en pils? = Shall we have a beer?'],
 ['en','vin','wine',''],
+['adj','musserende','sparkling (wine)','musserende · musserende · musserende · never changes · musserende vin = sparkling wine · et glass musserende = a glass of sparkling wine · ≠ vann med kullsyre = sparkling water'],
+['en','sjampanje','champagne','no plural in everyday use · also: champagne · Skål! = Cheers!'],
 ['et','brennevin','spirits, liquor','uncountable · brenne = burn, distil + vin · akevitt, vodka, whisky · sold only at Vinmonopolet (over 4.7 %)'],
 ['en','akevitt','aquavit','pl. akevitter · Scandinavian spirit flavoured with caraway · drunk at Christmas with ribbe and pinnekjøtt']]],
 ['Recipe measures · mål i oppskrifter',[
@@ -6475,6 +6477,8 @@ const SENTS=[
 ['A2','Jeg skrudde på varmen fordi det var kaldt.','I turned on the heating because it was cold.',['verb|å skru på','natur|varme','konjunksjoner|fordi','adjektiv|kald']],
 ['A2','Vi trenger en skrutrekker og fire skruer.','We need a screwdriver and four screws.',['verb|å trenge','hjem|skrutrekker','tall|fire','hjem|skrue']],
 ['A2','Barna dannet en sirkel på gulvet.','The children formed a circle on the floor.',['familie|barn','verb|å danne','tall|sirkel','hjem|gulv']],
+['A2','Vi skåler i musserende vin på nyttårsaften.','We toast with sparkling wine on New Year’s Eve.',['verb|å skåle','preposisjoner|i','mat|musserende','mat|vin','preposisjoner|på','tid|nyttårsaften']],
+['A2','Sjampanje er en musserende vin fra Frankrike.','Champagne is a sparkling wine from France.',['mat|sjampanje','mat|musserende','mat|vin','preposisjoner|fra','land|Frankrike']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7033,7 +7037,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['adgang','tilgang','sengetøy','romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['sjampanje','adgang','tilgang','sengetøy','romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','skjønnhet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
@@ -7095,7 +7099,7 @@ function nounForms(g,nb,note,MONO_NT,IRR,MASS){
 let N_MONO=null;
 /* English meaning with a/an for countable nouns (to encourage the article) */
 const EN_AN=/^(hour|honest|honou?r|heir)/i,EN_A=/^(uni|use|usu|uro|eu|one|once|ewe|u-)/i;
-const EN_UNC=new Set(['access','admission','fireworks','bed linen','bedding','fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
+const EN_UNC=new Set(['champagne','access','admission','fireworks','bed linen','bedding','fashion','bread','dough','toilet paper','soap','shampoo','rent','electricity','paper','wood','homework','glue','grammar','work','tax','insurance','power','salary','pay','time','space','outer space','knowledge','science','cling film','plastic wrap','cardboard','liver pâté','missing someone','neuter','strength','oil','authority','half an hour','overtime','everyday life','breakfast','lunch','dinner','supper']);
 const anA=x=>{const f=x.trim();if(/^[A-Z]{2,}\b/.test(f))return /^[AEFHILMNORSX]/.test(f)?'an':'a';return EN_AN.test(f)?'an':EN_A.test(f)?'a':/^[aeiou]/i.test(f)?'an':'a'};
 function enPt(w){if(!ART.includes(w.g)||w._ep===0)return w.pt;if(w._ep)return w._ep;const nf=nForms(w);
   if(!nf||nf.f[2]==='—'){w._ep=0;return w.pt}
@@ -7284,9 +7288,11 @@ const stripP=x=>x.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
 function ansEN(pt){const out=[];String(pt).split(/[;,]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{
   const vs=new Set([x,stripP(x),x.replace(/[()]/g,'')]);[...vs].forEach(v=>{vs.add(v.replace(/^(to|a|an|the) /i,''))});out.push({t:x,opt:[...vs].filter(Boolean)})});
   return out.length?out:[{t:pt,opt:[pt]}]}
+/* another correct spelling of a noun, also accepted in Write */
+const NBALT={sjampanje:['champagne']};
 function ansNO(w){const alts=String(w.nb).split(' / ').map(x=>x.trim());const out=[];
   alts.forEach(nb=>{const base=stripP(nb)||nb;
-    if(ART.includes(w.g)){const opt=[w.g+' '+base];if(w.g==='ei')opt.push('en '+base);out.push({t:w.g+' '+nb,opt,bare:base})}
+    if(ART.includes(w.g)){const opt=[base,...(NBALT[base]||[])].map(x=>w.g+' '+x);if(w.g==='ei')opt.push('en '+base);out.push({t:w.g+' '+nb,opt,bare:base})}
     else if(w.g==='verb'){out.push({t:nb,opt:[nb,base,base.replace(/^å /,'')]})}
     else out.push({t:nb,opt:[nb,base]})});
   if(alts.length>1)out.unshift({t:w.nb,opt:[w.nb]});return out}
@@ -8190,6 +8196,8 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'Vi skåler i musserende vin på nyttårsaften.':['Vi skåler med musserende vin på nyttårsaften.'],
+ 'Sjampanje er en musserende vin fra Frankrike.':['Champagne er en musserende vin fra Frankrike.'],
  'De to partiene vil danne regjering sammen.':['De to partiene vil danne en regjering sammen.'],
  'Kan du skru ned lyden? Jeg prøver å jobbe.':['Kan du skru lyden ned? Jeg prøver å jobbe.'],
  'Jeg skrudde på varmen fordi det var kaldt.':['Jeg slo på varmen fordi det var kaldt.'],
