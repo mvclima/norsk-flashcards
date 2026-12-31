@@ -122,7 +122,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .vbw label{flex:1 1 calc(50% - 4px);min-width:0;display:flex;flex-direction:column;gap:2px}.vbw label small{color:var(--mut);font-size:12px;padding-left:4px}.vbw input{flex:none;width:100%}
 .vbres{width:100%;border-collapse:collapse;margin:4px 0}.vbres td{padding:4px 6px;vertical-align:top;border:0}.vbres td:first-child{width:26px}.vbres small{display:block;color:var(--mut);font-size:12px}.vbres b{font:600 17px Rubik,sans-serif}
 .wform .wback{min-height:52px;padding:0 14px}.wres .ans{display:flex;flex-wrap:wrap;gap:10px}.wres .ans button{flex:1 1 auto}.wres .ans .wback{flex:0 0 auto}
-.wres .wa{font:600 19px Rubik,sans-serif}.wres .ans{margin-top:12px}
+.wres .wa{font:600 19px Rubik,sans-serif}.wres .wme{display:block;margin:6px 0 8px}.wres .wme small{color:var(--et);font-weight:600}.wres .wme+.wme small{color:var(--mut)}.wres .wme mark{background:color-mix(in srgb,var(--et) 22%,transparent)}.wres .wbo{font-weight:600}.wres .ans{margin-top:12px}
 .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:10px;margin-top:16px}
 .ans button{font-weight:600;min-height:52px;padding:0 8px}
 button:disabled{opacity:.4;cursor:default}
@@ -740,7 +740,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Riktig! Correct</b>: counts as <i>Knew it</i>. Capital letters, extra spaces and punctuation don’t matter (a hyphen - counts the same as a dash –). In Norwegian sentences, a number can be written in digits or in words: <i>60</i> and <i>seksti</i>, <i>12 000</i> and <i>tolv tusen</i>, <i>1990</i> and <i>nitten nitti</i> all count the same (not in Clock, where the time is practised in words). <i>fram</i> and <i>frem</i> are both right everywhere, and so are <i>framme / fremme</i>, <i>framtid / fremtid</i> and <i>framover / fremover</i>.</li>
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>. Two exceptions count as wrong: in a sentence about every week, the singular (<i>på fredag</i> for <i>på fredager</i>), because it means one Friday only; and in a habit with a season or a part of the day, the form without the ending (<i>på sommer</i> for <i>om / på sommeren</i>) or <i>i sommer</i>, which means this summer.</li>
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and extra words you wrote, with nothing to match in the answer, are marked in <i>You wrote</i>. A word in the wrong place is marked only in the right answer. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
-<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. Some sentences have two correct forms (<i>trenger ikke å ta med</i> = <i>trenger ikke ta med</i>, <i>sånn</i> = <i>slik</i>, <i>fordi</i> = <i>siden</i> for a reason), and both count, in Gap too. In a dictation (<b>🔊 Listen</b>) you type the one you hear. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
+<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. Some sentences have two correct forms (<i>trenger ikke å ta med</i> = <i>trenger ikke ta med</i>, <i>sånn</i> = <i>slik</i>, <i>fordi</i> = <i>siden</i> for a reason), and both count, in Gap too. When you write another correct form than the one on the card, the result shows both: <b>Your answer</b> first, then <b>Also correct</b>, with the words that differ marked. In a dictation (<b>🔊 Listen</b>) you type the one you hear. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 <li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
 </ul>
@@ -7289,7 +7289,7 @@ function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let bes
   if(o.en)t=t.replace(/^(to|a|an|the) /,'');
   const tol=n=>n<=4?1:n<=10?2:Math.max(2,Math.round(n*.08));
   for(const a of answers)for(const v of a.opt){const vn=nn(wNorm(v));
-    if(t===vn)return{r:'ok',a};
+    if(t===vn)return{r:'ok',a,v};
     if(o.sentence){const tw=t.split(' '),vw=vn.split(' '),D=lev(tw,vw,(x,y)=>fold(x)===fold(y))[tw.length][vw.length];if(D<=(o.order?2:vw.length<=8?1:2)&&!best){best={r:'near',a};continue}}
     let r=null;if(fold(t)===fold(vn))r='near';
     else if(o.art&&a.bare&&t===wNorm(a.bare))r='near';
@@ -7297,6 +7297,11 @@ function wCheck(typed,answers,o={}){let t=wNorm(typed);if(!t)return null;let bes
     if(r&&o.art&&a.bare){const ta=t.match(/^(en|ei|et) /);if(ta&&!a.opt.some(v=>wNorm(v).startsWith(ta[1]+' ')))r=null}
     if(r&&!best)best={r,a}}
   return best||{r:'no',a:answers[0]}}
+/* right, but another form than the answer on the card (slikt hus / sånt hus): show both, yours first, with the words that differ marked. Not for å, to, a, an, the, «Klokka er» or a note in brackets, which are optional */
+const wCore=t=>wNorm(t).replace(/^(å|to|a|an|the|klokk(a|en) er) /,''),wLow=t=>String(t).toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim();
+function wBoth(typed,res){const exp=res.a.t;if(res.r!=='ok'||[exp,stripP(exp)].some(x=>wCore(x)===wCore(typed)))return'';
+  const y=String(typed).trim().replace(/\s+/g,' '),me=res.v&&wLow(res.v)===wLow(y)?res.v:y,m=wNorm(exp).includes(' ');
+  return`<span class="wme"><span class="wa">${m?wDiff(exp,me,true):esc(me)}</span><small>✓ Your answer</small></span><span class="wme"><span class="wa">${m?wDiff(me,exp,true):esc(exp)}</span><small>✓ Also correct</small></span>`}
 const stripP=x=>x.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
 function ansEN(pt){const out=[];String(pt).split(/[;,]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{
   const vs=new Set([x,stripP(x),x.replace(/[()]/g,'')]);[...vs].forEach(v=>{vs.add(v.replace(/^(to|a|an|the) /i,''))});out.push({t:x,opt:[...vs].filter(Boolean)})});
@@ -7345,7 +7350,7 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     const r=RS.every(x=>x.r==='ok')?'ok':RS.every(x=>x.r==='no')?'no':'near';
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+r;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[r];
-    box.innerHTML=`<h3>${head}</h3>${RS.map((x,k)=>`<p class="wg"><b class="wgn">${k+1}</b> ${x.r==='ok'?'✓ ':''}<span class="wa">${x.r==='near'?wDiff(v[k],x.a.t):esc(x.a.t)}</span>${x.r!=='ok'||wNorm(v[k])!==wNorm(x.a.t)?`<small>You wrote: ${esc(v[k])}</small>`:''}</p>`).join('')}
+    box.innerHTML=`<h3>${head}</h3>${RS.map((x,k)=>`<p class="wg"><b class="wgn">${k+1}</b> ${wBoth(v[k],x)?`${wBoth(v[k],x)}</p>`:`${x.r==='ok'?'✓ ':''}<span class="wa">${x.r==='near'?wDiff(v[k],x.a.t):esc(x.a.t)}</span>${x.r!=='ok'?`<small>You wrote: ${esc(v[k])}</small>`:''}</p>`}`).join('')}${RS.some((x,k)=>wBoth(v[k],x))?'<p class="wbo">Both forms are correct.</p>':''}
       <div class="ans">${r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${r==='ok'?'yes':'no'}" data-k="${r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());box.querySelector('[data-k]').focus({preventScroll:true})};
@@ -7354,8 +7359,8 @@ function wMount(o){const ans=o.stage.querySelector('.ans');if(!ans)return;const 
     o.flip();f.remove();const box=document.createElement('div');box.className='wres w-'+res.r;const exp=res.a.t;
     const head={ok:'Riktig! Correct',near:'Nesten! Almost',no:'Feil · Not quite'}[res.r];
     /* mark what differs: always when almost right, and also when wrong in a sentence (word by word) */
-    const shown=res.r==='near'||(res.r==='no'&&o.sentence)?wDiff(inp.value,exp,o.sentence):esc(exp);
-    box.innerHTML=`<h3>${head}</h3>${res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>${o.order?'Your order':'You wrote'}</small>${o.sentence?wDiffT(inp.value,exp):esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
+    const shown=res.r==='near'||(res.r==='no'&&o.sentence)?wDiff(inp.value,exp,o.sentence):esc(exp),two=wBoth(inp.value,res);
+    box.innerHTML=`<h3>${head}</h3>${two?`<p>${two}</p><p class="wbo">Both answers are correct.</p>`:res.r==='ok'&&wNorm(inp.value)===wNorm(exp)?'':`<p class="wa">${shown}</p>`}${res.r!=='ok'?`<p><small>${o.order?'Your order':'You wrote'}</small>${o.sentence?wDiffT(inp.value,exp):esc(inp.value)}</p>`:''}${res.r==='near'&&o.art&&res.a.bare&&wNorm(inp.value)===wNorm(res.a.bare)?'<p><small>Remember the article.</small></p>':''}${res.r==='no'&&o.art&&res.a.bare&&/^(en|ei|et) /.test(wNorm(inp.value))&&fold(wNorm(inp.value).slice(3))===fold(wNorm(res.a.bare))?'<p><small>Wrong gender: the article is '+res.a.t.split(' ')[0]+'.</small></p>':''}
       <div class="ans">${res.r==='near'?'<button class="yes" data-k="1">Count as known</button><button class="no" data-k="0">Count as missed</button>':`<button class="${res.r==='ok'?'yes':'no'}" data-k="${res.r==='ok'?1:0}">Next →</button>`}</div>`;
     ans.before(box);if(back)box.querySelector('.ans').append(back);
     box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>(b.dataset.k==='1'?yes:no).click());
