@@ -723,7 +723,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,828 sentences (346 A1 · 877 A2 · 605 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,831 sentences (346 A1 · 880 A2 · 605 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -781,7 +781,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>Sometimes two answers are right, like <i>tre ganger i uka</i> and <i>om uka</i>. Pick either one; both are shown afterwards.</li>
 <li>When another preposition also makes a correct sentence (<i>kvart på / over tre</i>), <b>Tap</b> offers only one of them, and <b>Write</b> accepts both: you see the translation of what you wrote, and after each answer an <b>Also possible</b> line shows the other prepositions that fit, with their meaning.</li>
-<li>All 275 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
+<li>All 276 sentences come from the sentence bank, so you also meet them in <b>Sentences</b>.</li>
 <li>Filter by topic or practise <b>Only my mistakes</b>. <b>Write</b> lets you type the word instead of tapping it, and <b>🔊 Listen</b> hides the sentence and reads it with a pause at the gap.</li>
 <li>The English translation appears together with the answer, so it doesn’t give the preposition away.</li>
 <li>There are 11 topics: <b>time</b>, <b>place</b>, <b>fixed expressions</b> (glad i, redd for …), <b>verb + preposition</b> (vente på, snakke om …), <b>transport &amp; communication</b> (med buss, på norsk), <b>possession</b> (boka til Per, navnet på filmen), <b>movement or place</b> (hjem / hjemme, inn / inne), <b>direction</b> (inn i, ut av), <b>noun + preposition</b> (svar på), <b>measures &amp; prices</b> (per kilo, i timen) and <b>uses of av</b> (laget av tre).</li>
@@ -6492,6 +6492,9 @@ const SENTS=[
 ['A2','Siden det regner, blir vi hjemme.','Since it’s raining, we’re staying home.',['konjunksjoner|siden','verb|å regne','verb|å bli','pronomen|vi','adverb|hjem / hjemme']],
 ['A2','Lenge siden sist! Hvordan går det?','Long time no see! How are you?',['smaord|lenge siden sist!','pronomen|hvordan','verb|å gå']],
 ['A2','Svaret står nederst på siden.','The answer is at the bottom of the page.',['skole|svar','verb|å stå','adverb|nederst','preposisjoner|på','hverdag|side']],
+['A2','Legen spurte om jeg hadde vondt.','The doctor asked if I was in pain.',['yrker|lege','verb|å spørre','konjunksjoner|om','verb|å ha','adjektiv|vond']],
+['A2','Han spurte om veien.','He asked for directions.',['verb|å spørre','preposisjoner|om','byen|vei']],
+['A2','Hun spurte om hjelp.','She asked for help.',['verb|å spørre','preposisjoner|om','verb|å hjelpe']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7736,6 +7739,7 @@ document.addEventListener('keydown',e=>{
 /* ---- preposition bank: [category, sentence with __, right answer(s), wrong answers, English, rule] ---- */
 const PREPS=[
 /* 28/12/2026: sentences of the bank with prepositions not yet trained here */
+['verb','Hun spurte __ hjelp.',['om'],['for','til','på'],'She asked for help.','spørre om = ask for (help, directions), ask about; not for, as in English'],
 ['time','Han flyttet __ lenge siden.',['for'],['i','om','på'],'He moved a long time ago.','for lenge siden = a long time ago · after det er there is no for: Det er lenge siden.'],
 ['time','Jeg har bodd her helt __ 2022.',['siden'],['i','for','om'],'I have lived here ever since 2022.','Since a point in time → siden · helt siden = ever since'],
 ['place','Butikken ligger like __ stasjonen.',['ved'],['av','med','til'],'The shop is right by the station.','like ved = right by, very close to'],
@@ -10995,22 +10999,25 @@ const GRAM=[
  {k:'c',s:'Han har haugevis av klær som han aldri bruker.',a:'aldri bruker',o:['bruker aldri','aldri bruke'],w:'After som: aldri + verb.'},
  {k:'o',s:'Det er synd at du ikke kan komme.',w:'After at: subject + ikke + verb.'}]},
 {id:'a2-at-om',lv:'A2',t:'Indirect speech: At × Om',no:'Indirekte tale',
- rule:'To report what someone says, use <b>at</b>; for a yes/no question <b>om</b> (never <i>hvis</i>); for other questions the <b>question word</b>. The reported part is a subordinate clause: <b>no inversion</b>, and <i>ikke</i> before the verb. «Kommer du?» → <i>Kari spør om jeg kommer.</i> «Hvor bor du?» → <i>Kari spør hvor jeg bor.</i> The pronouns change, and after a past verb the tense usually moves back: <i>Hun sa at hun var sliten.</i><br>When the question word is the <b>subject</b>, add <b>som</b>: <i>Jeg vet ikke hvem <b>som</b> kommer · Hun spurte hva <b>som</b> skjedde.</i> With another subject, no <i>som</i>: <i>Jeg vet ikke hva du mener.</i>',
+ rule:'To report what someone says, use <b>at</b>; for a yes/no question <b>om</b> (never <i>hvis</i>); for other questions the <b>question word</b>. The reported part is a subordinate clause: <b>no inversion</b>, and <i>ikke</i> before the verb. «Kommer du?» → <i>Kari spør om jeg kommer.</i> «Hvor bor du?» → <i>Kari spør hvor jeg bor.</i> No <i>om</i> before a question word: <s>Hun spør om hvor jeg bor</s> → <i>Hun spør hvor jeg bor.</i> But <i>om</i> + noun is right, as a preposition: <i>Han spurte om veien. Hun spurte om hjelp.</i> The pronouns change, and after a past verb the tense usually moves back: <i>Hun sa at hun var sliten.</i><br>When the question word is the <b>subject</b>, add <b>som</b>: <i>Jeg vet ikke hvem <b>som</b> kommer · Hun spurte hva <b>som</b> skjedde.</i> With another subject, no <i>som</i>: <i>Jeg vet ikke hva du mener.</i>',
  w:'Statement → at; yes/no question → om; then subject + verb.',
  ex:[{k:'c',s:'Han spurte om jeg kunne hjelpe ham å flytte.',a:'om',o:['at','hvis'],w:'A yes/no question → om, not hvis.'},
  {k:'c',s:'Han ringte sjefen og sa at han var syk.',a:'at',o:['om','hvis'],w:'A statement → at.'},
- {k:'c',s:'Hun spør hvor jeg bor.',a:'hvor jeg bor',o:['hvor bor jeg','om hvor jeg bor'],w:'Question word + subject + verb.'},
+ {k:'c',s:'Hun spør hvor jeg bor.',a:'hvor jeg bor',o:['hvor bor jeg','om hvor jeg bor'],w:'Question word + subject + verb. The question word replaces om (you may hear om hvor in speech).'},
  {k:'c',s:'Kari sier at hun ikke liker kaffe.',a:'ikke liker',o:['liker ikke','ikke like'],w:'After at: ikke + verb.'},
  {k:'f',s:'Jeg lurer på om vi rekker å spise før filmen begynner.',a:'om',h:'at / om',w:'A yes/no question → om.'},
  {k:'f',s:'De fortalte at de skulle flytte til Bergen.',a:'at',h:'at / om',w:'A statement → at.'},
  {k:'c',s:'Han spurte om jeg hadde tid.',a:'om jeg hadde',o:['om hadde jeg','hvis jeg hadde'],w:'om + subject + verb.'},
  {k:'c',s:'Kari spurte om jeg kunne hjelpe henne.',a:'henne',o:['meg','hun'],c:'Kari: «Kan du hjelpe meg?»',w:'The pronoun changes: Kari’s meg → henne.'},
- {k:'c',s:'Kan du si meg når butikken åpner?',a:'når butikken åpner',o:['når åpner butikken','om når butikken åpner'],w:'Question word + subject + verb.'},
+ {k:'c',s:'Kan du si meg når butikken åpner?',a:'når butikken åpner',o:['når åpner butikken','om når butikken åpner'],w:'Question word + subject + verb. The question word replaces om (you may hear om når in speech).'},
  {k:'o',s:'Han spurte hvor jeg kom fra.',w:'Question word + subject + verb.'},
  {k:'c',s:'Hun er nysgjerrig på hva som skjedde.',a:'hva som skjedde',o:['hva skjedde','som skjedde'],w:'The question word is the subject → add som.'},
  {k:'c',s:'Jeg vet ikke hvem som ringte.',a:'hvem som',o:['hvem','at'],w:'The question word is the subject → hvem som.'},
  {k:'c',s:'Jeg forstår ikke hva du mener.',a:'hva du mener',o:['hva som du mener','hva mener du'],w:'There is another subject (du) → no som.'},
- {k:'f',s:'Vet du hvem som bor her?',a:'som',h:'one word',w:'hvem is the subject → hvem som.'}]},
+ {k:'f',s:'Vet du hvem som bor her?',a:'som',h:'one word',w:'hvem is the subject → hvem som.'},
+ {k:'f',s:'Legen spurte om jeg hadde vondt.',a:'om',h:'at / om',w:'A yes/no question → om.'},
+ {k:'c',s:'Legen spurte hvor lenge jeg hadde hatt vondt i ryggen.',a:'hvor lenge',o:['om','at'],c:'Legen: «Hvor lenge har du hatt vondt?»',w:'A question word stands alone: no om before it.'},
+ {k:'f',s:'Han spurte om veien.',a:'om',h:'at / om',w:'om + noun is right: here om is a preposition. spørre om veien = ask for directions.'}]},
 {id:'a2-som',lv:'A2',t:'Relative clauses with Som',no:'Relativsetninger med som',
  rule:'<b>som</b> = who, which, that, for people and things. As the <b>subject</b> it must stay: <i>en venn som bor i Bergen</i>. As the <b>object</b> it can go: <i>Filmen (som) vi så, var bra.</i> A preposition goes to the end: <i>huset som jeg bor i</i>. <i>ikke</i> comes before the verb. For places also <b>der / hvor</b>: <i>byen der jeg bor</i>. <i>Det som</i> = what, <i>alt som</i> = everything that.',
  w:'som + verb: keep som. som + subject + verb: som can go.',
