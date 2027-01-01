@@ -726,7 +726,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <h2 id="h-sent">Sentences</h2>
 <p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,849 sentences (348 A1 · 889 A2 · 612 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
-<li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
+<li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
 <li><b>Only word order</b> in the list shows 274 sentences that train Norwegian word order: the verb in 2nd place (<i>I morgen <b>reiser jeg</b>…</i>), the verb right after a sub-clause that comes first (<i>Hvis det regner, <b>blir vi</b> hjemme</i>), <i>ikke</i> before the verb in a sub-clause (<i>…fordi jeg <b>ikke har</b> bil</i>) and after it in a main clause (<i>aldri</i>, <i>ofte</i> and <i>fortsatt</i> follow the same rule), no inversion after <i>for</i> and <i>så</i> (<i>…så <b>jeg må</b> velge en annen</i>), indirect questions without inversion (<i>Vet du <b>hvor hun bor</b>?</i>), a pronoun before <i>ikke</i> (<i>Jeg kjenner <b>ham ikke</b></i>), <i>jo … desto</i> (<i>Jo mer jeg leser, desto flere ord <b>forstår jeg</b></i>), a verb first instead of <i>hvis</i> (<i><b>Hadde jeg</b> visst det…</i>), an object first (<i>Det <b>vet jeg</b> ikke</i>) and a pronoun before a particle (<i>slå <b>den av</b></i>). Their back shows the rule in one line. They work best with <b>Order</b>.</li>
 <li>The second list chooses how you answer, from easiest to hardest: <b>Tap</b> (say it and flip), <b>Order</b> (see below), <b>Gap</b> or <b>Write</b> (type the whole sentence). In <b>Gap</b> a part of the sentence is missing and you type it, in the right form. The gap starts from a deck word and takes in the words that belong with it, so it is often a chunk of 2 or 3 words (<i>Hei, ___ Alex Silva.</i> → <i>jeg heter</i>; <i>…bestille en time ___.</i> → <i>hos fastlegen</i>). A gap never goes past a comma or a full stop. Short sentences (up to 4 words) have a gap of one word, sentences of 5 to 8 words a gap of 2 words, and long sentences (9 words or more, at any level) two gaps of 2 or 3 words, numbered 1 and 2, apart from each other and if possible of different word types (<kbd>Enter</kbd> in box 1 goes to box 2). Both right is <i>Riktig</i>, both wrong is <i>Feil</i>, anything in between is <i>Nesten</i> and you choose. Any form of a deck word counts, also the passive with <i>-s</i> (<i>Billetter kan ___ på nettet.</i> → <i>kjøpes</i>), the comparative and superlative of adjectives (<i>billigere</i>, <i>størst</i>, <i>beste</i>), reflexive verbs with any pronoun (<i>klarer meg</i>, <i>gleder oss til</i>), the <i>-en</i> form of <i>ei</i> words (<i>søsteren</i> = <i>søstera</i>) and other accepted plurals (<i>kuer</i> = <i>kyr</i>). When the sentence has another correct form that fits the same gap, that one is right too (<i>I dag vil ___ komme.</i> → <i>ikke Kari</i> or <i>Kari ikke</i>). The English sentence is the hint; with <b>🔊 Listen</b> you hear the whole sentence instead. Gap always asks in Norwegian, so Norsk → English is off while it is chosen.</li>
@@ -3535,7 +3535,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['Core verbs · grunnverb',[
 ['verb','å være','to be','er · var · har vært'],
 ['verb','å ha','to have','har · hadde · har hatt'],
-['verb','å bli','to become; stay','blir · ble · har blitt'],
+['verb','å bli','to become; stay','blir · ble · har blitt · bli + participle = the passive: Huset ble bygget i 1920. = The house was built in 1920.'],
 ['verb','å gjøre','to do, make','gjør · gjorde · har gjort'],
 ['verb','å si','to say','sier · sa · har sagt'],
 ['verb','å få','to get; be allowed to','får · fikk · har fått'],
@@ -5417,8 +5417,8 @@ const SENTS=[
 ['A2','Hvilken årstid liker du best?','Which season do you like best?',['pronomen|hvilken','tid|årstid','verb|å like','adjektiv|best']],
 ['B1','Jeg synes det er viktig å lære språket i landet man bor i.','I think it’s important to learn the language of the country you live in.',['verb|å synes','adjektiv|viktig','verb|å lære','hverdag|språk','hverdag|land','pronomen|man','verb|å bo']],
 ['B1','Hvis jeg hadde hatt mer tid, ville jeg ha reist mer.','If I had had more time, I would have travelled more.',['konjunksjoner|hvis','tid|tid','verb|å reise'],'Sub-clause first → the main verb comes right after the comma'],
-['B1','Møtet ble utsatt fordi sjefen var syk.','The meeting was postponed because the boss was ill.',['arbeid|møte','verb|å utsette','konjunksjoner|fordi','arbeid|sjef','adjektiv|syk']],
-['B1','Selv om det regnet, gikk vi en lang tur i fjellet.','Even though it rained, we went for a long walk in the mountains.',['konjunksjoner|selv om','verb|å regne','adjektiv|lang','fritid|tur','natur|fjell'],'Sub-clause first → the main verb comes right after the comma'],
+['B1','Møtet ble utsatt fordi sjefen var syk.','The meeting was postponed because the boss was ill.',['arbeid|møte','verb|å utsette','konjunksjoner|fordi','arbeid|sjef','adjektiv|syk','verb|å bli']],
+['B1','Selv om det regnet, gikk vi en lang tur i fjellet.','Even though it rained, we went for a long walk in the mountains.',['konjunksjoner|selv om','verb|å regne','adjektiv|lang','fritid|tur','natur|fjell','verb|å gå'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Hun har bestemt seg for å søke på en ny stilling.','She has decided to apply for a new position.',['verb|å bestemme','verb|å søke','adjektiv|ny','arbeid|stilling','preposisjoner|for å']],
 ['B1','Mange har ikke råd til å kjøpe bolig i Oslo.','Many people can’t afford to buy a home in Oslo.',['adverb|mange','verb|å ha råd til','verb|å kjøpe','hjem|bolig']],
 ['A2','Mannen som bor ved siden av oss, er lege.','The man who lives next door to us is a doctor.',['folk|mann','konjunksjoner|som','verb|å bo','preposisjoner|ved siden av','yrker|lege']],
@@ -5427,7 +5427,7 @@ const SENTS=[
 ['B1','Det tok lang tid før jeg trivdes i Norge.','It took a long time before I felt at home in Norway.',['verb|å ta','adjektiv|lang','tid|tid','konjunksjoner|før','verb|å trives','land|Norge']],
 ['B1','Etter å ha jobbet overtid hele uka var jeg helt utslitt.','After working overtime all week, I was completely exhausted.',['preposisjoner|etter','verb|å jobbe','arbeid|overtid','tid|uke','adverb|helt','adjektiv|utslitt'],'V2: the verb comes 2nd, after “Etter å ha jobbet overtid hele uka”'],
 ['B1','Han spurte om jeg kunne hjelpe ham å flytte.','He asked if I could help him move.',['verb|å spørre','konjunksjoner|om','verb|å hjelpe','verb|å flytte'],'Indirect question: no inversion (om jeg kunne)'],
-['B1','Jo mer jeg øver, desto bedre blir uttalen min.','The more I practise, the better my pronunciation gets.',['konjunksjoner|jo … desto','verb|å øve','adjektiv|bedre','skole|uttale','pronomen|min'],'Jo … desto: after “desto + word” the verb comes before the subject'],
+['B1','Jo mer jeg øver, desto bedre blir uttalen min.','The more I practise, the better my pronunciation gets.',['konjunksjoner|jo … desto','verb|å øve','adjektiv|bedre','skole|uttale','pronomen|min','verb|å bli'],'Jo … desto: after “desto + word” the verb comes before the subject'],
 ['B1','Prisene på mat har økt mye det siste året.','Food prices have risen a lot over the last year.',['samfunn|pris','mat|mat','verb|å øke','tall|siste','tid|år']],
 ['B1','Jeg er enig med deg, men jeg forstår også dem som mener noe annet.','I agree with you, but I also understand those who think differently.',['konjunksjoner|men','verb|å forstå','verb|å mene','verb|å være enig']],
 ['B1','Mange innvandrere tar norskkurs for å få jobb.','Many immigrants take Norwegian courses to get a job.',['adverb|mange','folk|innvandrer','verb|å ta','skole|kurs','verb|å få','arbeid|jobb','preposisjoner|for å']],
@@ -5447,16 +5447,16 @@ const SENTS=[
 ['B1','Vi diskuterte problemet i flere timer, men klarte ikke å løse det.','We discussed the problem for several hours, but didn’t manage to solve it.',['verb|å diskutere','tanker|problem','adverb|flere','tid|time','konjunksjoner|men','verb|å klare','verb|å løse']],
 ['B1','I det siste har det blitt vanlig å jobbe hjemmefra.','Lately it has become common to work from home.',['adverb|i det siste','verb|å bli','adjektiv|vanlig','verb|å jobbe','adverb|hjemmefra'],'V2: the verb comes 2nd, after “I det siste”'],
 ['B1','Han imponerte meg fordi han lærte seg norsk så raskt.','He impressed me because he learned Norwegian so quickly.',['verb|å imponere','konjunksjoner|fordi','verb|å lære','land|norsk','adjektiv|rask']],
-['B1','Hvis du vil bli bedre i norsk, må du snakke så mye som mulig.','If you want to get better at Norwegian, you have to speak as much as possible.',['konjunksjoner|hvis','adjektiv|bedre','land|norsk','verb|å snakke','adjektiv|mulig'],'Sub-clause first → the main verb comes right after the comma'],
+['B1','Hvis du vil bli bedre i norsk, må du snakke så mye som mulig.','If you want to get better at Norwegian, you have to speak as much as possible.',['konjunksjoner|hvis','adjektiv|bedre','land|norsk','verb|å snakke','adjektiv|mulig','verb|å bli'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Legen anbefalte meg å spise sunnere og bevege meg regelmessig.','The doctor recommended that I eat healthier and exercise regularly.',['yrker|lege','verb|å anbefale','verb|å spise','adjektiv|sunn','verb|å bevege','adjektiv|regelmessig']],
-['B1','Toget ble avlyst, så vi måtte ta bussen i stedet.','The train was cancelled, so we had to take the bus instead.',['transport|tog','verb|å avlyse','konjunksjoner|så','verb|å måtte','verb|å ta','transport|buss','adverb|i stedet']],
+['B1','Toget ble avlyst, så vi måtte ta bussen i stedet.','The train was cancelled, so we had to take the bus instead.',['transport|tog','verb|å avlyse','konjunksjoner|så','verb|å måtte','verb|å ta','transport|buss','adverb|i stedet','verb|å bli']],
 ['B1','Hun er omtenksom, flink til å lytte og gir alltid gode råd.','She is thoughtful, good at listening and always gives good advice.',['adjektiv|omtenksom','adjektiv|flink','verb|å lytte','verb|å gi','adverb|alltid','adjektiv|god','tanker|råd']],
 ['B1','Mange unge flytter fra bygda til byen for å utdanne seg.','Many young people move from the countryside to the city to get an education.',['adverb|mange','adjektiv|ung','verb|å flytte','preposisjoner|fra','byen|bygd','byen|by','preposisjoner|for å','verb|å utdanne']],
 ['B1','Vi må huske å sjekke inn på nettet og veie bagasjen.','We must remember to check in online and weigh the luggage.',['verb|å måtte','verb|å huske','verb|å sjekke inn','teknologi|nett','verb|å veie','reise|bagasje']],
 ['B1','Mange er bekymret for miljøet og fremtiden.','Many people are worried about the environment and the future.',['adverb|mange','adjektiv|bekymret','natur|miljø','tid|fremtid']],
 ['B1','Jeg har søkt om ferie i hele juli.','I have applied for holiday for all of July.',['verb|å søke','tid|ferie','adjektiv|hel','tid|juli']],
 ['A2','Når jeg kommer hjem fra jobben, liker jeg å slappe av med en bok.','When I get home from work, I like to relax with a book.',['konjunksjoner|når','verb|å komme','adverb|hjem / hjemme','arbeid|jobb','verb|å like','verb|å slappe av','skole|bok'],'Sub-clause first → the main verb comes right after the comma'],
-['B1','Han ble sint fordi ingen hadde sagt noe om endringen.','He got angry because nobody had said anything about the change.',['adjektiv|sint','konjunksjoner|fordi','verb|å si','tanker|endring']],
+['B1','Han ble sint fordi ingen hadde sagt noe om endringen.','He got angry because nobody had said anything about the change.',['adjektiv|sint','konjunksjoner|fordi','verb|å si','tanker|endring','verb|å bli']],
 ['A2','Det er dyrt å spise på restaurant i Norge, så vi lager ofte mat hjemme.','It’s expensive to eat out in Norway, so we often cook at home.',['adjektiv|dyr','verb|å spise','byen|restaurant','land|Norge','konjunksjoner|så','verb|å lage','adverb|ofte','mat|mat','adverb|hjem / hjemme']],
 ['B1','Hun fikk vondt i ryggen etter å ha løftet tunge esker.','She hurt her back after lifting heavy boxes.',['verb|å få','adjektiv|vond','kroppen|rygg','preposisjoner|etter','verb|å løfte','adjektiv|tung','hverdag|eske']],
 ['B1','Jeg hadde tenkt å ringe deg, men jeg rakk det ikke.','I had meant to call you, but I didn’t have time.',['verb|å tenke','verb|å ringe','konjunksjoner|men','verb|å rekke'],'A pronoun object goes before ikke'],
@@ -5539,7 +5539,7 @@ const SENTS=[
 ['A2','Jeg forstår ikke hvorfor bussen alltid kommer for sent.','I don’t understand why the bus is always late.',['pronomen|hvorfor','transport|buss','adverb|alltid','verb|å komme','adverb|sent','uttrykk|jeg forstår ikke'],'Indirect question: no inversion, and alltid before the verb'],
 ['B1','Hun har bestemt seg for å slutte å røyke fordi det er skadelig.','She has decided to quit smoking because it is harmful.',['verb|å bestemme','verb|å slutte','verb|å røyke','konjunksjoner|fordi','adjektiv|skadelig']],
 ['A2','Selv om han er rik, bor han i en liten leilighet.','Even though he is rich, he lives in a small flat.',['konjunksjoner|selv om','adjektiv|rik','verb|å bo','adjektiv|liten','hjem|leilighet'],'Sub-clause first → the main verb comes right after the comma'],
-['B1','Det ble bestemt at alle skal jobbe hjemmefra på fredager.','It was decided that everyone will work from home on Fridays.',['verb|å bestemme','verb|å jobbe','adverb|hjemmefra','tid|fredag']],
+['B1','Det ble bestemt at alle skal jobbe hjemmefra på fredager.','It was decided that everyone will work from home on Fridays.',['verb|å bestemme','verb|å jobbe','adverb|hjemmefra','tid|fredag','verb|å bli']],
 ['A2','Jeg bodde i Brasil før jeg flyttet til Norge.','I lived in Brazil before I moved to Norway.',['verb|å bo','land|Brasil','konjunksjoner|før','verb|å flytte','land|Norge']],
 ['B1','Han angret på det han sa, og unnskyldte seg straks.','He regretted what he said and apologised immediately.',['verb|å angre','verb|å si','verb|å unnskylde','adverb|straks']],
 ['A2','Det er smart å spare litt penger hver måned.','It’s smart to save a little money every month.',['adjektiv|smart','verb|å spare','adverb|litt','samfunn|penger','pronomen|hver','tid|måned']],
@@ -5547,7 +5547,7 @@ const SENTS=[
 ['B1','Vi har ikke bestemt oss ennå.','We haven’t decided yet.',['verb|å bestemme','adverb|ennå']],
 ['B1','Det kommer an på hvor mye det koster.','It depends on how much it costs.',['pronomen|hvor mye','verb|å koste','verb|å komme an på']],
 ['B1','Hun er en av de mest kjente forfatterne i Norge.','She is one of the best-known writers in Norway.',['adjektiv|kjent','yrker|forfatter','land|Norge','adverb|mest']],
-['B1','Jeg ble overrasket da jeg så hvor mye maten kostet.','I was surprised when I saw how much the food cost.',['adjektiv|overrasket','konjunksjoner|da','verb|å se','pronomen|hvor mye','mat|mat','verb|å koste']],
+['B1','Jeg ble overrasket da jeg så hvor mye maten kostet.','I was surprised when I saw how much the food cost.',['adjektiv|overrasket','konjunksjoner|da','verb|å se','pronomen|hvor mye','mat|mat','verb|å koste','verb|å bli']],
 ['B1','Kommunen skal bygge en ny skole og forbedre veiene i nærheten.','The municipality is going to build a new school and improve the roads nearby.',['samfunn|kommune','verb|å bygge','adjektiv|ny','byen|skole','verb|å forbedre','byen|vei','adverb|i nærheten']],
 ['B1','Jeg skulle ønske at jeg hadde mer tid.','I wish I had more time.',['verb|å ønske','tid|tid']],
 ['A2','Han har jobbet som sykepleier i over ti år.','He has worked as a nurse for over ten years.',['verb|å jobbe','yrker|sykepleier','tid|år']],
@@ -5799,7 +5799,7 @@ const SENTS=[
 ['B1','Barn har en naturlig nysgjerrighet som voksne ofte mister.','Children have a natural curiosity that adults often lose.',['familie|barn','adjektiv|naturlig','abstrakt|nysgjerrighet','folk|voksen','adverb|ofte','verb|å miste'],'Sub-clause (som…): ofte goes before the verb'],
 ['B1','Organisasjonen trenger frivillige til dugnaden på lørdag.','The organisation needs volunteers for the community work on Saturday.',['abstrakt|organisasjon','verb|å trenge','folk|frivillig','samfunn|dugnad','tid|lørdag']],
 ['B1','Det er nødvendig å ha BankID for å logge inn i nettbanken.','You need BankID to log in to online banking.',['adjektiv|nødvendig','teknologi|BankID','preposisjoner|for å','verb|å logge inn','samfunn|nettbank']],
-['B1','Ifølge meteorologen blir det storm og kraftig regn i morgen.','According to the meteorologist, there will be a storm and heavy rain tomorrow.',['preposisjoner|ifølge','yrker|meteorolog','natur|storm','adjektiv|kraftig','natur|regn','tid|i morgen'],'V2: the verb comes 2nd, after “Ifølge meteorologen”'],
+['B1','Ifølge meteorologen blir det storm og kraftig regn i morgen.','According to the meteorologist, there will be a storm and heavy rain tomorrow.',['preposisjoner|ifølge','yrker|meteorolog','natur|storm','adjektiv|kraftig','natur|regn','tid|i morgen','verb|å bli'],'V2: the verb comes 2nd, after “Ifølge meteorologen”'],
 ['B1','Fotografen tok mange bilder av nordlyset over fjorden.','The photographer took many pictures of the northern lights over the fjord.',['yrker|fotograf','verb|å ta','adverb|mange','hjem|bilde','natur|nordlys','preposisjoner|over','natur|fjord']],
 ['B1','Hemmeligheten bak en god grøt er å røre hele tiden.','The secret behind a good porridge is to stir all the time.',['abstrakt|hemmelighet','preposisjoner|bak','adjektiv|god','mat|grøt','verb|å røre','tid|hele tiden']],
 ['B1','Mange i min generasjon bruker sosiale medier hver eneste dag.','Many people in my generation use social media every single day.',['adverb|mange','abstrakt|generasjon','verb|å bruke','teknologi|sosiale medier','pronomen|hver','adjektiv|eneste','tid|dag']],
@@ -5847,7 +5847,7 @@ const SENTS=[
 ['B1','Likestilling mellom kvinner og menn er viktig i Norge.','Equality between women and men is important in Norway.',['samfunn|likestilling','preposisjoner|mellom','folk|kvinne','folk|mann','adjektiv|viktig','land|Norge']],
 ['B1','Etter skilsmissen bodde barna annenhver uke hos hver av foreldrene.','After the divorce the children lived every other week with each parent.',['familie|skilsmisse','verb|å bo','familie|barn','adverb|annenhver','tid|uke','preposisjoner|hos','familie|forelder'],'V2: the verb comes 2nd, after “Etter skilsmissen”'],
 ['B1','Dommeren ga spilleren et gult kort.','The referee gave the player a yellow card.',['yrker|dommer','verb|å gi','folk|spiller','farger|gul','klaer|kort']],
-['B1','Det ble en lang taushet etter at han hadde sagt sannheten.','There was a long silence after he had told the truth.',['adjektiv|lang','abstrakt|taushet','konjunksjoner|etter at','verb|å si','abstrakt|sannhet']],
+['B1','Det ble en lang taushet etter at han hadde sagt sannheten.','There was a long silence after he had told the truth.',['adjektiv|lang','abstrakt|taushet','konjunksjoner|etter at','verb|å si','abstrakt|sannhet','verb|å bli']],
 ['B1','Gaupa og jerven er sjeldne dyr i den norske villmarka.','The lynx and the wolverine are rare animals in the Norwegian wilderness.',['dyr|gaupe','dyr|jerv','adjektiv|sjelden','dyr|dyr','adjektiv|norsk','natur|villmark']],
 ['B1','En god anbefaling fra en tidligere sjef kan gjøre det lettere å få jobb.','A good recommendation from a former boss can make it easier to get a job.',['adjektiv|god','abstrakt|anbefaling','adjektiv|tidligere','arbeid|sjef','verb|å gjøre','adjektiv|lett','verb|å få','arbeid|jobb']],
 ['A2','Det er en flekk på skjorta mi.','There\'s a stain on my shirt.',['hjem|flekk','klaer|skjorte','pronomen|min']],
@@ -5873,18 +5873,18 @@ const SENTS=[
 ['B1','Etter en grundig vurdering bestemte de seg for å avvise søknaden.','After a thorough assessment, they decided to reject the application.',['preposisjoner|etter','abstrakt|vurdering','verb|å bestemme','verb|å avvise','arbeid|søknad','adjektiv|grundig'],'V2: the verb comes 2nd, after “Etter en grundig vurdering”'],
 ['A2','I morgen reiser jeg til Bergen med toget.','Tomorrow I\'m travelling to Bergen by train.',['tid|i morgen','verb|å reise','transport|tog'],'V2: the verb comes 2nd, after “I morgen”'],
 ['A2','Etter frokost går han tur med hunden.','After breakfast he takes the dog for a walk.',['verb|å gå tur','mat|frokost','fritid|tur','dyr|hund'],'V2: the verb comes 2nd, after “Etter frokost”'],
-['A2','Hvis det regner i morgen, blir vi hjemme.','If it rains tomorrow, we\'ll stay at home.',['konjunksjoner|hvis','verb|å regne','adverb|hjem / hjemme'],'Sub-clause first → the main verb comes right after the comma'],
+['A2','Hvis det regner i morgen, blir vi hjemme.','If it rains tomorrow, we\'ll stay at home.',['konjunksjoner|hvis','verb|å regne','adverb|hjem / hjemme','verb|å bli'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Når jeg kommer hjem, lager jeg middag.','When I get home, I make dinner.',['konjunksjoner|når','verb|å lage','mat|middag'],'Sub-clause first → the main verb comes right after the comma'],
 ['A2','Hun sa at hun ikke likte fisk.','She said that she didn\'t like fish.',['konjunksjoner|at','adverb|ikke','verb|å like','mat|fisk'],'Sub-clause (at, fordi, om…): ikke goes before the verb'],
-['A2','Jeg tar bussen fordi jeg ikke har bil.','I take the bus because I don\'t have a car.',['konjunksjoner|fordi','adverb|ikke','transport|buss','transport|bil'],'Sub-clause (at, fordi, om…): ikke goes before the verb'],
+['A2','Jeg tar bussen fordi jeg ikke har bil.','I take the bus because I don\'t have a car.',['konjunksjoner|fordi','adverb|ikke','transport|buss','transport|bil','verb|å ta'],'Sub-clause (at, fordi, om…): ikke goes before the verb'],
 ['A2','Jeg har ikke sett den nye filmen ennå.','I haven\'t seen the new film yet.',['adverb|ikke','verb|å se','adverb|ennå','fritid|film'],'Main clause: ikke comes after the (first) verb'],
-['A2','Barna liker ikke å stå opp tidlig.','The children don\'t like getting up early.',['familie|barn','adverb|ikke','verb|å stå opp','adverb|tidlig'],'Main clause: ikke comes after the verb'],
+['A2','Barna liker ikke å stå opp tidlig.','The children don\'t like getting up early.',['familie|barn','adverb|ikke','verb|å stå opp','adverb|tidlig','verb|å like'],'Main clause: ikke comes after the verb'],
 ['A2','Vet du hvor hun bor?','Do you know where she lives?',['verb|å vite','pronomen|hvor','verb|å bo'],'Indirect question: no inversion (hvor hun bor, not hvor bor hun)'],
 ['A2','Kan du si meg når butikken åpner?','Can you tell me when the shop opens?',['verb|å si','pronomen|meg','byen|butikk','verb|å åpne'],'Indirect question: no inversion (når butikken åpner)'],
 ['A2','Jeg kjenner ham ikke så godt.','I don\'t know him very well.',['verb|å kjenne','pronomen|ham','adverb|ikke','adverb|godt'],'A pronoun object goes before ikke (but: Jeg kjenner ikke Per)'],
 ['B1','Hun ignorerte meg på festen, og det var uhøflig.','She ignored me at the party, and it was rude.',['verb|å ignorere','fritid|fest','verb|å være','adjektiv|uhøflig']],
 ['B1','Heldigvis hadde vi tatt med oss regntøy.','Luckily we had brought rain gear.',['adverb|heldigvis','verb|å ta med','klaer|regntøy'],'V2: the verb comes 2nd, after “Heldigvis”'],
-['A2','Om sommeren bor familien på hytta ved sjøen.','In summer the family lives at the cabin by the sea.',['tid|sommer','hjem|hytte','natur|sjø','familie|familie'],'V2: the verb comes 2nd, after “Om sommeren”'],
+['A2','Om sommeren bor familien på hytta ved sjøen.','In summer the family lives at the cabin by the sea.',['tid|sommer','hjem|hytte','natur|sjø','familie|familie','verb|å bo'],'V2: the verb comes 2nd, after “Om sommeren”'],
 ['A2','Selv om han var trøtt, gikk han på jobb.','Even though he was tired, he went to work.',['konjunksjoner|selv om','adjektiv|trøtt','arbeid|jobb'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Siden bussen var forsinket, kom hun for sent til møtet.','Since the bus was late, she was late for the meeting.',['konjunksjoner|siden','reise|forsinket','adverb|sent','arbeid|møte'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Kollegene klager på at han alltid avbryter dem på møtene.','His colleagues complain that he always interrupts them in meetings.',['arbeid|kollega','verb|å klage','adverb|alltid','verb|å avbryte','arbeid|møte'],'Sub-clause: alltid goes before the verb, like ikke'],
@@ -5895,27 +5895,27 @@ const SENTS=[
 ['B1','Politiet spurte hva vi hadde sett den kvelden.','The police asked what we had seen that evening.',['verb|å spørre','pronomen|hva','verb|å se','tid|kveld'],'Indirect question: no inversion (hva vi hadde sett)'],
 ['B1','Vi fant den ikke, selv om vi lette overalt.','We didn\'t find it, even though we looked everywhere.',['verb|å finne','adverb|ikke','konjunksjoner|selv om','adverb|overalt'],'A pronoun object goes before ikke'],
 ['A2','Læreren forklarte det to ganger, men jeg forsto det ikke.','The teacher explained it twice, but I didn\'t understand it.',['yrker|lærer','verb|å forklare','verb|å forstå','adverb|ikke'],'A pronoun object goes before ikke'],
-['A2','Vi spiser middag ved spisebordet hver kveld.','We eat dinner at the dining table every evening.',['hjem|spisebord','mat|middag','tid|kveld']],
+['A2','Vi spiser middag ved spisebordet hver kveld.','We eat dinner at the dining table every evening.',['hjem|spisebord','mat|middag','tid|kveld','verb|å spise']],
 ['A2','Søppelbøtta står i underskapet under vasken.','The bin is in the cupboard under the sink.',['hjem|søppelbøtte','hjem|underskap','hjem|vask']],
-['B1','Selv om vi har takket nei til reklame, er postkassen vår alltid full.','Even though we’ve said no to adverts, our letterbox is always full.',['konjunksjoner|selv om','hverdag|reklame','hjem|postkasse','adverb|alltid','adjektiv|full']],
+['B1','Selv om vi har takket nei til reklame, er postkassen vår alltid full.','Even though we’ve said no to adverts, our letterbox is always full.',['konjunksjoner|selv om','hverdag|reklame','hjem|postkasse','adverb|alltid','adjektiv|full','verb|å takke']],
 ['A2','På onsdag har jeg time hos tannlegen.','On Wednesday I have a dentist appointment.',['tid|onsdag','kroppen|time','yrker|tannlege'],'V2: the verb comes 2nd, after “På onsdag”'],
 ['A2','Vi kan gå over broen til den andre siden av elva.','We can walk over the bridge to the other side of the river.',['byen|bro','natur|elv','hverdag|side']],
 ['A2','I bakhagen vår er det mange sommerfugler om sommeren.','In our back garden there are lots of butterflies in summer.',['hjem|bakhage','dyr|sommerfugl','tid|sommer'],'V2: the verb comes 2nd, after “I bakhagen vår”'],
 ['B1','Hvis jeg ikke hadde glemt kalkulatoren, ville prøven ha gått bedre.','If I hadn’t forgotten my calculator, the test would have gone better.',['konjunksjoner|hvis','adverb|ikke','verb|å glemme','skole|kalkulator','verb|å ville','skole|prøve','verb|å gå','adjektiv|bedre']],
 ['A2','Søskenbarnet mitt bor i Trondheim.','My cousin lives in Trondheim.',['familie|søskenbarn','verb|å bo']],
-['A2','Husk å kjøpe smør og loff på butikken.','Remember to buy butter and white bread at the shop.',['verb|å huske','mat|smør','mat|loff','byen|butikk']],
+['A2','Husk å kjøpe smør og loff på butikken.','Remember to buy butter and white bread at the shop.',['verb|å huske','mat|smør','mat|loff','byen|butikk','verb|å kjøpe']],
 ['B1','Hovedstaden i Norge har rundt 700 000 innbyggere.','The capital of Norway has around 700,000 inhabitants.',['land|hovedstad','land|innbygger','land|Norge']],
 ['B1','For å få norsk statsborgerskap må man blant annet bestå statsborgerprøven.','To get Norwegian citizenship you must, among other things, pass the citizenship test.',['land|statsborgerskap','verb|å bestå','adverb|blant annet']],
 ['B1','Mange flyktninger som kommer til Norge, lærer norsk raskt.','Many refugees who come to Norway learn Norwegian quickly.',['land|flyktning','verb|å lære','adjektiv|rask']],
-['B1','Rentene har steget, så det har blitt dyrere å ha boliglån.','Interest rates have gone up, so it has become more expensive to have a mortgage.',['samfunn|rente','verb|å stige','adjektiv|dyr','samfunn|boliglån']],
+['B1','Rentene har steget, så det har blitt dyrere å ha boliglån.','Interest rates have gone up, so it has become more expensive to have a mortgage.',['samfunn|rente','verb|å stige','adjektiv|dyr','samfunn|boliglån','verb|å bli']],
 ['B1','Fristen for å sende inn søknaden er fredag klokka tolv.','The deadline for sending in the application is Friday at twelve.',['samfunn|frist','verb|å sende inn','arbeid|søknad','tid|fredag']],
 ['B1','Hun var fornøyd med karakteren hun fikk på eksamen.','She was pleased with the grade she got in the exam.',['adjektiv|fornøyd','skole|karakter','skole|eksamen']],
 ['B1','Det gikk et rykte om at sjefen skulle slutte.','There was a rumour that the boss was going to leave.',['tanker|rykte','arbeid|sjef','verb|å slutte']],
 ['B1','Etter flere uker med stress trengte han en lang ferie.','After several weeks of stress he needed a long holiday.',['tanker|stress','verb|å trenge','tid|ferie'],'V2: the verb comes 2nd, after “Etter flere uker med stress”'],
 ['B1','Fagforeningen stiller krav om høyere lønn for de ansatte.','The union is demanding higher pay for the employees.',['arbeid|fagforening','verb|å stille','arbeid|krav','samfunn|lønn','arbeid|ansatt']],
-['B1','Ektefellen min jobber som regnskapsfører i et stort firma.','My spouse works as an accountant in a large company.',['familie|ektefelle','yrker|regnskapsfører','arbeid|firma']],
-['B1','Det er forbudt å kjøre snøscooter utenfor merkede løyper.','It is forbidden to ride a snowmobile outside marked trails.',['verb|å forby','fritid|snøscooter','fritid|løype']],
-['B1','Han ble irritert fordi forsinkelsen gjorde at han mistet flyet.','He got annoyed because the delay made him miss his flight.',['adjektiv|irritert','reise|forsinkelse','verb|å miste','transport|fly'],'Sub-clause (fordi, at…): the subject comes right after the conjunction, then the verb'],
+['B1','Ektefellen min jobber som regnskapsfører i et stort firma.','My spouse works as an accountant in a large company.',['familie|ektefelle','yrker|regnskapsfører','arbeid|firma','verb|å jobbe']],
+['B1','Det er forbudt å kjøre snøscooter utenfor merkede løyper.','It is forbidden to ride a snowmobile outside marked trails.',['verb|å forby','fritid|snøscooter','fritid|løype','verb|å kjøre']],
+['B1','Han ble irritert fordi forsinkelsen gjorde at han mistet flyet.','He got annoyed because the delay made him miss his flight.',['adjektiv|irritert','reise|forsinkelse','verb|å miste','transport|fly','verb|å bli'],'Sub-clause (fordi, at…): the subject comes right after the conjunction, then the verb'],
 ['B1','Vi leide en hytte med flott utsikt over bukta.','We rented a cabin with a great view over the bay.',['verb|å leie','hjem|hytte','reise|utsikt','natur|bukt']],
 ['A2','Jeg mistet bilnøkkelen min på vei hjem.','I lost my car key on the way home.',['transport|bilnøkkel','verb|å miste','adverb|hjem / hjemme']],
 ['A2','Vi tok ferja over fjorden og nøt utsikten.','We took the ferry across the fjord and enjoyed the view.',['verb|å ta','transport|ferje','preposisjoner|over','natur|fjord','verb|å nyte','reise|utsikt']],
@@ -5929,7 +5929,7 @@ const SENTS=[
 ['A2','Har du sett hodetelefonene mine? Jeg finner dem ikke.','Have you seen my headphones? I can\'t find them.',['teknologi|hodetelefon','verb|å se','verb|å finne','adverb|ikke'],'A pronoun object goes before ikke (finner dem ikke)'],
 ['A2','Oppskriften fra bestemoren min er enkel og utrolig god.','The recipe from my grandmother is simple and incredibly good.',['mat|oppskrift','familie|bestemor','pronomen|min','adjektiv|enkel','adjektiv|utrolig','adjektiv|god']],
 ['B1','Jeg må få reparert jakka mi, for glidelåsen er ødelagt.','I need to get my jacket repaired, because the zip is broken.',['verb|å måtte','verb|å få','verb|å reparere','klaer|jakke','konjunksjoner|for','klaer|glidelås','adjektiv|ødelagt']],
-['B1','Mange sykepleiere jobber skift, også i helgene.','Many nurses work shifts, also at weekends.',['yrker|sykepleier','arbeid|skift','tid|helg','adverb|også']],
+['B1','Mange sykepleiere jobber skift, også i helgene.','Many nurses work shifts, also at weekends.',['yrker|sykepleier','arbeid|skift','tid|helg','adverb|også','verb|å jobbe']],
 ['B1','Etter influensaen hadde jeg dårlig kondisjon i flere uker.','After the flu I was out of shape for several weeks.',['kroppen|influensa','fritid|kondisjon','adjektiv|dårlig','tid|uke'],'V2: the verb comes 2nd, after “Etter influensaen”'],
 ['B1','Det var pinlig at jeg glemte navnet til den nye kollegaen min.','It was embarrassing that I forgot my new colleague\'s name.',['adjektiv|pinlig','verb|å glemme','hverdag|navn','arbeid|kollega']],
 ['B1','Du må ta hensyn til andre når du kjører i rundkjøringen.','You have to show consideration for others when you drive in the roundabout.',['verb|å ta hensyn til','tanker|hensyn','transport|rundkjøring','verb|å kjøre']],
@@ -5942,7 +5942,7 @@ const SENTS=[
 ['B1','Han flyttet til en rolig bydel i utkanten av byen.','He moved to a quiet district on the outskirts of the city.',['verb|å flytte','adjektiv|rolig','byen|bydel','byen|utkant']],
 ['B1','Det er en stor forandring å flytte fra et varmt land til Norge.','It is a big change to move from a warm country to Norway.',['abstrakt|forandring','verb|å flytte','adjektiv|varm','hverdag|land']],
 ['B1','Fotgjengere må være ekstra forsiktige når det er glatt.','Pedestrians have to be extra careful when it\'s slippery.',['folk|fotgjenger','adjektiv|forsiktig','adjektiv|glatt','adjektiv|ekstra']],
-['B1','Jeg kunne ikke motstå fristelsen og spiste hele sjokoladen.','I couldn\'t resist the temptation and ate the whole bar of chocolate.',['verb|å motstå','tanker|fristelse','mat|sjokolade','adverb|ikke']],
+['B1','Jeg kunne ikke motstå fristelsen og spiste hele sjokoladen.','I couldn\'t resist the temptation and ate the whole bar of chocolate.',['verb|å motstå','tanker|fristelse','mat|sjokolade','adverb|ikke','verb|å spise']],
 ['B1','Jeg trodde svaret var riktig, men jeg bommet helt.','I thought the answer was right, but I got it completely wrong.',['verb|å tro','skole|svar','adjektiv|riktig','verb|å bomme','adverb|helt']],
 ['A2','Vi hadde strålende vær hele påsken.','We had glorious weather all Easter.',['verb|å ha','adjektiv|strålende','natur|vær','adjektiv|hel','tid|påske']],
 ['B1','Det var egoistisk av ham å ta det siste kakestykket uten å spørre.','It was selfish of him to take the last piece of cake without asking.',['adjektiv|egoistisk','verb|å ta','tall|siste','mat|kake','hverdag|stykke','preposisjoner|uten','verb|å spørre']],
@@ -6361,7 +6361,7 @@ const SENTS=[
 ['A2','Fartsgrensa er femti, og sjåføren må stoppe ved lyskrysset.','The speed limit is fifty, and the driver has to stop at the traffic lights.',['transport|fartsgrense','tall|femti','yrker|sjåfør','verb|å måtte','verb|å stoppe','transport|lyskryss']],
 ['A2','Legen tok en blodprøve og ga meg en sprøyte.','The doctor took a blood test and gave me an injection.',['yrker|lege','verb|å ta','kroppen|blodprøve','verb|å gi','kroppen|sprøyte']],
 ['A2','Last ned appen og endre innstillingene på nettbrettet.','Download the app and change the settings on the tablet.',['verb|å laste ned','teknologi|app','verb|å endre','teknologi|innstilling','teknologi|nettbrett']],
-['B1','Støvsugeren sluttet å virke mens jeg ryddet, så jeg ble nødt til å bruke kosten.','The vacuum cleaner stopped working while I was tidying up, so I had to use the broom.',['hjem|støvsuger','verb|å slutte','verb|å virke','konjunksjoner|mens','verb|å rydde','konjunksjoner|så','verb|å bruke','hjem|kost']],
+['B1','Støvsugeren sluttet å virke mens jeg ryddet, så jeg ble nødt til å bruke kosten.','The vacuum cleaner stopped working while I was tidying up, so I had to use the broom.',['hjem|støvsuger','verb|å slutte','verb|å virke','konjunksjoner|mens','verb|å rydde','konjunksjoner|så','verb|å bruke','hjem|kost','verb|å være nødt til']],
 ['A2','Sett tallerkenene på bordet, og hent bestikk.','Put the plates on the table and get some cutlery.',['verb|å sette','hjem|tallerken','hjem|bord','verb|å hente','hjem|bestikk']],
 ['A2','Jeg fyller kjelen med vann og koker pasta.','I fill the pot with water and cook pasta.',['verb|å fylle','hjem|kjele','mat|vann','verb|å koke','mat|pasta']],
 ['A2','Jeg venter på en pakke, men jeg har mistet sporingsnummeret.','I’m waiting for a parcel, but I have lost the tracking number.',['verb|å vente','hverdag|pakke','konjunksjoner|men','verb|å miste','hverdag|sporingsnummer']],
@@ -6524,12 +6524,12 @@ const SENTS=[
 ['B1','Han jobber på et kontor, men han ville heller jobbet utendørs.','He works in an office, but he would rather have worked outdoors.',['hjem|kontor','konjunksjoner|men','preposisjoner|på','pronomen|han','verb|å ville','verb|å jobbe','adverb|heller']],
 ['B1','Toget er forsinket på grunn av snøværet, så vi må vente.','The train is delayed because of the snowy weather, so we have to wait.',['konjunksjoner|så','preposisjoner|på grunn av','reise|forsinket','pronomen|vi','transport|tog','verb|å være','verb|å måtte','verb|å vente']],
 ['A2','Selv om det er varmt i dag, tar jeg med en jakke.','Even though it’s warm today, I’m taking a jacket.',['klaer|jakke','konjunksjoner|selv om','tid|i dag','pronomen|jeg','pronomen|Subject · subjektsform|det','verb|å være','verb|å ta','adjektiv|varm'],'A selv om-clause first takes position 1: tar jeg'],
-['B1','Vi eier et gammelt hus som ble bygget i 1920.','We own an old house that was built in 1920.',['verb|å eie','adjektiv|gammel','hjem|hus','konjunksjoner|som','verb|å bygge']],
+['B1','Vi eier et gammelt hus som ble bygget i 1920.','We own an old house that was built in 1920.',['verb|å eie','adjektiv|gammel','hjem|hus','konjunksjoner|som','verb|å bygge','verb|å bli']],
 ['B1','Hun er alltid sent ute, så vi har sluttet å vente på henne.','She is always late, so we have stopped waiting for her.',['konjunksjoner|så','preposisjoner|på','pronomen|hun','pronomen|vi','pronomen|henne','verb|å være','verb|å ha','verb|å vente','verb|å slutte','adverb|sent','adverb|alltid','adverb|ut / ute']],
 ['B1','Broren min har bodd i Trondheim siden han begynte å studere.','My brother has lived in Trondheim since he started studying.',['konjunksjoner|siden','preposisjoner|i','familie|bror','pronomen|han','pronomen|min','verb|å ha','verb|å bo','verb|å studere','verb|å begynne']],
 ['A2','Hun ble ferdig i tide.','She finished in time.',['tid|i tide','pronomen|hun','verb|å bli','adjektiv|ferdig']],
 ['A2','Jeg har ikke vært syk på lenge.','I haven’t been ill for a long time.',['preposisjoner|på','pronomen|jeg','verb|å være','verb|å ha','adjektiv|syk','adverb|lenge','adverb|ikke']],
-['B1','Huset ble bygget på 1800-tallet.','The house was built in the 1800s.',['hjem|hus','preposisjoner|på','verb|å bli']],
+['B1','Huset ble bygget på 1800-tallet.','The house was built in the 1800s.',['hjem|hus','preposisjoner|på','verb|å bli','verb|å bygge']],
 ['A2','Hun ble ferdig med boka på to dager.','She finished the book in two days.',['preposisjoner|på','preposisjoner|med','skole|bok','tid|dag','tall|to','pronomen|hun','verb|å bli','adjektiv|ferdig']],
 ['A2','Vi tar oppvasken etter middagen, når alle har spist.','We do the dishes after dinner, when everyone has eaten.',['mat|middag','hjem|oppvask','konjunksjoner|når','preposisjoner|etter','pronomen|vi','pronomen|alle','verb|å ha','verb|å ta','verb|å spise']],
 ['A2','Vi skal flytte til sommeren.','We’re moving next summer.',['preposisjoner|til','tid|sommer','pronomen|vi','verb|å skulle','verb|å flytte']],
@@ -6584,7 +6584,7 @@ const SENTS=[
 ['B1','Det gjenstår bare to uker før eksamen, så jeg må lese hver dag.','Only two weeks remain before the exam, so I have to study every day.',['verb|å gjenstå','adverb|bare','tall|to','tid|uke','preposisjoner|før','skole|eksamen','konjunksjoner|så','pronomen|jeg','verb|å måtte','verb|å lese','pronomen|hver','tid|dag']],
 ['B1','Kunden forlangte å få pengene tilbake fordi varen var ødelagt.','The customer demanded to get the money back because the item was broken.',['samfunn|kunde','verb|å forlange','verb|å få','samfunn|penger','adverb|tilbake','konjunksjoner|fordi','byen|vare','verb|å være','adjektiv|ødelagt']],
 ['B1','Kjernen i problemet er at vi har for lite tid.','The core of the problem is that we have too little time.',['tanker|kjerne','preposisjoner|i','tanker|problem','verb|å være','konjunksjoner|at','pronomen|vi','verb|å ha','adverb|lite','tid|tid']],
-['B1','Mange ble arbeidsløse da fabrikken stengte.','Many people lost their jobs when the factory closed.',['adjektiv|arbeidsløs','arbeid|fabrikk','konjunksjoner|da','verb|å stenge']],
+['B1','Mange ble arbeidsløse da fabrikken stengte.','Many people lost their jobs when the factory closed.',['adjektiv|arbeidsløs','arbeid|fabrikk','konjunksjoner|da','verb|å stenge','verb|å bli']],
 ['B1','Teksten er så liten at den ikke er lesbar.','The text is so small that it can’t be read.',['hverdag|tekst','adverb|så','adjektiv|liten','adverb|ikke']],
 ['A2','Vanligvis spiser vi middag klokka fem.','We usually have dinner at five o’clock.',['adverb|vanligvis','verb|å spise','mat|middag']],
 ['A2','Vi har sett mange spennende filmer i år.','We have seen many exciting films this year.',['verb|å se','adjektiv|spennende','fritid|film','tid|i år']],
@@ -6713,7 +6713,7 @@ const SENTS=[
 ['B1','For tiden jobber jeg hjemmefra to dager i uka.','I’m currently working from home two days a week.',['tid|for tiden','verb|å jobbe','adverb|hjemmefra','tall|to','tid|dag','tid|uke']],
 ['A2','Barnet ville ikke spise.','The child didn’t want to eat.',['familie|barn','verb|å ville','adverb|ikke','verb|å spise']],
 ['B1','Han sa at det ville bli kaldt.','He said that it would get cold.',['verb|å si','konjunksjoner|at','verb|å ville','verb|å bli','adjektiv|kald']],
-['B1','Vi skulle reise i går, men flyet ble avlyst.','We were going to travel yesterday, but the flight was cancelled.',['verb|å skulle','verb|å reise','tid|i går','konjunksjoner|men','transport|fly','verb|å avlyse']],
+['B1','Vi skulle reise i går, men flyet ble avlyst.','We were going to travel yesterday, but the flight was cancelled.',['verb|å skulle','verb|å reise','tid|i går','konjunksjoner|men','transport|fly','verb|å avlyse','verb|å bli']],
 ['B1','Politiet overvåker området med kameraer.','The police are monitoring the area with cameras.',['yrker|politi','verb|å overvåke','byen|område','preposisjoner|med','hverdag|kamera']],
 ['B1','Søppel hører ikke hjemme i naturen.','Rubbish doesn’t belong in nature.',['hjem|søppel','verb|å høre hjemme','adverb|ikke','preposisjoner|i','natur|natur']],
 ['B1','Huset tilhører foreldrene mine.','The house belongs to my parents.',['hjem|hus','verb|å tilhøre','familie|forelder','pronomen|min']],
@@ -6798,7 +6798,7 @@ const SENTS=[
 ['B1','Kilden virker pålitelig, men vi trenger flere bevis.','The source seems reliable, but we need more evidence.',['tanker|kilde','verb|å virke','adjektiv|pålitelig','konjunksjoner|men','verb|å trenge','adverb|flere','samfunn|bevis']],
 ['B1','Filmen skuffet meg fordi jeg hadde høye forventninger.','The film disappointed me because I had high expectations.',['fritid|film','verb|å skuffe','konjunksjoner|fordi','adjektiv|høy','tanker|forventning']],
 ['B1','Vi må ta hensyn til andres behov og ønsker.','We must take other people’s needs and wishes into account.',['verb|å måtte','verb|å ta hensyn til','tanker|behov','tanker|ønske']],
-['B1','Latteren hennes smitter, og humøret mitt blir alltid bedre.','Her laughter is contagious, and my mood always improves.',['tanker|latter','verb|å smitte','tanker|humør','adverb|alltid','adjektiv|bedre']],
+['B1','Latteren hennes smitter, og humøret mitt blir alltid bedre.','Her laughter is contagious, and my mood always improves.',['tanker|latter','verb|å smitte','tanker|humør','adverb|alltid','adjektiv|bedre','verb|å bli']],
 ['B1','Naboen har en hund som skremmer syklister.','The neighbour has a dog that scares cyclists.',['folk|nabo','verb|å ha','dyr|hund','konjunksjoner|som','verb|å skremme','folk|syklist']],
 ['B1','Kontakt Nav hvis du lurer på om du har rett på pensjon.','Contact Nav if you wonder whether you are entitled to a pension.',['verb|å kontakte','konjunksjoner|hvis','verb|å lure','konjunksjoner|om','uttrykk|å ha rett på','samfunn|pensjon']],
 ['B1','Jeg aner ikke hvor hun er, og hun svarer ikke engang på meldinger.','I have no idea where she is, and she doesn’t even answer messages.',['verb|å ane','adverb|ikke','pronomen|hvor','verb|å svare','adverb|ikke engang','hverdag|melding']],
@@ -8561,6 +8561,42 @@ const WO_MORE=[
 ['After “Det var i går” (at): no inversion, hun kom',['Det var i går hun kom.']]
 ];
 {const wo=new Map(WO_MORE.flatMap(([h,a])=>a.map(t=>[t,h])));SENTS.forEach(x=>{if(!x[4]&&wo.has(x[1]))x[4]=wo.get(x[1])})}
+/* å bli + participle = the passive: these sentences show å bli as the passive auxiliary on the back, not as become / stay */
+const BLIPASS=new Set([
+ 'Møtet ble utsatt fordi sjefen var syk.',
+ 'Toget ble avlyst, så vi måtte ta bussen i stedet.',
+ 'Hvis det fortsetter å snø, blir veiene stengt.',
+ 'Det ble bestemt at alle skal jobbe hjemmefra på fredager.',
+ 'Huset ble bygget for over hundre år siden.',
+ 'Ettersom det var dårlig vær, ble turen avlyst.',
+ 'Kjøkkenet ble pusset opp i fjor.',
+ 'Tyven ble tatt mens han stjal en lommebok.',
+ 'Det snødde så mye at skolen ble stengt.',
+ 'Søknader som kommer for sent, blir ikke behandlet.',
+ 'Etter at flyet ble forsinket, måtte vi overnatte i Amsterdam.',
+ 'Hurra! Søknaden om oppholdstillatelse ble godkjent.',
+ 'Prosjektet ble gjennomført uten problemer.',
+ 'Hvis det snør mye i natt, blir bussene sikkert forsinket.',
+ 'Det ble bestemt at møtet skulle flyttes til mandag.',
+ 'Avgjørelsen ble tatt etter en lang diskusjon på møtet.',
+ 'Hvis du blir bitt av en flått, bør du følge med på huden i noen uker.',
+ 'Kortet mitt ble sperret, så jeg måtte ringe banken.',
+ 'Den gammeldagse klokka ble reparert av en venn av bestefaren min.',
+ 'Videoen hun lastet opp på profilen sin, har blitt delt av tusenvis av mennesker.',
+ 'Vi eier et gammelt hus som ble bygget i 1920.',
+ 'Huset ble bygget på 1800-tallet.',
+ 'OL ble arrangert på Lillehammer i 1994.',
+ 'Boka ble skrevet av Knut Hamsun.',
+ 'Han ble bitt av en hund.',
+ 'Boka har blitt oversatt til norsk.',
+ 'Vi skulle reise i går, men flyet ble avlyst.',
+ 'Mange flyktninger ble forfulgt i hjemlandet sitt.',
+ 'Det går fint. Pengene blir satt inn på kortet ditt i løpet av noen dager.',
+ 'Hei. Kortet mitt ble avvist i butikken i dag, og jeg skjønner ikke hvorfor.',
+ 'Takk. Jeg ser at kortet ditt ble sperret i går kveld, fordi vi oppdaget mistenkelige transaksjoner.',
+ 'Nei, transaksjonene ble stoppet, så du har ikke tapt noe.',
+ 'Det ble sagt at det var en signalfeil, men vi fikk ikke mye informasjon underveis.']);
+const chEn=(x,w)=>w.nb==='å bli'&&BLIPASS.has(x.nb)?'to be (passive voice)':enPt(w);
 const SE=SENTS.map(([lv,nb,en,ws,wo])=>({id:nb,lv,nb,en,wo,w:ws.map(p=>PID.get(p)).filter(Boolean)}));
 const woHint=x=>x.wo?`<div class="wohint"><b>Word order</b> ${esc(x.wo)}</div>`:'';
 const LVS=['A1','A2','B1'];
@@ -8649,7 +8685,7 @@ function seRender(){seSavePos();const st=$('seStage');
   const kk=[seB,seI,x.id,seMode,seDir].join('|');if(gp&&PEND.sent&&PEND.sent.k===kk&&PEND.sent.g)x._g=PEND.sent.g;
   const G=gp?seGap(x):null,gapF=G?gapHTML(x,G):'';
   const noTTS=ls&&!('speechSynthesis' in window),noVoice=ls&&!noTTS&&VOICES.length&&!VOICES.some(isNo);
-  const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
+  const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(chEn(x,w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="seCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?cpyBtn('sec1')+`<button class="spk" id="se1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${gp&&!ls?gapF+`<div class="note">${esc(x.en)}</div>`:ls?(noTTS?'<p class="lsnote">Listening needs speech, which this browser doesn’t have.</p>':`<div class="lsb"><button class="lsplay" id="seL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="seSlow" aria-label="Play slowly">🐢 Slower</button></div>${noVoice?'<p class="lsnote">No Norwegian voice found on this device. See <a href="#h-voice">Pronunciation</a>.</p>':''}${gp?gapF.replace('word sent','word sent sm'):''}`):no?nbSide:enSide}<span class="hint">${od?'Put the words in the right order':gp?'Type the missing word':ls?(wr?'Listen and type what you hear':'Listen, say it, then tap to flip'):wr?'Type the answer below':no?'Say what it means, then tap to flip':'Say it in Norwegian, then tap to flip'}</span></div>
@@ -8943,7 +8979,7 @@ function dKeep(){const i=DS.i;return{onResult:v=>{DS.pv={i,v};delete DS.us;$('dU
 function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=it.m==='tap',ls=it.m==='listen'&&('speechSynthesis' in window),wr=it.m==='write'||(it.m==='listen'&&!ls);
   if(gp){if(it.g)x._g=it.g;else{delete x._g;it.g=seGap(x);dSave()}}
   const G=gp?seGap(x):null,gapF=G?gapHTML(x,G):'';
-  const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:'';
+  const words=x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(chEn(x,w))}</span>`).join('')}</div>`:'';
   const nbSide=`<div class="word sent">${esc(x.nb)}</div>`,enSide=`<div class="word sent">${esc(x.en)}</div>`;
   st.innerHTML=`<div class="scene"><div class="card" id="dCard" tabindex="0" role="button" aria-label="Flip card">
   <div class="face">${no?cpyBtn('dc1')+`<button class="spk" id="d1" aria-label="Hear pronunciation">${spkSVG}</button>`:''}<span class="tag lv-${x.lv}">${x.lv}</span>${ls?`<div class="lsb"><button class="lsplay" id="dL" aria-label="Play the sentence">${spkSVG}</button><button class="lsslow" id="dSlow" aria-label="Play slowly">🐢 Slower</button></div>`:gp?gapF+`<div class="note">${esc(x.en)}</div>`:no?nbSide:enSide}<span class="hint">${ls?'Listen and type what you hear':od?'Put the words in the right order':gp?'Type the missing word':wr?'Type it in Norwegian':'Say what it means, then tap to flip'}</span></div>
@@ -9658,7 +9694,7 @@ q:[['Hvor skal Alex?',['Til teateret.','Til kirken.','Til biblioteket.','Til mat
 ['D','Så bra! Kan jeg hjelpe til med noe?','Great! Can I help with anything?',['verb|å kunne','verb|å hjelpe','pronomen|noe']],
 ['a','Ja, gjerne. Kan du sette tallerkener og bestikk på bordet?','Yes, please. Can you put plates and cutlery on the table?',['uttrykk|ja','adverb|gjerne','verb|å kunne','verb|å sette','hjem|tallerken','hjem|bestikk','hjem|bord']],
 ['D','Selvsagt. Hvor mange blir vi?','Of course. How many of us will there be?',['adverb|selvsagt','pronomen|hvor mange','verb|å bli']],
-['a','Vi blir sju. Søsknene til Maria kommer også, og den yngste gutten venter på julenissen.','There will be seven of us. Maria’s siblings are coming too, and the youngest boy is waiting for Father Christmas.',['tall|sju','familie|søsken','preposisjoner|til','verb|å komme','adverb|også','adjektiv|yngst','folk|gutt','verb|å vente','tid|julenisse']],
+['a','Vi blir sju. Søsknene til Maria kommer også, og den yngste gutten venter på julenissen.','There will be seven of us. Maria’s siblings are coming too, and the youngest boy is waiting for Father Christmas.',['tall|sju','familie|søsken','preposisjoner|til','verb|å komme','adverb|også','adjektiv|yngst','folk|gutt','verb|å vente','tid|julenisse','verb|å bli']],
 ['D','Kommer julenissen virkelig hit?','Is Father Christmas really coming here?',['verb|å komme','tid|julenisse','adverb|virkelig']],
 ['a','Ja visst! Men det er hemmelig hvem han er. I fjor var det svogeren din.','Of course! But it’s a secret who he is. Last year it was your brother-in-law.',['uttrykk|ja visst','konjunksjoner|men','adjektiv|hemmelig','pronomen|hvem','tid|i fjor','familie|svoger','pronomen|din']],
 ['D','Så morsomt! I familien min spiser vi middag ved midnatt på julaften.','How funny! In my family we have dinner at midnight on Christmas Eve.',['adjektiv|morsom','familie|familie','pronomen|min','verb|å spise','mat|middag','tid|midnatt','tid|julaften']],
@@ -9765,7 +9801,7 @@ q:[['Hvorfor vil Alex snakke med Hilde?',['Han vil slutte i jobben.','Han er sli
 ['D','Det høres rimelig ut, under forutsetning av at jeg får det skriftlig.','That sounds reasonable, provided that I get it in writing.',['verb|å høres','adjektiv|rimelig','preposisjoner|under','abstrakt|forutsetning','konjunksjoner|at','verb|å få','adjektiv|skriftlig']],
 ['a','Selvfølgelig. Du får en ny avtale i løpet av dagen, og en håndverker kommer på mandag.','Of course. You’ll get a new agreement during the day, and a tradesman will come on Monday.',['adverb|selvfølgelig','verb|å få','adjektiv|ny','arbeid|avtale','preposisjoner|i løpet av','tid|dag','yrker|håndverker','verb|å komme','tid|mandag']],
 ['D','Fint. Men hvis det dukker opp flere problemer, tar jeg kontakt med Forbrukertilsynet.','Good. But if more problems turn up, I’ll contact the Consumer Authority.',['adjektiv|fin','konjunksjoner|men','konjunksjoner|hvis','verb|å dukke opp','adverb|flere','tanker|problem','verb|å ta kontakt']],
-['a','Det håper jeg ikke blir nødvendig. Takk for at du tok det opp på en ryddig måte.','I hope that won’t be necessary. Thanks for raising it in an orderly way.',['verb|å håpe','adverb|ikke','adjektiv|nødvendig','smaord|takk','verb|å ta opp','adjektiv|ryddig','tanker|måte']]],
+['a','Det håper jeg ikke blir nødvendig. Takk for at du tok det opp på en ryddig måte.','I hope that won’t be necessary. Thanks for raising it in an orderly way.',['verb|å håpe','adverb|ikke','adjektiv|nødvendig','smaord|takk','verb|å ta opp','adjektiv|ryddig','tanker|måte','verb|å bli']]],
 q:[['Hvorfor ble jobben forsinket?',['Geir var syk.','Alex betalte for sent.','Leverandøren sendte feil fliser.','Badet var for vått.'],2,3],
 ['Hva bruker Alex som bevis?',['Bilder fra samme dag.','Avtalen.','En e-post fra Geir.','En rapport.'],0,6],
 ['Hva mangler på badet?',['Et speil.','En stikkontakt.','To fliser.','En lampe.'],1,8],
@@ -9827,7 +9863,7 @@ q:[['Hva er Tor redd for?',['At jobben blir kjedelig.','At maskinene skal ta job
 ['a','Så koselig å se deg igjen, Alex! Tenk at du har bodd her i fem år allerede.','How lovely to see you again, Alex! Just think, you’ve already lived here for five years.',['adjektiv|koselig','verb|å se','adverb|igjen','verb|å tenke','konjunksjoner|at','verb|å bo','adverb|her','tall|fem','tid|år','adverb|allerede']],
 ['D','Ja, tiden flyr! I begynnelsen trodde jeg at jeg bare skulle være her et år.','Yes, time flies! In the beginning I thought I’d only be here for a year.',['uttrykk|ja','tid|tid','verb|å fly','tid|begynnelse','verb|å tro','konjunksjoner|at','adverb|bare','verb|å skulle','adverb|her','tid|år']],
 ['a','Hva var det vanskeligste da du kom hit?','What was the hardest thing when you came here?',['adjektiv|vanskelig','konjunksjoner|da','verb|å komme']],
-['D','Ikke kulda, men ensomheten. Jeg syntes at det var vanskelig å bli kjent med folk.','Not the cold, but the loneliness. I found it hard to get to know people.',['folk|folk','adverb|ikke','natur|kulde','konjunksjoner|men','tanker|ensomhet','verb|å synes','konjunksjoner|at','adjektiv|vanskelig']],
+['D','Ikke kulda, men ensomheten. Jeg syntes at det var vanskelig å bli kjent med folk.','Not the cold, but the loneliness. I found it hard to get to know people.',['folk|folk','adverb|ikke','natur|kulde','konjunksjoner|men','tanker|ensomhet','verb|å synes','konjunksjoner|at','adjektiv|vanskelig','verb|å bli']],
 ['a','Det hører jeg ofte. Vi er kanskje litt innadvendte, men vi mener det ikke vondt.','I often hear that. We may be a bit introverted, but we don’t mean any harm.',['verb|å høre','adverb|ofte','adverb|kanskje','adverb|litt','adjektiv|innadvendt','konjunksjoner|men','verb|å mene','adverb|ikke','adjektiv|vond']],
 ['D','Det forstår jeg nå. Alt ble lettere da jeg begynte i et kor. Der fant jeg et fellesskap.','I understand that now. Everything got easier when I joined a choir. There I found a community.',['verb|å forstå','adverb|nå','verb|å bli','adjektiv|lett','konjunksjoner|da','verb|å begynne','fritid|kor','verb|å finne','abstrakt|fellesskap']],
 ['a','Så fint! Dugnad og frivillig arbeid er nøkkelen til mange vennskap her i landet.','How nice! Community work and volunteering are the key to many friendships in this country.',['adjektiv|fin','samfunn|dugnad','adjektiv|frivillig','arbeid|arbeid','hjem|nøkkel','preposisjoner|til','adverb|mange','abstrakt|vennskap','adverb|her','hverdag|land']],
@@ -9876,7 +9912,7 @@ function dgSay(t,me,onend){try{const nv=noVoices(),sel=$('vSel')&&$('vSel').valu
   const u=new SpeechSynthesisUtterance(t);u.lang='nb-NO';const v=me?(b||a):a;if(v){u.voice=v;u.lang=v.lang}u.pitch=me&&!b?.8:1;u.rate=dgSlow?.6:.88;
   if(onend){let done=false;const f=()=>{if(!done){done=true;onend()}};u.onend=f;u.onerror=f}speechSynthesis.speak(u)}catch(e){onend&&onend()}}
 function dgStop(){dgTok++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.dgb.on').forEach(b=>b.classList.remove('on'));const p=$('dgPlay');if(p){p.textContent='▶ Play';p.setAttribute('aria-label','Play')}}
-function dgChips(x){return x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(enPt(w))}</span>`).join('')}</div>`:''}
+function dgChips(x){return x.w.length?`<div class="swords">${seOrd(x).map(w=>`<span><b>${ART.includes(w.g)?w.g+' ':''}${esc(w.nb)}</b> ${esc(chEn(x,w))}</span>`).join('')}</div>`:''}
 function dgBubble(d,x,i,o){o=o||{};return `<div class="dgb${x.s==='D'?' me':''}${o.res===0?' miss':''}" data-i="${i}"><div class="dgwho">${esc(dgWho(d,x))}${o.res===1?' <span class="dgok">✓</span>':o.res===0?' <span class="dgno">✗</span>':''}</div>
   <div class="dgtx"><span>${esc(x.nb)}</span><button class="dgspk" aria-label="Hear this line">${spkSVG}</button></div><div class="dgen">${esc(x.en)}${o.chips?dgChips(x):''}</div></div>`}
 function dgBind(d,root){root.querySelectorAll('.dgb').forEach(b=>{const x=d.l[+b.dataset.i];
