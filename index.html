@@ -8498,7 +8498,7 @@ const PROPER=new Set([...ALL.filter(w=>/^\p{Lu}/u.test(w.nb)&&w.g==='x').map(w=>
    (PROPER, or words that are capitalised in the middle of some sentence or dialogue line); lowercase the rest */
 let ORD_CAPS=null;
 function ordCaps(){if(ORD_CAPS)return ORD_CAPS;ORD_CAPS=new Set(PROPER);const add=t=>{const m=[...String(t).matchAll(/[\p{L}\d’'-]+/gu)];
-  m.forEach((x,k)=>{if(!k||!/^\p{Lu}/u.test(x[0]))return;const before=t.slice(0,x.index).trimEnd();if(/[.!?:–—"«]$/.test(before))return;ORD_CAPS.add(x[0])})};
+  m.forEach((x,k)=>{if(!k||!/^\p{Lu}/u.test(x[0]))return;const before=t.slice(0,x.index).trimEnd();if(/[.!?…:–—"«»”“]$/.test(before))return;ORD_CAPS.add(x[0])})};
   SE.forEach(x=>add(x.nb));try{DIALOGS.forEach(d=>d.l.forEach(l=>add(l[1])))}catch(e){}ORD_CAPS.delete('De');return ORD_CAPS}
 const ordToks=nb=>{const C=ordCaps();return(nb.match(/\d+(?:[.,:]\d+)+|[\p{L}\d’'-]+/gu)||[]).map(w=>C.has(w)?w:w.toLowerCase())};
 /* Gap: hide one deck word (in any of its forms) that appears in the sentence */
