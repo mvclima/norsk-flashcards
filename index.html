@@ -724,7 +724,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,866 sentences (348 A1 · 903 A2 · 615 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,880 sentences (348 A1 · 912 A2 · 620 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -975,6 +975,7 @@ klaer:{name:'Klær',desc:'clothes and accessories',key:'kjp6',groups:[
 ['en','utedress','snowsuit (for kids)','ute = outdoors + dress']]],
 ['Tops · overdeler',[
 ['en','genser','sweater, jumper','pl. gensere'],
+['ei','hette','hood','pl. hetter · en hettegenser = a hoodie · Rødhette = Little Red Riding Hood'],
 ['en','hettegenser','hoodie','hette = hood + genser'],
 ['ei','lusekofte','traditional Norwegian sweater',''],
 ['ei','T-skjorte','T-shirt',''],
@@ -1995,6 +1996,8 @@ uttrykk:{name:'Uttrykk',desc:'everyday phrases and expressions',key:'kjp-uttrykk
 ['x','i tilfelle','in case','i tilfelle jeg må ringe = in case I have to call'],
 ['x','i god stand','in good condition','≠ i dårlig stand · være i stand til = be able to'],
 ['x','hva gjelder det?','what is it about?','asked on the phone and at counters'],
+['x','det var en gang','once upon a time','how fairy tales begin: Det var en gang en konge … = Once upon a time there was a king …'],
+['x','i live','alive','Er han fortsatt i live? = Is he still alive? · = levende'],
 ['x','en gang til','once more','Kan du si det en gang til? = Can you say it once more?'],
 ['x','jeg trenger en til','I need one more','en til = one more · et til for et-words'],
 ['x','kunne vi få regningen?','Could we have the bill?','polite; also: Kan jeg få regningen?'],
@@ -2842,6 +2845,8 @@ familie:{name:'Familie',desc:'family',key:'kjp-familie',groups:[
 kroppen:{name:'Kroppen',desc:'the body',key:'kjp-kroppen',groups:[
 ['Head & face · hodet og ansiktet',[
 ['en','lukt','smell','pl. lukter · ← å lukte · god lukt / vond lukt = nice / bad smell'],
+['en','hørsel','hearing','miste hørselen = lose your hearing · ← å høre'],
+['et','skrik','scream','pl. skrik · Skrik = The Scream (the painting by Munch) · ← å skrike'],
 ['et','syn','sight, vision','← å se · synet = eyesight'],
 ['et','hode','head',''],
 ['et','ansikt','face',''],
@@ -2908,7 +2913,7 @@ kroppen:{name:'Kroppen',desc:'the body',key:'kjp-kroppen',groups:[
 ['en','sykdom','illness, disease',''],
 ['en','hodepine','headache','hode + pine = pain'],
 ['en','tannpine','toothache',''],
-['en','forkjølelse','cold','Jeg er forkjølet'],
+['en','forkjølelse','cold','Jeg er forkjølet. = I have a cold.'],
 ['en','influensa','flu',''],
 ['en','feber','fever',''],
 ['en','hoste','cough','also a verb: å hoste'],
@@ -3648,6 +3653,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å bite','to bite','biter · bet · har bitt'],
 ['verb','å blø','to bleed','blør · blødde · har blødd'],
 ['verb','å feile','to be wrong with; fail','feiler · feilet · har feilet · Hva feiler det deg? = What is wrong with you?'],
+['verb','å drepe','to kill','dreper · drepte · har drept'],
 ['verb','å dø','to die','dør · døde · har dødd'],
 ['verb','å føde','to give birth','føder · fødte · har født · Jeg er født i… = I was born in…'],
 ['verb','å lide','to suffer','lider · led · har lidd · en lidenskap'],
@@ -3663,6 +3669,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å bremse','to brake','bremser · bremset · har bremset · ← en brems'],
 ['verb','å kjøre','to drive','kjører · kjørte · har kjørt'],
 ['verb','å sykle','to cycle','sykler · syklet · har syklet'],
+['verb','å springe','to run','springer · sprang · har sprunget · = løpe, very common in speech'],
 ['verb','å løpe','to run','løper · løp · har løpt'],
 ['verb','å sitte','to sit','sitter · satt · har sittet'],
 ['verb','å stå','to stand','står · sto · har stått'],
@@ -3717,8 +3724,10 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å bygge','to build','bygger · bygde / bygget · har bygd / har bygget'],
 ['verb','å reparere','to repair','reparerer · reparerte · har reparert'],
 ['verb','å klippe','to cut (hair, grass)','klipper · klippet · har klippet'],
+['verb','å kutte','to cut','kutter · kuttet · har kuttet · also: cut down, cut out: kutte ned på sukker = cut down on sugar · skjære = cut with a knife'],
 ['verb','å skjære','to cut','skjærer · skar · har skåret'],
 ['verb','å brenne','to burn','brenner · brant · har brent · brant = was burning (Huset brant.) · brente = burned something (Han brente papirene.)'],
+['verb','å sluke','to swallow, devour','sluker · slukte · har slukt · sluke en bok = devour a book · ≠ slukke = put out, switch off'],
 ['verb','å slukke','to put out, switch off','slukker · slukket · har slukket'],
 ['verb','å ødelegge','to destroy, ruin','ødelegger · ødela · har ødelagt'],
 ['verb','å fjerne','to remove','fjerner · fjernet · har fjernet'],
@@ -3745,6 +3754,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å unnskylde','to excuse','unnskylder · unnskyldte · har unnskyldt · Unnskyld!'],
 ['verb','å tulle','to joke, fool around','tuller · tullet · har tullet · Du tuller! = You are kidding!'],
 ['verb','å spøke','to joke','spøker · spøkte · har spøkt'],
+['verb','å skrike','to scream','skriker · skrek · har skreket · from fear or pain, or a baby crying · rope = shout to be heard'],
 ['verb','å rope','to shout','roper · ropte · har ropt'],
 ['verb','å kjefte','to scold, tell off','kjefter · kjeftet · har kjeftet'],
 ['verb','å klage','to complain','klager · klaget · har klaget'],
@@ -4384,6 +4394,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','utslitt','exhausted','utslitt · utslitt · utslitte'],
 ['adj','syk','ill, sick','syk · sykt · syke'],
 ['adj','frisk','healthy, well','frisk · friskt · friske'],
+['adj','forkjølet','having a cold','forkjølet · forkjølet · forkjølede · Jeg er forkjølet. = I have a cold. · en forkjølelse = a cold'],
 ['adj','sulten','hungry','sulten · sultent · sultne'],
 ['adj','tørst','thirsty','tørst · tørst · tørste'],
 ['adj','mett','full (after eating)','mett · mett · mette'],
@@ -4392,6 +4403,8 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','sterk','strong','sterk · sterkt · sterke'],
 ['adj','svak','weak','svak · svakt · svake'],
 ['adj','sunn','healthy','sunn · sunt · sunne'],
+['adj','levende','living, live; alive','levende · levende · levende · never changes · levende musikk = live music ≠ død'],
+['adj','ond','evil','ond · ondt · onde · ≠ god · det onde = evil'],
 ['adj','død','dead','død · dødt · døde'],
 ['adj','blind','blind','blind · blindt · blinde'],
 ['adj','døv','deaf','døv · døvt · døve'],
@@ -4551,6 +4564,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','forferdelig','terrible','forferdelig · forferdelig · forferdelige'],
 ['adj','fryktelig','awful','fryktelig · fryktelig · fryktelige'],
 ['adj','elendig','miserable, awful','elendig · elendig · elendige'],
+['adj','fremmed','unfamiliar; stranger (en fremmed)','fremmed · fremmed · fremmede · en fremmed = a stranger · fremmede = strangers · et fremmed språk = a foreign language'],
 ['adj','rar','strange, odd','rar · rart · rare'],
 ['adj','merkelig','strange','merkelig · merkelig · merkelige'],
 ['adj','spesiell','special','spesiell · spesielt · spesielle'],
@@ -6534,6 +6548,15 @@ const SENTS=[
 ['A2','Kom igjen, da!','Come on!',['verb|å komme','adverb|igjen','adverb|da']],
 ['A2','Hvorfor ikke, da?','Why not, then?',['pronomen|hvorfor','adverb|ikke','adverb|da']],
 ['A2','OK da. Vi kan gå på kino.','OK then. We can go to the cinema.',['adverb|da','verb|å kunne','verb|å gå','preposisjoner|på','byen|kino']],
+['A2','Jeg er forkjølet og har vondt i halsen.','I have a cold and a sore throat.',['verb|å være','adjektiv|forkjølet','verb|å ha','kroppen|hals']],
+['A2','Kan du kutte grønnsakene?','Can you cut the vegetables?',['verb|å kunne','verb|å kutte','mat|grønnsak']],
+['A2','Vi måtte springe for å rekke bussen.','We had to run to catch the bus.',['verb|å måtte','verb|å springe','preposisjoner|for å','verb|å rekke','transport|buss']],
+['A2','Barnet skrek hele natta.','The baby screamed all night.',['familie|barn','verb|å skrike','adjektiv|hel','tid|natt']],
+['A2','Jeg hørte et skrik fra skogen.','I heard a scream from the forest.',['verb|å høre','kroppen|skrik','preposisjoner|fra','natur|skog']],
+['A2','Besteforeldrene mine er fortsatt i live.','My grandparents are still alive.',['pronomen|min','adverb|fortsatt','uttrykk|i live']],
+['A2','Heksa i eventyret er ond.','The witch in the fairy tale is evil.',['folk|heks','preposisjoner|i','fritid|eventyr','verb|å være','adjektiv|ond']],
+['A2','Jakka har ei varm hette.','The jacket has a warm hood.',['klaer|jakke','verb|å ha','adjektiv|varm','klaer|hette']],
+['A2','Det var en gang en konge som bodde i et slott.','Once upon a time there was a king who lived in a castle.',['uttrykk|det var en gang','folk|konge','konjunksjoner|som','verb|å bo','preposisjoner|i']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6873,6 +6896,11 @@ const SENTS=[
 ['B1','I et kryssord skriver man ordene vannrett og loddrett.','In a crossword you write the words across and down.',['preposisjoner|i','fritid|kryssord','verb|å skrive','pronomen|man','hverdag|ord','adjektiv|vannrett','konjunksjoner|og','adjektiv|loddrett']],
 ['B1','Pass på at hylla henger vannrett.','Make sure the shelf is level.',['verb|å passe på','konjunksjoner|at','hjem|hylle','verb|å henge','adjektiv|vannrett']],
 ['B1','Da det regnet, ble kampen avlyst.','As it was raining, the match was cancelled.',['konjunksjoner|da','verb|å regne','verb|å bli','fritid|kamp','verb|å avlyse']],
+['B1','Barna lærer at de ikke skal snakke med fremmede.','The children learn that they shouldn’t talk to strangers.',['familie|barn','verb|å lære','konjunksjoner|at','pronomen|de','adverb|ikke','verb|å skulle','verb|å snakke','preposisjoner|med','adjektiv|fremmed']],
+['B1','Kulda kan drepe plantene.','The cold can kill the plants.',['natur|kulde','verb|å kunne','verb|å drepe','natur|plante']],
+['B1','Hunden slukte maten på noen sekunder.','The dog devoured the food in a few seconds.',['dyr|hund','verb|å sluke','mat|mat','preposisjoner|på','pronomen|noen','tid|sekund']],
+['B1','Det er levende musikk på kafeen i kveld.','There is live music at the café tonight.',['adjektiv|levende','fritid|musikk','preposisjoner|på','byen|kafé','tid|i kveld']],
+['B1','Hørselen blir dårligere med alderen.','Your hearing gets worse with age.',['kroppen|hørsel','verb|å bli','adjektiv|dårlig','preposisjoner|med','folk|alder']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -7103,7 +7131,7 @@ sommer:['sommeren','somrer','somrene'],vinter:['vinteren','vintrer','vintrene'],
 halvdel:['halvdelen','halvdeler','halvdelene'],fjerdedel:['fjerdedelen','fjerdedeler','fjerdedelene'],bydel:['bydelen','bydeler','bydelene'],kanel:['kanelen','—','—'],tunnel:['tunnelen','tunneler','tunnelene'],
 gresskar:['gresskaret','gresskar','gresskarene'],badekar:['badekaret','badekar','badekarene'],ekorn:['ekornet','ekorn','ekornene'],eventyr:['eventyret','eventyr','eventyrene'],bryllup:['bryllupet','bryllup','bryllupene'],
 mamma:['mammaen','mammaer','mammaene'],forelder:['forelderen','foreldre','foreldrene'],besteforelder:['besteforelderen','besteforeldre','besteforeldrene'],søsken:['søskenet','søsken','søsknene'],frivillig:['den frivillige','frivillige','de frivillige'],arbeidsledig:['den arbeidsledige','arbeidsledige','de arbeidsledige'],ansatt:['den ansatte','ansatte','de ansatte'],kabinansatt:['den kabinansatte','kabinansatte','de kabinansatte'],reisende:['den reisende','reisende','de reisende'],midnatt:['midnatt','—','—']};
-const N_MASS=new Set(['sjampanje','adgang','tilgang','sengetøy','romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
+const N_MASS=new Set(['hørsel','sjampanje','adgang','tilgang','sengetøy','romjul','matte','lesetrening','leseglede','toll','overtid','fleksitid','julepynt','dopapir','sjakk','varme','kulde','kjøpekraft','regntøy','løv','regnskap','svindel','forurensning','støtte','innhold','brennevin','mat','kål','mais','mugg','gjær','ris','dill','melk','te','brus','søvn','ved','ull','plast','papp','kos','frykt','angst','skam','fred','støy','frost','snø','luft','røyk','sand',
 'pepper','karri','basilikum','oregano','kakao','ruccola','pasta','humor','latter','torden','energi','politi','smør','salt','mel','kjøtt','vann','blod','gull','sølv','stress','støv','søppel','sludd','hagl','regn',
 'gress','drivstoff','potetgull','peanøttsmør','lammekjøtt','pinnekjøtt','friluftsliv','håp','ansvar','personvern','vær','undertøy','ullundertøy','bacon','godteri','sukker','bestikk','havregryn','munnskyll',
 'avfall','restavfall','matavfall','plastavfall','papiravfall','sinne','humør','syltetøy','fravær','influensa','kjærlighet','skjønnhet','ensomhet','takknemlighet','stolthet','tillit','lykke','helse','musikk','kondisjon','misunnelse','bevissthet','uvitenhet','oppmerksomhet','taushet','tristhet','ærlighet','høflighet','tålmodighet','nysgjerrighet','vennlighet','selvstendighet','menneskehet','allmennhet','åpenhet','kreativitet','elektrisitet','informasjon','motivasjon','turisme','rasisme','kriminalitet','fattigdom','visdom','galskap','integrering','innvandring','likestilling','sparing','programmering','opplæring','bagasje','håndbagasje','fritid','sjømat','kveldsmat','honning','rømme','kaffe','juice','olivenolje','ketchup','majones','remulade','sennep','persille','muskat','kardemomme','ingefær','spinat','kjøttdeig','skinke','risgrøt','fårikål','tunfisk','klippfisk','bomull','keramikk','brunost','bensin','natur','søle','tåke','tannkrem','sminke','balsam','håndsåpe','tanntråd','oppvask','tøyvask','kildesortering','legitimasjon','vilje','ungdom','barndom','alderdom','hvitløk','blomkål','sikkerhet','nærhet','tilstedeværelse','forståelse','sivilstand','dugnad']);
@@ -8303,6 +8331,12 @@ const SEALT={
  'Hvorfor ikke, da?':['Hvorfor ikke?'],
  'OK da. Vi kan gå på kino.':['OK. Vi kan gå på kino.'],
  'Da det regnet, ble kampen avlyst.':['Siden det regnet, ble kampen avlyst.','Fordi det regnet, ble kampen avlyst.','Ettersom det regnet, ble kampen avlyst.'],
+ 'Kan du kutte grønnsakene?':['Kan du skjære grønnsakene?','Kan du kutte opp grønnsakene?','Kan du skjære opp grønnsakene?'],
+ 'Vi måtte springe for å rekke bussen.':['Vi måtte løpe for å rekke bussen.'],
+ 'Barnet skrek hele natta.':['Babyen skrek hele natta.','Barnet skrek hele natten.','Babyen skrek hele natten.'],
+ 'Besteforeldrene mine er fortsatt i live.':['Besteforeldrene mine er fremdeles i live.','Besteforeldrene mine lever fortsatt.','Besteforeldrene mine lever fremdeles.'],
+ 'Det var en gang en konge som bodde i et slott.':['Det var en gang en konge som bodde på et slott.'],
+ 'Jakka har ei varm hette.':['Jakka har en varm hette.','Jakken har en varm hette.'],
  /* not yet: ikke … ennå (at the end) and ennå ikke (in the middle) are both right (a2-enna) */
  'Vi har ikke bestemt oss ennå.':['Vi har ennå ikke bestemt oss.'],
  'Vi har ikke spist noe ennå.':['Vi har ennå ikke spist noe.'],
