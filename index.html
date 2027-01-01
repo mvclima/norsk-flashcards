@@ -4213,9 +4213,9 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','nedre','lower','nedre · nedre · nedre · never changes · i nedre etasje = on the lower floor · Nedre Slottsgate (Oslo) · nederst = at the bottom'],
 ['adj','øverste','top, uppermost','always -e · den øverste hylla = the top shelf · øverste etasje = the top floor · øverst = at the top'],
 ['adj','nederste','bottom, lowest','always -e · den nederste skuffen = the bottom drawer · nederste trinn = the bottom step · nederst = at the bottom'],
-['adj','bred','wide','bred · bredt · brede'],
+['adj','bred','wide, broad (measure)','bred · bredt · brede · elva er 50 meter bred ≠ smal · vid = loose, roomy ≠ trang'],
 ['adj','smal','narrow','smal · smalt · smale'],
-['adj','vid','wide, loose (clothes); vast','vid · vidt · vide · vide bukser = loose trousers ≠ trang · i vid forstand = in a broad sense · bred = wide (measure) ≠ smal'],
+['adj','vid','loose, roomy (clothes); vast','vid · vidt · vide · vide bukser = loose trousers ≠ trang · i vid forstand = in a broad sense · bred = wide (measure) ≠ smal'],
 ['adj','trang','tight, narrow','trang · trangt · trange · trange bukser = tight trousers ≠ vid'],
 ['adj','tykk','thick, fat','tykk · tykt · tykke'],
 ['adj','tynn','thin','tynn · tynt · tynne'],
@@ -7323,8 +7323,11 @@ function wBoth(typed,res){const exp=res.a.t;if(res.r!=='ok'||[exp,stripP(exp)].s
   const y=String(typed).trim().replace(/\s+/g,' '),me=res.v&&wLow(res.v)===wLow(y)?res.v:y,m=wNorm(exp).includes(' ');
   return`<span class="wme"><span class="wa">${m?wDiff(exp,me,true):esc(me)}</span><small>✓ Your answer</small></span><span class="wme"><span class="wa">${m?wDiff(me,exp,true):esc(exp)}</span><small>✓ Also correct</small></span>`}
 const stripP=x=>x.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+/* right in English too, but not shown on the card, because it is also another word (wide = bred) */
+const ENALT={'loose, roomy (clothes); vast':['wide']};
 function ansEN(pt){const out=[];String(pt).split(/[;,]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{
   const vs=new Set([x,stripP(x),x.replace(/[()]/g,'')]);[...vs].forEach(v=>{vs.add(v.replace(/^(to|a|an|the) /i,''))});out.push({t:x,opt:[...vs].filter(Boolean)})});
+  if(ENALT[pt]&&out[0])out[0].opt.push(...ENALT[pt]);
   return out.length?out:[{t:pt,opt:[pt]}]}
 /* another correct spelling of a noun, also accepted in Write */
 const NBALT={sjampanje:['champagne'],trøtt:['trett']};
