@@ -724,7 +724,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,881 sentences (348 A1 · 912 A2 · 621 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,883 sentences (348 A1 · 913 A2 · 622 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4162,6 +4162,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å regne med','to count on, expect','regner med · regnet med · har regnet med'],
 ['verb','å regne ut','to calculate, work out','regner ut · regnet ut · har regnet ut'],
 ['verb','å se på','to look at, watch','ser på · så på · har sett på'],
+['verb','å se seg rundt','to look around','ser seg rundt · så seg rundt · har sett seg rundt · seg changes with the person: Jeg så meg rundt. · Jeg vil bare se meg rundt. = I just want to look around. (in a shop)'],
 ['verb','å se ut','to look (appearance)','ser ut · så ut · har sett ut · Du ser trøtt ut'],
 ['verb','å se etter','to look for; look after; check','ser etter · så etter · har sett etter · Jeg ser etter nøklene mine. · Kan du se etter barna? · Se etter om døra er låst.'],
 ['verb','å se fram til','to look forward to','ser fram til · så fram til · har sett fram til · also: se frem til · Jeg ser fram til å høre fra deg. · a bit more formal than glede seg til'],
@@ -6559,6 +6560,7 @@ const SENTS=[
 ['A2','Heksa i eventyret er ond.','The witch in the fairy tale is evil.',['folk|heks','preposisjoner|i','fritid|eventyr','verb|å være','adjektiv|ond']],
 ['A2','Jakka har ei varm hette.','The jacket has a warm hood.',['klaer|jakke','verb|å ha','adjektiv|varm','klaer|hette']],
 ['A2','Det var en gang en konge som bodde i et slott.','Once upon a time there was a king who lived in a castle.',['uttrykk|det var en gang','folk|konge','konjunksjoner|som','verb|å bo','preposisjoner|i','byen|slott']],
+['A2','Jeg vil bare se meg rundt, takk.','I just want to look around, thanks.',['verb|å ville','adverb|bare','verb|å se seg rundt']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6904,6 +6906,7 @@ const SENTS=[
 ['B1','Det er levende musikk på kafeen i kveld.','There is live music at the café tonight.',['adjektiv|levende','fritid|musikk','preposisjoner|på','byen|kafé','tid|i kveld']],
 ['B1','Hørselen blir dårligere med alderen.','Your hearing gets worse with age.',['kroppen|hørsel','verb|å bli','adjektiv|dårlig','preposisjoner|med','folk|alder']],
 ['B1','Bestemor er blitt gammel og skrøpelig, men hun bor fortsatt hjemme.','Grandma has become old and frail, but she still lives at home.',['familie|bestemor','verb|å bli','adjektiv|gammel','konjunksjoner|og','adjektiv|skrøpelig','konjunksjoner|men','pronomen|hun','verb|å bo','adverb|fortsatt','adverb|hjem / hjemme']],
+['B1','Hun gikk inn i rommet og så seg rundt.','She went into the room and looked around.',['pronomen|hun','verb|å gå','preposisjoner|i','hjem|rom','konjunksjoner|og','verb|å se seg rundt']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -8341,6 +8344,8 @@ const SEALT={
  'Det var en gang en konge som bodde i et slott.':['Det var en gang en konge som bodde på et slott.'],
  'Jakka har ei varm hette.':['Jakka har en varm hette.','Jakken har en varm hette.'],
  'Bestemor er blitt gammel og skrøpelig, men hun bor fortsatt hjemme.':['Bestemor har blitt gammel og skrøpelig, men hun bor fortsatt hjemme.','Bestemor er blitt gammel og skrøpelig, men hun bor fremdeles hjemme.','Bestemor har blitt gammel og skrøpelig, men hun bor fremdeles hjemme.'],
+ 'Jeg vil bare se meg rundt, takk.':['Jeg vil bare se meg omkring, takk.'],
+ 'Hun gikk inn i rommet og så seg rundt.':['Hun gikk inn i rommet og så seg omkring.','Hun kom inn i rommet og så seg rundt.'],
  /* not yet: ikke … ennå (at the end) and ennå ikke (in the middle) are both right (a2-enna) */
  'Vi har ikke bestemt oss ennå.':['Vi har ennå ikke bestemt oss.'],
  'Vi har ikke spist noe ennå.':['Vi har ennå ikke spist noe.'],
