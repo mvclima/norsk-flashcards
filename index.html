@@ -724,7 +724,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,852 sentences (348 A1 · 890 A2 · 614 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,854 sentences (348 A1 · 892 A2 · 614 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -1656,7 +1656,9 @@ yrker:{name:'Yrker',desc:'jobs and professions',key:'kjp-yrker',groups:[
 ['en','slakter','butcher','pl. slaktere · hos slakteren = at the butcher’s · å slakte = to slaughter; (fig.) to pan · et slakteri = slaughterhouse'],
 ['en','kokk','cook, chef',''],
 ['en','servitør','waiter',''],
-['en','butikkmedarbeider','shop assistant','butikk = shop + medarbeider = co-worker'],
+['en','butikkmedarbeider','shop assistant','butikk = shop + medarbeider = co-worker · = ekspeditør'],
+['en','ekspeditør','shop assistant','pl. ekspeditører · = butikkmedarbeider (more common today) · å ekspedere = serve a customer'],
+['en','selger','salesperson; seller','pl. selgere · ← å selge · telefonselger = telemarketer'],
 ['en','renholder','cleaner','pl. renholdere'],
 ['en','bygningsarbeider','construction worker','bygning = building + arbeider'],
 ['en','håndverker','tradesman, craftsman','pl. håndverkere'],
@@ -6518,6 +6520,8 @@ const SENTS=[
 ['A2','Alle rommene i huset er store.','All the rooms in the house are big.',['pronomen|alle','hjem|rom','preposisjoner|i','hjem|hus','verb|å være','adjektiv|stor']],
 ['A2','Vi har ennå ikke vært i Nord-Norge.','We haven’t been to North Norway yet.',['pronomen|vi','adverb|ennå','adverb|ikke','verb|å være','preposisjoner|i']],
 ['A2','Bestefar løser et kryssord hver morgen.','Grandpa does a crossword every morning.',['familie|bestefar','verb|å løse','fritid|kryssord','pronomen|hver','tid|morgen']],
+['A2','Ekspeditøren hjalp meg med å finne riktig størrelse.','The shop assistant helped me find the right size.',['yrker|ekspeditør','verb|å hjelpe','verb|å finne','adjektiv|riktig','klaer|størrelse']],
+['A2','Selgeren ga oss et godt tilbud på bilen.','The salesperson gave us a good offer on the car.',['yrker|selger','verb|å gi','adjektiv|god','handel|tilbud','preposisjoner|på','transport|bil']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -8273,6 +8277,9 @@ const SEALT={
  'Bestefar løser et kryssord hver morgen.':['Bestefar løser kryssord hver morgen.'],
  'I et kryssord skriver man ordene vannrett og loddrett.':['Man skriver ordene vannrett og loddrett i et kryssord.','I et kryssord skriver du ordene vannrett og loddrett.'],
  'Pass på at hylla henger vannrett.':['Sørg for at hylla henger vannrett.','Pass på at hylla er vannrett.'],
+ 'Ekspeditøren hjalp meg med å finne riktig størrelse.':['Butikkmedarbeideren hjalp meg med å finne riktig størrelse.','Ekspeditøren hjalp meg å finne riktig størrelse.','Butikkmedarbeideren hjalp meg å finne riktig størrelse.','Ekspeditøren hjalp meg med å finne den riktige størrelsen.'],
+ 'Butikkmedarbeideren spurte om jeg trengte en pose.':['Ekspeditøren spurte om jeg trengte en pose.'],
+ 'Selgeren ga oss et godt tilbud på bilen.':['Selgeren gav oss et godt tilbud på bilen.'],
  /* not yet: ikke … ennå (at the end) and ennå ikke (in the middle) are both right (a2-enna) */
  'Vi har ikke bestemt oss ennå.':['Vi har ennå ikke bestemt oss.'],
  'Vi har ikke spist noe ennå.':['Vi har ennå ikke spist noe.'],
