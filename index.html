@@ -742,7 +742,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Nesten! Almost</b>: one or two letters wrong, a missing special letter (<i>lope</i> for <i>løpe</i>), a missing article (<i>klasse</i> for <i>en klasse</i>) or, in a sentence, one word wrong or missing. The right answer shows with the difference marked; choose <b>Count as known</b> or <b>Count as missed</b>. Two exceptions count as wrong: in a sentence about every week, the singular (<i>på fredag</i> for <i>på fredager</i>), because it means one Friday only; and in a habit with a season or a part of the day, the form without the ending (<i>på sommer</i> for <i>om / på sommeren</i>) or <i>i sommer</i>, which means this summer.</li>
 <li><b>Nesten! Almost</b> also comes when your sentence is possible but not the usual way to say it, with a line that says why: <i>husets tak</i> (more formal) or <i>taket til huset</i> (less common) for <i>taket på huset</i>.</li>
 <li><b>Feil · Not quite</b>: shows the right answer and counts as <i>Didn’t know</i>. In a sentence, the words that differ from what you wrote are marked, and extra words you wrote, with nothing to match in the answer, are marked in <i>You wrote</i>. A word in the wrong place is marked only in the right answer. A wrong gender (<i>et bok</i>, <i>en hus</i>) is always wrong.</li>
-<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. Words with the same English on the card are all right in <b>English → Norsk</b> (<i>fortsatt</i> = <i>fremdeles</i>, <i>å jobbe</i> = <i>å arbeide</i>); when the meaning is different, the card says which one it wants: <i>to save (a file)</i> or <i>to save (money or time)</i>. Some sentences have two correct forms (<i>trenger ikke å ta med</i> = <i>trenger ikke ta med</i>, <i>sånn</i> = <i>slik</i>, <i>fordi</i> = <i>siden</i> for a reason, <i>sliten</i> = <i>trøtt</i> = <i>trett</i> when the English only says <i>tired</i>, <i>Karis bil</i> = <i>bilen til Kari</i>), and both count, in Gap too. When you write another correct form than the one on the card, the result shows both: <b>Your answer</b> first, then <b>Also correct</b>, with the words that differ marked. In a dictation (<b>🔊 Listen</b>) you type the one you hear. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
+<li>Nouns need the article: <i>ei bok</i> (<i>en bok</i> is also right). For verbs <i>å</i> is optional. Words with the same English on the card are all right in <b>English → Norsk</b> (<i>fortsatt</i> = <i>fremdeles</i>, <i>å jobbe</i> = <i>å arbeide</i>); when the meaning is different, the card says which one it wants: <i>to save (a file)</i> or <i>to save (money or time)</i>. Some sentences have two correct forms (<i>trenger ikke å ta med</i> = <i>trenger ikke ta med</i>, <i>sånn</i> = <i>slik</i>, <i>fordi</i> = <i>siden</i> for a reason, <i>sliten</i> = <i>trøtt</i> = <i>trett</i> when the English only says <i>tired</i>, <i>Karis bil</i> = <i>bilen til Kari</i>, <i>ikke noe melk</i> = <i>ingen melk</i> with one verb), and both count, in Gap too. When you write another correct form than the one on the card, the result shows both: <b>Your answer</b> first, then <b>Also correct</b>, with the words that differ marked. In a dictation (<b>🔊 Listen</b>) you type the one you hear. In English, any of the meanings on the card is right, with or without <i>to</i> or <i>a</i>.</li>
 <li>When you answer in Norwegian, the <b>æ ø å</b> buttons type the special letters.</li>
 <li>Once you have tapped <b>Check</b> in <b>Vocabulary</b>, <b>Sentences</b> (Write, Gap and Order) or <b>Daily practice</b>, the answer stays: if you leave the page, switch to Tap and back, or reload before going on, you see the same result again, not a fresh card.</li>
 </ul>
@@ -8261,6 +8261,13 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ /* one verb: ingen = ikke noe / ikke noen, ingenting = ikke noe (a2-ingen). Not with two verbs, in a sub-clause or as the subject */
+ 'Det er ikke noe melk igjen.':['Det er ingen melk igjen.'],
+ 'Det er ingen grunn til å være redd.':['Det er ikke noen grunn til å være redd.'],
+ 'Det var ingen som svarte da jeg ringte.':['Det var ikke noen som svarte da jeg ringte.'],
+ 'Høflighet koster ingenting, men betyr mye.':['Høflighet koster ikke noe, men betyr mye.'],
+ 'Nei, ingen feber. Men det er vanskelig å sitte lenge på jobben.':['Nei, ikke noe feber. Men det er vanskelig å sitte lenge på jobben.'],
+ 'Vanlig post er bra nok. Det er ikke noe hastverk.':['Vanlig post er bra nok. Det er ingen hastverk.'],
  /* owner + -s and definite noun + til / i are both right (a2-genitive) */
  'Bilen til naboen er ny.':['Naboens bil er ny.'],
  'Mora til Anna er lærer.':['Annas mor er lærer.'],
@@ -8366,6 +8373,7 @@ const SENEAR={
  'Taket på huset er rødt.':[['Husets tak er rødt.','f'],['Taket til huset er rødt.','l']],
  'Hjulet på sykkelen er punktert.':[['Sykkelens hjul er punktert.','f'],['Hjulet til sykkelen er punktert.','l']],
  'Lokket på boksen er borte.':[['Boksens lokk er borte.','f']],
+ 'Det er ikke noe bad på hytta.':[['Det er ingen bad på hytta.','l'],['Det er intet bad på hytta.','f']],
  'Hva er navnet på filmen?':[['Hva er filmens navn?','f']],
  'Vi må skifte bremsene på bilen fordi de ikke virker skikkelig.':[['Vi må skifte bilens bremser fordi de ikke virker skikkelig.','f'],['Vi må skifte bremsene til bilen fordi de ikke virker skikkelig.','l']],
  'Beina på bordet er for korte.':[['Bordets bein er for korte.','f'],['Beina til bordet er for korte.','l']],
@@ -9976,7 +9984,7 @@ function dgStep(d,pre){const chat=$('dgChat');let speak=(pre||[]).slice();
   if(m==='order'){const t=ordToks(x.nb);let sh;do{sh=t.slice();dShuf(sh)}while(t.length>2&&sh.join(' ')===t.join(' '));
     wMount({stage:$('dgSt'),lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep})}
   else if(m==='gap')wMount({stage:$('dgSt'),lang:'no',...gapAns(G,x.nb,false),flip:()=>{},...keep});
-  else wMount({stage:$('dgSt'),lang:'no',sentence:true,answers:[{t:x.nb,opt:[x.nb]}],flip:()=>{},...keep});
+  else wMount({stage:$('dgSt'),lang:'no',sentence:true,answers:[{t:x.nb,opt:seOpt(x),near:SENEAR[x.nb]}],flip:()=>{},...keep});
   $('dgEx').scrollIntoView({block:'nearest'})}
 function dgEnd(d){const mine=d.l.map((x,i)=>[x,i]).filter(([x])=>x.s==='D'),ok=mine.filter(([,i])=>DGC.r[i]===1).length,n=mine.length;
   const daily=!!DGC.dly;if(!DGC.done){DGC.done=1;const r=DGR[d.id];DGR[d.id]={b:Math.max(ok,r?r.b:0),n,t:Date.now(),last:ok};dgSave();dDlgDone(d,ok,n)}
@@ -10841,7 +10849,7 @@ const GRAM=[
  rule:'<b>ingen</b> = <b>ikke noen</b> (no, nobody); <b>ingenting</b> = <b>ikke noe</b> (nothing).<br><b>One verb</b>: both are right: <i>Jeg har ingen bil = Jeg har ikke noen bil · Jeg ser ingenting = Jeg ser ikke noe</i>.<br><b>Two verbs or a subordinate clause</b>: the object is only <i>ikke … noen / noe</i>: <i>Jeg har ikke sett noen · Jeg kan ikke se noe · Hun sier at hun ikke har noen søsken</i>.<br><b>Subject</b>: <i>ingen / ingenting</i>: <i>Ingen har ringt · Ingenting er umulig</i>.<br>Only one negative: <i>Jeg ser ingenting</i>. With an et-word: <i>ikke noe problem</i>. After <i>uten</i>: <i>noe / noen</i>.',
  w:'Is there a second verb? → ikke … noen / noe.',
  ex:[{k:'c',s:'Jeg har ikke noen bil.',a:'ikke noen',o:['ikke noe','ikke ingen'],w:'en-word → ikke noen. Jeg har ingen bil is also right.'},
- {k:'c',s:'Det er ikke noe melk igjen.',a:'ikke noe',o:['ikke noen','ikke ingen'],w:'Uncountable → ikke noe.'},
+ {k:'c',s:'Det er ikke noe melk igjen.',a:'ikke noe',o:['ikke noen','ikke ingen'],w:'Uncountable → ikke noe. Det er ingen melk igjen is also right.'},
  {k:'c',s:'Jeg ser ingenting uten briller.',a:'ingenting',o:['ikke ingenting','noe'],w:'Only one negative. Jeg ser ikke noe is also right.'},
  {k:'c',s:'Jeg har ikke møtt noen i dag.',a:'ikke møtt noen',o:['møtt ingen','ikke møtt ingen'],w:'har + participle → ikke … noen.'},
  {k:'c',s:'Vi har ikke spist noe ennå.',a:'ikke spist noe',o:['spist ingenting','ikke spist ingenting'],w:'har + participle → ikke … noe.'},
