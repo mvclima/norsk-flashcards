@@ -724,7 +724,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,849 sentences (348 A1 · 889 A2 · 612 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,852 sentences (348 A1 · 890 A2 · 614 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -2358,6 +2358,7 @@ fritid:{name:'Fritid og sport',desc:'free time and outdoor life',key:'kjp-fritid
 ['en','fritid','free time','Hva gjør du i fritiden?'],
 ['et','spill','game','pl. spill (unchanged)'],
 ['et','brettspill','board game',''],
+['et','kryssord','crossword','pl. kryssord · løse et kryssord = do a crossword · across = vannrett, down = loddrett'],
 ['en','sjakk','chess','spille sjakk = play chess · sjakk matt! = checkmate! · et sjakkbrett = a chessboard'],
 ['et','dataspill','video game',''],
 ['et','puslespill','jigsaw puzzle',''],
@@ -4232,6 +4233,8 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','ytre','outer','ytre · ytre · ytre · never changes'],
 ['adj','motsatt','opposite','motsatt · motsatt · motsatte'],
 ['adj','rund','round','rund · rundt · runde'],
+['adj','vannrett','horizontal','vannrett · vannrett · vannrette · vann + rett = straight like water · in a crossword: across · = horisontal ≠ loddrett'],
+['adj','loddrett','vertical','loddrett · loddrett · loddrette · lodd = the weight on a plumb line + rett · in a crossword: down · = vertikal ≠ vannrett'],
 ['adj','flat','flat','flat · flatt · flate'],
 ['adj','dyp','deep','dyp · dypt · dype · ≠ grunn'],
 ['adj','grunn','shallow','grunn · grunt · grunne · grunt vann = shallow water ≠ dyp · en grunn = a reason'],
@@ -6514,6 +6517,7 @@ const SENTS=[
 ['A2','Motoren i bilen bråker.','The car’s engine is noisy.',['transport|motor','preposisjoner|i','transport|bil','verb|å bråke']],
 ['A2','Alle rommene i huset er store.','All the rooms in the house are big.',['pronomen|alle','hjem|rom','preposisjoner|i','hjem|hus','verb|å være','adjektiv|stor']],
 ['A2','Vi har ennå ikke vært i Nord-Norge.','We haven’t been to North Norway yet.',['pronomen|vi','adverb|ennå','adverb|ikke','verb|å være','preposisjoner|i']],
+['A2','Bestefar løser et kryssord hver morgen.','Grandpa does a crossword every morning.',['familie|bestefar','verb|å løse','fritid|kryssord','pronomen|hver','tid|morgen']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6850,6 +6854,8 @@ const SENTS=[
 ['B1','Jeg hadde fullstendig glemt at vi skulle møtes.','I had completely forgotten that we were going to meet.',['verb|å ha','adjektiv|fullstendig','verb|å glemme','konjunksjoner|at','verb|å skulle','verb|å møtes']],
 ['B1','Jeg fikk hilse på selveste kongen.','I got to meet the King himself.',['verb|å få','verb|å hilse','preposisjoner|på','adverb|selveste','folk|konge']],
 ['B1','Legen følger pasienten tett etter operasjonen.','The doctor is following the patient closely after the operation.',['yrker|lege','verb|å følge','folk|pasient','adjektiv|tett','preposisjoner|etter','kroppen|operasjon']],
+['B1','I et kryssord skriver man ordene vannrett og loddrett.','In a crossword you write the words across and down.',['preposisjoner|i','fritid|kryssord','verb|å skrive','pronomen|man','hverdag|ord','adjektiv|vannrett','konjunksjoner|og','adjektiv|loddrett']],
+['B1','Pass på at hylla henger vannrett.','Make sure the shelf is level.',['verb|å passe på','konjunksjoner|at','hjem|hylle','verb|å henge','adjektiv|vannrett']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -7341,7 +7347,7 @@ function ansEN(pt){const out=[];String(pt).split(/[;,]/).map(x=>x.trim()).filter
   if(ENALT[pt]&&out[0])out[0].opt.push(...ENALT[pt]);
   return out.length?out:[{t:pt,opt:[pt]}]}
 /* another correct spelling of a noun, also accepted in Write */
-const NBALT={sjampanje:['champagne'],trøtt:['trett']};
+const NBALT={sjampanje:['champagne'],trøtt:['trett'],vannrett:['horisontal'],loddrett:['vertikal']};
 /* words of the same kind with exactly the same English (fortsatt / fremdeles = still) are all right in English → Norsk; not in dictation */
 let SYNM=null;const synKey=w=>(ART.includes(w.g)?'n':w.g)+'|'+String(w.pt).toLowerCase().trim();
 function synOf(w){if(!SYNM){SYNM=new Map();ALL.forEach(x=>{const k=synKey(x);SYNM.has(k)?SYNM.get(k).push(x):SYNM.set(k,[x])})}return(SYNM.get(synKey(w))||[]).filter(x=>x.nb!==w.nb)}
@@ -8264,6 +8270,9 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'Bestefar løser et kryssord hver morgen.':['Bestefar løser kryssord hver morgen.'],
+ 'I et kryssord skriver man ordene vannrett og loddrett.':['Man skriver ordene vannrett og loddrett i et kryssord.','I et kryssord skriver du ordene vannrett og loddrett.'],
+ 'Pass på at hylla henger vannrett.':['Sørg for at hylla henger vannrett.','Pass på at hylla er vannrett.'],
  /* not yet: ikke … ennå (at the end) and ennå ikke (in the middle) are both right (a2-enna) */
  'Vi har ikke bestemt oss ennå.':['Vi har ennå ikke bestemt oss.'],
  'Vi har ikke spist noe ennå.':['Vi har ennå ikke spist noe.'],
