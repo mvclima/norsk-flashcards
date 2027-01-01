@@ -1,7 +1,7 @@
 // Norwegian Flashcards – offline support.
 // The page is fetched from the network first (so updates show up right away)
 // and falls back to the saved copy when offline. Fonts are cached as they load.
-const CACHE = 'norsk-v423';
+const CACHE = 'norsk-v424';
 const STATE = 'norsk-state'; // reminder settings and today's count, written by the page
 // Norsk Grammatikk lives on the same address and shares the cache storage:
 // only this app's own old copies (norsk-v1, norsk-v2 …) are ever deleted here.

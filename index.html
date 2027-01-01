@@ -723,7 +723,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,839 sentences (346 A1 · 881 A2 · 612 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,840 sentences (346 A1 · 882 A2 · 612 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -792,7 +792,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <ul>
 <li>The topics are in groups (<b>Verbs</b>, <b>Nouns and adjectives</b> …). Tap a group to open or close it; <b>2/6</b> means that you have done 2 of its 6 topics, and a green ✓ that you have done them all. At first only the group of your next topic is open; after that, the app remembers the groups you open and close. With <b>Not done yet</b> and <b>Only the ones with mistakes</b>, every group is open.</li>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
-<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 18 exercises. <b>Read more in Norsk Grammatikk ↗</b>, under the rule, opens the full page of that topic, with tables and more examples, in a new tab.</li>
+<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 22 exercises. <b>Read more in Norsk Grammatikk ↗</b>, under the rule, opens the full page of that topic, with tables and more examples, in a new tab.</li>
 <li><a href="https://mvclima.github.io/norsk-grammatikk/" target="_blank" rel="noopener">Norsk Grammatikk</a> is the companion app: it explains the same 100 topics in full, and 7 pronunciation topics. It links back to the exercises here.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
@@ -3709,7 +3709,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å stenge','to close, shut','stenger · stengte · har stengt'],
 ['verb','å låse','to lock','låser · låste · har låst · Husk å låse døra! · låse seg ute = lock yourself out · ≠ låse opp'],
 ['verb','å låse opp','to unlock','låser opp · låste opp · har låst opp · ≠ låse · låse opp mobilen = unlock the phone'],
-['verb','å bygge','to build','bygger · bygde · har bygd'],
+['verb','å bygge','to build','bygger · bygde / bygget · har bygd / har bygget'],
 ['verb','å reparere','to repair','reparerer · reparerte · har reparert'],
 ['verb','å klippe','to cut (hair, grass)','klipper · klippet · har klippet'],
 ['verb','å skjære','to cut','skjærer · skar · har skåret'],
@@ -6502,6 +6502,7 @@ const SENTS=[
 ['A2','Han spurte om veien.','He asked for directions.',['verb|å spørre','preposisjoner|om','byen|vei']],
 ['A2','Hun spurte om hjelp.','She asked for help.',['verb|å spørre','preposisjoner|om','verb|å hjelpe']],
 ['A2','Barna lager mat på liksom.','The children are pretending to cook.',['familie|barn','verb|å lage','mat|mat','adverb|liksom']],
+['A2','De bygde hytta selv.','They built the cabin themselves.',['pronomen|de','verb|å bygge','hjem|hytte','pronomen|selv']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -7657,7 +7658,7 @@ function sFiltUI(){const t=$('sTheme').value,k=$('sKind').value;
 sFiltUI();
 $('sTheme').onchange=$('sKind').onchange=()=>{sFltDot();if($('sQ').value.trim())search()};
 const X_FORMS={'sånn':['sånt','sånne'],slik:['slikt','slike'],annen:['anna','annet','andre']};
-const VB_ALT={'å brenne':['brente'],'å henge':['hengte']};
+const VB_ALT={'å bygge':['bygde','bygget','har bygd','bygd','har bygget'],'å brenne':['brente'],'å henge':['hengte']};
 const ADJ_IRR={god:['bedre','best','beste'],bra:['bedre','best','beste'],dårlig:['verre','verst','verste'],vond:['verre','verst','verste'],gammel:['eldre','eldst','eldste'],ung:['yngre','yngst','yngste'],stor:['større','størst','største'],liten:['mindre','minst','minste'],lang:['lengre','lengst','lengste'],tung:['tyngre','tyngst','tyngste'],nær:['nærmere','nærmest','nærmeste'],få:['færre','færrest','færreste'],mange:['flere','flest','fleste']};
 function adjCmp(nb){if(/ /.test(nb))return null;if(ADJ_IRR[nb])return ADJ_IRR[nb];
   if(/(e|et|ert|isk|ende|gt|kt|pt|dt|a|o|i|u|y|æ|ø|å)$/.test(nb))return null;
@@ -8236,6 +8237,11 @@ const SEALT={
  'Sånn gjør vi det.':['Slik gjør vi det.'],
  'Vi er ganske forskjellige, men vi liker de samme filmene.':['Vi er ganske ulike, men vi liker de samme filmene.'],
  'Vi snakket om forskjellige ting.':['Vi snakket om ulike ting.'],
+ 'De bygde hytta selv.':['De bygget hytta selv.'],
+ 'Huset ble bygget for over hundre år siden.':['Huset ble bygd for over hundre år siden.'],
+ 'Vi eier et gammelt hus som ble bygget i 1920.':['Vi eier et gammelt hus som ble bygd i 1920.'],
+ 'Huset ble bygget på 1800-tallet.':['Huset ble bygd på 1800-tallet.'],
+ 'Om ti år vil de ha bygget en ny bru her.':['Om ti år vil de ha bygd en ny bru her.'],
  'Jeg hadde fullstendig glemt at vi skulle møtes.':['Jeg hadde helt glemt at vi skulle møtes.'],
  'Da jeg skulle betale i kassen, oppdaget jeg at kortet ikke virket.':['Da jeg skulle betale i kassa, oppdaget jeg at kortet ikke virket.'],
  'Kunne du ha sendt meg lenken til nettsiden du snakket om?':['Kunne du sendt meg lenken til nettsiden du snakket om?','Kunne du ha sendt meg lenken til nettsiden som du snakket om?'],
@@ -10379,7 +10385,7 @@ const GRAM=[
  {k:'c',s:'Naboen min er fra USA. Han er amerikaner.',a:'amerikaner',o:['amerikansker','en amerikansk'],w:'The person → amerikaner, with no article.'},
  {k:'o',s:'Kommer du fra Danmark?',w:'A yes/no question starts with the verb.'}]},
 {id:'a2-weak-strong',lv:'A2',t:'Weak verbs and strong verbs',no:'Svake og sterke verb',
- rule:'<b>Weak</b> verbs take an ending in the past: <b>‑et</b> (<i>vasket</i>), <b>‑te</b> (<i>kjøpte</i>), <b>‑de</b> (<i>prøvde</i>) or <b>‑dde</b> (<i>bodde</i>). <b>Strong</b> verbs take no ending and usually change the vowel: <i>drikke → drakk</i>. The form is the same for every person. Learn each verb with its three forms: <i>drikke – drakk – har drukket</i>.<br>More strong verbs: <i>hjelpe – hjalp, forstå – forsto, treffe – traff, le – lo, synge – sang, slå – slo, dra – dro</i>. New vowel <b>and</b> an ending: <i>velge – valgte, fortelle – fortalte, fortsette – fortsatte</i>.',
+ rule:'<b>Weak</b> verbs take an ending in the past: <b>‑et</b> (<i>vasket</i>), <b>‑te</b> (<i>kjøpte</i>), <b>‑de</b> (<i>prøvde</i>) or <b>‑dde</b> (<i>bodde</i>). Two consonants but <b>‑te</b>: <i>begynne, kjenne, glemme, drømme, spille, bestille</i>. <b>Spelling</b>: a double consonant becomes single before an ending that starts with a consonant, but the vowel stays short: <i>drømme – drømte, spille – spilte, kjenne – kjente, bygge – bygde</i>. Before a vowel it stays double: <i>hoppe – hoppet</i>.<br><b>Strong</b> verbs take no ending and usually change the vowel: <i>drikke → drakk</i>. The form is the same for every person. Learn each verb with its three forms: <i>drikke – drakk – har drukket</i>.<br>More strong verbs: <i>hjelpe – hjalp, forstå – forsto, treffe – traff, le – lo, synge – sang, slå – slo, dra – dro</i>. New vowel <b>and</b> an ending: <i>velge – valgte, fortelle – fortalte, fortsette – fortsatte</i>.',
  w:'Weak = ending (-et, -te, -de, -dde); strong = no ending, often a new vowel.',
  ex:[{k:'f',s:'Vi bodde på landet om sommeren.',a:'bodde',h:'å bo',w:'Short verb ending in a stressed vowel → -dde.'},
  {k:'f',s:'Jeg drakk kaffe i morges.',a:'drakk',h:'å drikke',w:'Strong: drikke – drakk – har drukket.'},
@@ -10396,7 +10402,13 @@ const GRAM=[
  {k:'f',s:'Hun valgte den blå kjolen.',a:'valgte',h:'å velge',c:'Past',w:'A new vowel and an ending: velge – valgte – har valgt.'},
  {k:'f',s:'De lo hele kvelden.',a:'lo',h:'å le',c:'Past',w:'Strong: le – lo – har ledd.'},
  {k:'f',s:'Møtet fortsatte etter lunsj.',a:'fortsatte',h:'å fortsette',c:'Past',w:'A new vowel and an ending: fortsette – fortsatte – har fortsatt.'},
- {k:'f',s:'Jeg traff en gammel venn i byen.',a:'traff',h:'å treffe',c:'Past',w:'Strong: treffe – traff – har truffet.'}]},
+ {k:'f',s:'Jeg traff en gammel venn i byen.',a:'traff',h:'å treffe',c:'Past',w:'Strong: treffe – traff – har truffet.'},
+ {k:'c',s:'Jeg drømte om deg i natt.',a:'drømte',o:['drømmte','drømmet'],w:'drømme takes -te, and mm becomes m before t: drømte.'},
+ {k:'c',s:'Vi spilte sjakk hele kvelden.',a:'spilte',o:['spillte','spillet'],w:'spille takes -te, and ll becomes l before t: spilte.'},
+ {k:'c',s:'Jeg glemte nøklene mine hjemme.',a:'glemte',o:['glemmte','glemmet'],w:'glemme takes -te, and mm becomes m before t: glemte.'},
+ {k:'c',s:'Katten hoppet opp på bordet og spiste fisken min.',a:'hoppet',o:['hoppte','hopet'],w:'hoppe takes -et, and pp stays double before a vowel: hoppet.'},
+ {k:'f',s:'Vi bestilte et enkeltrom med frokost på hotellet.',a:'bestilte',h:'å bestille',c:'Past',w:'bestille – bestilte – har bestilt: ll becomes l before t.'},
+ {k:'f',s:'De bygde hytta selv.',a:'bygde',h:'å bygge',c:'Past',alt:['bygget'],w:'bygge – bygde (gg becomes g before d) or bygget (gg stays before a vowel). Both are right.'}]},
 {id:'a2-past',lv:'A2',t:'Past tense',no:'Preteritum',
  rule:'For something <b>finished at a time in the past</b> (<i>i går, i fjor, forrige uke, for to år siden</i>), and for telling a story: <i>Jeg så en film i går.</i> With a time expression first, the verb still comes second: <i>I går spiste jeg pizza.</i> “Used to” = <i>pleide å</i>.',
  w:'A finished time in the past → past tense.',
