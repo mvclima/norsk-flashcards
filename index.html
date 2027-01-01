@@ -686,7 +686,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <p>Study one theme at a time. Pick a theme at the top, then tap the card to flip it.</p>
 <ul>
 <li>The <b>copy</b> button next to the speaker copies the Norwegian word (with its article, like <i>et eple</i>) so you can paste it somewhere else, for example in a dictionary. It shows ✓ when done. It is on the Norwegian side of the card, here and in Daily practice, and also on Sentences (the whole sentence), Verbs (the infinitive) and Gender (the noun, with its article once you have answered).</li>
-<li>The first list chooses the direction: <b>Norsk → English</b> or <b>English → Norsk</b> decides which side you see first. <b>🔊 Listen → Norsk</b> is the listening mode: you only hear the word (with its article), tap the big speaker to hear it again or <b>🐢 Slower</b>, then say or type it.</li>
+<li>The first list chooses the direction: <b>Norsk → English</b> or <b>English → Norsk</b> decides which side you see first. <b>🔊 Listen → Norsk</b> is the listening mode: you only hear the word (with its article), tap the big speaker to hear it again or <b>🐢 Slower</b>, then say or type it. The app remembers the direction you chose, and <b>Tap</b> or <b>Write</b>, in every theme, <b>Til repetisjon</b> too.</li>
 <li>Countable nouns show the English article too (<i>a cheese → en ost</i>, <i>an apple → et eple</i>), to remind you that the Norwegian word needs its article. Words you can’t count stay without it (<i>milk → ei melk</i>).</li>
 <li><b>Knew it!</b> marks the word as known; <b>Didn’t know</b> marks it as missed. Both move to the next card. <b>← Back</b> goes to the previous one.</li>
 <li>The list next to the buttons filters the cards: all, only the ones you missed, one group of the theme, or one kind of word (en, ei, et, verbs…). <b>Shuffle</b> mixes the order.</li>
@@ -7253,7 +7253,7 @@ function loadTheme(id){
   list();if(!restorePos()){$('filt').value='all';build(false)}
 }
 
-let dir='no',deck=[],i=0,flipped=false;
+let dir='no',deck=[],i=0,flipped=false;try{const d=localStorage.getItem('kjp-fdir');if(d==='pt'||d==='ls')dir=d}catch(e){}$('dSel').value=dir;
 const full=w=>(ART.includes(w.g)?w.g+' ':'')+w.nb;
 /* ---- write mode (#4): answer checking ---- */
 /* fram = frem, framme = fremme, framtid(ig) = fremtid(ig), framover = fremover, framstille = fremstille: both are right, in every answer. Not in fremdeles, fremmed or the verb å fremme */
@@ -7475,7 +7475,7 @@ function render(){
   const flip=()=>{flipped=!flipped;c.classList.toggle('flip',flipped)};
   c.onclick=e=>{if(!e.target.closest('.cpy,.spk,.lsb,a'))flip()};
   c.onkeydown=e=>{if(e.target===c&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
-  if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};if(!$('vFlash').hidden)setTimeout(()=>say(full(w)),250)}
+  if($('fL')){$('fL').onclick=e=>{e.stopPropagation();say(full(w))};$('fSlow').onclick=e=>{e.stopPropagation();say(full(w),.55)};setTimeout(()=>{if(!$('vFlash').hidden)say(full(w))},250)}
   ['s1','s2'].forEach(id=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();say(full(w))}});cpyWire('c1',full(w));cpyWire('c2',full(w));
   $('bYes').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',true);known.add(w.id);missed.delete(w.id);if(VIRT)vSave(w,'k');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,true);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}i++;fSkip();render();list()};
   $('bNo').onclick=()=>{skRec('Vocabulary',FMODE==='write',dir==='ls',false);missed.add(w.id);known.delete(w.id);if(VIRT)vSave(w,'m');else save();srsGrade(VIRT?w.id:curK+'|'+w.id,false);tick();fA[w.id]=Date.now();ansSet(tKey+'-ans',fA);if(VIRT){const tk=THEMES[w.k].key+'-ans',o=ansGet(tk);o[w.id.slice(w.k.length+1)]=Date.now();ansSet(tk,o)}if(VIRT==='due'&&!w.rq){w.rq=true;deck.push({...w,rq:true,rt:Date.now()})}i++;fSkip();render();list()};
@@ -7498,7 +7498,7 @@ function list(){
   $('list').innerHTML=W.map(w=>(w.cat&&w.cat!==last?(last=w.cat,`<tr class="cat"><td colspan="3">${gn(w.cat)}</td></tr>`):'')+`<tr><td class="n">${w.n}</td><td class="nb"><span class="dot g-${w.g}${vbKind(w)?' vk-'+vbKind(w):''}"></span>${full(w)}</td><td>${enPt(w)}${w.sw?`<span class="sws" style="background:${w.sw}"></span>`:''}${known.has(w.id)?' <span class="k">✓</span>':''}</td></tr>`).join('');
 }
 
-function setDir(d){dir=d;$('dSel').value=d;render()}
+function setDir(d){dir=d;$('dSel').value=d;try{localStorage.setItem('kjp-fdir',d)}catch(e){}render()}
 $('dSel').onchange=()=>setDir($('dSel').value);
 wModeUI('fMode',FMODE);$('fMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;FMODE=b.dataset.m;try{localStorage.setItem('kjp-fmode',FMODE)}catch(e){}wModeUI('fMode',FMODE);render()};
 $('shuf').onclick=()=>build(true);
