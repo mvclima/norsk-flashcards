@@ -52,7 +52,7 @@
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "syncedRevision": 143,
+   "syncedRevision": 145,
    "syncedOn": "2027-01-01",
    "inApp": true,
    "topics": [
@@ -68,6 +68,7 @@
     "Verbs with fixed prepositions",
     "Få",
     "Når × Da",
+    "Da",
     "Om × I × For … siden",
     "Tid × Gang × Time",
     "Ennå × Fortsatt × Enda",
@@ -108,7 +109,7 @@
    "groups": {
     "Tenses": 5,
     "Verb constructions": 6,
-    "Time expressions": 4,
+    "Time expressions": 5,
     "Verbs often confused": 8,
     "Quantifiers and determiners": 5,
     "Adjectives and adverbs": 6,
