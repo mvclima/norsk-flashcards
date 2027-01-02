@@ -725,7 +725,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,909 sentences (348 A1 · 937 A2 · 624 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,910 sentences (348 A1 · 938 A2 · 624 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4728,6 +4728,7 @@ adverb:{name:'Adverb',desc:'adverbs',key:'kjp-adverb',groups:[
 ['x','igjen','again','Kan du si det igjen? = Can you say it again? · also: back: Legg den på plass igjen. = Put it back. · ≠ være igjen = be left'],
 ['x','på nytt','again, anew (start over)','begynne på nytt = start over · Prøv på nytt. = Try again. · ≈ igjen'],
 ['x','lenge','(for) a long time','Jeg ventet lenge. = I waited for a long time.'],
+['x','på lenge','for a long time (in negatives)','Jeg har ikke vært syk på lenge. = I haven’t been ill for a long time. · also with a period: Han har ikke spist på to dager. = He hasn’t eaten for two days. · ≠ lenge (without ikke): Jeg ventet lenge.'],
 ['x','lenger','any longer, any more','ikke lenger = no longer'],
 ['x','lenge siden','a long time ago','Det er lenge siden! = It’s been a long time! · with other verbs: for lenge siden: Han flyttet for lenge siden. = He moved a long time ago.'],
 ['x','straks','immediately, in a moment','Jeg kommer straks. = I’ll be right there.'],
@@ -5518,7 +5519,7 @@ const SENTS=[
 ['A2','Om sommeren er det lyst hele natta.','In summer it is light all night.',['tid|sommer','farger|lys','adjektiv|hel','tid|natt'],'V2: the verb comes 2nd, after “Om sommeren”'],
 ['A2','Jeg tok en dusj og kledde på meg.','I took a shower and got dressed.',['verb|å ta','hjem|dusj','verb|å kle på seg']],
 ['A2','Hvor lenge har du bodd her?','How long have you lived here?',['pronomen|hvor lenge','verb|å bo','adverb|her']],
-['A2','Vi har ikke hatt ferie på lenge.','We haven’t had a holiday for a long time.',['verb|å ha','tid|ferie','adverb|lenge']],
+['A2','Vi har ikke hatt ferie på lenge.','We haven’t had a holiday for a long time.',['verb|å ha','adverb|ikke','tid|ferie','adverb|på lenge']],
 ['A2','Barna gleder seg til bursdagen.','The children are looking forward to the birthday.',['familie|barn','verb|å glede seg til','tid|bursdag']],
 ['A2','Han sover alltid dårlig når det er varmt.','He always sleeps badly when it’s hot.',['verb|å sove','adverb|alltid','adjektiv|dårlig','konjunksjoner|når','adjektiv|varm']],
 ['A2','Jeg må lade telefonen min.','I have to charge my phone.',['verb|å måtte','verb|å lade','hverdag|telefon','pronomen|min']],
@@ -6587,6 +6588,7 @@ const SENTS=[
 ['A2','Hvem hopper lengst?','Who jumps the furthest?',['pronomen|hvem','verb|å hoppe','adjektiv|lengst']],
 ['A2','E6 er den lengste veien i Norge.','The E6 is the longest road in Norway.',['verb|å være','adjektiv|lengst','byen|vei','preposisjoner|i','land|Norge']],
 ['A2','Vi sitter ved et langt bord.','We are sitting at a long table.',['verb|å sitte','preposisjoner|ved','adjektiv|lang','hjem|bord']],
+['A2','Jeg har ikke sett henne på lenge.','I haven’t seen her for a long time.',['pronomen|jeg','verb|å ha','adverb|ikke','verb|å se','pronomen|henne','adverb|på lenge']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6601,7 +6603,7 @@ const SENTS=[
 ['B1','Hun er alltid sent ute, så vi har sluttet å vente på henne.','She is always late, so we have stopped waiting for her.',['konjunksjoner|så','preposisjoner|på','pronomen|hun','pronomen|vi','pronomen|henne','verb|å være','verb|å ha','verb|å vente','verb|å slutte','adverb|sent','adverb|alltid','adverb|ut / ute']],
 ['B1','Broren min har bodd i Trondheim siden han begynte å studere.','My brother has lived in Trondheim since he started studying.',['konjunksjoner|siden','preposisjoner|i','familie|bror','pronomen|han','pronomen|min','verb|å ha','verb|å bo','verb|å studere','verb|å begynne']],
 ['A2','Hun ble ferdig i tide.','She finished in time.',['tid|i tide','pronomen|hun','verb|å bli','adjektiv|ferdig']],
-['A2','Jeg har ikke vært syk på lenge.','I haven’t been ill for a long time.',['preposisjoner|på','pronomen|jeg','verb|å være','verb|å ha','adjektiv|syk','adverb|lenge','adverb|ikke']],
+['A2','Jeg har ikke vært syk på lenge.','I haven’t been ill for a long time.',['pronomen|jeg','verb|å være','verb|å ha','adjektiv|syk','adverb|på lenge','adverb|ikke']],
 ['B1','Huset ble bygget på 1800-tallet.','The house was built in the 1800s.',['hjem|hus','preposisjoner|på','verb|å bli','verb|å bygge']],
 ['A2','Hun ble ferdig med boka på to dager.','She finished the book in two days.',['preposisjoner|på','preposisjoner|med','skole|bok','tid|dag','tall|to','pronomen|hun','verb|å bli','adjektiv|ferdig']],
 ['A2','Vi tar oppvasken etter middagen, når alle har spist.','We do the dishes after dinner, when everyone has eaten.',['mat|middag','hjem|oppvask','konjunksjoner|når','preposisjoner|etter','pronomen|vi','pronomen|alle','verb|å ha','verb|å ta','verb|å spise']],
