@@ -321,6 +321,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 .dsteps .dskip{flex:none;margin-left:auto;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:14px;min-height:0;cursor:pointer}.dsteps .dskip:hover{color:var(--red);border-color:var(--red)}
 #dUndo button{border:0;background:none;padding:2px 4px;font:inherit;font-weight:600;color:var(--red);text-decoration:underline;cursor:pointer}
 @media(max-width:520px){.dsteps{gap:6px}.dsteps .dskip,.dall summary{padding:7px 10px}}
+.dsum .ans{display:flex;flex-wrap:wrap}.dsum .ans button{flex:1 1 180px}
 .dlgstep .ans{display:flex;justify-content:center}.dlgstep .ans button{flex:0 1 260px}
 .num .dnew{color:var(--red)}
 .dwk{margin:-6px 0 14px;text-align:center;font-size:14px;color:var(--mut)}.dwk b{color:var(--ink)}
@@ -668,7 +669,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Sentences</b>: sentences due for review and new ones, chosen to use today’s new words and words you already know. They take turns between Gap, Order, Write (you type the whole sentence in Norwegian) and Listen: a dictation where you only hear the sentence (🔊 again, 🐢 slower) and type what you hear. Listen answers count for Listening in Progress; without a voice on the device, Listen becomes Write.</li>
 <li><b>Dialogue</b> (Normal and Long only): one whole dialogue, the first one you haven’t done yet, or else the one where you got the fewest lines right, the longest ago. Each dialogue comes twice: first in <a href="#h-dlg">Listen</a> (hear it with no text, then answer the questions; the summary shows how many you got right), and in the next session in <b>Play a role</b>. <b>Start</b> opens it on the Dialogues page; when it ends, <b>Back to Daily practice</b> brings you to the next step. If you leave halfway, the step says <b>Continue</b> (also in the next session), and the other person’s last line is read again. If you <b>Skip</b> it, the dialogue comes back next time. This dialogue keeps its own place and answers, apart from the Dialogues page, and while you do it the menu stays on Daily practice.</li>
 <li id="h-weak"><b>Weak spot</b>: a few exercises (Short and Normal 5, Long 8) of the <a href="#h-skills">skill</a> you get right least often: Reading, Writing or Listening. The app looks at your answers from the last 30 days and needs at least 20 of them in a skill. <b>Listening</b> is a dictation; <b>Writing</b> takes the page where you make most mistakes when you type (Vocabulary, Sentences, Verbs or Grammar), and <b>Reading</b> the page where you make most mistakes when you choose (Gender, Prepositions or Grammar). Your misses come first, and nothing you have already answered today. A line at the top tells you the skill, its score and the page. The same skill comes in at most three sessions in a row, if another one is weak too. There is no weak spot when you have too few answers, or when every skill is at 90% or more. Clock and Numbers don’t count here.</li>
-<li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak.</li>
+<li><b>Summary</b>: how many you got right the first time in each step (and in the dialogue), today’s new words (in red if you missed them in either round), your daily goal and streak. At the end, <b>Review … words</b> and <b>Review … sentences</b> open what is still due today (the session takes only some of it), the same buttons as in <b>Progress</b>.</li>
 </ol>
 <p><b>Skip</b>, at the top next to <b>All steps</b>, leaves the rest of any step and goes on to the next one. What you skip counts as neither right nor wrong, and nothing changes in your progress: words due stay due, new words stay new, and a grammar topic goes on where you left it in the next session. What you had already answered in the step still counts. Skipped by mistake? Tap <b>Undo</b>, which stays there until you answer something in the next step.</p>
 <ul>
@@ -719,7 +720,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 <li><b>Knew it!</b> moves the word one step up. The first time you know a word it goes straight to step 2.</li>
 <li><b>Didn’t know</b> sends it back to step 1. In <b>Due today</b> it also comes back once more at the end of the same session.</li>
 <li><b>Learning</b> are words still being fixed in memory (reviews up to 14 days apart). <b>Mastered</b> are words that reached 30 days or more, which takes several correct reviews spread over a few weeks.</li>
-<li>Open the theme <b>Til repetisjon / Due today</b> each day to clear the words that are due. <b>Progress</b> shows how many there are, with a <b>Review now</b> button.</li>
+<li>Open the theme <b>Til repetisjon / Due today</b> each day to clear the words that are due. <b>Progress</b> shows how many there are, with a <b>Review … words</b> button (also in the summary of Daily practice).</li>
 <li><b>Sentences</b> follow the same steps, on their own schedule: every answer in Sentences schedules that sentence. Choose <b>Due for review</b> in the Sentences list, or tap <b>Review … sentences</b> in Progress.</li>
 </ul>
 
@@ -8199,7 +8200,7 @@ function themeKnown(k){const t=THEMES[k];let s;try{s=JSON.parse(localStorage.get
 function nextRev(){const t=today(),fut=Object.values(SRS).map(c=>c[1]).filter(d=>d>t);if(!fut.length)return'<div class="lab" style="margin-top:8px">Answer some cards in Vocabulary to start your reviews.</div>';
   const d=Math.min(...fut),n=fut.filter(x=>x===d).length,dd=d-t;return `<div class="lab" style="margin-top:8px">Next review: <b>${dd===1?'tomorrow':`in ${dd} days`}</b> (${n.toLocaleString('en')} word${n===1?'':'s'})</div>`}
 function oRender(){
-  const t=today(),v=Object.values(SRS),due=v.filter(c=>c[1]<=t).length,mast=v.filter(c=>c[0]>=5).length,learn=v.length-mast;
+  const t=today(),v=Object.values(SRS),due=dueList().length,mast=v.filter(c=>c[0]>=5).length,learn=v.length-mast;
   const byK={};ALL.forEach(w=>{(byK[w.k]=byK[w.k]||[]).push(w)});
   let tot=0,nTh=0;const rows=[];
   SECTIONS.forEach(([lab,ids])=>{rows.push(`<tr class="sec"><td colspan="3">${esc(sn(lab))}</td></tr>`);
@@ -8214,12 +8215,11 @@ function oRender(){
   $('oToday').innerHTML=`<h2 class="opgh">Today</h2><div id="oDaily"></div>
    <div class="ostrip" aria-hidden="true">${strip}</div>
    <details class="ocalx" id="oCalX"${cOpen?' open':''}><summary>Streak calendar, 26 weeks ▾</summary><section class="ocal" id="oCal" aria-label="Streak calendar"></section></details>
-   <div class="otrow">${due?`<button id="oRev" class="yes">Review ${due} word${due===1?'':'s'}</button>`:''}${sd?`<button id="oSeRev" class="yes">Review ${sd} sentence${sd===1?'':'s'}</button>`:''}
+   <div class="otrow">${revBtns(due,sd)}
     <span><b>${due}</b> word${due===1?'':'s'} due today${due?'':` · next review: ${esc(nr)}`}</span>
     <span><b>${learn.toLocaleString('en')}</b> learning / <b>${mast.toLocaleString('en')}</b> mastered · <a class="q" href="#h-review">What’s the difference?</a></span></div>`;
   oDaily();calRender();
-  if($('oRev'))$('oRev').onclick=()=>{$('theme').value='due';loadTheme('due');location.hash='vocabulary'};
-  if($('oSeRev'))$('oSeRev').onclick=()=>{seReady=true;location.hash='sentences';seFiltUI();$('seFilt').value='due';seBuild(true)};
+  revWire($('oToday'));
   /* By page: one row per page, the same shape; tap a row for details */
   const op=new Set([...document.querySelectorAll('#oPages details[open]')].map(d=>d.dataset.p));
   const pct=(a,b)=>b?Math.round(a/b*100):0,row=(id,name,w,num,det)=>`<details class="prow" data-p="${id}"${op.has(id)?' open':''}><summary><span>${name}</span><span class="track"><i style="width:${w}%"></i></span><span class="pn">${num}</span></summary><div class="pd">${det}</div></details>`;
@@ -9115,6 +9115,9 @@ function dSent(it,x){const st=$('dStage'),gp=it.m==='gap',od=it.m==='order',no=i
     wMount({stage:st,lang:'no',sentence:true,order:sh,answers:[{t:x.nb,opt:ordOpt(x.nb),near:SENEAR[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
   else if(gp)wMount({stage:st,lang:'no',...gapAns(G,x.nb,ls),flip:()=>{if(!fl)flip()},...dKeep()});
   else if(wr||ls)wMount({stage:st,lang:'no',sentence:true,answers:[{t:x.nb,opt:seOpt(x,ls),near:ls?[]:SENEAR[x.nb]}],flip:()=>{if(!fl)flip()},...dKeep()})}
+/* Review … words / Review … sentences: in Progress and in the summary of the session */
+function revBtns(w,s){return(w?`<button data-rv="w" class="yes">Review ${w} word${w===1?'':'s'}</button>`:'')+(s?`<button data-rv="s" class="yes">Review ${s} sentence${s===1?'':'s'}</button>`:'')}
+function revWire(box){box.querySelectorAll('[data-rv]').forEach(b=>b.onclick=b.dataset.rv==='w'?()=>{$('theme').value='due';loadTheme('due');location.hash='vocabulary'}:()=>{seReady=true;location.hash='sentences';seFiltUI();$('seFilt').value='due';seBuild(true)})}
 function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])=>!it.rq);
   const row=(b,w2,lsn)=>{const r=first.filter(([it])=>it.b===b&&!!it.w2===!!w2&&(lsn===undefined||(it.m==='listen')===lsn));if(!r.length)return'';const ok=r.filter(a=>a[1]===1).length,sk=r.filter(a=>a[1]==='s').length;return `<tr><td>${b==='wk'&&DS.wk?'Weak spot: '+WKN[DS.wk.s]:DBL[b]}${w2?' · writing':''}${lsn?' · listening':''}</td><td class="num2">${sk===r.length?'skipped':`${ok} of ${r.length-sk} right the first time${sk?` · ${sk} skipped`:''}`}</td></tr>`};
   const wMiss=new Set(first.filter(([it,r])=>it.w2&&r===0).map(([it])=>it.id));
@@ -9124,8 +9127,8 @@ function dSummary(){const q=DS.q,first=q.map((it,k)=>[it,DS.r[k]]).filter(([it])
   <table class="dtab"><tbody>${row('rev')}${row('new')}${row('new',1)}${row('vb')}${row('gn')}${row('pr')}${row('gr')}${row('sen',0,false)}${row('sen',0,true)}${DS.dl?(g=>g?`<tr><td>Dialogue · ${esc(LANG==='en'?g.en:g.t)}</td><td class="num2">${DS.dl.skip?'skipped':DS.dl.lq?`Listen: ${DS.dl.ok} of ${DS.dl.n} questions right`:`${DS.dl.ok} of ${DS.dl.n} right the first time`}</td></tr>`:'')(DG.find(g=>g.id===DS.dl.id)):''}${row('wk')}</tbody></table>
   ${nw?`<h3>New words today</h3><div class="swords">${nw}</div>`:''}
   <p>Today ${n} / ${DAILY.goal}${n>=DAILY.goal?' · goal reached!':''}${s?` · ${s}-day streak`:''}. Missed words and sentences come back in Review.</p>
-  <div class="ans"><button class="yes" id="dMore">Another round</button><button id="dDone">Done</button></div></div>`;
-  $('dMore').onclick=()=>dBuild();$('dDone').onclick=()=>{location.hash='#vocabulary'}}
+  <div class="ans">${revBtns(dueList().length,seDue().length)}<button id="dMore">Another round</button></div></div>`;
+  $('dMore').onclick=()=>dBuild();revWire($('dStage'))}
 document.addEventListener('keydown',e=>{
   if(!$('vDaily')||$('vDaily').hidden||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
   if(e.key==='ArrowRight'&&$('dYes'))$('dYes').click();
