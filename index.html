@@ -724,7 +724,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,883 sentences (348 A1 · 913 A2 · 622 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,900 sentences (348 A1 · 928 A2 · 624 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -790,12 +790,12 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-gram">Grammar</h2>
-<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 31 at A1, 49 at A2 and 21 at B1.</p>
+<p>Exercises on the rules of Norwegian grammar, topic by topic, from A1 to B1. The topics follow the grammar summary; 31 at A1, 50 at A2 and 21 at B1.</p>
 <ul>
 <li>The topics are in groups (<b>Verbs</b>, <b>Nouns and adjectives</b> …). Tap a group to open or close it; <b>2/6</b> means that you have done 2 of its 6 topics, and a green ✓ that you have done them all. At first only the group of your next topic is open; after that, the app remembers the groups you open and close. With <b>Not done yet</b> and <b>Only the ones with mistakes</b>, every group is open.</li>
 <li>The box above the list filters it: <b>All topics</b>, one level (<b>Only A1</b>, <b>Only A2</b>, <b>Only B1</b>), <b>Not done yet</b> or <b>Only the ones with mistakes</b>; with this one, a topic opens straight on the exercises you missed. The app remembers your choice.</li>
-<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 22 exercises. <b>Read more in Norsk Grammatikk ↗</b>, under the rule, opens the full page of that topic, with tables and more examples, in a new tab.</li>
-<li><a href="https://mvclima.github.io/norsk-grammatikk/" target="_blank" rel="noopener">Norsk Grammatikk</a> is the companion app: it explains the same 101 topics in full, and 7 pronunciation topics. It links back to the exercises here.</li>
+<li>Pick a topic in the list. At the top you see the <b>Rule</b> in a few lines, then 10 to 24 exercises. <b>Read more in Norsk Grammatikk ↗</b>, under the rule, opens the full page of that topic, with tables and more examples, in a new tab.</li>
+<li><a href="https://mvclima.github.io/norsk-grammatikk/" target="_blank" rel="noopener">Norsk Grammatikk</a> is the companion app: it explains the same 102 topics in full, and 7 pronunciation topics. It links back to the exercises here.</li>
 <li><b>Choose the right word</b>: tap one of the options (or press <kbd>1</kbd> to <kbd>4</kbd>). <b>Write the missing word</b>: type the word that fills the gap, in the form the hint in brackets asks for. <b>Put the words in the right order</b>: tap or drag the words, as in Sentences · Order.</li>
 <li>After each answer you see the whole sentence and <b>why</b> it is right. The speaker and the copy button appear once you have answered, so they don’t give the answer away.</li>
 <li>At the end you see your score and the sentences to look at again. <b>Only the ones I missed</b> gives you just those. The list shows your best score for each topic.</li>
@@ -3984,6 +3984,7 @@ verb:{name:'Verb',desc:'verbs',key:'kjp-verb',from:['kjp-hjem','kjp-reise','kjp-
 ['verb','å låne','to borrow; lend','låner · lånte · har lånt · låne ut = lend'],
 ['verb','å leie','to rent','leier · leide · har leid · leie ut = rent out'],
 ['verb','å eie','to own','eier · eide · har eid'],
+['verb','å drive','to run (a business); to do','driver · drev · har drevet · Hva driver du med? = What do you do? / What are you up to?'],
 ['verb','å skylde','to owe','skylder · skyldte · har skyldt'],
 ['verb','å stjele','to steal','stjeler · stjal · har stjålet · Noen har stjålet sykkelen min! = Someone has stolen my bike! · en tyv = a thief · et tyveri = a theft'],
 ['verb','å tilby','to offer','tilbyr · tilbød · har tilbudt'],
@@ -6561,6 +6562,21 @@ const SENTS=[
 ['A2','Jakka har ei varm hette.','The jacket has a warm hood.',['klaer|jakke','verb|å ha','adjektiv|varm','klaer|hette']],
 ['A2','Det var en gang en konge som bodde i et slott.','Once upon a time there was a king who lived in a castle.',['uttrykk|det var en gang','folk|konge','konjunksjoner|som','verb|å bo','preposisjoner|i','byen|slott']],
 ['A2','Jeg vil bare se meg rundt, takk.','I just want to look around, thanks.',['verb|å ville','adverb|bare','verb|å se seg rundt']],
+['A2','Hun kommer alltid for sent.','She is always late.',['pronomen|hun','adverb|alltid','verb|å komme for sent']],
+['A2','Jeg vil egentlig ikke gå.','I don’t really want to go.',['pronomen|jeg','verb|å ville','adverb|egentlig','adverb|ikke','verb|å gå']],
+['A2','Vi har heldigvis funnet nøkkelen.','Luckily we have found the key.',['adverb|heldigvis','verb|å finne','hjem|nøkkel']],
+['A2','I dag kan jeg dessverre ikke komme.','Unfortunately I can’t come today.',['tid|i dag','verb|å kunne','adverb|dessverre','adverb|ikke','verb|å komme']],
+['A2','Dessverre kan jeg ikke komme.','Unfortunately I can’t come.',['adverb|dessverre','verb|å kunne','adverb|ikke','verb|å komme']],
+['A2','Heldigvis regner det ikke i dag.','Luckily it isn’t raining today.',['adverb|heldigvis','verb|å regne','adverb|ikke','tid|i dag']],
+['A2','Har du alltid bodd her?','Have you always lived here?',['adverb|alltid','verb|å bo','adverb|her']],
+['A2','Hun er ikke alltid hjemme.','She isn’t always at home.',['pronomen|hun','verb|å være','adverb|ikke','adverb|alltid','adverb|hjem / hjemme']],
+['A2','Det er ikke bare dyrt, det er også dårlig.','It’s not only expensive, it’s also bad.',['verb|å være','adverb|ikke','adverb|bare','adjektiv|dyr','adverb|også','adjektiv|dårlig']],
+['A2','Det går sikkert bra.','It’ll probably be fine.',['verb|å gå','adverb|sikkert','adjektiv|bra']],
+['A2','Jeg blir gjerne med.','I’d be happy to come along.',['pronomen|jeg','verb|å bli med','adverb|gjerne']],
+['A2','Kanskje kommer han i morgen.','Maybe he’ll come tomorrow.',['adverb|kanskje','verb|å komme','pronomen|han','tid|i morgen']],
+['A2','Bergen er ikke så stor som Oslo.','Bergen is not as big as Oslo.',['verb|å være','adverb|ikke','adverb|så','adjektiv|stor','konjunksjoner|som']],
+['A2','Hun driver en liten kafé i sentrum.','She runs a small café in the centre.',['pronomen|hun','verb|å drive','adjektiv|liten','byen|kafé','preposisjoner|i','byen|sentrum']],
+['A2','Kurset begynner den femte i tiende.','The course starts on the fifth of October.',['skole|kurs','verb|å begynne','tall|femte','tall|tiende']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -6907,6 +6923,8 @@ const SENTS=[
 ['B1','Hørselen blir dårligere med alderen.','Your hearing gets worse with age.',['kroppen|hørsel','verb|å bli','adjektiv|dårlig','preposisjoner|med','folk|alder']],
 ['B1','Bestemor er blitt gammel og skrøpelig, men hun bor fortsatt hjemme.','Grandma has become old and frail, but she still lives at home.',['familie|bestemor','verb|å bli','adjektiv|gammel','konjunksjoner|og','adjektiv|skrøpelig','konjunksjoner|men','pronomen|hun','verb|å bo','adverb|fortsatt','adverb|hjem / hjemme']],
 ['B1','Hun gikk inn i rommet og så seg rundt.','She went into the room and looked around.',['pronomen|hun','verb|å gå','preposisjoner|i','hjem|rom','konjunksjoner|og','verb|å se seg rundt']],
+['B1','Sjefen er irritert fordi hun alltid kommer for sent.','The boss is annoyed because she is always late.',['arbeid|sjef','verb|å være','adjektiv|irritert','konjunksjoner|fordi','pronomen|hun','adverb|alltid','verb|å komme for sent']],
+['B1','Faren min drev butikk i mange år.','My father ran a shop for many years.',['familie|far','pronomen|min','verb|å drive','byen|butikk','adverb|mange','tid|år']],
 ['B1','Jeg er bare delvis enig med deg.','I only partly agree with you.',['verb|å være enig','adverb|bare','adverb|delvis','preposisjoner|med']],
 ['B1','Prosjektet er delvis finansiert av kommunen.','The project is partly funded by the municipality.',['arbeid|prosjekt','adverb|delvis','preposisjoner|av','samfunn|kommune']]
 ];
@@ -8346,6 +8364,25 @@ const SEALT={
  'Bestemor er blitt gammel og skrøpelig, men hun bor fortsatt hjemme.':['Bestemor har blitt gammel og skrøpelig, men hun bor fortsatt hjemme.','Bestemor er blitt gammel og skrøpelig, men hun bor fremdeles hjemme.','Bestemor har blitt gammel og skrøpelig, men hun bor fremdeles hjemme.'],
  'Jeg vil bare se meg rundt, takk.':['Jeg vil bare se meg omkring, takk.'],
  'Hun gikk inn i rommet og så seg rundt.':['Hun gikk inn i rommet og så seg omkring.','Hun kom inn i rommet og så seg rundt.'],
+ /* sentence adverbs: in the middle or first, with inversion; kanskje first, with or without inversion; sikkert = probably (a2-sentence-adverbs) */
+ 'Hun kommer alltid for sent.':['Hun er alltid forsinket.'],
+ 'Jeg vil egentlig ikke gå.':['Egentlig vil jeg ikke gå.'],
+ 'Vi har egentlig ikke tid til å se på TV.':['Egentlig har vi ikke tid til å se på TV.'],
+ 'Vi har heldigvis funnet nøkkelen.':['Heldigvis har vi funnet nøkkelen.'],
+ 'I dag kan jeg dessverre ikke komme.':['Jeg kan dessverre ikke komme i dag.','Dessverre kan jeg ikke komme i dag.'],
+ 'Dessverre kan jeg ikke komme.':['Jeg kan dessverre ikke komme.'],
+ 'Heldigvis regner det ikke i dag.':['Det regner heldigvis ikke i dag.','I dag regner det heldigvis ikke.'],
+ 'Heldigvis hadde vi tatt med oss regntøy.':['Vi hadde heldigvis tatt med oss regntøy.'],
+ 'Saksbehandlingstiden hos Nav er dessverre lengre enn vi trodde.':['Dessverre er saksbehandlingstiden hos Nav lengre enn vi trodde.'],
+ 'Det er ikke bare dyrt, det er også dårlig.':['Det er ikke bare dyrt, men også dårlig.'],
+ 'Det går sikkert bra.':['Det går sannsynligvis bra.','Det går nok bra.'],
+ 'Hvis det snør mye i natt, blir bussene sikkert forsinket.':['Hvis det snør mye i natt, blir bussene sannsynligvis forsinket.'],
+ 'Jeg har foreløpig ikke bestemt meg, men jeg sier sannsynligvis ja.':['Jeg har foreløpig ikke bestemt meg, men jeg sier sikkert ja.'],
+ 'Jeg blir gjerne med.':['Jeg vil gjerne bli med.'],
+ 'Kanskje kommer han i morgen.':['Kanskje han kommer i morgen.','Han kommer kanskje i morgen.','I morgen kommer han kanskje.'],
+ 'Bergen er ikke så stor som Oslo.':['Bergen er ikke like stor som Oslo.'],
+ 'Kurset begynner den femte i tiende.':['Kurset begynner den femte oktober.','Kurset begynner femte oktober.','Kurset begynner den 5. oktober.','Kurset begynner 5. oktober.','Kurset begynner femte i tiende.','Kurset starter den femte i tiende.','Kurset starter den femte oktober.'],
+ 'Faren min drev butikk i mange år.':['Faren min drev en butikk i mange år.','Min far drev butikk i mange år.','I mange år drev faren min butikk.'],
  /* not yet: ikke … ennå (at the end) and ennå ikke (in the middle) are both right (a2-enna) */
  'Vi har ikke bestemt oss ennå.':['Vi har ennå ikke bestemt oss.'],
  'Vi har ikke spist noe ennå.':['Vi har ennå ikke spist noe.'],
@@ -10449,7 +10486,7 @@ const GRAM=[
  {k:'o',s:'Først river jeg osten, og så lager jeg pizza.',w:'Først and så both take the verb 2nd: river jeg, lager jeg.'},
  {k:'c',s:'I morgen skal jeg jobbe hjemmefra.',a:'skal jeg',o:['jeg skal'],w:'Only the conjugated verb (skal) moves: I morgen skal jeg jobbe.'}]},
 {id:'a1-ikke',lv:'A1',t:'Negation: ikke',no:'Nektelse',
- rule:'<i>ikke</i> (not) comes <b>right after the conjugated verb</b>: <i>Jeg snakker ikke tysk.</i> With a modal or <i>har</i>, it comes before the infinitive or participle: <i>Jeg kan ikke komme.</i> When the verb comes before the subject (questions, inversion), <i>ikke</i> comes after a pronoun: <i>I dag jobber jeg ikke.</i> But it usually comes before a noun or a name: <i>I dag vil ikke Kari komme</i> (<i>I dag vil Kari ikke komme</i> is also right). An unstressed pronoun goes before <i>ikke</i>, a noun after: <i>Jeg ser ham ikke</i> × <i>Jeg ser ikke bilen.</i> <i>aldri</i> takes the same place. <i>ikke noen = ingen</i>, <i>ikke noe = ingenting</i>: <i>Jeg har ikke noen bil = Jeg har ingen bil.</i>',
+ rule:'<i>ikke</i> (not) comes <b>right after the conjugated verb</b>: <i>Jeg snakker ikke tysk.</i> With a modal or <i>har</i>, it comes before the infinitive or participle: <i>Jeg kan ikke komme.</i> When the verb comes before the subject (questions, inversion), <i>ikke</i> comes after a pronoun: <i>I dag jobber jeg ikke.</i> But it usually comes before a noun or a name: <i>I dag vil ikke Kari komme</i> (<i>I dag vil Kari ikke komme</i> is also right). An unstressed pronoun goes before <i>ikke</i>, a noun after: <i>Jeg ser ham ikke</i> × <i>Jeg ser ikke bilen.</i> <i>aldri</i> and <i>alltid</i> take the same place (see <b>Sentence adverbs</b>, A2). <i>ikke noen = ingen</i>, <i>ikke noe = ingenting</i>: <i>Jeg har ikke noen bil = Jeg har ingen bil.</i>',
  w:'ikke comes right after the conjugated verb.',
  ex:[{k:'c',s:'Jeg liker ikke kaffe.',a:'liker ikke',o:['ikke liker'],w:'ikke comes after the verb: liker ikke.'},
  {k:'c',s:'I dag jobber jeg ikke.',a:'jobber jeg ikke',o:['jeg jobber ikke','jobber ikke jeg'],w:'I dag first → verb + subject, then ikke.'},
@@ -10551,7 +10588,7 @@ const GRAM=[
  {k:'c',s:'Det går tre hundre elever på skolen.',a:'tre hundre',o:['tre tusen','tretti'],c:'300',w:'300 = tre hundre.'},
  {k:'c',s:'Vi spiser lunsj klokka tolv.',a:'tolv',o:['to','tjue'],c:'12',w:'12 = tolv.'}]},
 {id:'a1-time',lv:'A1',t:'Dates and time',no:'Dato og klokkeslett',
- rule:'Norwegians count towards the half hour: <b><i>halv fire</i> = 3:30</b>, not 4:30. <i>kvart over / kvart på</i> = quarter past / to; <i>ti på halv fire</i> = 3:20. A clock time takes no preposition: <i>klokka åtte</i>. Weekdays take <i>på</i> (<i>på fredag</i>), months and years take <i>i</i> (<i>i januar, i 2024</i>). Dates use ordinals: <i>den tredje mai</i>, 16. desember = <i>sekstende desember</i>.',
+ rule:'Norwegians count towards the half hour: <b><i>halv fire</i> = 3:30</b>, not 4:30. <i>kvart over / kvart på</i> = quarter past / to; <i>ti på halv fire</i> = 3:20. A clock time takes no preposition: <i>klokka åtte</i>. Weekdays take <i>på</i> (<i>på fredag</i>), months and years take <i>i</i> (<i>i januar, i 2024</i>). Dates use ordinals: <i>den tredje mai</i>, 16. desember = <i>sekstende desember</i>. In speech the month is often an ordinal too: 5.10. = <i>femte i tiende</i> or <i>femte oktober</i>.',
  w:'halv = half way to the next hour. på + weekday, i + month/year.',
  ex:[{k:'c',s:'Vi spiser lunsj i kantina klokka halv tolv.',a:'halv tolv',o:['halv ett'],c:'11:30',w:'11:30 = halv tolv (half way to twelve).'},
  {k:'c',s:'Butikken åpner klokka ni.',a:'klokka',o:['på klokka','i klokka'],w:'A clock time takes no preposition: klokka ni.'},
@@ -10562,7 +10599,8 @@ const GRAM=[
  {k:'c',s:'Jeg har fri på fredag.',a:'på',o:['i'],w:'Weekdays take på: på fredag.'},
  {k:'c',s:'Jeg kom til Norge i 2024.',a:'i',o:['på'],w:'Years take i: i 2024.'},
  {k:'c',s:'Du må svare innen fredag.',a:'innen',o:['i','på'],w:'A deadline → innen.'},
- {k:'c',s:'I dag er det sekstende desember.',a:'sekstende',o:['seksten'],c:'16. desember',w:'Dates use ordinals: sekstende desember.'}]},
+ {k:'c',s:'I dag er det sekstende desember.',a:'sekstende',o:['seksten'],c:'16. desember',w:'Dates use ordinals: sekstende desember.'},
+ {k:'c',s:'Kurset begynner den femte i tiende.',a:'femte i tiende',o:['fem i ti','femte på tiende'],c:'5.10., in speech',w:'In speech the month is often an ordinal too: femte i tiende = femte oktober.'}]},
 {id:'a1-polite',lv:'A1',t:'Polite expressions',no:'Høflighetsfraser',
  rule:'Norwegian has no single word for “please”: politeness comes from questions (<i>Kan jeg få …?</i>), from <i>takk</i>, and from fixed phrases. <i>Unnskyld</i> gets attention; <i>Beklager</i> is a real apology. <i>Vær så god</i> = here you are. Reply to <i>takk</i> with <i>Bare hyggelig</i>, to <i>Takk for maten</i> with <i>Velbekomme</i>. <i>Takk for sist</i> when you meet again. <i>I like måte</i> = the same to you. <i>Vær så snill</i> sounds like pleading.',
  w:'Learn each phrase with its situation.',
@@ -10593,7 +10631,7 @@ const GRAM=[
  {k:'c',s:'Naboen min er fra USA. Han er amerikaner.',a:'amerikaner',o:['amerikansker','en amerikansk'],w:'The person → amerikaner, with no article.'},
  {k:'o',s:'Kommer du fra Danmark?',w:'A yes/no question starts with the verb.'}]},
 {id:'a2-weak-strong',lv:'A2',t:'Weak verbs and strong verbs',no:'Svake og sterke verb',
- rule:'<b>Weak</b> verbs take an ending in the past: <b>‑et</b> (<i>vasket</i>), <b>‑te</b> (<i>kjøpte</i>), <b>‑de</b> (<i>prøvde</i>) or <b>‑dde</b> (<i>bodde</i>). Two consonants but <b>‑te</b>: <i>begynne, kjenne, glemme, drømme, spille, bestille</i>. <b>Spelling</b>: a double consonant becomes single before an ending that starts with a consonant, but the vowel stays short: <i>drømme – drømte, spille – spilte, kjenne – kjente, bygge – bygde</i>. Before a vowel it stays double: <i>hoppe – hoppet</i>.<br><b>Strong</b> verbs take no ending and usually change the vowel: <i>drikke → drakk</i>. The form is the same for every person. Learn each verb with its three forms: <i>drikke – drakk – har drukket</i>.<br>More strong verbs: <i>hjelpe – hjalp, forstå – forsto, treffe – traff, le – lo, synge – sang, slå – slo, dra – dro</i>. New vowel <b>and</b> an ending: <i>velge – valgte, fortelle – fortalte, fortsette – fortsatte</i>.',
+ rule:'<b>Weak</b> verbs take an ending in the past: <b>‑et</b> (<i>vasket</i>), <b>‑te</b> (<i>kjøpte</i>), <b>‑de</b> (<i>prøvde</i>) or <b>‑dde</b> (<i>bodde</i>). Two consonants but <b>‑te</b>: <i>begynne, kjenne, glemme, drømme, spille, bestille</i>. <b>Spelling</b>: a double consonant becomes single before an ending that starts with a consonant, but the vowel stays short: <i>drømme – drømte, spille – spilte, kjenne – kjente, bygge – bygde</i>. Before a vowel it stays double: <i>hoppe – hoppet</i>.<br><b>Strong</b> verbs take no ending and usually change the vowel: <i>drikke → drakk</i>. The form is the same for every person. Learn each verb with its three forms: <i>drikke – drakk – har drukket</i>.<br>More strong verbs: <i>hjelpe – hjalp, forstå – forsto, treffe – traff, le – lo, synge – sang, slå – slo, dra – dro, drive – drev</i> (run a business, do). New vowel <b>and</b> an ending: <i>velge – valgte, fortelle – fortalte, fortsette – fortsatte</i>.',
  w:'Weak = ending (-et, -te, -de, -dde); strong = no ending, often a new vowel.',
  ex:[{k:'f',s:'Vi bodde på landet om sommeren.',a:'bodde',h:'å bo',w:'Short verb ending in a stressed vowel → -dde.'},
  {k:'f',s:'Jeg drakk kaffe i morges.',a:'drakk',h:'å drikke',w:'Strong: drikke – drakk – har drukket.'},
@@ -10616,7 +10654,9 @@ const GRAM=[
  {k:'c',s:'Jeg glemte nøklene mine hjemme.',a:'glemte',o:['glemmte','glemmet'],w:'glemme takes -te, and mm becomes m before t: glemte.'},
  {k:'c',s:'Katten hoppet opp på bordet og spiste fisken min.',a:'hoppet',o:['hoppte','hopet'],w:'hoppe takes -et, and pp stays double before a vowel: hoppet.'},
  {k:'f',s:'Vi bestilte et enkeltrom med frokost på hotellet.',a:'bestilte',h:'å bestille',c:'Past',w:'bestille – bestilte – har bestilt: ll becomes l before t.'},
- {k:'f',s:'De bygde hytta selv.',a:'bygde',h:'å bygge',c:'Past',alt:['bygget'],w:'bygge – bygde (gg becomes g before d) or bygget (gg stays before a vowel). Both are right.'}]},
+ {k:'f',s:'De bygde hytta selv.',a:'bygde',h:'å bygge',c:'Past',alt:['bygget'],w:'bygge – bygde (gg becomes g before d) or bygget (gg stays before a vowel). Both are right.'},
+ {k:'f',s:'Faren min drev butikk i mange år.',a:'drev',h:'å drive',c:'Past',w:'drive – drev – har drevet: strong, no ending.'},
+ {k:'c',s:'Hun driver en liten kafé i sentrum.',a:'driver',o:['drev','drevet'],c:'She runs a small café …',w:'drive – drev – har drevet. Present: driver.'}]},
 {id:'a2-past',lv:'A2',t:'Past tense',no:'Preteritum',
  rule:'For something <b>finished at a time in the past</b> (<i>i går, i fjor, forrige uke, for to år siden</i>), and for telling a story: <i>Jeg så en film i går.</i> With a time expression first, the verb still comes second: <i>I går spiste jeg pizza.</i> “Used to” = <i>pleide å</i>.',
  w:'A finished time in the past → past tense.',
@@ -11034,7 +11074,7 @@ const GRAM=[
  {k:'f',s:'Vi må vente en halv time.',a:'halv',h:'half',w:'en time → halv.'},
  {k:'c',s:'Halvparten av studentene er fra utlandet.',a:'Halvparten av',o:['Halv av','Halve'],w:'half of = halvparten av.'}]},
 {id:'a2-comparative',lv:'A2',t:'Comparative and superlative',no:'Komparativ og superlativ',
- rule:'<b>-ere, -est</b>: <i>fin – finere – finest</i>; <i>-ig, -lig</i> take only <b>-st</b>: <i>billigst</i>. Irregular: <i>god – bedre – best, stor – større – størst, liten – mindre – minst, gammel – eldre – eldst</i>. Long words: <b>mer, mest</b>. Than = <b>enn</b>; as … as = <b>like … som</b>. Before a noun: <i>den billigst<b>e</b> bilen</i>.<br>Between only two, Norwegian also uses the superlative: <i>Hvem er <b>eldst</b>, Kari eller Ole?</i> (Who is older?)',
+ rule:'<b>-ere, -est</b>: <i>fin – finere – finest</i>; <i>-ig, -lig</i> take only <b>-st</b>: <i>billigst</i>. Irregular: <i>god – bedre – best, stor – større – størst, liten – mindre – minst, gammel – eldre – eldst</i>. Long words: <b>mer, mest</b>. Than = <b>enn</b>; as … as = <b>like … som</b>; not as … as = <b>ikke så … som</b> (or <b>ikke like … som</b>): <i>Bergen er ikke så stor som Oslo.</i> Before a noun: <i>den billigst<b>e</b> bilen</i>.<br>Between only two, Norwegian also uses the superlative: <i>Hvem er <b>eldst</b>, Kari eller Ole?</i> (Who is older?)',
  w:'-ere / -est, or mer / mest. than = enn. Before a noun: den … -ste.',
  ex:[{k:'c',s:'Han er eldre enn broren sin.',a:'eldre',o:['gamlere','eldst'],w:'Irregular: gammel – eldre – eldst.'},
  {k:'f',s:'Hun er flinkere i norsk enn broren sin.',a:'flinkere',h:'flink',w:'With enn: the comparative, -ere.'},
@@ -11047,7 +11087,9 @@ const GRAM=[
  {k:'c',s:'Hun er en av de mest kjente forfatterne i Norge.',a:'mest kjente',o:['mest kjent','mer kjente'],w:'Participles take mest; before a plural noun: kjente.'},
  {k:'o',s:'Toget er raskere enn bussen.',w:'Comparative + enn.'},
  {k:'c',s:'Hvem er eldst, Kari eller Ole?',a:'eldst',o:['eldre','gammelst'],w:'Between two, with no enn: the superlative, eldst.'},
- {k:'c',s:'Hvilken by er størst, Oslo eller Bergen?',a:'størst',o:['større','storst'],w:'Between two, with no enn: the superlative, størst.'}]},
+ {k:'c',s:'Hvilken by er størst, Oslo eller Bergen?',a:'størst',o:['større','storst'],w:'Between two, with no enn: the superlative, størst.'},
+ {k:'c',s:'Bergen er ikke så stor som Oslo.',a:'så stor som',o:['så stor enn','større som'],w:'not as … as = ikke så … som. ikke like stor som is also right.'},
+ {k:'c',s:'Jeg har aldri vært så sliten som i dag.',a:'som',o:['enn','like'],w:'as … as with a negation → så … som. enn goes with the comparative: mer sliten enn.'}]},
 {id:'a2-lang-lenge',lv:'A2',t:'Lang × Lenge',no:'Lang × Lenge',
  rule:'<b>lang</b> describes a thing: <i>en lang tur, Hvor lang er filmen?</i> <b>lenge</b> tells how long something goes on, with a verb: <i>Hvor lenge har du bodd her?</i> In the comparative: <b>lengre</b> for a thing (<i>en lengre tur</i>), <b>lenger</b> for time (<i>bli litt lenger</i>) and “any more” (<i>ikke … lenger</i>).',
  w:'A thing → lang, lengre. An action → lenge, lenger.',
@@ -11074,6 +11116,25 @@ const GRAM=[
  {k:'c',s:'Selv om jeg var nervøs, gikk eksamenen veldig bra.',a:'bra',o:['brat','god'],w:'bra never changes.'},
  {k:'c',s:'Det er farlig å kjøre fort på glatte veier.',a:'fort',o:['rask','forte'],w:'fort is already an adverb and never changes.'},
  {k:'o',s:'Han kjører altfor fort.',w:'Subject + verb + how.'}]},
+{id:'a2-sentence-adverbs',lv:'A2',t:'Sentence adverbs',no:'Setningsadverb',
+ rule:'They say something about the whole sentence: <b>how often</b> (<i>alltid, ofte, sjelden, aldri</i>), <b>how certain</b> (<i>kanskje, sikkert, sannsynligvis</i>), <b>the speaker’s view</b> (<i>dessverre, heldigvis, egentlig, gjerne</i>), and <i>bare, også</i>. They take <b>the same place as ikke</b>:<br>1. One verb → after it: <i>Hun kommer <b>alltid</b> for sent.</i><br>2. Two verbs → between them: <i>Vi har <b>heldigvis</b> funnet nøkkelen.</i><br>3. Inversion or question → after the subject pronoun: <i>Har du <b>alltid</b> bodd her?</i><br>4. Subordinate clause → before the verb: <i>… fordi hun <b>alltid</b> kommer for sent.</i><br><b>With ikke</b>, the other adverb usually comes first: <i>egentlig ikke, dessverre ikke, kanskje ikke</i>. When <i>ikke</i> negates only the adverb, it comes first: <i>ikke alltid</i> (not always), <i>ikke bare</i> (not only).<br><b>First in the sentence</b> → inversion: <i>Dessverre kan jeg ikke komme.</i> After <i>kanskje</i> it is optional: <i>Kanskje kommer han = Kanskje han kommer.</i><br><b>sikkert</b> usually means <i>probably</i>, not <i>certainly</i>: <i>Det går sikkert bra.</i>',
+ w:'Where would ikke go? Put the adverb in the same place.',
+ ex:[{k:'c',s:'Hun kommer alltid for sent.',a:'kommer alltid',o:['alltid kommer'],w:'One verb → the adverb comes after it.'},
+ {k:'c',s:'Jeg vil egentlig ikke gå.',a:'vil egentlig ikke gå',o:['vil gå egentlig ikke','egentlig ikke vil gå'],w:'Two verbs → between them. egentlig comes before ikke.'},
+ {k:'c',s:'Vi har heldigvis funnet nøkkelen.',a:'har heldigvis funnet',o:['heldigvis har funnet','har funnet heldigvis'],w:'Two verbs → the adverb goes between them.'},
+ {k:'c',s:'I dag kan jeg dessverre ikke komme.',a:'kan jeg dessverre ikke',o:['jeg kan dessverre ikke','dessverre kan jeg ikke'],w:'Inversion after I dag: verb + pronoun + adverb + ikke.'},
+ {k:'c',s:'Har du alltid bodd her?',a:'du alltid bodd',o:['alltid du bodd','du bodd alltid'],w:'A question → after the subject pronoun.'},
+ {k:'c',s:'Sjefen er irritert fordi hun alltid kommer for sent.',a:'alltid kommer',o:['kommer alltid'],w:'Subordinate clause → the adverb comes before the verb.'},
+ {k:'c',s:'Hun er ikke alltid hjemme.',a:'ikke alltid',o:['alltid ikke'],c:'She isn’t always at home.',w:'ikke negates only alltid → ikke comes first: not always.'},
+ {k:'c',s:'Det er ikke bare dyrt, det er også dårlig.',a:'ikke bare',o:['bare ikke'],c:'It’s not only expensive …',w:'not only → ikke bare.'},
+ {k:'c',s:'Dessverre kan jeg ikke komme.',a:'kan jeg',o:['jeg kan'],w:'The adverb comes first → verb before subject.'},
+ {k:'f',s:'Det går sikkert bra.',a:'sikkert',h:'probably',alt:['sannsynligvis','nok','trolig'],w:'sikkert usually means probably. sannsynligvis is also right.'},
+ {k:'f',s:'Jeg blir gjerne med.',a:'gjerne',h:'gladly',w:'gjerne = gladly, I’d be happy to. It comes after the verb blir.'},
+ {k:'f',s:'Han drikker aldri kaffe om kvelden.',a:'aldri',h:'never',w:'aldri takes the same place as ikke.'},
+ {k:'o',s:'Heldigvis regner det ikke i dag.',w:'Heldigvis first → inversion: regner det.'},
+ {k:'o',s:'Kanskje kommer han i morgen.',w:'After kanskje, inversion is optional: Kanskje han kommer i morgen is also right.'},
+ {k:'o',s:'Jeg forstår ikke hvorfor bussen alltid kommer for sent.',w:'hvorfor starts a subordinate clause → alltid before the verb.'},
+ {k:'o',s:'Vi har egentlig ikke tid til å se på TV.',w:'One verb → egentlig and ikke after it, egentlig first.'}]},
 {id:'a2-slik-sann',lv:'A2',t:'Slik × Sånn',no:'Slik × Sånn',
  rule:'Both mean <i>like this / like that</i> or <i>such</i>. <b>sånn</b> is spoken and informal, <b>slik</b> is more neutral and written.<br><b>How?</b> It never changes: <i>Sånn gjør vi det. = Slik gjør vi det.</i><br><b>What kind?</b> It follows the noun: <i>en <b>sånn / slik</b> bil · et <b>sånt / slikt</b> hus · <b>sånne / slike</b> biler</i>.<br>Fixed: <i>sånn cirka</i> (roughly), <i>sånn passe</i> (so-so), <i>noe sånt</i> (something like that), <i>slik at</i> (so that, in writing), <i>sånn som / slik som</i> (like, such as). “So” before an adjective = <b>så</b>: <i>Den er så stor!</i>',
  w:'How? → sånn / slik, no change. What kind? → sånn, sånt, sånne / slik, slikt, slike.',

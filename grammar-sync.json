@@ -4,8 +4,8 @@
  "levels": {
   "A1": {
    "tab": "aabe249b-249b",
-   "syncedRevision": 97,
-   "syncedOn": "2027-01-01",
+   "syncedRevision": 99,
+   "syncedOn": "2027-01-02",
    "inApp": true,
    "topics": [
     "Present tense",
@@ -52,8 +52,8 @@
   },
   "A2": {
    "tab": "926a9d8b-05b9",
-   "syncedRevision": 145,
-   "syncedOn": "2027-01-01",
+   "syncedRevision": 147,
+   "syncedOn": "2027-01-02",
    "inApp": true,
    "topics": [
     "Weak verbs and strong verbs",
@@ -88,6 +88,7 @@
     "Comparative and superlative",
     "Lang × Lenge",
     "Adverbs from adjectives: -t",
+    "Sentence adverbs",
     "Slik × Sånn",
     "Annerledes × Forskjellig × Ulik",
     "Samme × Like",
@@ -112,7 +113,7 @@
     "Time expressions": 5,
     "Verbs often confused": 8,
     "Quantifiers and determiners": 5,
-    "Adjectives and adverbs": 6,
+    "Adjectives and adverbs": 7,
     "Possession and word formation": 3,
     "Conjunctions": 4,
     "Subordinate clauses": 6,
