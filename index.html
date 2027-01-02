@@ -725,7 +725,7 @@ nav.side{overflow-y:auto;overscroll-behavior:contain}nav.side>*{flex-shrink:0}
 </ul>
 
 <h2 id="h-sent">Sentences</h2>
-<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,900 sentences (348 A1 · 928 A2 · 624 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
+<p>Cards with whole sentences at levels <b>A1</b>, <b>A2</b> and <b>B1</b>: 1,909 sentences (348 A1 · 937 A2 · 624 B1). Read the sentence, say what it means (or say it in Norwegian with <b>English → Norsk</b>, or listen to it with <b>🔊 Listen → Norsk</b>), then flip to check.</p>
 <ul>
 <li>The back shows the translation and the words of the sentence that are in the deck, with their meaning. In the passive (<i>Huset ble bygget</i>), <i>å bli</i> is shown as <i>to be (passive voice)</i>, not as <i>to become</i>.</li>
 <li><b>Due for review</b> in the list shows the sentences that are due today, see <a href="#h-review">Review</a>.</li>
@@ -4223,7 +4223,7 @@ adjektiv:{name:'Adjektiv',desc:'adjectives',key:'kjp-adjektiv',groups:[
 ['adj','minst','smallest; at least','superlative of liten · minst · minst · minste · den minste = the smallest · minst to timer = at least two hours'],
 ['adj','lang','long','lang · langt · lange · lengre · lengst'],
 ['adj','lengre','longer','comparative of lang · never changes · lengre enn = longer than · ≠ lenger = any longer (time)'],
-['adj','lengst','longest','superlative of lang · lengst · lengst · lengste · den lengste dagen = the longest day'],
+['adj','lengst','longest','superlative of lang · lengst · lengst · lengste · den lengste dagen = the longest day · also with a verb, for time and distance: Hvem har bodd her lengst? = Who has lived here the longest? · Hvem hopper lengst? = Who jumps the furthest?'],
 ['adj','kort','short','kort · kort · korte'],
 ['adj','høy','tall, high; loud','høy · høyt · høye'],
 ['adj','lav','low, short','lav · lavt · lave'],
@@ -6578,6 +6578,15 @@ const SENTS=[
 ['A2','Bergen er ikke så stor som Oslo.','Bergen is not as big as Oslo.',['verb|å være','adverb|ikke','adverb|så','adjektiv|stor','konjunksjoner|som']],
 ['A2','Hun driver en liten kafé i sentrum.','She runs a small café in the centre.',['pronomen|hun','verb|å drive','adjektiv|liten','byen|kafé','preposisjoner|i','byen|sentrum']],
 ['A2','Kurset begynner den femte i tiende.','The course starts on the fifth of October.',['skole|kurs','verb|å begynne','tall|femte','tall|tiende']],
+['A2','Hvor langt er det til stasjonen?','How far is it to the station?',['adverb|langt','verb|å være','preposisjoner|til','transport|stasjon']],
+['A2','Det er langt til stasjonen.','It’s a long way to the station.',['verb|å være','adverb|langt','preposisjoner|til','transport|stasjon']],
+['A2','Vi gikk langt.','We walked a long way.',['verb|å gå','adverb|langt']],
+['A2','Hvor lang er veien?','How long is the road?',['pronomen|hvor lang','verb|å være','byen|vei']],
+['A2','Det er lenge til jul.','It’s a long time until Christmas.',['verb|å være','adverb|lenge','preposisjoner|til','tid|jul']],
+['A2','Hvem har bodd her lengst?','Who has lived here the longest?',['pronomen|hvem','verb|å bo','adverb|her','adjektiv|lengst']],
+['A2','Hvem hopper lengst?','Who jumps the furthest?',['pronomen|hvem','verb|å hoppe','adjektiv|lengst']],
+['A2','E6 er den lengste veien i Norge.','The E6 is the longest road in Norway.',['verb|å være','adjektiv|lengst','byen|vei','preposisjoner|i','land|Norge']],
+['A2','Vi sitter ved et langt bord.','We are sitting at a long table.',['verb|å sitte','preposisjoner|ved','adjektiv|lang','hjem|bord']],
 ['B1','Selv om jobben er travel, trives jeg godt på arbeidsplassen.','Even though the job is busy, I’m happy at my workplace.',['konjunksjoner|selv om','arbeid|jobb','adjektiv|travel','verb|å trives','adverb|godt','arbeid|arbeidsplass'],'Sub-clause first → the main verb comes right after the comma'],
 ['B1','Det er viktig å sortere avfallet for å beskytte miljøet.','It’s important to sort the waste to protect the environment.',['adjektiv|viktig','verb|å sortere','hjem|avfall','verb|å beskytte','natur|miljø','preposisjoner|for å']],
 ['B1','Etter at jeg hadde levert søknaden, fikk jeg svar innen en uke.','After I had handed in the application, I got an answer within a week.',['konjunksjoner|etter at','verb|å levere','arbeid|søknad','verb|å få','skole|svar','preposisjoner|innen','tid|uke'],'Sub-clause first → the main verb comes right after the comma'],
@@ -8383,6 +8392,9 @@ const SEALT={
  'Bergen er ikke så stor som Oslo.':['Bergen er ikke like stor som Oslo.'],
  'Kurset begynner den femte i tiende.':['Kurset begynner den femte oktober.','Kurset begynner femte oktober.','Kurset begynner den 5. oktober.','Kurset begynner 5. oktober.','Kurset begynner femte i tiende.','Kurset starter den femte i tiende.','Kurset starter den femte oktober.'],
  'Faren min drev butikk i mange år.':['Faren min drev en butikk i mange år.','Min far drev butikk i mange år.','I mange år drev faren min butikk.'],
+ 'Det er langt til stasjonen.':['Det er lang vei til stasjonen.','Det er en lang vei til stasjonen.'],
+ 'Hvem har bodd her lengst?':['Hvem har bodd lengst her?'],
+ 'E6 er den lengste veien i Norge.':['E6 er Norges lengste vei.','Den lengste veien i Norge er E6.'],
  /* not yet: ikke … ennå (at the end) and ennå ikke (in the middle) are both right (a2-enna) */
  'Vi har ikke bestemt oss ennå.':['Vi har ennå ikke bestemt oss.'],
  'Vi har ikke spist noe ennå.':['Vi har ennå ikke spist noe.'],
@@ -11093,9 +11105,9 @@ const GRAM=[
  {k:'c',s:'Hvilken by er størst, Oslo eller Bergen?',a:'størst',o:['større','storst'],w:'Between two, with no enn: the superlative, størst.'},
  {k:'c',s:'Bergen er ikke så stor som Oslo.',a:'så stor som',o:['så stor enn','større som'],w:'not as … as = ikke så … som. ikke like stor som is also right.'},
  {k:'c',s:'Jeg har aldri vært så sliten som i dag.',a:'som',o:['enn','like'],w:'as … as with a negation → så … som. enn goes with the comparative: mer sliten enn.'}]},
-{id:'a2-lang-lenge',lv:'A2',t:'Lang × Lenge',no:'Lang × Lenge',
- rule:'<b>lang</b> describes a thing: <i>en lang tur, Hvor lang er filmen?</i> <b>lenge</b> tells how long something goes on, with a verb: <i>Hvor lenge har du bodd her?</i> In the comparative: <b>lengre</b> for a thing (<i>en lengre tur</i>), <b>lenger</b> for time (<i>bli litt lenger</i>) and “any more” (<i>ikke … lenger</i>).',
- w:'A thing → lang, lengre. An action → lenge, lenger.',
+{id:'a2-lang-lenge',lv:'A2',t:'Lang × Langt × Lenge',no:'Lang × Langt × Lenge',
+ rule:'<b>lang</b> describes a <b>thing</b>: <i>en lang tur, Hvor lang er veien?</i> Neuter: <i>et lang<b>t</b> bord</i>.<br><b>langt</b> is also an adverb of <b>distance</b> (far), with a verb of movement or <i>det er … til</i>: <i>Vi gikk langt. Hvor langt er det til stasjonen?</i><br><b>lenge</b> is about <b>time</b>, how long something goes on: <i>Hvor lenge har du bodd her? Det er lenge til jul.</i><br>Comparative: <b>lengre</b> for a thing (<i>en lengre tur</i>), <b>lenger</b> for time (<i>bli litt lenger</i>) and “any more” (<i>ikke … lenger</i>).<br>Superlative of all three: <b>lengst</b>: <i>den lengste veien, Hvem har bodd her lengst? Hvem hopper lengst?</i><br>Quick test: can you say <i>far</i> in English? → <i>langt</i>.',
+ w:'A thing → lang, lengre. Distance (far) → langt. Time → lenge, lenger.',
  ex:[{k:'c',s:'Vi måtte vente lenge på legen.',a:'lenge',o:['lang','lengre'],w:'An action (vente) → lenge.'},
  {k:'c',s:'Hvor lang er filmen?',a:'lang',o:['lenge','lenger'],w:'A thing (filmen) + er → lang.'},
  {k:'f',s:'Hvor lenge skal du være i Bergen?',a:'lenge',h:'lang / lenge',w:'An action (være i Bergen) → lenge.'},
@@ -11105,7 +11117,16 @@ const GRAM=[
  {k:'c',s:'Etter jul blir dagene lengre.',a:'lengre',o:['lenger','lenge'],w:'A thing (dagene) → lengre.'},
  {k:'c',s:'Kan du bli litt lenger?',a:'lenger',o:['lengre','lang'],w:'An action (bli) → lenger.'},
  {k:'c',s:'Filmen var lengre enn jeg trodde.',a:'lengre',o:['lenger','lang'],w:'A thing (filmen) → lengre.'},
- {k:'o',s:'Hun røyker ikke lenger.',w:'not any more = ikke lenger.'}]},
+ {k:'o',s:'Hun røyker ikke lenger.',w:'not any more = ikke lenger.'},
+ {k:'c',s:'Hvor langt er det til stasjonen?',a:'langt',o:['lang','lenge'],w:'Distance (how far) → hvor langt.'},
+ {k:'c',s:'Hvor lang er veien?',a:'lang',o:['lenge','langt'],w:'A thing (veien) + er → lang.'},
+ {k:'c',s:'Det er langt til stasjonen.',a:'langt',o:['lenge','lang'],w:'Distance → langt. lenge is about time.'},
+ {k:'c',s:'Det er lenge til jul.',a:'lenge',o:['lang','lengre'],w:'Time → lenge.'},
+ {k:'c',s:'Vi gikk langt.',a:'langt',o:['lang','lengre'],c:'We walked a long way.',w:'Distance, with a verb of movement → langt. Vi gikk lenge = we walked for a long time.'},
+ {k:'c',s:'E6 er den lengste veien i Norge.',a:'lengste',o:['lengst','lengre'],w:'Before a noun, after den → lengste.'},
+ {k:'f',s:'Hvem har bodd her lengst?',a:'lengst',h:'lenge, superlative',w:'lenge – lenger – lengst: the longest time.'},
+ {k:'c',s:'Hvem hopper lengst?',a:'lengst',o:['lengste','lang'],c:'Who jumps the furthest?',w:'langt – lengst: the furthest. No -e without a noun.'},
+ {k:'f',s:'Vi sitter ved et langt bord.',a:'langt',h:'lang',w:'The adjective before an et-word → langt. Here it does not mean far.'}]},
 {id:'a2-adverbs-t',lv:'A2',t:'Adverbs from adjectives: -t',no:'Adverb dannet av adjektiv',
  rule:'To say <b>how</b> something is done, use the adjective with <b>-t</b>: <i>pen → Hun synger pent.</i> No -t after <i>-ig, -lig</i>: <i>Kjør forsiktig!</i> <i>fort</i> and <i>bra</i> never change. <b>god</b> describes a thing (<i>Kaka er god</i>), <b>godt</b> goes with a verb (<i>sove godt, smake godt</i>).',
  w:'How is it done? → adjective + -t, but no -t after -ig, -lig.',
